@@ -16,9 +16,11 @@ import {
   Store,
 } from "lucide-react";
 import { insforge } from "../lib/insforge";
-import { Product, PublicVendor, formatPrice, formatOrderMessage, HomepageAnimationConfig, HeroContentConfig } from "../lib/types";
+import { Product, PublicVendor, formatPrice, formatOrderMessage, HomepageAnimationConfig, HeroContentConfig, VisorVideoConfig, HeroMediaConfig } from "../lib/types";
 import { DEFAULT_HERO_CONTENT, normalizeHeroContent } from "../lib/hero-content";
 import TypewriterText from "../components/TypewriterText";
+import VisorVideoOverlay from "../components/VisorVideoOverlay";
+import HeroMedia from "../components/HeroMedia";
 
 /**
  * Hero copy block shared by both hero layouts (with and without the right-side
@@ -72,6 +74,8 @@ export default function HomePage() {
   const [categories, setCategories] = useState<{ id: string; name: string; slug: string }[]>([]);
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [animation, setAnimation] = useState<HomepageAnimationConfig | null>(null);
+  const [visor, setVisor] = useState<VisorVideoConfig | null>(null);
+  const [heroMedia, setHeroMedia] = useState<HeroMediaConfig | null>(null);
   const [hero, setHero] = useState<HeroContentConfig>(DEFAULT_HERO_CONTENT);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -99,11 +103,27 @@ export default function HomePage() {
         if (data?.animation?.enabled && data?.animation?.video_url) {
           setAnimation(data.animation);
         }
+        if (data?.visor?.enabled && data?.visor?.video_url) {
+          setVisor(data.visor);
+        }
       } catch (err) {
         console.warn("Could not load homepage animation:", err);
       }
     }
     loadAnimation();
+
+    async function loadHeroMedia() {
+      try {
+        const res = await fetch("/api/site/hero-media");
+        const data = await res.json();
+        if (data?.media?.enabled && data?.media?.media_url) {
+          setHeroMedia(data.media);
+        }
+      } catch (err) {
+        console.warn("Could not load hero media:", err);
+      }
+    }
+    loadHeroMedia();
   }, []);
 
   // Guarantee browser autoplay: explicitly set DOM properties and trigger play()
@@ -198,11 +218,12 @@ export default function HomePage() {
     <div className="flex flex-col items-center">
       {/* Hero Section */}
       <section className="relative w-full overflow-hidden px-6 py-16 sm:py-24">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(45%_50%_at_50%_40%,rgba(245,158,11,0.12),rgb(var(--zinc-950)_/_0))] pointer-events-none" />
+        <div className="absolute inset-0 z-0 bg-[radial-gradient(45%_50%_at_50%_40%,rgba(245,158,11,0.12),rgb(var(--zinc-950)_/_0))] pointer-events-none" />
+        <HeroMedia media={heroMedia} />
         
         {hasActiveAnimation ? (
           /* Responsive 2-column layout when Hero animation is enabled */
-          <div className="mx-auto max-w-7xl">
+          <div className="relative z-10 mx-auto max-w-7xl">
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
               {/* Left Column: Headline, Description & CTAs */}
               <div className="text-center lg:text-left lg:col-span-7">
@@ -249,13 +270,16 @@ export default function HomePage() {
                     <source src={animation!.video_url!} type="video/mp4" />
                     <source src={animation!.video_url!} type="video/webm" />
                   </video>
+                  {visor?.video_url && (
+                    <VisorVideoOverlay videoUrl={visor.video_url} region={visor.region} />
+                  )}
                 </div>
               </div>
             </div>
           </div>
         ) : (
           /* Preserved original centered 1-column layout when animation is disabled/absent */
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="relative z-10 mx-auto max-w-4xl text-center">
             <HeroCopy hero={hero} centered headingClassName="text-4xl sm:text-6xl" />
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">

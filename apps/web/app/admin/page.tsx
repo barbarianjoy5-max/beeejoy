@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useAuth, getClientAccessToken } from "../../lib/auth-context";
 import { insforge } from "../../lib/insforge";
-import { Product, formatPrice, HomepageAnimationConfig, SiteBrandingConfig, HeroContentConfig, SiteThemeColors, SiteThemeFonts } from "../../lib/types";
+import { Product, formatPrice, HomepageAnimationConfig, VisorVideoConfig, HeroMediaConfig, SiteBrandingConfig, HeroContentConfig, SiteThemeColors, SiteThemeFonts } from "../../lib/types";
 import { DEFAULT_HERO_CONTENT, HERO_LIMITS, normalizeHeroContent } from "../../lib/hero-content";
 import {
   BRANDING_SIZE_LIMITS,
@@ -68,6 +68,12 @@ import {
   CreditCard,
   LayoutDashboard,
   X,
+  Banknote,
+  TrendingUp,
+  Wallet,
+  History,
+  Glasses,
+  Clapperboard,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -139,7 +145,7 @@ function BrandingSizeSlider({
 
 export default function AdminDashboardPage() {
   const { user, profile, isAdmin, isLoading: authLoading } = useAuth();
-  const [adminTab, setAdminTab] = useState<"overview" | "products" | "reviews" | "sellers" | "animation" | "hero" | "branding" | "analytics" | "membership">("overview");
+  const [adminTab, setAdminTab] = useState<"overview" | "products" | "reviews" | "sellers" | "animation" | "visor" | "heroMedia" | "hero" | "branding" | "analytics" | "membership" | "financial">("overview");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [loadingData, setLoadingData] = useState(false);
@@ -153,6 +159,24 @@ export default function AdminDashboardPage() {
   const [animVideoFile, setAnimVideoFile] = useState<File | null>(null);
   const [animVideoPreview, setAnimVideoPreview] = useState<string | null>(null);
   const [animUploadProgress, setAnimUploadProgress] = useState<string | null>(null);
+
+  // VR Visor video state
+  const [visorConfig, setVisorConfig] = useState<VisorVideoConfig | null>(null);
+  const [visorTableExists, setVisorTableExists] = useState(true);
+  const [loadingVisor, setLoadingVisor] = useState(false);
+  const [visorVideoFile, setVisorVideoFile] = useState<File | null>(null);
+  const [visorVideoPreview, setVisorVideoPreview] = useState<string | null>(null);
+  const [visorUploadProgress, setVisorUploadProgress] = useState<string | null>(null);
+  const [visorRegionDraft, setVisorRegionDraft] = useState({ x: 40, y: 34, w: 20, h: 13 });
+
+  // Hero GIF/Video media state
+  const [heroMediaConfig, setHeroMediaConfig] = useState<HeroMediaConfig | null>(null);
+  const [heroMediaTableExists, setHeroMediaTableExists] = useState(true);
+  const [loadingHeroMedia, setLoadingHeroMedia] = useState(false);
+  const [heroMediaFile, setHeroMediaFile] = useState<File | null>(null);
+  const [heroMediaPreview, setHeroMediaPreview] = useState<string | null>(null);
+  const [heroMediaUploadProgress, setHeroMediaUploadProgress] = useState<string | null>(null);
+  const [heroMediaDraft, setHeroMediaDraft] = useState<HeroMediaConfig | null>(null);
 
   // Site Branding state
   const [brandingConfig, setBrandingConfig] = useState<SiteBrandingConfig | null>(null);
@@ -193,6 +217,26 @@ export default function AdminDashboardPage() {
   const [membershipSeller, setMembershipSeller] = useState<any | null>(null);
   const [membershipForm, setMembershipForm] = useState<any>({});
   const [savingMembership, setSavingMembership] = useState(false);
+
+  // Financial & Withdrawals management state
+  const [withdrawals, setWithdrawals] = useState<any[]>([]);
+  const [financialSummary, setFinancialSummary] = useState<{
+    totalEarningsBdt: string;
+    paidOutBdt: string;
+    pendingBdt: string;
+    approvedBdt: string;
+    pendingCount: number;
+    totalRequestsCount: number;
+  }>({
+    totalEarningsBdt: "0.00",
+    paidOutBdt: "0.00",
+    pendingBdt: "0.00",
+    approvedBdt: "0.00",
+    pendingCount: 0,
+    totalRequestsCount: 0,
+  });
+  const [loadingWithdrawals, setLoadingWithdrawals] = useState(false);
+  const [processingWithdrawalId, setProcessingWithdrawalId] = useState<string | null>(null);
 
   // Form state (existing admin product management)
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
@@ -497,6 +541,81 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const loadWithdrawals = async () => {
+    setLoadingWithdrawals(true);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/withdrawals", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setWithdrawals(data.withdrawals || []);
+        if (data.summary) setFinancialSummary(data.summary);
+      }
+    } catch (err) {
+      console.warn("Failed to load withdrawals:", err);
+    } finally {
+      setLoadingWithdrawals(false);
+    }
+  };
+
+  const processWithdrawal = async (
+    withdrawalId: string,
+    newStatus: "approved" | "rejected" | "paid"
+  ) => {
+    let rejectionReason: string | null = null;
+    let transactionReference: string | null = null;
+
+    if (newStatus === "rejected") {
+      const input = window.prompt("Enter rejection reason (required):");
+      if (input === null) return; // user cancelled
+      if (!input.trim()) {
+        setFeedback({ type: "error", message: "Rejection reason is required." });
+        return;
+      }
+      rejectionReason = input.trim();
+    }
+
+    if (newStatus === "paid") {
+      const input = window.prompt("Enter transaction reference (required):");
+      if (input === null) return; // user cancelled
+      if (!input.trim()) {
+        setFeedback({ type: "error", message: "Transaction reference is required." });
+        return;
+      }
+      transactionReference = input.trim();
+    }
+
+    setProcessingWithdrawalId(withdrawalId);
+    setFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/withdrawals", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          withdrawalId,
+          newStatus,
+          rejectionReason,
+          transactionReference,
+          notes: null,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to update withdrawal.");
+      setFeedback({ type: "success", message: `Withdrawal marked as ${newStatus}.` });
+      await loadWithdrawals();
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err?.message || "Failed to process withdrawal." });
+    } finally {
+      setProcessingWithdrawalId(null);
+    }
+  };
+
   // Load animation settings
   const loadAnimationSettings = async () => {
     setLoadingAnimation(true);
@@ -607,6 +726,303 @@ export default function AdminDashboardPage() {
       });
     } catch (err: any) {
       setFeedback({ type: "error", message: err.message || "Failed to remove animation" });
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  // ---- VR Visor video handlers ----
+  const loadVisorSettings = async () => {
+    setLoadingVisor(true);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/homepage/visor", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setVisorConfig(data.visor);
+        setVisorTableExists(data.tableExists !== false);
+        if (data.visor?.region) {
+          setVisorRegionDraft({
+            x: Math.round(data.visor.region.x * 100),
+            y: Math.round(data.visor.region.y * 100),
+            w: Math.round(data.visor.region.w * 100),
+            h: Math.round(data.visor.region.h * 100),
+          });
+        }
+      }
+    } catch (err) {
+      console.warn("Failed to load visor settings:", err);
+    } finally {
+      setLoadingVisor(false);
+    }
+  };
+
+  const handleToggleVisor = async (enabled: boolean) => {
+    setActionLoading("toggle_visor");
+    setFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/homepage/visor", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ action: "toggle", enabled }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to toggle visor video");
+      setVisorConfig(data.visor);
+      setFeedback({
+        type: "success",
+        message: `VR visor video ${enabled ? "enabled" : "disabled"} successfully!`,
+      });
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err.message || "Failed to toggle visor video" });
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  const handleUploadVisor = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!visorVideoFile) {
+      setFeedback({ type: "error", message: "Please select an MP4 or WebM video file." });
+      return;
+    }
+    setActionLoading("upload_visor");
+    setVisorUploadProgress("Uploading visor video (this may take a few moments)...");
+    setFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const formData = new FormData();
+      formData.append("video", visorVideoFile);
+
+      const res = await fetch("/api/admin/homepage/visor", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to upload visor video");
+      setVisorConfig(data.visor);
+      setVisorVideoFile(null);
+      setVisorVideoPreview(null);
+      setFeedback({
+        type: "success",
+        message: "VR visor video uploaded and enabled successfully!",
+      });
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err.message || "Failed to upload visor video" });
+    } finally {
+      setActionLoading(null);
+      setVisorUploadProgress(null);
+    }
+  };
+
+  const handleRemoveVisor = async () => {
+    if (!confirm("Are you sure you want to remove the VR visor video? This will delete the video file.")) {
+      return;
+    }
+    setActionLoading("remove_visor");
+    setFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/homepage/visor", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ action: "remove" }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to remove visor video");
+      setVisorConfig(data.visor);
+      setVisorVideoFile(null);
+      setVisorVideoPreview(null);
+      setFeedback({ type: "success", message: "VR visor video removed successfully." });
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err.message || "Failed to remove visor video" });
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  const handleSaveVisorRegion = async () => {
+    setActionLoading("save_visor_region");
+    setFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/homepage/visor", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          action: "region",
+          region: {
+            x: visorRegionDraft.x / 100,
+            y: visorRegionDraft.y / 100,
+            w: visorRegionDraft.w / 100,
+            h: visorRegionDraft.h / 100,
+            radius: visorConfig?.region?.radius ?? 0.35,
+          },
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to save visor region");
+      setVisorConfig(data.visor);
+      setFeedback({ type: "success", message: "Visor position updated!" });
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err.message || "Failed to save visor region" });
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  // ---- Hero GIF/Video media handlers ----
+  const loadHeroMediaSettings = async () => {
+    setLoadingHeroMedia(true);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/homepage/media", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setHeroMediaConfig(data.media);
+        setHeroMediaTableExists(data.tableExists !== false);
+        if (data.media) {
+          setHeroMediaDraft({ ...data.media });
+        }
+      }
+    } catch (err) {
+      console.warn("Failed to load hero media settings:", err);
+    } finally {
+      setLoadingHeroMedia(false);
+    }
+  };
+
+  const handleUploadHeroMedia = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!heroMediaFile) {
+      setFeedback({ type: "error", message: "Please select a GIF, MP4 or WebM file." });
+      return;
+    }
+    setActionLoading("upload_hero_media");
+    setHeroMediaUploadProgress("Uploading hero media (this may take a few moments)...");
+    setFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const formData = new FormData();
+      formData.append("media", heroMediaFile);
+
+      const res = await fetch("/api/admin/homepage/media", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to upload hero media");
+      setHeroMediaConfig(data.media);
+      setHeroMediaDraft({ ...data.media });
+      setHeroMediaFile(null);
+      setHeroMediaPreview(null);
+      setFeedback({
+        type: "success",
+        message: "Hero media uploaded and enabled successfully!",
+      });
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err.message || "Failed to upload hero media" });
+    } finally {
+      setActionLoading(null);
+      setHeroMediaUploadProgress(null);
+    }
+  };
+
+  const handleSaveHeroMedia = async () => {
+    if (!heroMediaDraft) return;
+    setActionLoading("save_hero_media");
+    setFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/homepage/media", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ action: "save", media: heroMediaDraft }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to save hero media settings");
+      setHeroMediaConfig(data.media);
+      setHeroMediaDraft({ ...data.media });
+      setFeedback({ type: "success", message: "Hero media settings saved!" });
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err.message || "Failed to save hero media settings" });
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  const handleToggleHeroMedia = async (enabled: boolean) => {
+    setActionLoading("toggle_hero_media");
+    setFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/homepage/media", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ action: "toggle", enabled }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to toggle hero media");
+      setHeroMediaConfig(data.media);
+      setHeroMediaDraft({ ...data.media });
+      setFeedback({
+        type: "success",
+        message: `Hero media ${enabled ? "enabled" : "disabled"} successfully!`,
+      });
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err.message || "Failed to toggle hero media" });
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  const handleRemoveHeroMedia = async () => {
+    if (!confirm("Are you sure you want to remove the hero media? This will delete the uploaded file.")) {
+      return;
+    }
+    setActionLoading("remove_hero_media");
+    setFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/homepage/media", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ action: "remove" }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to remove hero media");
+      setHeroMediaConfig(data.media);
+      setHeroMediaDraft({ ...data.media });
+      setHeroMediaFile(null);
+      setHeroMediaPreview(null);
+      setFeedback({ type: "success", message: "Hero media removed successfully." });
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err.message || "Failed to remove hero media" });
     } finally {
       setActionLoading(null);
     }
@@ -1045,7 +1461,10 @@ export default function AdminDashboardPage() {
       loadProducts();
       loadPendingReviews();
       loadSellers();
+      loadWithdrawals();
       loadAnimationSettings();
+      loadVisorSettings();
+      loadHeroMediaSettings();
       loadBrandingSettings();
       loadHeroContent();
       loadMembershipPayments();
@@ -1550,9 +1969,17 @@ export default function AdminDashboardPage() {
       ],
     },
     {
+      label: "Financial Management",
+      items: [
+        { key: "financial", label: "Financial Management", Icon: Banknote },
+      ],
+    },
+    {
       label: "Website Customization",
       items: [
         { key: "animation", label: "Homepage Animation", Icon: Sparkles },
+        { key: "visor", label: "VR Visor Video", Icon: Glasses },
+        { key: "heroMedia", label: "Hero Media", Icon: Clapperboard },
         { key: "hero", label: "Hero Content", Icon: ImageIcon },
         { key: "branding", label: "Site Branding", Icon: Palette },
       ],
@@ -1590,13 +2017,15 @@ export default function AdminDashboardPage() {
               loadPendingReviews();
               loadSellers();
               loadAnimationSettings();
+              loadVisorSettings();
+              loadHeroMediaSettings();
               loadBrandingSettings();
               loadHeroContent();
             }}
-            disabled={loadingData || loadingReviews || loadingSellers || loadingAnimation || loadingBranding || loadingHero}
+            disabled={loadingData || loadingReviews || loadingSellers || loadingAnimation || loadingVisor || loadingHeroMedia || loadingBranding || loadingHero}
             className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-300 shadow-sm transition-all hover:border-zinc-700 hover:text-white disabled:opacity-50"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loadingData || loadingAnimation || loadingBranding || loadingHero ? "animate-spin" : ""}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${loadingData || loadingAnimation || loadingVisor || loadingHeroMedia || loadingBranding || loadingHero ? "animate-spin" : ""}`} />
             <span>Refresh</span>
           </button>
         </div>
@@ -3015,6 +3444,674 @@ export default function AdminDashboardPage() {
                       <li>No player controls or borders displayed</li>
                       <li>Seamless dark background vignette</li>
                       <li>Square / high-aspect ratio works best</li>
+                    </ul>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB: VR VISOR VIDEO */}
+      {adminTab === "visor" && (
+        <div className="space-y-6">
+          <div className="border-b border-zinc-800 pb-3">
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <Glasses className="h-5 w-5 text-cyan-400" />
+              <span>VR Visor Video</span>
+            </h2>
+            <p className="text-xs text-zinc-400">
+              Upload the video shown inside the cyber-bee mascot&apos;s VR visor on the homepage hero. It is masked to the visor shape with glass glow and reflections.
+            </p>
+          </div>
+
+          {!visorTableExists && (
+            <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-amber-300">
+              <div className="flex items-start gap-3">
+                <AlertCircle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+                <div className="text-xs space-y-1">
+                  <p className="font-bold text-sm text-white">Database Migration Required</p>
+                  <p className="text-zinc-300">
+                    The <code className="text-amber-400 font-mono">site_settings</code> table is not yet created in the database.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {loadingVisor ? (
+            <div className="py-20 flex justify-center">
+              <Loader2 className="h-8 w-8 animate-spin text-cyan-500" />
+            </div>
+          ) : (
+            <div className="grid gap-6 lg:grid-cols-12">
+              {/* Left: current visor video */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 space-y-5">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-sm font-bold text-white">Current Visor Video</h3>
+                      <p className="text-xs text-zinc-400 mt-0.5">
+                        {visorConfig?.video_url
+                          ? "Video is configured in storage"
+                          : "No visor video currently active"}
+                      </p>
+                    </div>
+                    {visorConfig?.video_url ? (
+                      <span
+                        className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide flex items-center gap-1.5 ${
+                          visorConfig.enabled
+                            ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                            : "bg-zinc-800 text-zinc-400 border border-zinc-700"
+                        }`}
+                      >
+                        <span
+                          className={`h-2 w-2 rounded-full ${
+                            visorConfig.enabled ? "bg-emerald-400 animate-pulse" : "bg-zinc-500"
+                          }`}
+                        />
+                        <span>{visorConfig.enabled ? "Live on Homepage" : "Disabled (Hidden)"}</span>
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-zinc-800/80 border border-zinc-700/80 px-3 py-1 text-xs font-semibold text-zinc-400">
+                        Not Configured
+                      </span>
+                    )}
+                  </div>
+
+                  {visorConfig?.video_url ? (
+                    <div className="space-y-3">
+                      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-zinc-800 bg-black shadow-xl">
+                        <video
+                          src={visorConfig.video_url}
+                          controls
+                          loop
+                          muted
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-800/80">
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleVisor(!visorConfig.enabled)}
+                            disabled={actionLoading === "toggle_visor"}
+                            className={`rounded-xl px-4 py-2 text-xs font-bold flex items-center gap-1.5 transition-all ${
+                              visorConfig.enabled
+                                ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
+                                : "bg-emerald-500 text-zinc-950 hover:bg-emerald-400"
+                            }`}
+                          >
+                            {actionLoading === "toggle_visor" ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : visorConfig.enabled ? (
+                              <EyeOff className="h-3.5 w-3.5" />
+                            ) : (
+                              <Eye className="h-3.5 w-3.5" />
+                            )}
+                            <span>{visorConfig.enabled ? "Disable Visor Video" : "Enable Visor Video"}</span>
+                          </button>
+
+                          <Link
+                            href="/"
+                            target="_blank"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-zinc-400 hover:text-white transition-colors"
+                          >
+                            <span>Preview Homepage</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </Link>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={handleRemoveVisor}
+                          disabled={actionLoading === "remove_visor"}
+                          className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-bold text-rose-400 hover:bg-rose-500/20 transition-all flex items-center gap-1.5"
+                        >
+                          {actionLoading === "remove_visor" ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <Trash2 className="h-3.5 w-3.5" />
+                          )}
+                          <span>Remove Video</span>
+                        </button>
+                      </div>
+
+                      {visorConfig.updated_at && (
+                        <p className="text-[11px] text-zinc-500 font-mono">
+                          Last updated: {new Date(visorConfig.updated_at).toLocaleString()}
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/60 p-12 text-center">
+                      <Glasses className="h-12 w-12 text-zinc-700 mx-auto mb-3" />
+                      <p className="text-sm font-semibold text-zinc-300">No Visor Video Configured</p>
+                      <p className="text-xs text-zinc-500 mt-1">
+                        Upload an MP4 or WebM video to display inside the mascot&apos;s VR visor.
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Visor region alignment */}
+                {visorConfig?.video_url && (
+                  <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 space-y-4">
+                    <div>
+                      <h3 className="text-sm font-bold text-white">Visor Position (Alignment)</h3>
+                      <p className="text-xs text-zinc-400 mt-0.5">
+                        Fine-tune where the video appears on the mascot. Values are percentages of the video frame (X/Y = top-left corner, W/H = size).
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      {([
+                        ["x", "Left (X %)"],
+                        ["y", "Top (Y %)"],
+                        ["w", "Width (W %)"],
+                        ["h", "Height (H %)"],
+                      ] as const).map(([key, label]) => (
+                        <div key={key}>
+                          <label className="block text-[11px] font-semibold text-zinc-400 mb-1">{label}</label>
+                          <input
+                            type="number"
+                            min={key === "w" || key === "h" ? 2 : 0}
+                            max={key === "w" || key === "h" ? 100 : 95}
+                            value={visorRegionDraft[key]}
+                            onChange={(e) =>
+                              setVisorRegionDraft((d) => ({ ...d, [key]: Number(e.target.value) }))
+                            }
+                            className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleSaveVisorRegion}
+                      disabled={actionLoading === "save_visor_region"}
+                      className="rounded-xl bg-cyan-500 px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-cyan-400 transition-all flex items-center gap-1.5 disabled:opacity-50"
+                    >
+                      {actionLoading === "save_visor_region" ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Save className="h-3.5 w-3.5" />
+                      )}
+                      <span>Save Position</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Right: upload form */}
+              <div className="lg:col-span-5">
+                <form
+                  onSubmit={handleUploadVisor}
+                  className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 space-y-5"
+                >
+                  <div className="border-b border-zinc-800/80 pb-3">
+                    <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                      <Upload className="h-4 w-4 text-cyan-400" />
+                      <span>{visorConfig?.video_url ? "Replace Visor Video" : "Upload Visor Video"}</span>
+                    </h3>
+                    <p className="text-xs text-zinc-400 mt-0.5">
+                      MP4 or WebM format &bull; Max 50MB &bull; Loops silently inside the visor
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-zinc-400 mb-2">
+                      Select Video File
+                    </label>
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          if (!["video/mp4", "video/webm"].includes(file.type)) {
+                            setFeedback({
+                              type: "error",
+                              message: "Please choose an MP4 or WebM video file.",
+                            });
+                            return;
+                          }
+                          if (file.size > 50 * 1024 * 1024) {
+                            setFeedback({
+                              type: "error",
+                              message: "Video file exceeds the 50MB limit.",
+                            });
+                            return;
+                          }
+                          setVisorVideoFile(file);
+                          setVisorVideoPreview(URL.createObjectURL(file));
+                          setFeedback(null);
+                        }
+                      }}
+                      className="block w-full text-xs text-zinc-400 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:bg-zinc-800 file:text-xs file:font-bold file:text-zinc-200 hover:file:bg-zinc-700 cursor-pointer"
+                    />
+                  </div>
+
+                  {visorVideoPreview && (
+                    <div className="space-y-2">
+                      <span className="text-[11px] font-semibold text-zinc-400 block">
+                        New Video Selection: {visorVideoFile?.name} ({(visorVideoFile!.size / (1024 * 1024)).toFixed(1)} MB)
+                      </span>
+                      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-cyan-500/30 bg-black">
+                        <video src={visorVideoPreview} controls className="w-full h-full object-contain" />
+                      </div>
+                    </div>
+                  )}
+
+                  {visorUploadProgress && (
+                    <div className="flex items-center gap-2 text-xs text-cyan-400">
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <span>{visorUploadProgress}</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={!visorVideoFile || actionLoading === "upload_visor"}
+                    className="w-full rounded-xl bg-cyan-500 py-3 text-xs font-bold text-zinc-950 hover:bg-cyan-400 shadow-md shadow-cyan-500/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+                  >
+                    {actionLoading === "upload_visor" ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>Uploading Video...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Upload className="h-4 w-4" />
+                        <span>{visorConfig?.video_url ? "Upload & Replace Visor Video" : "Upload & Enable Visor Video"}</span>
+                      </>
+                    )}
+                  </button>
+
+                  <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 text-[11px] text-zinc-400 space-y-1.5">
+                    <p className="font-semibold text-zinc-300">Tips for best results:</p>
+                    <ul className="list-disc list-inside space-y-0.5 text-zinc-500">
+                      <li>Short looping clips (3–10s) work best</li>
+                      <li>Keep important content near the center — edges curve with the glass</li>
+                      <li>Bright, high-contrast footage reads well through the cyan glow</li>
+                      <li>Use the Position controls to align with the visor</li>
+                    </ul>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB: HERO MEDIA (GIF / VIDEO) */}
+      {adminTab === "heroMedia" && (
+        <div className="space-y-6">
+          <div className="border-b border-zinc-800 pb-3">
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <Clapperboard className="h-5 w-5 text-violet-400" />
+              <span>Hero Media (GIF / Video)</span>
+            </h2>
+            <p className="text-xs text-zinc-400">
+              Optional decorative GIF or video shown behind the homepage hero content. It never covers text, buttons or the mascot.
+            </p>
+          </div>
+
+          {!heroMediaTableExists && (
+            <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-amber-300">
+              <div className="flex items-start gap-3">
+                <AlertCircle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+                <div className="text-xs space-y-1">
+                  <p className="font-bold text-sm text-white">Database Migration Required</p>
+                  <p className="text-zinc-300">
+                    The <code className="text-amber-400 font-mono">site_settings</code> table is not yet created in the database.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {loadingHeroMedia ? (
+            <div className="py-20 flex justify-center">
+              <Loader2 className="h-8 w-8 animate-spin text-violet-500" />
+            </div>
+          ) : (
+            <div className="grid gap-6 lg:grid-cols-12">
+              {/* Left: current media + layout controls */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 space-y-5">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-sm font-bold text-white">Current Hero Media</h3>
+                      <p className="text-xs text-zinc-400 mt-0.5">
+                        {heroMediaConfig?.media_url
+                          ? `${heroMediaConfig.type === "gif" ? "GIF" : "Video"} configured in storage`
+                          : "No hero media currently active"}
+                      </p>
+                    </div>
+                    {heroMediaConfig?.media_url ? (
+                      <span
+                        className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide flex items-center gap-1.5 ${
+                          heroMediaConfig.enabled
+                            ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                            : "bg-zinc-800 text-zinc-400 border border-zinc-700"
+                        }`}
+                      >
+                        <span
+                          className={`h-2 w-2 rounded-full ${
+                            heroMediaConfig.enabled ? "bg-emerald-400 animate-pulse" : "bg-zinc-500"
+                          }`}
+                        />
+                        <span>{heroMediaConfig.enabled ? "Live on Homepage" : "Disabled (Hidden)"}</span>
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-zinc-800/80 border border-zinc-700/80 px-3 py-1 text-xs font-semibold text-zinc-400">
+                        Not Configured
+                      </span>
+                    )}
+                  </div>
+
+                  {heroMediaConfig?.media_url ? (
+                    <div className="space-y-3">
+                      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-zinc-800 bg-black shadow-xl">
+                        {heroMediaConfig.type === "gif" ? (
+                          <img
+                            src={heroMediaConfig.media_url}
+                            alt="Hero media preview"
+                            className="w-full h-full object-contain"
+                          />
+                        ) : (
+                          <video
+                            src={heroMediaConfig.media_url}
+                            controls
+                            loop
+                            muted
+                            playsInline
+                            className="w-full h-full object-contain"
+                          />
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-800/80">
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleHeroMedia(!heroMediaConfig.enabled)}
+                            disabled={actionLoading === "toggle_hero_media"}
+                            className={`rounded-xl px-4 py-2 text-xs font-bold flex items-center gap-1.5 transition-all ${
+                              heroMediaConfig.enabled
+                                ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
+                                : "bg-emerald-500 text-zinc-950 hover:bg-emerald-400"
+                            }`}
+                          >
+                            {actionLoading === "toggle_hero_media" ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : heroMediaConfig.enabled ? (
+                              <EyeOff className="h-3.5 w-3.5" />
+                            ) : (
+                              <Eye className="h-3.5 w-3.5" />
+                            )}
+                            <span>{heroMediaConfig.enabled ? "Disable Media" : "Enable Media"}</span>
+                          </button>
+
+                          <Link
+                            href="/"
+                            target="_blank"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-zinc-400 hover:text-white transition-colors"
+                          >
+                            <span>Preview Homepage</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </Link>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={handleRemoveHeroMedia}
+                          disabled={actionLoading === "remove_hero_media"}
+                          className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-bold text-rose-400 hover:bg-rose-500/20 transition-all flex items-center gap-1.5"
+                        >
+                          {actionLoading === "remove_hero_media" ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <Trash2 className="h-3.5 w-3.5" />
+                          )}
+                          <span>Remove Media</span>
+                        </button>
+                      </div>
+
+                      {heroMediaConfig.updated_at && (
+                        <p className="text-[11px] text-zinc-500 font-mono">
+                          Last updated: {new Date(heroMediaConfig.updated_at).toLocaleString()}
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/60 p-12 text-center">
+                      <Clapperboard className="h-12 w-12 text-zinc-700 mx-auto mb-3" />
+                      <p className="text-sm font-semibold text-zinc-300">No Hero Media Configured</p>
+                      <p className="text-xs text-zinc-500 mt-1">
+                        Upload a GIF, MP4 or WebM to display behind the hero content.
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Layout controls */}
+                {heroMediaDraft && (
+                  <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 space-y-5">
+                    <div>
+                      <h3 className="text-sm font-bold text-white">Position &amp; Size</h3>
+                      <p className="text-xs text-zinc-400 mt-0.5">
+                        The media sits behind all hero content. Sizes are in pixels (0 = auto).
+                      </p>
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-xs font-bold uppercase text-zinc-400 mb-2">Position</label>
+                        <select
+                          value={heroMediaDraft.position}
+                          onChange={(e) =>
+                            setHeroMediaDraft((d) => d && { ...d, position: e.target.value as HeroMediaConfig["position"] })
+                          }
+                          className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-xs text-white focus:border-violet-500 focus:outline-none"
+                        >
+                          <option value="top-left">Top Left</option>
+                          <option value="top-center">Top Center</option>
+                          <option value="top-right">Top Right</option>
+                          <option value="center-left">Center Left</option>
+                          <option value="center">Center</option>
+                          <option value="center-right">Center Right</option>
+                          <option value="bottom-left">Bottom Left</option>
+                          <option value="bottom-center">Bottom Center</option>
+                          <option value="bottom-right">Bottom Right</option>
+                          <option value="custom">Custom (X/Y %)</option>
+                        </select>
+                      </div>
+
+                      {heroMediaDraft.position === "custom" && (
+                        <>
+                          <div>
+                            <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Offset X (%)</label>
+                            <input
+                              type="number" min={5} max={95}
+                              value={heroMediaDraft.offset_x}
+                              onChange={(e) => setHeroMediaDraft((d) => d && { ...d, offset_x: Number(e.target.value) })}
+                              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Offset Y (%)</label>
+                            <input
+                              type="number" min={5} max={95}
+                              value={heroMediaDraft.offset_y}
+                              onChange={(e) => setHeroMediaDraft((d) => d && { ...d, offset_y: Number(e.target.value) })}
+                              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
+                            />
+                          </div>
+                        </>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      {([
+                        ["desktop_width", "Desktop W (px)"],
+                        ["desktop_height", "Desktop H (px)"],
+                        ["mobile_width", "Mobile W (px)"],
+                        ["mobile_height", "Mobile H (px)"],
+                      ] as const).map(([key, label]) => (
+                        <div key={key}>
+                          <label className="block text-[11px] font-semibold text-zinc-400 mb-1">{label}</label>
+                          <input
+                            type="number" min={0} max={2000}
+                            value={heroMediaDraft[key]}
+                            onChange={(e) => setHeroMediaDraft((d) => d && { ...d, [key]: Number(e.target.value) })}
+                            className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-white focus:border-violet-500 focus:outline-none"
+                          />
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap gap-5">
+                      <label className="flex items-center gap-2 text-xs font-semibold text-zinc-300 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={heroMediaDraft.show_on_desktop}
+                          onChange={(e) => setHeroMediaDraft((d) => d && { ...d, show_on_desktop: e.target.checked })}
+                          className="h-4 w-4 rounded border-zinc-700 bg-zinc-950 accent-violet-500"
+                        />
+                        Show on Desktop
+                      </label>
+                      <label className="flex items-center gap-2 text-xs font-semibold text-zinc-300 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={heroMediaDraft.show_on_mobile}
+                          onChange={(e) => setHeroMediaDraft((d) => d && { ...d, show_on_mobile: e.target.checked })}
+                          className="h-4 w-4 rounded border-zinc-700 bg-zinc-950 accent-violet-500"
+                        />
+                        Show on Mobile
+                      </label>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleSaveHeroMedia}
+                      disabled={actionLoading === "save_hero_media"}
+                      className="rounded-xl bg-violet-500 px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-violet-400 transition-all flex items-center gap-1.5 disabled:opacity-50"
+                    >
+                      {actionLoading === "save_hero_media" ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Save className="h-3.5 w-3.5" />
+                      )}
+                      <span>Save Layout Settings</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Right: upload form */}
+              <div className="lg:col-span-5">
+                <form
+                  onSubmit={handleUploadHeroMedia}
+                  className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 space-y-5"
+                >
+                  <div className="border-b border-zinc-800/80 pb-3">
+                    <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                      <Upload className="h-4 w-4 text-violet-400" />
+                      <span>{heroMediaConfig?.media_url ? "Replace Hero Media" : "Upload Hero Media"}</span>
+                    </h3>
+                    <p className="text-xs text-zinc-400 mt-0.5">
+                      GIF (max 10MB) or MP4/WebM video (max 50MB)
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-zinc-400 mb-2">
+                      Select File
+                    </label>
+                    <input
+                      type="file"
+                      accept="image/gif,video/mp4,video/webm"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          const isGif = file.type === "image/gif" && file.name.toLowerCase().endsWith(".gif");
+                          const isMp4 = file.type === "video/mp4" && file.name.toLowerCase().endsWith(".mp4");
+                          const isWebm = file.type === "video/webm" && file.name.toLowerCase().endsWith(".webm");
+                          if (!isGif && !isMp4 && !isWebm) {
+                            setFeedback({
+                              type: "error",
+                              message: "Please choose a GIF, MP4 or WebM file.",
+                            });
+                            return;
+                          }
+                          const maxSize = isGif ? 10 * 1024 * 1024 : 50 * 1024 * 1024;
+                          const maxLabel = isGif ? "10MB" : "50MB";
+                          if (file.size > maxSize) {
+                            setFeedback({
+                              type: "error",
+                              message: `File exceeds the ${maxLabel} limit.`,
+                            });
+                            return;
+                          }
+                          setHeroMediaFile(file);
+                          setHeroMediaPreview(URL.createObjectURL(file));
+                          setFeedback(null);
+                        }
+                      }}
+                      className="block w-full text-xs text-zinc-400 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:bg-zinc-800 file:text-xs file:font-bold file:text-zinc-200 hover:file:bg-zinc-700 cursor-pointer"
+                    />
+                  </div>
+
+                  {heroMediaPreview && (
+                    <div className="space-y-2">
+                      <span className="text-[11px] font-semibold text-zinc-400 block">
+                        New File: {heroMediaFile?.name} ({(heroMediaFile!.size / (1024 * 1024)).toFixed(1)} MB)
+                      </span>
+                      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-violet-500/30 bg-black">
+                        {heroMediaFile?.type === "image/gif" ? (
+                          <img src={heroMediaPreview} alt="Preview" className="w-full h-full object-contain" />
+                        ) : (
+                          <video src={heroMediaPreview} controls className="w-full h-full object-contain" />
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {heroMediaUploadProgress && (
+                    <div className="flex items-center gap-2 text-xs text-violet-400">
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <span>{heroMediaUploadProgress}</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={!heroMediaFile || actionLoading === "upload_hero_media"}
+                    className="w-full rounded-xl bg-violet-500 py-3 text-xs font-bold text-zinc-950 hover:bg-violet-400 shadow-md shadow-violet-500/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+                  >
+                    {actionLoading === "upload_hero_media" ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>Uploading...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Upload className="h-4 w-4" />
+                        <span>{heroMediaConfig?.media_url ? "Upload & Replace Media" : "Upload & Enable Media"}</span>
+                      </>
+                    )}
+                  </button>
+
+                  <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 text-[11px] text-zinc-400 space-y-1.5">
+                    <p className="font-semibold text-zinc-300">Notes:</p>
+                    <ul className="list-disc list-inside space-y-0.5 text-zinc-500">
+                      <li>Media renders behind hero text, buttons and the mascot — it can never cover them.</li>
+                      <li>Transparent GIFs blend best with the dark hero background.</li>
+                      <li>Videos autoplay muted and loop; controls are never shown on the homepage.</li>
+                      <li>If the file fails to load, the hero falls back to its original appearance.</li>
                     </ul>
                   </div>
                 </form>
@@ -4982,9 +6079,279 @@ export default function AdminDashboardPage() {
           </div>
         </div>
       )}
+
+      {/* TAB: FINANCIAL MANAGEMENT */}
+      {adminTab === "financial" && (
+        <div className="space-y-8">
+          {/* Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-3">
+            <div>
+              <h2 className="text-lg font-bold text-white">Financial Management</h2>
+              <p className="text-xs text-zinc-500 mt-1">
+                Manage seller withdrawal requests and review payout history.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={loadWithdrawals}
+              disabled={loadingWithdrawals}
+              className="flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-300 hover:border-amber-500/50 hover:text-amber-300 transition-colors disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${loadingWithdrawals ? "animate-spin" : ""}`} />
+              Refresh
+            </button>
+          </div>
+
+          {/* Feedback */}
+          {feedback && (
+            <div className={`flex items-start gap-3 rounded-xl border p-4 ${feedback.type === "success" ? "border-emerald-500/30 bg-emerald-500/8" : "border-rose-500/30 bg-rose-500/8"}`}>
+              {feedback.type === "success"
+                ? <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400 mt-0.5" />
+                : <AlertCircle className="h-5 w-5 shrink-0 text-rose-400 mt-0.5" />}
+              <p className={`text-sm font-medium ${feedback.type === "success" ? "text-emerald-300" : "text-rose-300"}`}>
+                {feedback.message}
+              </p>
+              <button type="button" onClick={() => setFeedback(null)} className="ml-auto text-zinc-500 hover:text-zinc-300">
+                <XCircle className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+
+          {/* Summary Cards */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                label: "Total Seller Earnings",
+                value: loadingWithdrawals ? "…" : `৳${Number(financialSummary.totalEarningsBdt).toLocaleString("en-BD", { minimumFractionDigits: 2 })}`,
+                Icon: TrendingUp,
+                note: "All-time completed BDT sales",
+                color: "text-amber-400",
+              },
+              {
+                label: "Pending Requests",
+                value: loadingWithdrawals ? "…" : `${financialSummary.pendingCount} (৳${Number(financialSummary.pendingBdt).toLocaleString("en-BD", { minimumFractionDigits: 2 })})`,
+                Icon: Clock,
+                note: "Awaiting review",
+                color: "text-amber-300",
+              },
+              {
+                label: "Approved / In Progress",
+                value: loadingWithdrawals ? "…" : `৳${Number(financialSummary.approvedBdt).toLocaleString("en-BD", { minimumFractionDigits: 2 })}`,
+                Icon: Wallet,
+                note: "Approved, not yet paid",
+                color: "text-blue-400",
+              },
+              {
+                label: "Total Paid Out",
+                value: loadingWithdrawals ? "…" : `৳${Number(financialSummary.paidOutBdt).toLocaleString("en-BD", { minimumFractionDigits: 2 })}`,
+                Icon: Banknote,
+                note: "Disbursed to sellers",
+                color: "text-emerald-400",
+              },
+            ].map(({ label, value, Icon, note, color }) => (
+              <div key={label} className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">{label}</span>
+                  <span className={`flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 ${color}`}>
+                    <Icon className="h-4 w-4" />
+                  </span>
+                </div>
+                <p className={`mt-4 text-2xl font-extrabold tracking-tight ${color}`}>{value}</p>
+                <p className="mt-1 text-[11px] text-zinc-600">{note}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Withdrawal Requests Table */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white">Withdrawal Requests</h3>
+              <span className="rounded-full bg-zinc-800 px-2.5 py-0.5 text-[11px] font-bold text-zinc-400">
+                {financialSummary.pendingCount} pending · {financialSummary.totalRequestsCount} total
+              </span>
+            </div>
+
+            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+              {/* Table Header */}
+              <div className="hidden lg:grid grid-cols-[1fr_1.2fr_1fr_0.8fr_1fr_0.8fr_1.4fr] gap-3 px-5 py-3 border-b border-zinc-800 bg-zinc-900">
+                {["Date", "Seller", "Amount (BDT)", "Method", "Account", "Status", "Actions"].map((h) => (
+                  <span key={h} className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">{h}</span>
+                ))}
+              </div>
+
+              {/* Loading */}
+              {loadingWithdrawals && (
+                <div className="flex items-center justify-center py-16 gap-3 text-zinc-400">
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                  <span className="text-sm">Loading withdrawals…</span>
+                </div>
+              )}
+
+              {/* Empty */}
+              {!loadingWithdrawals && withdrawals.length === 0 && (
+                <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-900">
+                    <Wallet className="h-6 w-6 text-zinc-600" />
+                  </div>
+                  <p className="text-sm font-semibold text-zinc-400">No withdrawal requests yet</p>
+                  <p className="mt-1 text-xs text-zinc-600">Seller withdrawal requests will appear here.</p>
+                </div>
+              )}
+
+              {/* Rows */}
+              {!loadingWithdrawals && withdrawals.map((w: any) => {
+                const statusColors: Record<string, string> = {
+                  pending: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+                  approved: "bg-blue-500/15 text-blue-300 border-blue-500/30",
+                  paid: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+                  rejected: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+                };
+                const badgeCls = statusColors[w.status] || "bg-zinc-800 text-zinc-400 border-zinc-700";
+                const isProcessing = processingWithdrawalId === w.id;
+
+                return (
+                  <div
+                    key={w.id}
+                    className="border-b border-zinc-800/60 last:border-b-0 px-5 py-4 hover:bg-zinc-800/30 transition-colors"
+                  >
+                    {/* Mobile layout */}
+                    <div className="flex flex-col gap-2 lg:hidden">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-zinc-300">{w.vendor?.store_name || "Unknown Seller"}</span>
+                        <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase ${badgeCls}`}>{w.status}</span>
+                      </div>
+                      <div className="flex items-center gap-4 text-xs text-zinc-500">
+                        <span>৳{Number(w.amount_bdt).toLocaleString("en-BD", { minimumFractionDigits: 2 })}</span>
+                        <span className="capitalize">{w.payment_method}</span>
+                        <span>{w.account_number}</span>
+                      </div>
+                      <div className="text-[11px] text-zinc-600">{new Date(w.created_at).toLocaleDateString("en-BD", { year: "numeric", month: "short", day: "numeric" })}</div>
+                      {w.rejection_reason && <p className="text-[11px] text-rose-400">Reason: {w.rejection_reason}</p>}
+                      {w.transaction_reference && <p className="text-[11px] text-emerald-400">Ref: {w.transaction_reference}</p>}
+                      {/* Mobile action buttons */}
+                      <div className="flex flex-wrap gap-2 mt-1">
+                        {w.status === "pending" && (
+                          <>
+                            <button
+                              type="button"
+                              disabled={isProcessing}
+                              onClick={() => processWithdrawal(w.id, "approved")}
+                              className="rounded-lg border border-blue-500/40 bg-blue-500/10 px-3 py-1 text-[11px] font-bold text-blue-300 hover:bg-blue-500/20 transition-colors disabled:opacity-50"
+                            >
+                              {isProcessing ? <Loader2 className="h-3 w-3 animate-spin" /> : "Approve"}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={isProcessing}
+                              onClick={() => processWithdrawal(w.id, "rejected")}
+                              className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-1 text-[11px] font-bold text-rose-300 hover:bg-rose-500/20 transition-colors disabled:opacity-50"
+                            >
+                              Reject
+                            </button>
+                          </>
+                        )}
+                        {w.status === "approved" && (
+                          <>
+                            <button
+                              type="button"
+                              disabled={isProcessing}
+                              onClick={() => processWithdrawal(w.id, "paid")}
+                              className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500/20 transition-colors disabled:opacity-50"
+                            >
+                              {isProcessing ? <Loader2 className="h-3 w-3 animate-spin" /> : "Mark Paid"}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={isProcessing}
+                              onClick={() => processWithdrawal(w.id, "rejected")}
+                              className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-1 text-[11px] font-bold text-rose-300 hover:bg-rose-500/20 transition-colors disabled:opacity-50"
+                            >
+                              Reject
+                            </button>
+                          </>
+                        )}
+                        {(w.status === "paid" || w.status === "rejected") && (
+                          <span className="text-[11px] text-zinc-600 italic">No actions available</span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Desktop layout */}
+                    <div className="hidden lg:grid grid-cols-[1fr_1.2fr_1fr_0.8fr_1fr_0.8fr_1.4fr] gap-3 items-center">
+                      <span className="text-[11px] text-zinc-500">
+                        {new Date(w.created_at).toLocaleDateString("en-BD", { year: "numeric", month: "short", day: "numeric" })}
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold text-zinc-200 truncate">{w.vendor?.store_name || "Unknown Seller"}</p>
+                      </div>
+                      <span className="text-xs font-bold text-white">
+                        ৳{Number(w.amount_bdt).toLocaleString("en-BD", { minimumFractionDigits: 2 })}
+                      </span>
+                      <span className="text-xs capitalize text-zinc-400">{w.payment_method}</span>
+                      <div>
+                        <p className="text-[11px] text-zinc-400 truncate">{w.account_number}</p>
+                        {w.rejection_reason && <p className="text-[10px] text-rose-400 truncate">↳ {w.rejection_reason}</p>}
+                        {w.transaction_reference && <p className="text-[10px] text-emerald-400 truncate">↳ Ref: {w.transaction_reference}</p>}
+                      </div>
+                      <span className={`inline-flex w-fit rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase ${badgeCls}`}>
+                        {w.status}
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {w.status === "pending" && (
+                          <>
+                            <button
+                              type="button"
+                              disabled={isProcessing}
+                              onClick={() => processWithdrawal(w.id, "approved")}
+                              className="rounded-lg border border-blue-500/40 bg-blue-500/10 px-2.5 py-1 text-[10px] font-bold text-blue-300 hover:bg-blue-500/20 transition-colors disabled:opacity-50"
+                            >
+                              {isProcessing ? <Loader2 className="h-3 w-3 animate-spin" /> : "Approve"}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={isProcessing}
+                              onClick={() => processWithdrawal(w.id, "rejected")}
+                              className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-2.5 py-1 text-[10px] font-bold text-rose-300 hover:bg-rose-500/20 transition-colors disabled:opacity-50"
+                            >
+                              Reject
+                            </button>
+                          </>
+                        )}
+                        {w.status === "approved" && (
+                          <>
+                            <button
+                              type="button"
+                              disabled={isProcessing}
+                              onClick={() => processWithdrawal(w.id, "paid")}
+                              className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold text-emerald-300 hover:bg-emerald-500/20 transition-colors disabled:opacity-50"
+                            >
+                              {isProcessing ? <Loader2 className="h-3 w-3 animate-spin" /> : "Mark Paid"}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={isProcessing}
+                              onClick={() => processWithdrawal(w.id, "rejected")}
+                              className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-2.5 py-1 text-[10px] font-bold text-rose-300 hover:bg-rose-500/20 transition-colors disabled:opacity-50"
+                            >
+                              Reject
+                            </button>
+                          </>
+                        )}
+                        {(w.status === "paid" || w.status === "rejected") && (
+                          <span className="text-[10px] text-zinc-600 italic">Terminal</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
       </div>
       </div>
     </div>
   );
 }
-

@@ -5,6 +5,7 @@ import { useAuth, getClientAccessToken } from "../../../lib/auth-context";
 import { insforge } from "../../../lib/insforge";
 import { Product, Vendor, formatPrice } from "../../../lib/types";
 import { getYouTubeEmbedUrl } from "../../../lib/youtube";
+import { compressImageToWebP } from "../../../lib/image-compress";
 import {
   Package,
   Upload,
@@ -28,12 +29,50 @@ import {
   Check,
   X,
   ShieldCheck,
+  Wallet,
+  History,
+  ArrowRightLeft,
+  BookOpen,
+  Info,
+  ChevronDown,
+  LayoutDashboard,
+  TrendingUp,
+  Banknote,
 } from "lucide-react";
 import Link from "next/link";
 
 export default function SellerDashboardPage() {
   const { user, profile, vendor, isSeller, isAdmin, isLoading: authLoading, openAuthModal, refreshProfile } = useAuth();
-  const [activeTab, setActiveTab] = useState<"overview" | "products" | "upload" | "profile">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "products" | "upload" | "profile" | "withdraw" | "withdrawal-history" | "transactions" | "earning-log">("overview");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+
+  // Withdraw & Financial State
+  const [withdrawAmount, setWithdrawAmount] = useState("");
+  const [withdrawMethod, setWithdrawMethod] = useState<"bkash" | "nagad" | "bank">("bkash");
+  const [withdrawAccount, setWithdrawAccount] = useState("");
+  const [withdrawAccountDetails, setWithdrawAccountDetails] = useState("");
+  const [submittingWithdraw, setSubmittingWithdraw] = useState(false);
+  const [financialSummary, setFinancialSummary] = useState<{
+    totalEarnedBdt: string;
+    paidOutBdt: string;
+    reservedBdt: string;
+    pendingBdt: string;
+    approvedBdt: string;
+    availableBdt: string;
+    pendingCount: number;
+  }>({
+    totalEarnedBdt: "0.00",
+    paidOutBdt: "0.00",
+    reservedBdt: "0.00",
+    pendingBdt: "0.00",
+    approvedBdt: "0.00",
+    availableBdt: "0.00",
+    pendingCount: 0,
+  });
+  const [withdrawals, setWithdrawals] = useState<any[]>([]);
+  const [loadingWithdrawals, setLoadingWithdrawals] = useState(false);
+  const [withdrawFeedback, setWithdrawFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
   // Seller products state
   const [products, setProducts] = useState<Product[]>([]);
@@ -197,6 +236,97 @@ export default function SellerDashboardPage() {
     }
   }, [user]);
 
+  // Load seller's financial data and withdrawals
+  const loadWithdrawals = useCallback(async () => {
+    if (!user) return;
+    setLoadingWithdrawals(true);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/seller/withdrawals", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        if (data.summary) setFinancialSummary(data.summary);
+        if (Array.isArray(data.withdrawals)) setWithdrawals(data.withdrawals);
+      }
+    } catch (err: any) {
+      console.warn("Error loading withdrawals:", err);
+    } finally {
+      setLoadingWithdrawals(false);
+    }
+  }, [user]);
+
+  // Submit new withdrawal request
+  const handleWithdrawSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setWithdrawFeedback(null);
+
+    const amountNum = Number(withdrawAmount);
+    if (!withdrawAmount || isNaN(amountNum) || amountNum <= 0) {
+      setWithdrawFeedback({ type: "error", message: "Please enter a valid positive withdrawal amount." });
+      return;
+    }
+
+    const availableNum = Number(financialSummary.availableBdt);
+    if (amountNum > availableNum) {
+      setWithdrawFeedback({
+        type: "error",
+        message: `Requested amount (${amountNum.toFixed(2)} BDT) exceeds your available balance (${financialSummary.availableBdt} BDT).`,
+      });
+      return;
+    }
+
+    if (!withdrawAccount.trim()) {
+      setWithdrawFeedback({
+        type: "error",
+        message: withdrawMethod === "bank" ? "Please provide your bank account number." : "Please provide your mobile number.",
+      });
+      return;
+    }
+
+    setSubmittingWithdraw(true);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/seller/withdrawals", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          amount: amountNum,
+          paymentMethod: withdrawMethod,
+          accountNumber: withdrawAccount.trim(),
+          accountDetails: withdrawAccountDetails.trim() ? { details: withdrawAccountDetails.trim() } : {},
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to submit withdrawal request.");
+      }
+
+      setWithdrawFeedback({
+        type: "success",
+        message: `Withdrawal request of ${amountNum.toFixed(2)} BDT submitted successfully!`,
+      });
+      setWithdrawAmount("");
+      setWithdrawAccount("");
+      setWithdrawAccountDetails("");
+      await loadWithdrawals();
+    } catch (err: any) {
+      setWithdrawFeedback({
+        type: "error",
+        message: err?.message || "Failed to submit withdrawal request.",
+      });
+    } finally {
+      setSubmittingWithdraw(false);
+    }
+  };
+
   // Sync profile edit form with vendor data
   useEffect(() => {
     if (vendor) {
@@ -219,8 +349,9 @@ export default function SellerDashboardPage() {
     if (isSeller) {
       loadSellerProducts();
       loadMembershipPlans();
+      loadWithdrawals();
     }
-  }, [isSeller, loadSellerProducts, loadMembershipPlans]);
+  }, [isSeller, loadSellerProducts, loadMembershipPlans, loadWithdrawals]);
 
   // Load software categories for the product form (public read policy)
   useEffect(() => {
@@ -443,11 +574,14 @@ export default function SellerDashboardPage() {
 
       let finalThumbnailUrl = existingThumbnailUrl;
 
-      // 1. Upload thumbnail image to public-assets bucket if a new file was chosen
+      // 1. Upload thumbnail image to public-assets bucket if a new file was chosen.
+      // Compressed client-side to WebP (max 1200px) to reduce egress; falls
+      // back to the original file when compression is unavailable.
       if (imageFile) {
-        const imgExt = imageFile.name.split(".").pop() || "png";
+        const uploadFile = await compressImageToWebP(imageFile, { maxWidth: 1200 });
+        const imgExt = uploadFile.name.split(".").pop() || "png";
         const imgPath = `thumbnails/${cleanSlug}-${Date.now()}.${imgExt}`;
-        const uploadRes = await insforge.storage.from("public-assets").upload(imgPath, imageFile);
+        const uploadRes = await insforge.storage.from("public-assets").upload(imgPath, uploadFile);
         if (uploadRes.error) {
           throw new Error(`Thumbnail upload failed: ${uploadRes.error.message}`);
         }
@@ -555,23 +689,25 @@ export default function SellerDashboardPage() {
       let finalCoverUrl: string | null = removeCover ? null : (profileCoverUrl || null);
       let finalAvatarUrl: string | null = removeAvatar ? null : (profileAvatarUrl || null);
 
-      // Upload avatar if new file chosen
+      // Upload avatar if new file chosen (compressed to ~512px WebP)
       if (avatarFile) {
         setUploadProgress("Uploading profile picture…");
-        const ext = avatarFile.name.split(".").pop() || "png";
+        const uploadFile = await compressImageToWebP(avatarFile, { maxWidth: 512 });
+        const ext = uploadFile.name.split(".").pop() || "png";
         const path = `avatars/${vendor?.id || "seller"}-${Date.now()}.${ext}`;
-        const { error } = await insforge.storage.from("public-assets").upload(path, avatarFile);
+        const { error } = await insforge.storage.from("public-assets").upload(path, uploadFile);
         if (error) throw new Error(`Avatar upload failed: ${error.message}`);
         const { data: urlData } = insforge.storage.from("public-assets").getPublicUrl(path);
         finalAvatarUrl = urlData?.publicUrl || null;
       }
 
-      // Upload cover if new file chosen
+      // Upload cover if new file chosen (compressed to max 1600px WebP)
       if (coverFile) {
         setUploadProgress("Uploading cover photo…");
-        const ext = coverFile.name.split(".").pop() || "png";
+        const uploadFile = await compressImageToWebP(coverFile, { maxWidth: 1600 });
+        const ext = uploadFile.name.split(".").pop() || "png";
         const path = `covers/${vendor?.slug || "seller"}-${Date.now()}.${ext}`;
-        const { error } = await insforge.storage.from("public-assets").upload(path, coverFile);
+        const { error } = await insforge.storage.from("public-assets").upload(path, uploadFile);
         if (error) throw new Error(`Cover upload failed: ${error.message}`);
         const { data: urlData } = insforge.storage.from("public-assets").getPublicUrl(path);
         finalCoverUrl = urlData?.publicUrl || null;
@@ -781,120 +917,436 @@ export default function SellerDashboardPage() {
   const pendingCount = products.filter((p) => p.status === "pending_review").length;
   const draftCount = products.filter((p) => p.status === "draft").length;
 
+  // Navigation structure matching Admin Dashboard
+  const sellerNavGroups: {
+    label: string;
+    items: { key: typeof activeTab; label: string; Icon: any; badge?: string | number }[];
+  }[] = [
+    {
+      label: "Overview",
+      items: [
+        { key: "overview", label: "Dashboard", Icon: LayoutDashboard },
+        { key: "profile", label: "Store Profile", Icon: Store },
+      ],
+    },
+    {
+      label: "Product Catalog",
+      items: [
+        { key: "products", label: "My Products", Icon: Package, badge: products.length },
+        { key: "upload", label: editingProductId ? "Edit Product" : "Upload Product", Icon: Upload },
+      ],
+    },
+    {
+      label: "Finances & Payouts",
+      items: [
+        { key: "withdraw", label: "Withdraw Earnings", Icon: Wallet },
+        {
+          key: "withdrawal-history",
+          label: "Withdrawal History",
+          Icon: History,
+          badge: financialSummary.pendingCount > 0 ? `${financialSummary.pendingCount} pending` : undefined,
+        },
+        { key: "transactions", label: "Transactions", Icon: ArrowRightLeft },
+        { key: "earning-log", label: "Earning Log", Icon: BookOpen },
+      ],
+    },
+  ];
+
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+      {/* Top Header */}
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-800 pb-6">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400 uppercase tracking-wide">
-              Active Seller
-            </span>
-            <span className="text-xs text-zinc-500">&bull;</span>
-            <span className="text-xs text-zinc-400 font-mono">@{vendor?.slug}</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-400">
+            <Store className="h-3.5 w-3.5" />
+            <span>Verified Seller Store</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-white flex items-center gap-3">
+          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl flex items-center gap-2">
             <span>{vendor?.store_name}</span>
           </h1>
-          <p className="mt-1 text-xs text-zinc-400">
-            Manage your software products, upload releases for review, and update your public seller profile.
+          <p className="mt-1.5 text-xs text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>Storefront: <Link href={`/seller/${vendor?.slug}`} target="_blank" className="font-mono text-amber-400 hover:underline">/seller/{vendor?.slug}</Link></span>
+            <span>&bull;</span>
+            <span>Plan: <span className="font-semibold text-amber-400 uppercase">{vendor?.membership_plan || "basic"}</span></span>
+            <span>&bull;</span>
+            <span className="font-mono text-zinc-400">{user?.email}</span>
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/seller/${vendor?.slug}`}
             target="_blank"
-            className="flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-2 text-xs font-semibold text-zinc-300 hover:text-white hover:border-zinc-700 transition-all"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3.5 py-2 text-xs font-semibold text-zinc-300 shadow-sm transition-all hover:border-amber-500/50 hover:text-white"
           >
             <Eye className="h-3.5 w-3.5 text-amber-400" />
-            <span>View Public Store</span>
+            <span>Public Store</span>
             <ExternalLink className="h-3 w-3 text-zinc-500" />
           </Link>
           <button
             onClick={() => {
+              if (isAtProductLimit) {
+                setFeedback({
+                  type: "error",
+                  message: `Product upload limit reached (${activeProductCount}/${productLimit} products). Upgrade your plan to list more products.`,
+                });
+                return;
+              }
               resetProductForm();
               setActiveTab("upload");
             }}
-            className="flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-amber-400 shadow-md shadow-amber-500/20 transition-all"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-zinc-950 shadow-md shadow-amber-500/20 transition-all hover:bg-amber-400"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-3.5 w-3.5" />
             <span>Upload Product</span>
+          </button>
+          <button
+            onClick={() => {
+              loadSellerProducts();
+              loadWithdrawals();
+              loadMembershipPlans();
+            }}
+            disabled={loadingProducts || loadingWithdrawals}
+            className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-zinc-300 shadow-sm transition-all hover:border-zinc-700 hover:text-white disabled:opacity-50"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loadingProducts || loadingWithdrawals ? "animate-spin text-amber-400" : ""}`} />
+            <span className="hidden sm:inline">Refresh</span>
           </button>
         </div>
       </div>
 
-      {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-zinc-800/60 mt-6 mb-8 overflow-x-auto pb-1">
-        {[
-          { id: "overview", label: "Overview", icon: Layers },
-          { id: "products", label: `My Products (${products.length})`, icon: Package },
-          { id: "upload", label: editingProductId ? "Edit Product" : "Upload Product", icon: Upload },
-          { id: "profile", label: "My Profile", icon: UserCheck },
-        ].map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
-                isActive
-                  ? "bg-amber-500/10 text-amber-400 border border-amber-500/30"
-                  : "text-zinc-400 hover:text-white hover:bg-zinc-900"
-              }`}
-            >
-              <Icon className="h-4 w-4" />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
+      {/* Mobile Drawer Trigger Bar */}
+      <div className="mb-6 flex items-center justify-between gap-3 lg:hidden">
+        <button
+          onClick={() => setMobileDrawerOpen(true)}
+          className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-zinc-300 shadow-sm"
+        >
+          <LayoutDashboard className="h-3.5 w-3.5 text-amber-400" />
+          <span>Menu: <strong className="text-white capitalize">{activeTab.replace("-", " ")}</strong></span>
+        </button>
+        <div className="text-xs text-zinc-400 font-medium">
+          Available: <span className="font-bold text-amber-400">{financialSummary.availableBdt} BDT</span>
+        </div>
       </div>
 
-      {/* Feedback banner */}
-      {feedback && (
-        <div
-          className={`mb-6 p-4 rounded-xl text-xs flex items-center justify-between border ${
-            feedback.type === "success"
-              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
-              : "bg-rose-500/10 border-rose-500/30 text-rose-400"
-          }`}
-        >
-          <div className="flex items-center gap-2.5">
-            {feedback.type === "success" ? <CheckCircle2 className="h-4 w-4 shrink-0" /> : <AlertCircle className="h-4 w-4 shrink-0" />}
-            <span>{feedback.message}</span>
+      {/* Mobile Drawer */}
+      {mobileDrawerOpen && (
+        <div className="fixed inset-0 z-50 bg-black/60 lg:hidden" onClick={() => setMobileDrawerOpen(false)}>
+          <div className="h-full w-72 overflow-y-auto bg-zinc-900 p-4" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-4 flex items-center justify-between border-b border-zinc-800 pb-3">
+              <span className="text-sm font-bold text-white">Seller Menu</span>
+              <button
+                onClick={() => setMobileDrawerOpen(false)}
+                className="rounded-lg border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-400 hover:text-white"
+                aria-label="Close menu"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Quick balance in mobile drawer */}
+            <div className="mb-4 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-xs">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">Available Balance</span>
+              <p className="mt-1 text-lg font-black text-white">৳{financialSummary.availableBdt} BDT</p>
+              <button
+                onClick={() => {
+                  setActiveTab("withdraw");
+                  setMobileDrawerOpen(false);
+                }}
+                className="mt-2 w-full rounded-lg bg-amber-500/10 border border-amber-500/30 py-1 text-[11px] font-bold text-amber-300 hover:bg-amber-500/20 transition-colors"
+              >
+                Withdraw Now
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              {sellerNavGroups.map((group) => (
+                <div key={group.label}>
+                  <p className="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                    {group.label}
+                  </p>
+                  <div className="space-y-1">
+                    {group.items.map(({ key, label, Icon, badge }) => (
+                      <button
+                        key={key}
+                        onClick={() => {
+                          setActiveTab(key);
+                          setMobileDrawerOpen(false);
+                        }}
+                        className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+                          activeTab === key
+                            ? "bg-amber-500/10 text-amber-400 border border-amber-500/30"
+                            : "text-zinc-300 hover:bg-zinc-800"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4 shrink-0" />
+                        <span className="truncate">{label}</span>
+                        {badge ? (
+                          <span className="ml-auto rounded-full bg-zinc-800 border border-zinc-700 px-2 py-0.5 text-[9px] font-bold text-amber-400">
+                            {badge}
+                          </span>
+                        ) : null}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <button onClick={() => setFeedback(null)} className="text-zinc-500 hover:text-white text-xs">
-            &times;
-          </button>
         </div>
       )}
 
-      {/* 1. OVERVIEW TAB */}
-      {activeTab === "overview" && (
-        <div className="space-y-8">
-          <div className="grid gap-6 sm:grid-cols-4">
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
-              <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Total Products</span>
-              <p className="mt-2 text-3xl font-black text-white">{products.length}</p>
-              <p className="mt-1 text-[11px] text-zinc-500">All submitted items</p>
+      {/* Main Two-Column Layout */}
+      <div className="flex flex-col gap-8 lg:flex-row">
+        {/* Desktop Sidebar */}
+        <aside className={`hidden lg:block shrink-0 ${sidebarCollapsed ? "lg:w-16" : "lg:w-60"} lg:sticky lg:top-6 lg:self-start transition-all duration-200`}>
+          <nav className="flex flex-col gap-5 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-3 shadow-sm">
+            {!sidebarCollapsed && (
+              <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-xs">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">Available Balance</span>
+                <p className="mt-1 text-lg font-black text-white">৳{financialSummary.availableBdt}</p>
+                <button
+                  onClick={() => setActiveTab("withdraw")}
+                  className="mt-2 w-full rounded-lg bg-amber-500/10 border border-amber-500/30 py-1 text-[11px] font-bold text-amber-300 hover:bg-amber-500/20 transition-colors"
+                >
+                  Withdraw Now
+                </button>
+              </div>
+            )}
+
+            {sellerNavGroups.map((group) => (
+              <div key={group.label}>
+                {!sidebarCollapsed && (
+                  <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+                    {group.label}
+                  </p>
+                )}
+                <div className="space-y-1">
+                  {group.items.map(({ key, label, Icon, badge }) => (
+                    <button
+                      key={key}
+                      onClick={() => setActiveTab(key)}
+                      title={sidebarCollapsed ? label : undefined}
+                      className={`group flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
+                        activeTab === key
+                          ? "bg-amber-500/10 text-amber-400 border border-amber-500/30 shadow-sm shadow-amber-500/5"
+                          : "text-zinc-400 hover:bg-zinc-800/60 hover:text-white"
+                      } ${sidebarCollapsed ? "justify-center px-2" : ""}`}
+                    >
+                      <Icon className={`h-4 w-4 shrink-0 ${activeTab === key ? "text-amber-400" : "text-zinc-500 group-hover:text-zinc-300"}`} />
+                      {!sidebarCollapsed && (
+                        <>
+                          <span className="truncate">{label}</span>
+                          {badge ? (
+                            <span className="ml-auto rounded-full bg-zinc-800 border border-zinc-700 px-2 py-0.5 text-[10px] font-bold text-amber-400">
+                              {badge}
+                            </span>
+                          ) : null}
+                        </>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <div className="pt-2 border-t border-zinc-800">
+              <button
+                onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+                className="w-full flex items-center justify-center gap-2 rounded-xl py-1.5 text-[11px] text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800/40 transition-colors"
+              >
+                <span>{sidebarCollapsed ? "→" : "← Collapse"}</span>
+              </button>
             </div>
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
-              <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">Live & Published</span>
-              <p className="mt-2 text-3xl font-black text-emerald-400">{publishedCount}</p>
-              <p className="mt-1 text-[11px] text-zinc-500">Visible on storefront</p>
+          </nav>
+        </aside>
+
+        {/* Content Area */}
+        <main className="min-w-0 flex-1">
+          {/* Feedback banner */}
+          {feedback && (
+            <div
+              className={`mb-6 p-4 rounded-xl text-xs flex items-center justify-between border ${
+                feedback.type === "success"
+                  ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
+                  : "bg-rose-500/10 border-rose-500/30 text-rose-400"
+              }`}
+            >
+              <div className="flex items-center gap-2.5">
+                {feedback.type === "success" ? <CheckCircle2 className="h-4 w-4 shrink-0" /> : <AlertCircle className="h-4 w-4 shrink-0" />}
+                <span>{feedback.message}</span>
+              </div>
+              <button onClick={() => setFeedback(null)} className="text-zinc-500 hover:text-white text-xs">
+                &times;
+              </button>
             </div>
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
-              <span className="text-[10px] uppercase font-bold text-amber-400 tracking-wider">Pending Review</span>
-              <p className="mt-2 text-3xl font-black text-amber-400">{pendingCount}</p>
-              <p className="mt-1 text-[11px] text-zinc-500">Awaiting Admin approval</p>
-            </div>
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
-              <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider">Draft / Changes</span>
-              <p className="mt-2 text-3xl font-black text-zinc-300">{draftCount}</p>
-              <p className="mt-1 text-[11px] text-zinc-500">Needs edit / draft</p>
-            </div>
-          </div>
+          )}
+
+          {/* 1. OVERVIEW TAB */}
+          {activeTab === "overview" && (
+            <div className="space-y-8">
+              {/* Section Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-3">
+                <div>
+                  <h2 className="text-lg font-bold text-white">Store Dashboard</h2>
+                  <p className="text-xs text-zinc-500 mt-0.5">
+                    Performance overview, software catalog summary, and seller membership.
+                  </p>
+                </div>
+                <button
+                  onClick={() => {
+                    loadSellerProducts();
+                    loadWithdrawals();
+                    loadMembershipPlans();
+                  }}
+                  disabled={loadingProducts || loadingWithdrawals}
+                  className="flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 transition-all disabled:opacity-50"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${loadingProducts || loadingWithdrawals ? "animate-spin text-amber-400" : ""}`} />
+                  <span>Refresh Stats</span>
+                </button>
+              </div>
+
+              {/* KPI Cards */}
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div
+                  onClick={() => setActiveTab("withdraw")}
+                  className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5 cursor-pointer hover:border-amber-500/60 transition-all group"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400">Available for Payout</span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-400 group-hover:scale-105 transition-transform">
+                      <Wallet className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <p className="mt-4 text-2xl font-extrabold tracking-tight text-white">
+                    ৳{financialSummary.availableBdt} <span className="text-xs font-semibold text-amber-400/80">BDT</span>
+                  </p>
+                  <p className="mt-1 text-[11px] text-zinc-400 flex items-center justify-between">
+                    <span>Ready to withdraw</span>
+                    <span className="text-amber-400 font-semibold group-hover:underline">Withdraw →</span>
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Gross Sales Earnings</span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-400">
+                      <TrendingUp className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <p className="mt-4 text-2xl font-extrabold tracking-tight text-white">
+                    ৳{financialSummary.totalEarnedBdt} <span className="text-xs font-semibold text-zinc-400">BDT</span>
+                  </p>
+                  <p className="mt-1 text-[11px] text-zinc-500">Completed BDT orders</p>
+                </div>
+
+                <div
+                  onClick={() => setActiveTab("products")}
+                  className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 cursor-pointer hover:border-zinc-700 transition-all group"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Live & Published</span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 group-hover:scale-105 transition-transform">
+                      <Package className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <p className="mt-4 text-2xl font-extrabold tracking-tight text-emerald-400">
+                    {publishedCount} <span className="text-xs font-semibold text-zinc-400">/ {productLimit}</span>
+                  </p>
+                  <p className="mt-1 text-[11px] text-zinc-400 flex items-center justify-between">
+                    <span>Visible on storefront</span>
+                    <span className="text-zinc-400 font-semibold group-hover:underline">View All →</span>
+                  </p>
+                </div>
+
+                <div
+                  onClick={() => setActiveTab("products")}
+                  className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 cursor-pointer hover:border-zinc-700 transition-all group"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">Pending Review</span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-300 group-hover:scale-105 transition-transform">
+                      <Clock className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <p className="mt-4 text-2xl font-extrabold tracking-tight text-amber-300">
+                    {pendingCount} <span className="text-xs font-semibold text-zinc-400">items</span>
+                  </p>
+                  <p className="mt-1 text-[11px] text-zinc-500">
+                    {draftCount > 0 ? `${draftCount} drafts in progress` : "Awaiting admin check"}
+                  </p>
+                </div>
+              </div>
+
+              {/* Quick Actions */}
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-3">Quick Actions</h3>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  <button
+                    onClick={() => {
+                      if (isAtProductLimit) {
+                        setFeedback({
+                          type: "error",
+                          message: `Product upload limit reached (${activeProductCount}/${productLimit} products). Upgrade your plan to list more products.`,
+                        });
+                        return;
+                      }
+                      resetProductForm();
+                      setActiveTab("upload");
+                    }}
+                    className="flex items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 text-left hover:border-amber-500/40 hover:bg-zinc-900/70 transition-all group"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 text-amber-400 group-hover:border-amber-500/40 group-hover:scale-105 transition-all">
+                      <Plus className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">Upload Product</p>
+                      <p className="text-[11px] text-zinc-500">Publish a new script or tool</p>
+                    </div>
+                  </button>
+
+                  <button
+                    onClick={() => setActiveTab("withdraw")}
+                    className="flex items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 text-left hover:border-amber-500/40 hover:bg-zinc-900/70 transition-all group"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 text-amber-400 group-hover:border-amber-500/40 group-hover:scale-105 transition-all">
+                      <Wallet className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">Withdraw Balance</p>
+                      <p className="text-[11px] text-zinc-500">Request payout via bKash/Nagad</p>
+                    </div>
+                  </button>
+
+                  <button
+                    onClick={() => setActiveTab("profile")}
+                    className="flex items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 text-left hover:border-amber-500/40 hover:bg-zinc-900/70 transition-all group"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 text-amber-400 group-hover:border-amber-500/40 group-hover:scale-105 transition-all">
+                      <Store className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">Store Profile</p>
+                      <p className="text-[11px] text-zinc-500">Edit branding, logo, banner</p>
+                    </div>
+                  </button>
+
+                  <Link
+                    href={`/seller/${vendor?.slug}`}
+                    target="_blank"
+                    className="flex items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 text-left hover:border-amber-500/40 hover:bg-zinc-900/70 transition-all group"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 text-amber-400 group-hover:border-amber-500/40 group-hover:scale-105 transition-all">
+                      <ExternalLink className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">Public Store</p>
+                      <p className="text-[11px] text-zinc-500">View what buyers see</p>
+                    </div>
+                  </Link>
+                </div>
+              </div>
 
           {/* Membership Plan */}
           {vendor && vendor.status === "active" && (
@@ -1908,6 +2360,398 @@ export default function SellerDashboardPage() {
           </div>
         </form>
       )}
+      {/* TAB: WITHDRAW */}
+      {activeTab === "withdraw" && (
+        <div className="space-y-6">
+          <div className="border-b border-zinc-800 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-bold text-white">Withdraw Earnings</h2>
+              <p className="text-xs text-zinc-500 mt-1">Request a payout of your available completed BDT sales earnings.</p>
+            </div>
+            <button
+              onClick={() => loadWithdrawals()}
+              disabled={loadingWithdrawals}
+              className="self-start sm:self-auto flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 transition-all disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${loadingWithdrawals ? "animate-spin text-amber-400" : ""}`} />
+              <span>Refresh Balance</span>
+            </button>
+          </div>
+
+          {/* Feedback banner */}
+          {withdrawFeedback && (
+            <div
+              className={`flex items-start gap-3 rounded-xl border p-4 text-xs font-medium ${
+                withdrawFeedback.type === "success"
+                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                  : "border-rose-500/30 bg-rose-500/10 text-rose-300"
+              }`}
+            >
+              {withdrawFeedback.type === "success" ? (
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" />
+              ) : (
+                <AlertCircle className="h-4 w-4 shrink-0 text-rose-400 mt-0.5" />
+              )}
+              <div className="flex-1">{withdrawFeedback.message}</div>
+              <button
+                type="button"
+                onClick={() => setWithdrawFeedback(null)}
+                className="text-zinc-500 hover:text-white"
+              >
+                &times;
+              </button>
+            </div>
+          )}
+
+          {/* Balance Breakdown Cards */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">Available for Payout</p>
+              <p className="text-2xl font-extrabold tracking-tight text-white">
+                {financialSummary.availableBdt} <span className="text-xs font-semibold text-amber-400/80">BDT</span>
+              </p>
+              <p className="text-xs text-zinc-400 mt-2">Ready to withdraw</p>
+            </div>
+
+            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Total Earned (Gross)</p>
+              <p className="text-2xl font-bold tracking-tight text-white">
+                {financialSummary.totalEarnedBdt} <span className="text-xs font-semibold text-zinc-400">BDT</span>
+              </p>
+              <p className="text-xs text-zinc-500 mt-2">Completed BDT sales</p>
+            </div>
+
+            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Pending Amount</p>
+              <p className="text-2xl font-bold tracking-tight text-amber-300">
+                {financialSummary.pendingBdt} <span className="text-xs font-semibold text-zinc-400">BDT</span>
+              </p>
+              <p className="text-xs text-zinc-500 mt-2">Awaiting admin review</p>
+            </div>
+
+            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Approved Amount</p>
+              <p className="text-2xl font-bold tracking-tight text-blue-400">
+                {financialSummary.approvedBdt} <span className="text-xs font-semibold text-zinc-400">BDT</span>
+              </p>
+              <p className="text-xs text-zinc-500 mt-2">Approved, awaiting payout</p>
+            </div>
+
+            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Total Paid Out</p>
+              <p className="text-2xl font-bold tracking-tight text-emerald-400">
+                {financialSummary.paidOutBdt} <span className="text-xs font-semibold text-zinc-400">BDT</span>
+              </p>
+              <p className="text-xs text-zinc-500 mt-2">Successfully disbursed</p>
+            </div>
+          </div>
+
+          {/* Active Withdrawal Form */}
+          <form onSubmit={handleWithdrawSubmit} className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 space-y-5">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+              <h3 className="text-sm font-bold text-white">Submit Withdrawal Request</h3>
+              <span className="text-[11px] text-zinc-400">
+                Available: <span className="font-bold text-amber-400">{financialSummary.availableBdt} BDT</span>
+              </span>
+            </div>
+
+            {/* Amount */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-xs font-semibold text-zinc-400">
+                  Amount to Withdraw (BDT) <span className="text-amber-500">*</span>
+                </label>
+                {Number(financialSummary.availableBdt) > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setWithdrawAmount(financialSummary.availableBdt)}
+                    className="text-[11px] font-bold text-amber-400 hover:text-amber-300 transition-colors cursor-pointer"
+                  >
+                    Max: ৳{financialSummary.availableBdt}
+                  </button>
+                )}
+              </div>
+              <input
+                type="number"
+                step="0.01"
+                min="0.01"
+                max={Number(financialSummary.availableBdt) || undefined}
+                value={withdrawAmount}
+                onChange={(e) => setWithdrawAmount(e.target.value)}
+                placeholder="e.g. 500.00"
+                required
+                className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-500 focus:outline-none"
+              />
+              <p className="text-[11px] text-zinc-500 mt-1">Enter any amount up to your available balance (max 2 decimal places).</p>
+            </div>
+
+            {/* Payment Method */}
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-zinc-400">
+                Payment Channel <span className="text-amber-500">*</span>
+              </label>
+              <div className="grid grid-cols-3 gap-2">
+                {(["bkash", "nagad", "bank"] as const).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setWithdrawMethod(m)}
+                    className={`rounded-xl border py-2.5 text-xs font-bold transition-all ${
+                      withdrawMethod === m
+                        ? "border-amber-500/60 bg-amber-500/10 text-amber-400 shadow-sm shadow-amber-500/10"
+                        : "border-zinc-700 bg-zinc-950 text-zinc-400 hover:border-zinc-600"
+                    }`}
+                  >
+                    {m === "bkash" ? "bKash" : m === "nagad" ? "Nagad" : "Bank Transfer"}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Account Number */}
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-zinc-400">
+                {withdrawMethod === "bank" ? "Bank Account Number" : "Mobile Wallet Number"}{" "}
+                <span className="text-amber-500">*</span>
+              </label>
+              <input
+                type="text"
+                value={withdrawAccount}
+                onChange={(e) => setWithdrawAccount(e.target.value)}
+                placeholder={withdrawMethod === "bank" ? "e.g. 151.110.123456" : "e.g. 017XXXXXXXX"}
+                required
+                className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-500 focus:outline-none"
+              />
+            </div>
+
+            {/* Additional Details */}
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-zinc-400">
+                {withdrawMethod === "bank" ? "Bank Name, Branch & Routing Number" : "Additional Account Notes (Optional)"}
+              </label>
+              <input
+                type="text"
+                value={withdrawAccountDetails}
+                onChange={(e) => setWithdrawAccountDetails(e.target.value)}
+                placeholder={
+                  withdrawMethod === "bank"
+                    ? "e.g. Dutch-Bangla Bank, Mohakhali Branch, Routing: 09027..."
+                    : "e.g. Personal account"
+                }
+                className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-500 focus:outline-none"
+              />
+            </div>
+
+            {/* Submit */}
+            <button
+              type="submit"
+              disabled={submittingWithdraw || Number(financialSummary.availableBdt) <= 0}
+              className="w-full rounded-xl bg-amber-500 px-6 py-2.5 text-xs font-bold text-zinc-950 hover:bg-amber-400 shadow-md shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-all"
+            >
+              {submittingWithdraw ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Submitting Payout Request...</span>
+                </>
+              ) : (
+                <>
+                  <Wallet className="h-4 w-4" />
+                  <span>Submit Withdrawal Request</span>
+                </>
+              )}
+            </button>
+            {Number(financialSummary.availableBdt) <= 0 && (
+              <p className="text-center text-xs text-zinc-500">
+                You do not currently have any available balance to withdraw. Completed sales will credit your balance automatically.
+              </p>
+            )}
+          </form>
+        </div>
+      )}
+
+      {/* TAB: WITHDRAWAL HISTORY */}
+      {activeTab === "withdrawal-history" && (
+        <div className="space-y-6">
+          <div className="border-b border-zinc-800 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-bold text-white">Withdrawal History</h2>
+              <p className="text-xs text-zinc-500 mt-1">Track the processing status of all your past withdrawal requests.</p>
+            </div>
+            <button
+              onClick={() => loadWithdrawals()}
+              disabled={loadingWithdrawals}
+              className="self-start sm:self-auto flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 transition-all disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${loadingWithdrawals ? "animate-spin text-amber-400" : ""}`} />
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          {/* Table Container */}
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+            {withdrawals.length > 0 ? (
+              <div className="divide-y divide-zinc-800">
+                <div className="hidden sm:grid grid-cols-6 gap-4 px-5 py-3 border-b border-zinc-800 bg-zinc-900 font-bold uppercase tracking-wider text-[11px] text-zinc-500">
+                  <span>Date</span>
+                  <span>Amount (BDT)</span>
+                  <span>Method</span>
+                  <span>Account</span>
+                  <span>Status</span>
+                  <span>Reference / Note</span>
+                </div>
+
+                {withdrawals.map((w: any) => (
+                  <div
+                    key={w.id}
+                    className="flex flex-col sm:grid sm:grid-cols-6 gap-2 sm:gap-4 px-5 py-4 text-xs transition-colors hover:bg-zinc-800/20"
+                  >
+                    <div className="text-zinc-400">
+                      <span className="sm:hidden font-semibold text-zinc-500 mr-2">Date:</span>
+                      {new Date(w.created_at).toLocaleDateString(undefined, {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                      })}
+                    </div>
+
+                    <div className="font-extrabold text-white text-sm">
+                      <span className="sm:hidden font-semibold text-zinc-500 text-xs mr-2">Amount:</span>
+                      {Number(w.amount_bdt).toFixed(2)} BDT
+                    </div>
+
+                    <div className="capitalize text-zinc-300">
+                      <span className="sm:hidden font-semibold text-zinc-500 mr-2">Method:</span>
+                      {w.payment_method === "bkash" ? "bKash" : w.payment_method === "nagad" ? "Nagad" : "Bank"}
+                    </div>
+
+                    <div className="font-mono text-zinc-300 truncate" title={w.account_number}>
+                      <span className="sm:hidden font-semibold text-zinc-500 mr-2">Account:</span>
+                      {w.account_number}
+                    </div>
+
+                    <div>
+                      <span className="sm:hidden font-semibold text-zinc-500 mr-2">Status:</span>
+                      <span
+                        className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold capitalize ${
+                          w.status === "paid"
+                            ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                            : w.status === "approved"
+                            ? "bg-blue-500/10 text-blue-400 border border-blue-500/30"
+                            : w.status === "rejected"
+                            ? "bg-rose-500/10 text-rose-400 border border-rose-500/30"
+                            : "bg-amber-500/10 text-amber-400 border border-amber-500/30"
+                        }`}
+                      >
+                        {w.status}
+                      </span>
+                    </div>
+
+                    <div className="text-zinc-400 truncate">
+                      <span className="sm:hidden font-semibold text-zinc-500 mr-2">Ref / Reason:</span>
+                      {w.status === "paid" && (
+                        <span className="font-mono text-emerald-300 font-semibold" title={w.transaction_reference}>
+                          Ref: {w.transaction_reference || "—"}
+                        </span>
+                      )}
+                      {w.status === "rejected" && (
+                        <span className="text-rose-400" title={w.rejection_reason}>
+                          Reason: {w.rejection_reason || "Rejected"}
+                        </span>
+                      )}
+                      {w.status !== "paid" && w.status !== "rejected" && (
+                        <span className="text-zinc-600">—</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              /* Empty State */
+              <div className="flex flex-col items-center justify-center py-20 px-6 text-center">
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-900">
+                  <History className="h-7 w-7 text-zinc-600" />
+                </div>
+                <p className="text-sm font-semibold text-zinc-300">No withdrawal requests yet</p>
+                <p className="mt-1.5 text-xs text-zinc-500">
+                  Your withdrawal requests will appear here once you submit your first request.
+                </p>
+                <button
+                  onClick={() => setActiveTab("withdraw")}
+                  className="mt-5 flex items-center gap-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-2 text-xs font-semibold text-amber-400 hover:bg-amber-500/15 transition-all"
+                >
+                  <Wallet className="h-4 w-4" />
+                  Go to Withdraw
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* TAB: TRANSACTIONS */}
+      {activeTab === "transactions" && (
+        <div className="space-y-6">
+          <div className="border-b border-zinc-800 pb-3">
+            <h2 className="text-lg font-bold text-white">Transactions</h2>
+            <p className="text-xs text-zinc-500 mt-1">A full record of financial transactions associated with your store.</p>
+          </div>
+
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+            <div className="hidden sm:grid grid-cols-5 gap-4 px-5 py-3 border-b border-zinc-800 bg-zinc-900">
+              {["Date", "Transaction ID", "Product", "Amount (BDT)", "Status"].map((h) => (
+                <span key={h} className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+                  {h}
+                </span>
+              ))}
+            </div>
+
+            {/* Empty State */}
+            <div className="flex flex-col items-center justify-center py-20 px-6 text-center">
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-900">
+                <ArrowRightLeft className="h-7 w-7 text-zinc-600" />
+              </div>
+              <p className="text-sm font-semibold text-zinc-300">No transactions yet</p>
+              <p className="mt-1.5 text-xs text-zinc-500">
+                Completed sales and withdrawals will appear here once your store receives orders.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB: EARNING LOG */}
+      {activeTab === "earning-log" && (
+        <div className="space-y-6">
+          <div className="border-b border-zinc-800 pb-3">
+            <h2 className="text-lg font-bold text-white">Earning Log</h2>
+            <p className="text-xs text-zinc-500 mt-1">Detailed breakdown of earnings from every completed sale.</p>
+          </div>
+
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+            <div className="hidden sm:grid grid-cols-5 gap-4 px-5 py-3 border-b border-zinc-800 bg-zinc-900">
+              {["Date", "Product", "Order ID", "Sale Amount", "Your Earning"].map((h) => (
+                <span key={h} className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+                  {h}
+                </span>
+              ))}
+            </div>
+
+            {/* Empty State */}
+            <div className="flex flex-col items-center justify-center py-20 px-6 text-center">
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-900">
+                <BookOpen className="h-7 w-7 text-zinc-600" />
+              </div>
+              <p className="text-sm font-semibold text-zinc-300">No earnings recorded yet</p>
+              <p className="mt-1.5 text-xs text-zinc-500">
+                Each completed order will generate an entry here with your payout breakdown.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+        </main>
+      </div>
     </div>
   );
 }

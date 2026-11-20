@@ -5,6 +5,7 @@ import {
   getMembershipGlobalRules,
   resolveVendorMembershipState,
 } from "@/lib/membership-plans";
+import { deleteReplacedPublicAsset, publicAssetPathFromUrl } from "@/lib/storage-cleanup";
 
 export async function GET(req: NextRequest) {
   try {
@@ -472,6 +473,34 @@ export async function PUT(req: NextRequest) {
           is_active: true,
         },
       ]);
+    }
+
+    // Safe thumbnail orphan cleanup: only AFTER the product update succeeded.
+    // The old object is deleted only when it lives under thumbnails/, its key
+    // contains this product's old or new slug (same-product ownership), and no
+    // other product row still references the URL. Any failure keeps the file.
+    const oldThumbnailUrl = existingProd.thumbnail_url;
+    if (oldThumbnailUrl && oldThumbnailUrl !== thumbnailUrl) {
+      const oldKey = publicAssetPathFromUrl(oldThumbnailUrl);
+      const slugOwned =
+        oldKey &&
+        oldKey.startsWith("thumbnails/") &&
+        (oldKey.includes(existingProd.slug) || oldKey.includes(cleanSlug));
+      if (slugOwned) {
+        await deleteReplacedPublicAsset(
+          auth.adminDb,
+          oldThumbnailUrl,
+          "thumbnails/",
+          async () => {
+            const { data: refs } = await auth.adminDb.database
+              .from("products")
+              .select("id")
+              .eq("thumbnail_url", oldThumbnailUrl)
+              .limit(1);
+            return Array.isArray(refs) && refs.length > 0;
+          }
+        );
+      }
     }
 
     return NextResponse.json({

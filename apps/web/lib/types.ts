@@ -51,6 +51,58 @@ export interface HomepageAnimationConfig {
   updated_at?: string;
 }
 
+/** Normalized visor region as fractions (0-1) of the mascot video frame. */
+export interface VisorRegion {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** Corner radius as fraction of the smaller side (0-0.5). */
+  radius?: number;
+}
+
+export interface VisorVideoConfig {
+  enabled: boolean;
+  video_url: string | null;
+  storage_path?: string | null;
+  region?: VisorRegion;
+  updated_at?: string;
+}
+
+export type HeroMediaType = "gif" | "video";
+
+export type HeroMediaPosition =
+  | "top-left"
+  | "top-center"
+  | "top-right"
+  | "center-left"
+  | "center"
+  | "center-right"
+  | "bottom-left"
+  | "bottom-center"
+  | "bottom-right"
+  | "custom";
+
+export interface HeroMediaConfig {
+  enabled: boolean;
+  type: HeroMediaType;
+  media_url: string | null;
+  storage_path: string | null;
+  position: HeroMediaPosition;
+  /** Custom offset as % of hero section (only used when position === "custom"). */
+  offset_x: number;
+  offset_y: number;
+  /** Desktop size in px (0 = auto). */
+  desktop_width: number;
+  desktop_height: number;
+  /** Mobile size in px (0 = auto). */
+  mobile_width: number;
+  mobile_height: number;
+  show_on_desktop: boolean;
+  show_on_mobile: boolean;
+  updated_at?: string;
+}
+
 export interface HeroContentConfig {
   heading: string;
   description: string;
@@ -248,3 +300,39 @@ export interface SoftwareLicense {
   updated_at: string;
   product?: Product;
 }
+
+export type WithdrawalStatus = "pending" | "approved" | "paid" | "rejected";
+export type WithdrawalPaymentMethod = "bkash" | "nagad" | "bank";
+
+export interface SellerWithdrawal {
+  id: string;
+  vendor_id: string;
+  amount_bdt: number | string;
+  payment_method: WithdrawalPaymentMethod;
+  account_number: string;
+  account_details: Record<string, any>;
+  status: WithdrawalStatus;
+  rejection_reason: string | null;
+  processed_at: string | null;
+  processed_by: string | null;
+  transaction_reference: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+  vendor?: {
+    id: string;
+    store_name: string;
+    slug: string;
+  } | null;
+}
+
+export interface SellerFinancialSummary {
+  totalEarnedBdt: string;
+  paidOutBdt: string;
+  reservedBdt: string;
+  pendingBdt: string;
+  approvedBdt: string;
+  availableBdt: string;
+  pendingCount: number;
+}
+

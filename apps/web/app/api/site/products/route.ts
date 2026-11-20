@@ -15,10 +15,12 @@ export async function GET() {
   try {
     const db = getServerClient();
 
-    // 1. Fetch published products
+    // 1. Fetch published products — only the columns the public grid renders.
+    // description is kept (cards show a 3-line excerpt); heavy/unused columns
+    // like screenshots, tagline, is_featured and updated_at are excluded.
     const { data: prodsData, error: pErr } = await db.database
       .from("products")
-      .select("*")
+      .select("id, vendor_id, category_id, title, slug, description, product_type, price_cents, currency, thumbnail_url, metadata, created_at")
       .eq("status", "published")
       .order("created_at", { ascending: false });
 
@@ -26,10 +28,11 @@ export async function GET() {
       return NextResponse.json({ error: pErr.message }, { status: 500 });
     }
 
-    // 2. Fetch active vendors with priority and permissions
+    // 2. Fetch active vendors — only fields the public cards consume
+    // (attribution, WhatsApp gating, priority sort).
     const { data: vendorsData, error: vErr } = await db.database
       .from("vendors")
-      .select("id, store_name, slug, bio, cover_url, product_priority, showcase_enabled, whatsapp_enabled, created_at")
+      .select("id, store_name, slug, product_priority, whatsapp_enabled")
       .eq("status", "active");
 
     const vendorMap = new Map((vendorsData || []).map((v: any) => [v.id, v]));
@@ -44,11 +47,7 @@ export async function GET() {
               id: v.id,
               store_name: v.store_name,
               slug: v.slug,
-              bio: v.bio,
-              cover_url: v.cover_url,
-              created_at: v.created_at,
               product_priority: v.product_priority ?? 0,
-              showcase_enabled: !!v.showcase_enabled,
               whatsapp_enabled: v.whatsapp_enabled !== false,
             }
           : null,

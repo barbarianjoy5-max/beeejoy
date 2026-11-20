@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient, getAuthenticatedAdmin, getAuthenticatedUser, getUserClient } from "@/lib/insforge-server";
+import { deleteReplacedPublicAsset } from "@/lib/storage-cleanup";
 
 /**
  * Avatar-only save for the single admin account.
@@ -40,6 +41,14 @@ async function saveAdminAvatarOnly(req: NextRequest): Promise<NextResponse | nul
   const avatarUrl =
     typeof body.avatarUrl === "string" ? body.avatarUrl.trim() || null : null;
 
+  // Capture previous avatar so a successful save can clean up the orphan.
+  const { data: prevProfile } = await admin.adminDb.database
+    .from("profiles")
+    .select("avatar_url")
+    .eq("id", admin.user.id)
+    .maybeSingle();
+  const previousAvatarUrl = prevProfile?.avatar_url || null;
+
   const { error } = await admin.adminDb.database
     .from("profiles")
     .update({
@@ -52,6 +61,24 @@ async function saveAdminAvatarOnly(req: NextRequest): Promise<NextResponse | nul
     return NextResponse.json(
       { error: error.message || "Failed to update profile picture" },
       { status: 500 }
+    );
+  }
+
+  // Safe orphan cleanup after the write succeeded: delete the replaced avatar
+  // only under avatars/ and only when no profile still references it.
+  if (previousAvatarUrl && previousAvatarUrl !== avatarUrl) {
+    await deleteReplacedPublicAsset(
+      admin.adminDb,
+      previousAvatarUrl,
+      "avatars/",
+      async () => {
+        const { data: refs } = await admin.adminDb.database
+          .from("profiles")
+          .select("id")
+          .eq("avatar_url", previousAvatarUrl)
+          .limit(1);
+        return Array.isArray(refs) && refs.length > 0;
+      }
     );
   }
 
@@ -130,6 +157,15 @@ export async function PUT(req: NextRequest) {
         { status: 403 }
       );
     }
+
+    // Capture the previous avatar BEFORE any write so a successful save can
+    // later clean up the orphaned storage object safely.
+    const { data: prevProfile } = await adminDb.database
+      .from("profiles")
+      .select("avatar_url")
+      .eq("id", auth.user.id)
+      .maybeSingle();
+    const previousAvatarUrl = prevProfile?.avatar_url || null;
 
     const body = await req.json();
     const storeName = typeof body.storeName === "string" ? body.storeName.trim() : existingVendor.store_name;
@@ -232,6 +268,44 @@ export async function PUT(req: NextRequest) {
           { status: 500 }
         );
       }
+    }
+
+    // Safe orphan cleanup — runs ONLY after every write above succeeded.
+    // Old cover: vendors.cover_url prefix "covers/". Old avatar: profiles
+    // .avatar_url prefix "avatars/". Each delete re-verifies that no other
+    // record still references the URL; any failure keeps the file.
+    const oldCoverUrl = existingVendor.cover_url;
+    if (oldCoverUrl && oldCoverUrl !== coverUrl) {
+      await deleteReplacedPublicAsset(
+        adminDb,
+        oldCoverUrl,
+        "covers/",
+        async () => {
+          const { data: refs } = await adminDb.database
+            .from("vendors")
+            .select("id")
+            .eq("cover_url", oldCoverUrl)
+            .limit(1);
+          return Array.isArray(refs) && refs.length > 0;
+        }
+      );
+    }
+
+    if (avatarUrl !== undefined && previousAvatarUrl && previousAvatarUrl !== avatarUrl) {
+      await deleteReplacedPublicAsset(
+        adminDb,
+        previousAvatarUrl,
+        "avatars/",
+        async () => {
+          const { data: refs } = await adminDb.database
+            .from("profiles")
+            .select("id")
+            .eq("avatar_url", previousAvatarUrl)
+            .limit(1);
+          return Array.isArray(refs) && refs.length > 0;
+        },
+        existingVendor.id
+      );
     }
 
     return NextResponse.json({
