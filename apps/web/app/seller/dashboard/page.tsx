@@ -115,6 +115,8 @@ export default function SellerDashboardPage() {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [zipFile, setZipFile] = useState<File | null>(null);
+  const [zipUploadProgress, setZipUploadProgress] = useState<number | null>(null);
+  const [externalDownloadUrl, setExternalDownloadUrl] = useState("");
   const [existingThumbnailUrl, setExistingThumbnailUrl] = useState<string | null>(null);
 
   // Profile edit state
@@ -458,6 +460,7 @@ export default function SellerDashboardPage() {
     setImageFile(null);
     setImagePreview(null);
     setZipFile(null);
+    setZipUploadProgress(null);
     setExistingThumbnailUrl(null);
   };
 
@@ -501,6 +504,7 @@ export default function SellerDashboardPage() {
     setImageFile(null);
     setImagePreview(null);
     setZipFile(null);
+    setZipUploadProgress(null);
     setActiveTab("upload");
   };
 
@@ -566,11 +570,20 @@ export default function SellerDashboardPage() {
     if (!user || !isSeller) return;
     setActionLoading("save_product");
     setFeedback(null);
+    setZipUploadProgress(null);
 
     try {
       const cleanSlug = productSlug.trim().toLowerCase();
       if (!cleanSlug) throw new Error("Product slug is required.");
       if (!productTitle.trim()) throw new Error("Product name is required.");
+
+      const isFree = productType === "free";
+      const hasZipFile = zipFile !== null;
+
+      // Validate FREE product ZIP file type
+      if (isFree && hasZipFile && !zipFile!.name.toLowerCase().endsWith(".zip")) {
+        throw new Error("Free product package must be a .zip file.");
+      }
 
       let finalThumbnailUrl = existingThumbnailUrl;
 
@@ -589,19 +602,23 @@ export default function SellerDashboardPage() {
         finalThumbnailUrl = urlData?.publicUrl || null;
       }
 
-      // 2. Upload ZIP file to private software-packages bucket if provided
+      // 2. Handle ZIP file based on product type
       let zipStoragePath: string | null = null;
       let zipSize: number | null = null;
-      if (zipFile) {
-        const pkgExt = zipFile.name.split(".").pop() || "zip";
+
+      if (!isFree && hasZipFile) {
+        // PREMIUM: upload to software-packages bucket (existing behavior)
+        const pkgExt = zipFile!.name.split(".").pop() || "zip";
         const pkgPath = `releases/${cleanSlug}-${Date.now()}.${pkgExt}`;
-        const pkgUpload = await insforge.storage.from("software-packages").upload(pkgPath, zipFile);
+        const pkgUpload = await insforge.storage.from("software-packages").upload(pkgPath, zipFile!);
         if (pkgUpload.error) {
           throw new Error(`Software package upload failed: ${pkgUpload.error.message}`);
         }
         zipStoragePath = pkgPath;
-        zipSize = zipFile.size;
+        zipSize = zipFile!.size;
       }
+      // For FREE products with zipFile: we send the file directly via multipart/form-data
+      // The server will handle Up4ever upload. Do NOT upload to software-packages.
 
       // 3. Upload Demo Video to private software-packages bucket if a new video file was selected
       let pendingVideoPath: string | null = existingPendingVideoPath;
@@ -633,30 +650,72 @@ export default function SellerDashboardPage() {
       const endpoint = "/api/seller/products";
       const method = editingProductId ? "PUT" : "POST";
 
-      const res = await fetch(endpoint, {
-        method,
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          id: editingProductId || undefined,
-          title: productTitle.trim(),
-          slug: cleanSlug,
-          description: productDescription.trim(),
-          productType,
-          categoryId: productCategoryId || null,
-          currency: productCurrency,
-          price: productPrice,
-          whatsappNumber,
-          youtubeUrl: videoMode === "youtube" ? youtubeUrl.trim() : "",
-          pendingVideoPath: videoMode === "upload" ? pendingVideoPath : null,
-          removeVideo: videoMode === "none" && (existingPendingVideoPath || existingPublishedVideoUrl),
-          thumbnailUrl: finalThumbnailUrl,
-          zipStoragePath,
-          zipSize,
-        }),
-      });
+      // For FREE products with zipFile, send as multipart/form-data
+      // For all other cases, send as JSON
+      const isMultipart = isFree && hasZipFile;
+
+      let res: Response;
+      if (isMultipart) {
+        const formData = new FormData();
+        formData.append("title", productTitle.trim());
+        formData.append("slug", cleanSlug);
+        formData.append("description", productDescription.trim());
+        formData.append("productType", productType);
+        formData.append("categoryId", productCategoryId || "");
+        formData.append("currency", productCurrency);
+        formData.append("price", productPrice);
+        formData.append("whatsappNumber", whatsappNumber);
+        formData.append("youtubeUrl", videoMode === "youtube" ? youtubeUrl.trim() : "");
+        formData.append("pendingVideoPath", videoMode === "upload" ? (pendingVideoPath || "") : "");
+        formData.append("removeVideo", String(videoMode === "none" && (existingPendingVideoPath || existingPublishedVideoUrl)));
+        formData.append("thumbnailUrl", finalThumbnailUrl || "");
+        formData.append("externalDownloadUrl", externalDownloadUrl.trim());
+        if (editingProductId) {
+          formData.append("id", editingProductId);
+        }
+        formData.append("zipFile", zipFile!);
+
+        // Track upload progress (simulated since we can't easily track multipart progress)
+        setZipUploadProgress(10);
+        // Note: Real progress tracking would require XMLHttpRequest or a library
+        // For now we show indeterminate progress
+
+        res = await fetch(endpoint, {
+          method,
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          body: formData,
+        });
+
+        setZipUploadProgress(100);
+      } else {
+        res = await fetch(endpoint, {
+          method,
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            id: editingProductId || undefined,
+            title: productTitle.trim(),
+            slug: cleanSlug,
+            description: productDescription.trim(),
+            productType,
+            categoryId: productCategoryId || null,
+            currency: productCurrency,
+            price: productPrice,
+            whatsappNumber,
+            youtubeUrl: videoMode === "youtube" ? youtubeUrl.trim() : "",
+            pendingVideoPath: videoMode === "upload" ? pendingVideoPath : null,
+            removeVideo: videoMode === "none" && (existingPendingVideoPath || existingPublishedVideoUrl),
+            thumbnailUrl: finalThumbnailUrl,
+            zipStoragePath,
+            zipSize,
+            externalDownloadUrl: externalDownloadUrl.trim(),
+          }),
+        });
+      }
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to save product");
@@ -674,6 +733,7 @@ export default function SellerDashboardPage() {
       setFeedback({ type: "error", message: err.message || "Failed to save product" });
     } finally {
       setActionLoading(null);
+      setZipUploadProgress(null);
     }
   };
 
@@ -2007,24 +2067,62 @@ export default function SellerDashboardPage() {
               {/* Software ZIP */}
               <div>
                 <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-                  Software Package <span className="text-zinc-500 text-[11px]">(.zip, .zxp)</span>
+                  Software Package <span className="text-zinc-500 text-[11px]">(.zip)</span>
                 </label>
                 <input
                   type="file"
-                  accept=".zip,.zxp,.tar.gz,.rar"
-                  onChange={(e) => setZipFile(e.target.files?.[0] || null)}
+                  accept={productType === "free" ? ".zip" : ".zip,.zxp,.tar.gz,.rar"}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0] || null;
+                    if (file && productType === "free") {
+                      const maxMB = 500; // Must match UP4EVER_MAX_UPLOAD_MB default (500 MB)
+                      const fileMB = file.size / (1024 * 1024);
+                      if (fileMB > maxMB) {
+                        setFeedback({ type: "error", message: `File size ${fileMB.toFixed(2)} MB exceeds the ${maxMB} MB limit for Free products.` });
+                        return;
+                      }
+                    }
+                    setZipFile(file);
+                  }}
                   className="block w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-zinc-800 file:text-xs file:font-semibold file:text-zinc-200 hover:file:bg-zinc-700 cursor-pointer"
                 />
                 <p className="mt-1 text-[11px] text-zinc-500">
                   {productType === "free"
-                    ? "Required for 1-click Free software download."
+                    ? "Required .zip file for Free software. Uploaded to Up4ever for 1-click downloads. Max 500 MB."
                     : "Optional for Premium (deliverable via WhatsApp)."}
                 </p>
                 {zipFile && (
-                  <p className="mt-1 text-[11px] font-mono text-emerald-400">
-                    Selected: {zipFile.name} ({(zipFile.size / (1024 * 1024)).toFixed(2)} MB)
-                  </p>
+                  <div className="mt-2 space-y-1">
+                    <p className="text-[11px] font-mono text-emerald-400">
+                      Selected: {zipFile.name} ({(zipFile.size / (1024 * 1024)).toFixed(2)} MB)
+                    </p>
+                    {zipUploadProgress !== null && (
+                      <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-amber-500 transition-all duration-300"
+                          style={{ width: `${zipUploadProgress}%` }}
+                        />
+                      </div>
+                    )}
+                  </div>
                 )}
+              </div>
+
+              {/* UP4EVER Download Link */}
+              <div>
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
+                  UP4EVER Download Link <span className="text-zinc-500 text-[11px]">(Optional)</span>
+                </label>
+                <input
+                  type="url"
+                  value={externalDownloadUrl}
+                  onChange={(e) => setExternalDownloadUrl(e.target.value)}
+                  placeholder="Paste your UP4EVER download page URL here."
+                  className="block w-full text-xs rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-zinc-100 placeholder-zinc-500 focus:border-amber-500 focus:outline-none"
+                />
+                <p className="mt-1 text-[11px] text-zinc-500">
+                  Optional. If provided, this link will be used for product downloads instead of the uploaded package.
+                </p>
               </div>
             </div>
 

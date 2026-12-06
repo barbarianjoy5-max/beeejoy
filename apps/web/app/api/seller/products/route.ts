@@ -6,6 +6,42 @@ import {
   resolveVendorMembershipState,
 } from "@/lib/membership-plans";
 import { deleteReplacedPublicAsset, publicAssetPathFromUrl } from "@/lib/storage-cleanup";
+import { validateUp4EverUrl } from "@/lib/external-download";
+import { uploadFile as uploadToUp4Ever, isFeatureEnabled as isUp4EverEnabled, getMaxUploadBytes } from "@/lib/up4ever";
+
+// Simple in-memory deduplication cache for FREE product submissions
+// Key: vendorId:slug (or vendorId:fileName for new products)
+// Value: timestamp of submission
+// TTL: 30 seconds - prevents rapid double-clicks
+const submissionCache = new Map<string, number>();
+const SUBMISSION_CACHE_TTL_MS = 30_000;
+
+function getCacheKey(vendorId: string, slug: string, fileName?: string): string {
+  return `${vendorId}:${slug}${fileName ? `:${fileName}` : ""}`;
+}
+
+function checkAndMarkSubmission(vendorId: string, slug: string, fileName?: string): boolean {
+  const key = getCacheKey(vendorId, slug, fileName);
+  const now = Date.now();
+  const existing = submissionCache.get(key);
+  
+  if (existing && now - existing < SUBMISSION_CACHE_TTL_MS) {
+    return false; // Duplicate detected
+  }
+  
+  submissionCache.set(key, now);
+  
+  // Cleanup old entries periodically
+  if (submissionCache.size > 1000) {
+    for (const [k, v] of submissionCache.entries()) {
+      if (now - v > SUBMISSION_CACHE_TTL_MS) {
+        submissionCache.delete(k);
+      }
+    }
+  }
+  
+  return true; // First submission
+}
 
 export async function GET(req: NextRequest) {
   try {
@@ -33,6 +69,74 @@ export async function GET(req: NextRequest) {
   }
 }
 
+function parseJsonBody(body: any) {
+  return {
+    title: typeof body.title === "string" ? body.title.trim() : "",
+    rawSlug: typeof body.slug === "string" ? body.slug.trim() : "",
+    description: typeof body.description === "string" ? body.description.trim() : "",
+    productType: body.productType === "premium" ? "premium" : "free",
+    currency: body.currency === "USD" ? "USD" : "BDT",
+    priceStr: String(body.price ?? body.priceBdt ?? "0").trim(),
+    rawWhatsApp: typeof body.whatsappNumber === "string" ? body.whatsappNumber.trim() : "",
+    youtubeUrl: typeof body.youtubeUrl === "string" ? body.youtubeUrl.trim() : "",
+    pendingVideoPath: typeof body.pendingVideoPath === "string" ? body.pendingVideoPath.trim() : null,
+    thumbnailUrl: typeof body.thumbnailUrl === "string" ? body.thumbnailUrl.trim() : null,
+    zipStoragePath: typeof body.zipStoragePath === "string" ? body.zipStoragePath.trim() : null,
+    zipSize: typeof body.zipSize === "number" ? body.zipSize : null,
+    categoryId: typeof body.categoryId === "string" && body.categoryId.trim() ? body.categoryId.trim() : null,
+    externalDownloadUrlRaw: typeof body.externalDownloadUrl === "string" ? body.externalDownloadUrl.trim() : "",
+    removeVideo: Boolean(body.removeVideo),
+  };
+}
+
+async function validateAndPrepareMetadata(
+  auth: any,
+  productType: "free" | "premium",
+  cleanWhatsApp: string,
+  youtubeUrl: string,
+  pendingVideoPath: string | null,
+  externalDownloadUrlRaw: string,
+  metadataPayload: Record<string, any>
+): Promise<{ externalDownloadUrl: string | null; metadataPayload: Record<string, any>; priceCents: number }> {
+  const externalDownloadUrl = externalDownloadUrlRaw ? validateUp4EverUrl(externalDownloadUrlRaw) : null;
+  if (externalDownloadUrlRaw && !externalDownloadUrl) {
+    throw new Error("Invalid UP4EVER download URL. Use an HTTPS link on up-4ever.net or www.up-4ever.net.");
+  }
+
+  if (externalDownloadUrl) metadataPayload.external_download_url = externalDownloadUrl;
+  if (youtubeUrl) metadataPayload.youtube_url = youtubeUrl;
+  if (cleanWhatsApp) metadataPayload.whatsapp_number = cleanWhatsApp;
+
+  if (pendingVideoPath) {
+    if (!pendingVideoPath.startsWith(`pending-videos/${auth.vendor.id}/`)) {
+      throw new Error("Invalid video storage path.");
+    }
+    if (!/\.(mp4|webm|mov)$/i.test(pendingVideoPath)) {
+      throw new Error("Invalid video format. Only MP4, WebM, and MOV are allowed.");
+    }
+    metadataPayload.pending_video_path = pendingVideoPath;
+  }
+
+  let priceCents = 0;
+
+  if (productType === "premium") {
+    const parsedPrice = parseFloat(String(metadataPayload.price_cents ?? 0));
+    if (isNaN(parsedPrice) || parsedPrice <= 0) {
+      throw new Error("Please enter a valid price (greater than 0) for Premium software.");
+    }
+    if (!cleanWhatsApp || !/^[0-9]{7,15}$/.test(cleanWhatsApp)) {
+      throw new Error("WhatsApp contact number (7-15 digits) is required for Premium software.");
+    }
+    priceCents = Math.round(parsedPrice * 100);
+  } else {
+    if (cleanWhatsApp && !/^[0-9]{7,15}$/.test(cleanWhatsApp)) {
+      throw new Error("Please enter a valid international WhatsApp number (7-15 digits) or leave it empty.");
+    }
+  }
+
+  return { externalDownloadUrl, metadataPayload, priceCents };
+}
+
 export async function POST(req: NextRequest) {
   try {
     const auth = await getAuthenticatedSeller(req);
@@ -43,9 +147,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Stage 4.5: membership_required sellers cannot create NEW products.
-    // Lazily run the existing expiry transition first so a lapsed paid term
-    // is resolved before the state check, then re-read the vendor row.
     await expireVendorMembership(auth.vendor.id, auth.adminDb);
     const { data: freshVendor } = await auth.adminDb.database
       .from("vendors")
@@ -70,20 +171,42 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json();
-    const title = typeof body.title === "string" ? body.title.trim() : "";
-    const rawSlug = typeof body.slug === "string" ? body.slug.trim() : "";
-    const description = typeof body.description === "string" ? body.description.trim() : "";
-    const productType = body.productType === "premium" ? "premium" : "free";
-    const currency = body.currency === "USD" ? "USD" : "BDT";
-    const priceStr = String(body.price ?? body.priceBdt ?? "0").trim();
-    const rawWhatsApp = typeof body.whatsappNumber === "string" ? body.whatsappNumber.trim() : "";
-    const youtubeUrl = typeof body.youtubeUrl === "string" ? body.youtubeUrl.trim() : "";
-    const pendingVideoPath = typeof body.pendingVideoPath === "string" ? body.pendingVideoPath.trim() : null;
-    const thumbnailUrl = typeof body.thumbnailUrl === "string" ? body.thumbnailUrl.trim() : null;
-    const zipStoragePath = typeof body.zipStoragePath === "string" ? body.zipStoragePath.trim() : null;
-    const zipSize = typeof body.zipSize === "number" ? body.zipSize : null;
-    const categoryId = typeof body.categoryId === "string" && body.categoryId.trim() ? body.categoryId.trim() : null;
+    const contentType = req.headers.get("content-type") || "";
+    const isMultipart = contentType.includes("multipart/form-data");
+
+    let body: any = {};
+    let zipFile: File | null = null;
+
+    if (isMultipart) {
+      const formData = await req.formData();
+      for (const [key, value] of formData.entries()) {
+        if (key === "zipFile" && value instanceof File) {
+          zipFile = value;
+        } else {
+          body[key] = value;
+        }
+      }
+    } else {
+      body = await req.json();
+    }
+
+    const {
+      title,
+      rawSlug,
+      description,
+      productType,
+      currency,
+      priceStr,
+      rawWhatsApp,
+      youtubeUrl,
+      pendingVideoPath,
+      thumbnailUrl,
+      zipStoragePath,
+      zipSize,
+      categoryId,
+      externalDownloadUrlRaw,
+      removeVideo,
+    } = parseJsonBody(body);
 
     if (!title) {
       return NextResponse.json({ error: "Product name is required" }, { status: 400 });
@@ -99,7 +222,19 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Valid product slug is required" }, { status: 400 });
     }
 
-    // Enforce Product Upload Limit (count only published and pending_review products)
+    // Duplicate submission protection for FREE products with ZIP upload
+    // Use variables declared later to avoid redeclaration
+    const isFreeEarly = productType === "free";
+    const hasZipFileEarly = zipFile !== null;
+    if (isFreeEarly && hasZipFileEarly) {
+      if (!checkAndMarkSubmission(auth.vendor.id, cleanSlug, zipFile!.name)) {
+        return NextResponse.json(
+          { error: "Duplicate submission detected. Please wait a moment and try again." },
+          { status: 409 }
+        );
+      }
+    }
+
     const maxProducts = typeof auth.vendor.product_limit === "number" ? auth.vendor.product_limit : 5;
     const { count: currentProductCount, error: countErr } = await auth.adminDb.database
       .from("products")
@@ -116,7 +251,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Check slug uniqueness
     const { data: slugExisting } = await auth.adminDb.database
       .from("products")
       .select("id")
@@ -130,7 +264,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Validate category exists when provided
     if (categoryId) {
       const { data: cat } = await auth.adminDb.database
         .from("categories")
@@ -142,10 +275,8 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // WhatsApp & Price Validation
     const cleanWhatsApp = rawWhatsApp.replace(/[\s\+\-\(\)]/g, "").trim();
 
-    // Enforce WhatsApp permission based on seller's active membership
     if (auth.vendor.whatsapp_enabled === false) {
       if (productType === "premium") {
         return NextResponse.json(
@@ -161,52 +292,59 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    let priceCents = 0;
+    const isFree = productType === "free";
+    const hasExternalUrl = Boolean(externalDownloadUrlRaw);
+    const hasZipFile = zipFile !== null;
+    const hasZipPath = Boolean(zipStoragePath);
 
-    if (productType === "premium") {
-      const parsedPrice = parseFloat(priceStr);
-      if (!priceStr || isNaN(parsedPrice) || parsedPrice <= 0) {
-        return NextResponse.json(
-          { error: "Please enter a valid price (greater than 0) for Premium software." },
-          { status: 400 }
-        );
-      }
-      if (!cleanWhatsApp || !/^[0-9]{7,15}$/.test(cleanWhatsApp)) {
-        return NextResponse.json(
-          { error: "WhatsApp contact number (7-15 digits) is required for Premium software." },
-          { status: 400 }
-        );
-      }
-      priceCents = Math.round(parsedPrice * 100);
-    } else {
-      if (cleanWhatsApp && !/^[0-9]{7,15}$/.test(cleanWhatsApp)) {
-        return NextResponse.json(
-          { error: "Please enter a valid international WhatsApp number (7-15 digits) or leave it empty." },
-          { status: 400 }
-        );
-      }
+    if (isFree && !hasZipFile && !hasZipPath && !hasExternalUrl) {
+      return NextResponse.json({ error: "At least one download source (ZIP package or UP4EVER link) is required for Free Download products." }, { status: 400 });
     }
 
     const metadataPayload: Record<string, any> = {};
-    if (youtubeUrl) metadataPayload.youtube_url = youtubeUrl;
-    if (cleanWhatsApp) metadataPayload.whatsapp_number = cleanWhatsApp;
-    if (pendingVideoPath) {
-      // Security: ensure the pending video is stored within this seller's vendor folder
-      if (!pendingVideoPath.startsWith(`pending-videos/${auth.vendor.id}/`)) {
-        return NextResponse.json({ error: "Invalid video storage path." }, { status: 403 });
+
+    const { externalDownloadUrl, metadataPayload: validatedMetadata, priceCents } = await validateAndPrepareMetadata(
+      auth,
+      productType as "free" | "premium",
+      cleanWhatsApp,
+      youtubeUrl,
+      pendingVideoPath,
+      externalDownloadUrlRaw,
+      metadataPayload
+    );
+
+    let up4everFileCode: string | null = null;
+    let up4everPublicUrl: string | null = null;
+    let finalZipStoragePath: string | null = null;
+    let finalZipSize: number | null = null;
+
+    if (isFree && hasZipFile) {
+      if (!isUp4EverEnabled()) {
+        return NextResponse.json({ error: "Free product ZIP upload is temporarily unavailable. Please try again later or provide an external UP4EVER link." }, { status: 503 });
       }
-      if (!/\.(mp4|webm|mov)$/i.test(pendingVideoPath)) {
-        return NextResponse.json(
-          { error: "Invalid video format. Only MP4, WebM, and MOV are allowed." },
-          { status: 400 }
-        );
+
+      if (!zipFile!.name.toLowerCase().endsWith(".zip")) {
+        return NextResponse.json({ error: "Free product package must be a ZIP file." }, { status: 400 });
       }
-      metadataPayload.pending_video_path = pendingVideoPath;
+
+      try {
+        const result = await uploadToUp4Ever(zipFile!);
+        up4everFileCode = result.fileCode;
+        up4everPublicUrl = result.publicUrl;
+        validatedMetadata.up4ever_file_code = up4everFileCode;
+        validatedMetadata.up4ever_public_url = up4everPublicUrl;
+      } catch (uploadErr: any) {
+        console.error("Up4ever upload failed:", uploadErr);
+        return NextResponse.json({ error: `File upload failed: ${uploadErr.message}` }, { status: 500 });
+      }
+    } else if (!isFree && hasZipPath) {
+      finalZipStoragePath = zipStoragePath;
+      finalZipSize = zipSize;
+    } else if (isFree && hasZipPath) {
+      finalZipStoragePath = zipStoragePath;
+      finalZipSize = zipSize;
     }
 
-    // Strict Security:
-    // 1. Force vendor_id to authenticated seller's vendor.id
-    // 2. Force status to 'pending_review' (seller CANNOT publish directly)
     const { data: newProduct, error: prodErr } = await auth.adminDb.database
       .from("products")
       .insert([
@@ -221,7 +359,7 @@ export async function POST(req: NextRequest) {
           currency: currency,
           status: "pending_review",
           thumbnail_url: thumbnailUrl,
-          metadata: metadataPayload,
+          metadata: validatedMetadata,
           is_featured: false,
         },
       ])
@@ -235,15 +373,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Attach software release if ZIP path was provided
-    if (zipStoragePath) {
+    if (!isFree && finalZipStoragePath) {
       await auth.adminDb.database.from("software_releases").insert([
         {
           product_id: newProduct.id,
           version_str: "v1.0.0",
-          storage_path: zipStoragePath,
+          storage_path: finalZipStoragePath,
           changelog: "Initial release package",
-          file_size_bytes: zipSize,
+          file_size_bytes: finalZipSize,
           is_active: true,
         },
       ]);
@@ -270,14 +407,31 @@ export async function PUT(req: NextRequest) {
       );
     }
 
-    const body = await req.json();
+    const contentType = req.headers.get("content-type") || "";
+    const isMultipart = contentType.includes("multipart/form-data");
+
+    let body: any = {};
+    let zipFile: File | null = null;
+
+    if (isMultipart) {
+      const formData = await req.formData();
+      for (const [key, value] of formData.entries()) {
+        if (key === "zipFile" && value instanceof File) {
+          zipFile = value;
+        } else {
+          body[key] = value;
+        }
+      }
+    } else {
+      body = await req.json();
+    }
+
     const productId = typeof body.id === "string" ? body.id : "";
 
     if (!productId) {
       return NextResponse.json({ error: "Product ID is required" }, { status: 400 });
     }
 
-    // Verify product exists and is owned by this seller
     const { data: existingProd, error: findErr } = await auth.adminDb.database
       .from("products")
       .select("*")
@@ -295,25 +449,23 @@ export async function PUT(req: NextRequest) {
       );
     }
 
-    const title = typeof body.title === "string" ? body.title.trim() : existingProd.title;
-    const rawSlug = typeof body.slug === "string" ? body.slug.trim() : existingProd.slug;
-    const description = typeof body.description === "string" ? body.description.trim() : (existingProd.description || "");
-    const productType = body.productType === "premium" ? "premium" : "free";
-    const currency = body.currency === "USD" ? "USD" : (body.currency === "BDT" ? "BDT" : (existingProd.currency || "BDT"));
-    const priceStr = String(body.price ?? body.priceBdt ?? (existingProd.price_cents / 100)).trim();
-    const rawWhatsApp = typeof body.whatsappNumber === "string" ? body.whatsappNumber.trim() : (existingProd.metadata?.whatsapp_number || "");
-    const youtubeUrl = typeof body.youtubeUrl === "string" ? body.youtubeUrl.trim() : "";
-    const pendingVideoPath = typeof body.pendingVideoPath === "string" ? body.pendingVideoPath.trim() : null;
-    const removeVideo = Boolean(body.removeVideo);
-    const thumbnailUrl = typeof body.thumbnailUrl === "string" ? body.thumbnailUrl.trim() : existingProd.thumbnail_url;
-    const zipStoragePath = typeof body.zipStoragePath === "string" ? body.zipStoragePath.trim() : null;
-    const zipSize = typeof body.zipSize === "number" ? body.zipSize : null;
-    const categoryId =
-      body.categoryId === null
-        ? null
-        : typeof body.categoryId === "string" && body.categoryId.trim()
-        ? body.categoryId.trim()
-        : existingProd.category_id || null;
+    const {
+      title,
+      rawSlug,
+      description,
+      productType,
+      currency,
+      priceStr,
+      rawWhatsApp,
+      youtubeUrl,
+      pendingVideoPath,
+      removeVideo,
+      thumbnailUrl,
+      zipStoragePath,
+      zipSize,
+      categoryId,
+      externalDownloadUrlRaw,
+    } = parseJsonBody(body);
 
     const cleanSlug = rawSlug
       .toLowerCase()
@@ -321,7 +473,6 @@ export async function PUT(req: NextRequest) {
       .replace(/-+/g, "-")
       .replace(/^-|-$/g, "");
 
-    // Check slug uniqueness if changed
     if (cleanSlug !== existingProd.slug) {
       const { data: slugExisting } = await auth.adminDb.database
         .from("products")
@@ -333,6 +484,19 @@ export async function PUT(req: NextRequest) {
       if (slugExisting) {
         return NextResponse.json(
           { error: `The product slug "${cleanSlug}" is already taken.` },
+          { status: 409 }
+        );
+      }
+    }
+
+    // Duplicate submission protection for FREE products with new ZIP upload
+    // Use unique names to avoid conflict with later declarations
+    const isFreePut = productType === "free";
+    const hasZipFilePut = zipFile !== null;
+    if (isFreePut && hasZipFilePut) {
+      if (!checkAndMarkSubmission(auth.vendor.id, cleanSlug, zipFile!.name)) {
+        return NextResponse.json(
+          { error: "Duplicate submission detected. Please wait a moment and try again." },
           { status: 409 }
         );
       }
@@ -398,7 +562,6 @@ export async function PUT(req: NextRequest) {
 
     if (youtubeUrl) {
       metadataPayload.youtube_url = youtubeUrl;
-      // If switching to YouTube, remove any pending video
       delete metadataPayload.pending_video_path;
     } else if (body.youtubeUrl !== undefined) {
       delete metadataPayload.youtube_url;
@@ -415,7 +578,6 @@ export async function PUT(req: NextRequest) {
         );
       }
       metadataPayload.pending_video_path = pendingVideoPath;
-      // Video upload chosen -> clear youtube_url
       delete metadataPayload.youtube_url;
     }
 
@@ -425,11 +587,59 @@ export async function PUT(req: NextRequest) {
       delete metadataPayload.youtube_url;
     }
 
+    const externalDownloadUrl = externalDownloadUrlRaw ? validateUp4EverUrl(externalDownloadUrlRaw) : null;
+    if (externalDownloadUrlRaw !== undefined) {
+      if (externalDownloadUrlRaw && !externalDownloadUrl) {
+        return NextResponse.json({ error: "Invalid UP4EVER download URL. Use an HTTPS link on up-4ever.net or www.up-4ever.net." }, { status: 400 });
+      }
+      if (externalDownloadUrl) metadataPayload.external_download_url = externalDownloadUrl;
+      else delete metadataPayload.external_download_url;
+    }
+
     if (cleanWhatsApp) metadataPayload.whatsapp_number = cleanWhatsApp;
     else delete metadataPayload.whatsapp_number;
 
-    // Notice: Any edit by seller resubmits product to 'pending_review'
-    // Sellers CANNOT keep or set 'published' themselves
+    const isFree = productType === "free";
+    const hasExternalUrl = Boolean(externalDownloadUrlRaw);
+    const hasZipFile = zipFile !== null;
+    const hasZipPath = Boolean(zipStoragePath);
+
+    if (isFree && !hasZipFile && !hasZipPath && !hasExternalUrl && !existingProd.metadata?.up4ever_file_code && !existingProd.metadata?.external_download_url) {
+      return NextResponse.json({ error: "At least one download source (ZIP package or UP4EVER link) is required for Free Download products." }, { status: 400 });
+    }
+
+    let up4everFileCode: string | null = null;
+    let up4everPublicUrl: string | null = null;
+    let finalZipStoragePath: string | null = null;
+    let finalZipSize: number | null = null;
+
+    if (isFree && hasZipFile) {
+      if (!isUp4EverEnabled()) {
+        return NextResponse.json({ error: "Free product ZIP upload is temporarily unavailable. Please try again later or provide an external UP4EVER link." }, { status: 503 });
+      }
+
+      if (!zipFile!.name.toLowerCase().endsWith(".zip")) {
+        return NextResponse.json({ error: "Free product package must be a ZIP file." }, { status: 400 });
+      }
+
+      try {
+        const result = await uploadToUp4Ever(zipFile!);
+        up4everFileCode = result.fileCode;
+        up4everPublicUrl = result.publicUrl;
+        metadataPayload.up4ever_file_code = up4everFileCode;
+        metadataPayload.up4ever_public_url = up4everPublicUrl;
+      } catch (uploadErr: any) {
+        console.error("Up4ever upload failed:", uploadErr);
+        return NextResponse.json({ error: `File upload failed: ${uploadErr.message}` }, { status: 500 });
+      }
+    } else if (!isFree && hasZipPath) {
+      finalZipStoragePath = zipStoragePath;
+      finalZipSize = zipSize;
+    } else if (isFree && hasZipPath) {
+      finalZipStoragePath = zipStoragePath;
+      finalZipSize = zipSize;
+    }
+
     const { data: updatedProduct, error: updErr } = await auth.adminDb.database
       .from("products")
       .update({
@@ -456,8 +666,7 @@ export async function PUT(req: NextRequest) {
       );
     }
 
-    // If new zip uploaded, update active software release
-    if (zipStoragePath) {
+    if (!isFree && finalZipStoragePath) {
       await auth.adminDb.database
         .from("software_releases")
         .update({ is_active: false })
@@ -467,18 +676,14 @@ export async function PUT(req: NextRequest) {
         {
           product_id: productId,
           version_str: "v1.0.1",
-          storage_path: zipStoragePath,
+          storage_path: finalZipStoragePath,
           changelog: "Updated product release package",
-          file_size_bytes: zipSize,
+          file_size_bytes: finalZipSize,
           is_active: true,
         },
       ]);
     }
 
-    // Safe thumbnail orphan cleanup: only AFTER the product update succeeded.
-    // The old object is deleted only when it lives under thumbnails/, its key
-    // contains this product's old or new slug (same-product ownership), and no
-    // other product row still references the URL. Any failure keeps the file.
     const oldThumbnailUrl = existingProd.thumbnail_url;
     if (oldThumbnailUrl && oldThumbnailUrl !== thumbnailUrl) {
       const oldKey = publicAssetPathFromUrl(oldThumbnailUrl);
