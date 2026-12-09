@@ -1,0 +1,5 @@
+2026/11/21-00:37:00.848 43c Creating DB D:\beeejoy.com\apps\web\qa-assets\edge-cdp2\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/11/21-00:37:02.359 43c Reusing MANIFEST D:\beeejoy.com\apps\web\qa-assets\edge-cdp2\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/11/21-00:37:25.878 2f8c Level-0 table #5: started
+2026/11/21-00:37:25.993 2f8c Level-0 table #5: 683284 bytes OK
+2026/11/21-00:37:26.066 2f8c Delete type=0 #3

@@ -1,0 +1,5 @@
+2026/11/21-01:08:47.923 3448 Reusing MANIFEST D:\beeejoy.com\apps\web\qa-assets\edgeprofile\Default\IndexedDB\chrome-extension_djcobamaplcmhmaocomnkfdbcoiggepo_0.indexeddb.leveldb/MANIFEST-000001
+2026/11/21-01:08:47.923 3448 Recovering log #137
+2026/11/21-01:08:47.923 3448 Reusing old log D:\beeejoy.com\apps\web\qa-assets\edgeprofile\Default\IndexedDB\chrome-extension_djcobamaplcmhmaocomnkfdbcoiggepo_0.indexeddb.leveldb/000137.log 
+2026/11/21-01:08:47.923 3448 Delete type=2 #135
+2026/11/21-01:08:47.981 34a0 Manual compaction at level-0 from '\x00,\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00-\x00\x00\x00' @ 0 : 0; will stop at (end)

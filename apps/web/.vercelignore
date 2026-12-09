@@ -1,0 +1,21 @@
+# Dependencies & Next.js build outputs
+node_modules
+.next
+out
+*.tsbuildinfo
+
+# Local environment secrets
+.env
+.env*.local
+.env.local
+*.env
+
+# Local diagnostic / QA scratch files
+*.tmp.mjs
+tmp-*
+qa-assets
+scripts
+shot-*.png
+test-cdp-shot.png
+verify-gif.mjs
+

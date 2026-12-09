@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <!-- Grabitアイコンのマスター（A4）。32px以上・UI・Webで共用する。16pxは grabit-icon-16.svg を使う -->
+  <defs>
+    <linearGradient id="grabit-icon-fill" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E4002A"/>
+      <stop offset="0.5" stop-color="#F9572F"/>
+      <stop offset="1" stop-color="#FDB04A"/>
+    </linearGradient>
+    <radialGradient id="grabit-icon-highlight" cx="22" cy="8" r="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grabit-icon-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#A3200C" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <!-- 直線の辺と滑らかな角のタイル -->
+  <path d="M32 0H64C90 0 96 6 96 32V64C96 90 90 96 64 96H32C6 96 0 90 0 64V32C0 6 6 0 32 0Z" fill="url(#grabit-icon-fill)"/>
+  <path d="M32 0H64C90 0 96 6 96 32V64C96 90 90 96 64 96H32C6 96 0 90 0 64V32C0 6 6 0 32 0Z" fill="url(#grabit-icon-highlight)"/>
+  <!-- 白いリングと下向き矢印 -->
+  <g filter="url(#grabit-icon-shadow)">
+    <circle cx="48" cy="48" r="31" fill="none" stroke="#fff" stroke-width="7"/>
+    <path d="M42.75 29.5H53.25V46.5H62.5L48 63.5L33.5 46.5H42.75Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</svg>

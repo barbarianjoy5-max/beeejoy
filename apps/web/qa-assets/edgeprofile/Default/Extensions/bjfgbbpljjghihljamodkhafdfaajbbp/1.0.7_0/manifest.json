@@ -1,0 +1,21 @@
+{
+   "action": {
+      "default_icon": "assets/icon.png",
+      "default_popup": "html/popup.html"
+   },
+   "background": {
+      "service_worker": "js/background.js"
+   },
+   "default_locale": "en",
+   "description": "__MSG_appDesc__",
+   "host_permissions": [ "http://*/*", "https://*/*", "\u003Call_urls>" ],
+   "icons": {
+      "128": "assets/icon.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqcCVZegSAQ6aRift0pusjPjktn0sElDJwP2OpzBobVTx7+/KjYdVoaPVlw5K0KeQlQNhSrmLU4HTP6TszCysnVwsChNSJm/P5m8DJdYAZvmSco0DvJN9wxHGAQH0nuZTMkrYajGJAPutZzIK96/U/uzOh94tXd80m8MhetX1QuZJTfBL+Ll5oRERplFdkOBJdQAapfitKPNTitqUTbJsxUXgj+3EoT0auZEP+hpLCWdin5fdfkT/KkTB2pGpmtkmkfET7uktD+brmocQgGIO2oN9fvs4TLfmvJeheaygzelIIiBAmedkNfXlc9JGhkFomnEbWBP8kcktc/84HZNzYQIDAQAB",
+   "manifest_version": 3,
+   "name": "__MSG_appName__",
+   "permissions": [ "storage", "activeTab", "scripting", "downloads", "webRequest", "declarativeNetRequest" ],
+   "update_url": "https://edge.microsoft.com/extensionwebstorebase/v1/crx",
+   "version": "1.0.7"
+}

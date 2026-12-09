@@ -1,0 +1,4485 @@
+{
+   "actionTitle": {
+      "message": "One-click image downloader - Grabit"
+   },
+   "authCodeRecovery_hint": {
+      "message": "Cannot find your verification code? Check the email address used for your purchase and your spam folder."
+   },
+   "authCodeRecovery_reissue": {
+      "message": "Code missing or forgotten?"
+   },
+   "authCodeRecovery_support": {
+      "message": "Contact support if the email is missing or the code is lost"
+   },
+   "autoProgress_count": {
+      "message": "Done $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "autoProgress_detail": {
+      "message": "Success $1 · Failed $2 · Remaining $3 · Downloading $4",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         }
+      }
+   },
+   "autoProgress_status_completed": {
+      "message": "Completed"
+   },
+   "autoProgress_status_downloading": {
+      "message": "Downloading"
+   },
+   "autoProgress_status_empty": {
+      "message": "No eligible images"
+   },
+   "autoProgress_status_idle": {
+      "message": "Idle"
+   },
+   "autoProgress_status_preparing": {
+      "message": "Preparing…"
+   },
+   "autoProgress_status_resolving": {
+      "message": "Resolving posts"
+   },
+   "autoProgress_status_retry_wait": {
+      "message": "Waiting to retry analysis"
+   },
+   "autoProgress_status_stopped": {
+      "message": "Stopped"
+   },
+   "autoProgress_title": {
+      "message": "Auto-scroll download"
+   },
+   "autoProgress_x_rate_limit": {
+      "description": "Xの読み込み制限によるスクロールDLの途中停止",
+      "message": "Stopped early because X reached its loading limit."
+   },
+   "autoProgress_x_rate_limit_until": {
+      "description": "Xの読み込み制限による途中停止と再開可能時刻（$1: 現地時刻HH:MM）",
+      "message": "Stopped early because X reached its loading limit. You can resume after $1."
+   },
+   "autoScrollDownload": {
+      "message": "Auto-scroll download"
+   },
+   "autoScrollStartChoice_body": {
+      "message": "If you start here, images above won’t be saved."
+   },
+   "autoScrollStartChoice_changeSetting": {
+      "message": "Change setting"
+   },
+   "autoScrollStartChoice_close": {
+      "message": "Close (don’t start)"
+   },
+   "autoScrollStartChoice_here": {
+      "message": "Start here"
+   },
+   "autoScrollStartChoice_moving": {
+      "message": "Going to top"
+   },
+   "autoScrollStartChoice_movingBody": {
+      "message": "Scrolling to the top of the page before starting."
+   },
+   "autoScrollStartChoice_remember": {
+      "message": "Don’t ask again"
+   },
+   "autoScrollStartChoice_remembered": {
+      "message": "You chose to always start from the top."
+   },
+   "autoScrollStartChoice_top": {
+      "message": "Start from top"
+   },
+   "bulkDownload": {
+      "message": "Bulk download"
+   },
+   "bulkProgress_count": {
+      "message": "Done $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "bulkProgress_count_with_skip": {
+      "message": "Done $1 / $2 (Skipped $3)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         }
+      }
+   },
+   "bulkProgress_detail": {
+      "message": "Success $1 · Failed $2 · Remaining $3 · Downloading $4",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         }
+      }
+   },
+   "bulkProgress_metric_completed": {
+      "message": "Done"
+   },
+   "bulkProgress_metric_downloading": {
+      "message": "Active"
+   },
+   "bulkProgress_metric_failed": {
+      "message": "Failed"
+   },
+   "bulkProgress_metric_pending": {
+      "message": "Remaining"
+   },
+   "bulkProgress_metric_success": {
+      "message": "Success"
+   },
+   "bulkProgress_status_completed": {
+      "message": "Completed"
+   },
+   "bulkProgress_status_downloading": {
+      "message": "Downloading"
+   },
+   "bulkProgress_status_empty": {
+      "message": "No eligible images"
+   },
+   "bulkProgress_status_idle": {
+      "message": "Idle"
+   },
+   "bulkProgress_status_stopped": {
+      "message": "Stopped"
+   },
+   "bulkProgress_title_failed_retry": {
+      "message": "Retrying failed downloads"
+   },
+   "buttonSize": {
+      "message": "Button size"
+   },
+   "commandBulkDownload": {
+      "message": "Bulk download images on this tab (stops if running)"
+   },
+   "commandToggleDownloadButtons": {
+      "message": "Show or hide download buttons"
+   },
+   "content_download_bulk_post_aria": {
+      "message": "Download all images in the post"
+   },
+   "content_download_bulk_post_downloaded_aria": {
+      "message": "Post images saved, including displayed-size images"
+   },
+   "content_download_bulk_post_downloaded_original_aria": {
+      "message": "Images in the post have already been downloaded in original size"
+   },
+   "content_download_bulk_post_downloaded_original_tooltip": {
+      "message": "Images in the post have already been downloaded in original size."
+   },
+   "content_download_bulk_post_downloaded_tooltip": {
+      "message": "The images in this post have been saved, including some at their displayed size."
+   },
+   "content_download_bulk_post_downloading_aria": {
+      "message": "Downloading images in the post"
+   },
+   "content_download_bulk_post_downloading_tooltip": {
+      "message": "Downloading images in the post."
+   },
+   "content_download_bulk_post_failed_aria": {
+      "message": "Some images in the post failed to download"
+   },
+   "content_download_bulk_post_failed_tooltip": {
+      "message": "Some images in the post failed to download. Click to retry."
+   },
+   "content_download_bulk_post_partial_aria": {
+      "message": "Some post images saved, some failed. Click to retry"
+   },
+   "content_download_bulk_post_partial_tooltip": {
+      "message": "Some images in this post were saved, but others failed. Click to retry."
+   },
+   "content_download_bulk_post_queued_aria": {
+      "message": "Post image download queued"
+   },
+   "content_download_bulk_post_queued_tooltip": {
+      "message": "Waiting to start downloading the images in this post."
+   },
+   "content_download_bulk_post_retry_wait_aria": {
+      "message": "Waiting to retry the post image download automatically"
+   },
+   "content_download_bulk_post_retry_wait_tooltip": {
+      "message": "Downloading images in this post failed. Waiting to retry automatically."
+   },
+   "content_download_bulk_post_retrying_after_failure_aria": {
+      "message": "Continuing post image download processing after a failure"
+   },
+   "content_download_bulk_post_retrying_after_failure_tooltip": {
+      "message": "The first attempt failed. Download processing for the post is continuing."
+   },
+   "content_download_bulk_post_tooltip": {
+      "message": "Click to download all images in the post. (Pro feature)"
+   },
+   "content_download_single_aria": {
+      "message": "Download image"
+   },
+   "content_download_single_downloaded_aria": {
+      "message": "Displayed image saved"
+   },
+   "content_download_single_downloaded_original_aria": {
+      "message": "Image has already been downloaded in original size"
+   },
+   "content_download_single_downloaded_original_tooltip": {
+      "message": "Image has already been downloaded in original size."
+   },
+   "content_download_single_downloaded_tooltip": {
+      "message": "The displayed image has been saved."
+   },
+   "content_download_single_downloading_aria": {
+      "message": "Downloading image"
+   },
+   "content_download_single_downloading_tooltip": {
+      "message": "Downloading image."
+   },
+   "content_download_single_failed_aria": {
+      "message": "Image download failed"
+   },
+   "content_download_single_failed_tooltip": {
+      "message": "Failed to download the image. Click to retry."
+   },
+   "content_download_single_queued_aria": {
+      "message": "Image download queued"
+   },
+   "content_download_single_queued_tooltip": {
+      "message": "Waiting to start downloading the image."
+   },
+   "content_download_single_retry_wait_aria": {
+      "message": "Waiting to retry the image download automatically"
+   },
+   "content_download_single_retry_wait_tooltip": {
+      "message": "The image download failed. Waiting to retry automatically."
+   },
+   "content_download_single_retrying_after_failure_aria": {
+      "message": "Continuing image download processing after a failure"
+   },
+   "content_download_single_retrying_after_failure_tooltip": {
+      "message": "The first attempt failed. Download processing is continuing."
+   },
+   "content_download_single_tooltip": {
+      "message": "Click to download the image."
+   },
+   "contextMenuSaveImage": {
+      "message": "Save original size with Grabit"
+   },
+   "contractVerification_authRecovery": {
+      "message": "We could not verify your sign-in status."
+   },
+   "contractVerification_automatic": {
+      "message": "We will retry automatically. No action is needed."
+   },
+   "contractVerification_checking": {
+      "message": "Checking…"
+   },
+   "contractVerification_compactTitle": {
+      "message": "Couldn't verify subscription (Pro still works)"
+   },
+   "contractVerification_failed": {
+      "message": "We could not update your subscription details."
+   },
+   "contractVerification_failedPro": {
+      "message": "We could not update your subscription details. You can still use Pro features."
+   },
+   "contractVerification_lastKnown": {
+      "message": "Last verified subscription details"
+   },
+   "contractVerification_lastShort": {
+      "message": "Last checked $1"
+   },
+   "contractVerification_loginRequired": {
+      "message": "We could not restore your sign-in. Please sign in again."
+   },
+   "contractVerification_loginRequiredShort": {
+      "message": "Your sign-in has expired. Please sign in again."
+   },
+   "contractVerification_payment": {
+      "message": "Please check your payment status."
+   },
+   "contractVerification_pending": {
+      "message": "Pro (verification pending)"
+   },
+   "contractVerification_retry": {
+      "message": "Check again"
+   },
+   "contractVerification_retryFailed": {
+      "message": "Couldn't check. Please check your connection."
+   },
+   "contractVerification_signInAgain": {
+      "message": "Sign in again"
+   },
+   "contractVerification_signInAgainConfirm": {
+      "message": "You'll be signed out and the sign-in page will open. Pro features are unavailable until you sign in again."
+   },
+   "contractVerification_signInAgainProceed": {
+      "message": "Sign out and open"
+   },
+   "contractVerification_supportHint": {
+      "message": "Your sign-in, subscription verification, and temporary restriction status will be included for troubleshooting. Verification codes and tokens are not included."
+   },
+   "contractVerification_suspended": {
+      "message": "Features are temporarily limited because we could not verify your subscription. They will be restored once verification succeeds."
+   },
+   "contractVerification_useFree": {
+      "message": "Use Free"
+   },
+   "contractVerification_useFreeConfirmFree": {
+      "message": "You’ll be signed out. Your usage count and settings stay as they are."
+   },
+   "contractVerification_useFreeConfirmPro": {
+      "message": "You’ll be signed out and use the Free plan. To use Pro, sign in again."
+   },
+   "contractVerification_useFreeProceed": {
+      "message": "Sign out"
+   },
+   "downloadFeedback_canceled": {
+      "message": "Save canceled"
+   },
+   "downloadFeedback_downloading": {
+      "message": "Downloading…"
+   },
+   "downloadFeedback_failed": {
+      "message": "Download failed"
+   },
+   "downloadFeedback_imageNotFound": {
+      "message": "No image to save was found here"
+   },
+   "downloadFeedback_saved": {
+      "message": "Saved"
+   },
+   "downloadFeedback_savedDisplay": {
+      "message": "Saved the displayed image"
+   },
+   "downloadFeedback_savedOriginal": {
+      "message": "Saved the original size"
+   },
+   "downloadRecoveryChecking": {
+      "message": "Checking…"
+   },
+   "downloadRecoveryClose": {
+      "message": "Close"
+   },
+   "downloadRecoveryLedgerWriteFailed": {
+      "message": "The download record could not be updated. Check your download history."
+   },
+   "downloadRecoveryOpenHistory": {
+      "message": "Open download history"
+   },
+   "downloadRecoveryRecheck": {
+      "message": "Check status again"
+   },
+   "downloadRecoveryRestoreFailed": {
+      "message": "The download status could not be loaded. Check again."
+   },
+   "downloadRecoveryStartUnknown": {
+      "message": "The download start could not be confirmed. Check your download history."
+   },
+   "downloadRecoveryTitle": {
+      "message": "Check the download status"
+   },
+   "downloadSpeed_high": {
+      "message": "High"
+   },
+   "downloadSpeed_low": {
+      "message": "Low"
+   },
+   "downloadSpeed_medium": {
+      "message": "Medium"
+   },
+   "downloadSpeed_proOnlySuffix": {
+      "message": "Pro"
+   },
+   "downloadSpeed_ultra": {
+      "message": "Ultra"
+   },
+   "downloadSpeed_ultra_warning": {
+      "message": "Faster speeds may increase server load. Please be considerate of the target site."
+   },
+   "dropHere": {
+      "message": "Drop here"
+   },
+   "dropHereToSave": {
+      "message": "Drop here to save"
+   },
+   "dropReleaseToSave": {
+      "message": "Release to save"
+   },
+   "dropSaveHint": {
+      "message": "Saves to your configured destination"
+   },
+   "dropZone": {
+      "message": "Download images"
+   },
+   "dropbox_downloadIconAria": {
+      "message": "Download icon"
+   },
+   "extDescription": {
+      "message": "Save full-size images in one click. A powerful downloader with bulk downloads and auto-scroll capture."
+   },
+   "extName": {
+      "message": "One-click image downloader - Grabit"
+   },
+   "extraLarge": {
+      "message": "Extra large"
+   },
+   "freeUsage_badge": {
+      "message": "50 free uses/week"
+   },
+   "freeUsage_limitBadge": {
+      "message": "Free limit reached"
+   },
+   "freeUsage_lowSpeedNotice": {
+      "message": "Your free normal-speed allowance is used up. Downloads will continue at low speed."
+   },
+   "freeUsage_remaining": {
+      "message": "Free: $1 uses left",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "freeUsage_remaining__one": {
+      "message": "Free: $1 use left",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "freeUsage_resetsAt": {
+      "message": "Free allowance resets: $1",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "freeUsage_rules": {
+      "message": "Bulk, auto-scroll and post downloads share 50 free uses per 7 days. One use means starting a download batch, not one image. Normal speed is available for 10 uses per 24 hours; after that, downloads continue at low speed."
+   },
+   "freeUsage_singleStillAvailable": {
+      "message": "Saving one image at a time remains free and unlimited."
+   },
+   "header_openSettings": {
+      "message": "Open settings"
+   },
+   "header_proBadgeAria": {
+      "message": "Pro badge"
+   },
+   "hidden": {
+      "message": "Hidden"
+   },
+   "hoverButton_always": {
+      "message": "Always"
+   },
+   "hoverButton_description": {
+      "message": "Show save buttons when the pointer is over an image. Section controls also appear when the pointer is over a section. Buttons always appear on touch screens."
+   },
+   "hoverButton_homeDescription": {
+      "message": "Show image save buttons and section controls only on hover (all sites)."
+   },
+   "hoverButton_hover": {
+      "message": "Hover"
+   },
+   "hoverButton_open": {
+      "message": "Open"
+   },
+   "hoverButton_sectionNotice": {
+      "message": "Button display follows the Download buttons setting (currently: only on hover)."
+   },
+   "hoverButton_sectionNoticeCompact": {
+      "message": "Display follows the Buttons tab (only on hover)."
+   },
+   "hoverButton_siteAlways": {
+      "message": "This site always shows buttons"
+   },
+   "hoverButton_siteHover": {
+      "message": "Buttons show on hover on this site"
+   },
+   "hoverButton_title": {
+      "message": "Show only on hover"
+   },
+   "insertDownloadButtons": {
+      "message": "Show buttons on this page"
+   },
+   "keepDownloadedButtons_description": {
+      "message": "Even when buttons are hidden, buttons on images you saved (completed or failed) stay on the page."
+   },
+   "keepDownloadedButtons_title": {
+      "message": "Keep buttons on saved images when hidden"
+   },
+   "large": {
+      "message": "Large"
+   },
+   "legacySectionNotice_body": {
+      "message": "This feature is deprecated. Turn it off in your common and site-specific settings?"
+   },
+   "legacySectionNotice_disable": {
+      "message": "Turn off"
+   },
+   "legacySectionNotice_error": {
+      "message": "Some settings could not be changed. Please try again."
+   },
+   "legacySectionNotice_keep": {
+      "message": "Keep settings"
+   },
+   "legacySectionNotice_title": {
+      "message": "Automatic section detection"
+   },
+   "limitReachedBanner": {
+      "message": "Weekly limit reached"
+   },
+   "limitReachedBody": {
+      "message": "You have used the free allowance shared by bulk, auto-scroll and post downloads. Pro lets you continue without a usage limit."
+   },
+   "limitReachedTitle": {
+      "message": "Free bulk downloads have reached their limit"
+   },
+   "manualSectionAlreadySavedNotice": {
+      "message": "This section is already saved"
+   },
+   "manualSectionForgetFailedNotice": {
+      "message": "Could not forget this section"
+   },
+   "manualSectionForgottenNotice": {
+      "message": "This section was forgotten"
+   },
+   "manualSectionRememberAction": {
+      "message": "Remember this section (selected section only)"
+   },
+   "manualSectionRememberFailedNotice": {
+      "message": "Could not remember this section"
+   },
+   "manualSectionRememberRepeatedAction": {
+      "message": "Remember this section (include same-format sections)"
+   },
+   "manualSectionRememberedNotice": {
+      "message": "This section was remembered"
+   },
+   "manualSectionRepeatUnavailableNotice": {
+      "message": "Could not find at least two matching sections"
+   },
+   "manualSectionRepeatedCandidateLabel": {
+      "message": "Same format"
+   },
+   "manualSectionSaveSiteFailedNotice": {
+      "message": "Could not save the site section"
+   },
+   "manualSectionSavedSiteNotice": {
+      "message": "The section was saved to site settings"
+   },
+   "manualSectionSelectionAnyElement": {
+      "message": "You can also select text or empty space"
+   },
+   "manualSectionSelectionButton": {
+      "message": "Select section"
+   },
+   "manualSectionSelectionCancel": {
+      "message": "Cancel"
+   },
+   "manualSectionSelectionCancelButton": {
+      "message": "Cancel section selection"
+   },
+   "manualSectionSelectionCount": {
+      "message": "Items: $1"
+   },
+   "manualSectionSelectionInstruction": {
+      "message": "Select the section to bulk download · Click another point · Esc to cancel"
+   },
+   "manualSectionSelectionNextPoint": {
+      "message": "Click another point to select the area"
+   },
+   "manualSectionSelectionOriginLabel": {
+      "message": "First point"
+   },
+   "manualSectionSelectionStatus": {
+      "message": "Bulk download target: $1 items · $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "manualSectionSelectionStatus__one": {
+      "message": "Bulk download target: $1 item · $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "manualSectionSelectionTitle": {
+      "message": "Select a section"
+   },
+   "medium": {
+      "message": "Medium"
+   },
+   "minimumImageSize": {
+      "message": "Minimum image size to detect"
+   },
+   "onboarding_setup_agree": {
+      "message": "Agree to sharing and start"
+   },
+   "onboarding_setup_image_alt": {
+      "message": "Steps to open the extensions menu and click the pin next to Grabit to keep it on the toolbar."
+   },
+   "onboarding_setup_later": {
+      "message": "Start without optional analytics or error reports"
+   },
+   "onboarding_setup_page_title": {
+      "message": "Get Grabit Ready!"
+   },
+   "onboarding_setup_save_error": {
+      "message": "Could not save your choice. Please try again."
+   },
+   "onboarding_setup_step1_desc": {
+      "message": "Click the extensions icon in the top right."
+   },
+   "onboarding_setup_step1_title": {
+      "message": "Open the extensions menu"
+   },
+   "onboarding_setup_step2_desc": {
+      "message": "Click the pin in the list to show it on the toolbar."
+   },
+   "onboarding_setup_step2_title": {
+      "message": "Pin Grabit"
+   },
+   "onboarding_setup_steps_aria": {
+      "message": "Pinning steps"
+   },
+   "onboarding_setup_steps_title": {
+      "message": "Pinning steps"
+   },
+   "onboarding_setup_subtitle": {
+      "message": "Pinning is optional. Pin Grabit to open it quickly from the toolbar."
+   },
+   "onboarding_setup_title": {
+      "message": "Get Grabit Ready!"
+   },
+   "onboarding_setup_usage_aria": {
+      "message": "Send usage statistics and crash reports"
+   },
+   "onboarding_setup_usage_link": {
+      "message": "Details"
+   },
+   "onboarding_setup_usage_text": {
+      "message": "Automatically send usage statistics and crash reports to help improve Grabit."
+   },
+   "onboarding_setup_usage_title": {
+      "message": "Send usage statistics and crash reports"
+   },
+   "onboarding_usage_close": {
+      "message": "Close"
+   },
+   "onboarding_usage_control_text": {
+      "message": "Turn off optional transmissions with the \"Send usage statistics and crash reports\" setting. Communications for usage limits, authentication, image retrieval, and other service functions continue."
+   },
+   "onboarding_usage_control_title": {
+      "message": "How to stop"
+   },
+   "onboarding_usage_intro": {
+      "message": "With your consent, Grabit sends optional usage statistics and automatic error reports to improve features and fix issues. Turning this setting off does not stop communications needed for usage limits, authentication, and other service functions."
+   },
+   "onboarding_usage_no_send_item1": {
+      "message": "URL paths or query strings of pages"
+   },
+   "onboarding_usage_no_send_item2": {
+      "message": "Image URLs or saved file names"
+   },
+   "onboarding_usage_no_send_item3": {
+      "message": "Names, email addresses, or payment details"
+   },
+   "onboarding_usage_no_send_title": {
+      "message": "Information excluded from optional analytics and automatic error reports"
+   },
+   "onboarding_usage_page_title": {
+      "message": "About usage statistics and crash reports"
+   },
+   "onboarding_usage_purpose_item1": {
+      "message": "Improve features and usability"
+   },
+   "onboarding_usage_purpose_item2": {
+      "message": "Detect and resolve issues faster"
+   },
+   "onboarding_usage_purpose_title": {
+      "message": "Why we collect this"
+   },
+   "onboarding_usage_send_item1": {
+      "message": "Events and counts of actions inside the extension"
+   },
+   "onboarding_usage_send_item2": {
+      "message": "Information about feature use, settings interactions, and errors (such as error types)"
+   },
+   "onboarding_usage_send_item3": {
+      "message": "Failure and error types and circumstances, page unresponsiveness, the last processing stage and extension version (excluding names, email addresses and payment information)"
+   },
+   "onboarding_usage_send_item4": {
+      "message": "Hostnames of sites or image-delivery servers associated with Grabit feature use, settings interactions, or errors, including subdomains (no URL paths, query strings, or image URLs)"
+   },
+   "onboarding_usage_send_title": {
+      "message": "Information we send"
+   },
+   "onboarding_usage_title": {
+      "message": "About usage statistics and crash reports"
+   },
+   "openDownloadFolder": {
+      "message": "Open download folder"
+   },
+   "option": {
+      "message": "Options"
+   },
+   "options_account_billing_action": {
+      "message": "Manage billing"
+   },
+   "options_account_billing_cardDescription": {
+      "message": "Update card details or view invoices on the billing management page."
+   },
+   "options_account_billing_cardTitle": {
+      "message": "Manage billing information"
+   },
+   "options_account_billing_loading": {
+      "message": "Preparing…"
+   },
+   "options_account_billing_paymentFailedAt": {
+      "message": "Last failure: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_billing_paymentFailedBody": {
+      "message": "Use \"Manage billing\" to update your payment method."
+   },
+   "options_account_billing_paymentFailedTitle": {
+      "message": "Payment failed"
+   },
+   "options_account_billing_sectionTitle": {
+      "message": "Billing management"
+   },
+   "options_account_cancel_back": {
+      "message": "Back"
+   },
+   "options_account_cancel_confirmBody": {
+      "message": "Pro will end on $1 and you won’t be charged again. You can resume anytime before then.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_cancel_continueCancel": {
+      "message": "Continue canceling"
+   },
+   "options_account_cancel_description": {
+      "message": "Canceling now will stop auto-renewal at the end of the current billing period. You can continue using Pro features until that date."
+   },
+   "options_account_cancel_detailsLabel": {
+      "message": "Feedback (optional)"
+   },
+   "options_account_cancel_detailsPlaceholder": {
+      "message": "Any feedback helps us improve"
+   },
+   "options_account_cancel_entryLink": {
+      "message": "Turn off auto-renewal (cancel)"
+   },
+   "options_account_cancel_error_alreadyScheduled": {
+      "message": "A cancellation has already been scheduled."
+   },
+   "options_account_cancel_error_authRequired": {
+      "message": "Please sign in again and verify your code before canceling."
+   },
+   "options_account_cancel_error_authUnavailable": {
+      "message": "We couldn't retrieve your credentials. Please try again later."
+   },
+   "options_account_cancel_error_config": {
+      "message": "The service configuration is incomplete. Please contact support."
+   },
+   "options_account_cancel_error_generic": {
+      "message": "Something went wrong. Please try again later."
+   },
+   "options_account_cancel_error_invalidResponse": {
+      "message": "Received an unexpected response from the server. Please try again later."
+   },
+   "options_account_cancel_error_network": {
+      "message": "A network error occurred. Check your connection and try again."
+   },
+   "options_account_cancel_error_stripe": {
+      "message": "Stripe reported an error. Please try again later or contact support."
+   },
+   "options_account_cancel_error_subscriptionNotFound": {
+      "message": "We couldn't find an active subscription. Please contact support."
+   },
+   "options_account_cancel_error_timeout": {
+      "message": "The server took too long to respond. Please try again in a moment."
+   },
+   "options_account_cancel_keepPro": {
+      "message": "Keep Pro"
+   },
+   "options_account_cancel_keepUntil": {
+      "message": "You can keep using Pro until $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_cancel_lossJpg": {
+      "message": "JPG conversion"
+   },
+   "options_account_cancel_lossSiteSettings": {
+      "message": "Up to 1,000 site settings (Free: 10)"
+   },
+   "options_account_cancel_lossSupport": {
+      "message": "Priority support"
+   },
+   "options_account_cancel_lossTitle": {
+      "message": "If you cancel, you’ll lose these features"
+   },
+   "options_account_cancel_lossUltraSpeed": {
+      "message": "Ultra-fast downloads"
+   },
+   "options_account_cancel_lossUnlimited": {
+      "message": "Unlimited bulk, auto-scroll and post downloads (Free: 50 per week)"
+   },
+   "options_account_cancel_next": {
+      "message": "Next"
+   },
+   "options_account_cancel_offerBugAction": {
+      "message": "Report a problem"
+   },
+   "options_account_cancel_offerBugBody": {
+      "message": "Send us the site name and URL, and we’ll investigate with priority."
+   },
+   "options_account_cancel_offerBugTitle": {
+      "message": "Having trouble?"
+   },
+   "options_account_cancel_offerFeedbackAction": {
+      "message": "Send a request"
+   },
+   "options_account_cancel_offerFeedbackBody": {
+      "message": "Let us know which features are missing. Your feedback shapes future updates."
+   },
+   "options_account_cancel_offerFeedbackTitle": {
+      "message": "Tell us what you need"
+   },
+   "options_account_cancel_offerGuideAction": {
+      "message": "Open the guide"
+   },
+   "options_account_cancel_offerGuideBody": {
+      "message": "Bulk and auto-scroll downloads save every image on a page at once."
+   },
+   "options_account_cancel_offerGuideTitle": {
+      "message": "Try these handy features"
+   },
+   "options_account_cancel_offerKeepBody": {
+      "message": "Even after canceling, you can use Pro until your current billing period ends, and resume anytime before then."
+   },
+   "options_account_cancel_offerKeepTitle": {
+      "message": "Pro stays active until the end of your period"
+   },
+   "options_account_cancel_offerTitle": {
+      "message": "Before you cancel, consider this"
+   },
+   "options_account_cancel_reasonLabel": {
+      "message": "If you don’t mind, tell us why you’re canceling"
+   },
+   "options_account_cancel_reason_bugs": {
+      "message": "I ran into too many bugs"
+   },
+   "options_account_cancel_reason_notUsing": {
+      "message": "I no longer use Grabit often"
+   },
+   "options_account_cancel_reason_other": {
+      "message": "Other"
+   },
+   "options_account_cancel_reason_switching": {
+      "message": "I'm switching to another tool"
+   },
+   "options_account_cancel_reason_temporary": {
+      "message": "I only need a temporary pause"
+   },
+   "options_account_cancel_reason_tooExpensive": {
+      "message": "The price is too high"
+   },
+   "options_account_cancel_retentionAlreadyUsed": {
+      "message": "This email address has already used the discount."
+   },
+   "options_account_cancel_retentionApply": {
+      "message": "Continue with 50% off next renewal"
+   },
+   "options_account_cancel_retentionApplying": {
+      "message": "Applying discount…"
+   },
+   "options_account_cancel_retentionBody": {
+      "message": "Get 50% off one renewal on either a monthly or annual plan. Regular pricing resumes afterward. Once per email address."
+   },
+   "options_account_cancel_retentionError": {
+      "message": "Could not apply the discount. Please try again. You can also continue canceling."
+   },
+   "options_account_cancel_retentionNotEligible": {
+      "message": "Your current subscription is not eligible for this discount."
+   },
+   "options_account_cancel_retentionProcessing": {
+      "message": "The discount is being checked. Please wait a moment and try again."
+   },
+   "options_account_cancel_retentionSuccess": {
+      "message": "Your next bill will be 50% off. Regular pricing resumes afterward."
+   },
+   "options_account_cancel_retentionTitle": {
+      "message": "Continue with 50% off your next renewal"
+   },
+   "options_account_cancel_submit": {
+      "message": "Turn off auto-renewal"
+   },
+   "options_account_cancel_submitting": {
+      "message": "Processing cancellation…"
+   },
+   "options_account_cancel_successAlreadyScheduled": {
+      "message": "A cancellation request is already on file. Resume auto-renewal if you want to keep Pro access."
+   },
+   "options_account_cancel_successRequested": {
+      "message": "Your cancellation request has been received. Pro features will remain available until the current period ends."
+   },
+   "options_account_cancel_title": {
+      "message": "Turn off auto-renewal?"
+   },
+   "options_account_cancel_toastAlreadyScheduled": {
+      "message": "A cancellation request is already scheduled."
+   },
+   "options_account_cancel_toastScheduled": {
+      "message": "Cancellation scheduled. Pro access remains available until $1.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_header_description": {
+      "message": "Check your account information and verify Pro access."
+   },
+   "options_account_header_title": {
+      "message": "Account"
+   },
+   "options_account_plan_confirmResume": {
+      "message": "This will cancel the scheduled cancellation and resume automatic renewal on the next billing date. Continue?"
+   },
+   "options_account_plan_loadingDetail": {
+      "message": "Loading status…"
+   },
+   "options_account_plan_loadingShort": {
+      "message": "Loading…"
+   },
+   "options_account_plan_manageButton": {
+      "message": "Manage"
+   },
+   "options_account_plan_menuResume": {
+      "message": "Resume Pro plan"
+   },
+   "options_account_plan_menuUpgrade": {
+      "message": "Upgrade plan"
+   },
+   "options_account_plan_metaEmailLabel": {
+      "message": "Registered email:"
+   },
+   "options_account_plan_metaNextPeriodLabel": {
+      "message": "Next renewal:"
+   },
+   "options_account_plan_resumeAlreadyActive": {
+      "message": "Automatic renewal is already active."
+   },
+   "options_account_plan_resumeNote": {
+      "message": "To resume automatic renewal, select \"Resume Pro plan\"."
+   },
+   "options_account_plan_resumeSuccess": {
+      "message": "Automatic renewal has been resumed."
+   },
+   "options_account_plan_resume_error_authRequired": {
+      "message": "We could not verify your sign-in session. Please sign in again and retry."
+   },
+   "options_account_plan_resume_error_chromeUnavailable": {
+      "message": "Failed to communicate with the browser. Reload the extension and try again."
+   },
+   "options_account_plan_resume_error_config": {
+      "message": "The request could not be completed due to a server configuration issue. Please try again later."
+   },
+   "options_account_plan_resume_error_emailMismatch": {
+      "message": "The signed-in account does not match the registered email address. You may be signed in with a different account."
+   },
+   "options_account_plan_resume_error_emailNotFound": {
+      "message": "We could not determine your email from the current session. Please sign in again and retry."
+   },
+   "options_account_plan_resume_error_emailUnavailable": {
+      "message": "Could not retrieve the registered email address. Please sign in again before retrying."
+   },
+   "options_account_plan_resume_error_generic": {
+      "message": "The request failed. Please try again later."
+   },
+   "options_account_plan_resume_error_genericWithCode": {
+      "message": "The request failed (error code: $1). Please try again later."
+   },
+   "options_account_plan_resume_error_network": {
+      "message": "The request failed because of a network issue. Check your connection and try again."
+   },
+   "options_account_plan_resume_error_scheduledCancellationNotFound": {
+      "message": "We could not find a scheduled cancellation. We refreshed your status, so please check the latest plan state."
+   },
+   "options_account_plan_resume_error_subscriptionAlreadyCanceled": {
+      "message": "The subscription has already been fully canceled and cannot be resumed. Purchase again if needed."
+   },
+   "options_account_plan_resume_error_subscriptionNotFound": {
+      "message": "We could not locate the subscription information. Please contact support."
+   },
+   "options_account_plan_sectionTitle": {
+      "message": "Manage plan"
+   },
+   "options_account_plan_statusActive": {
+      "message": "Pro plan is active."
+   },
+   "options_account_plan_statusCancelScheduled": {
+      "message": "Cancellation is scheduled. You can keep using Pro until the current period ends."
+   },
+   "options_account_plan_statusCancelScheduledWithDate": {
+      "message": "Your plan will be canceled on $1."
+   },
+   "options_account_plan_statusExpired": {
+      "message": "Your Pro plan access has ended. To use Pro again, select \"Upgrade plan\"."
+   },
+   "options_account_plan_statusFreeDescription": {
+      "message": "You are currently on the Free plan. Enter your Pro code to switch immediately."
+   },
+   "options_account_plan_statusIncomplete": {
+      "message": "Your payment is incomplete. Please complete the payment and any required authentication."
+   },
+   "options_account_plan_statusIncompleteExpired": {
+      "message": "Your payment session has expired. Please subscribe again."
+   },
+   "options_account_plan_statusPastDue": {
+      "message": "Your payment failed. Update your billing details to keep your subscription."
+   },
+   "options_account_portal_errorWithCode": {
+      "message": "$1 (Error code: $2)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_portal_errors_authRecovering": {
+      "message": "Checking your sign-in state. We will retry automatically in a moment."
+   },
+   "options_account_portal_errors_chromeUnavailable": {
+      "message": "The browser extension API is unavailable. Reload the extension and try again."
+   },
+   "options_account_portal_errors_customerIdMissing": {
+      "message": "Billing service information was not found. If you just purchased, wait a few minutes and try again."
+   },
+   "options_account_portal_errors_customerNotFound": {
+      "message": "Billing service information was not found. Please contact support."
+   },
+   "options_account_portal_errors_networkError": {
+      "message": "A network error occurred. Check your connection and try again."
+   },
+   "options_account_portal_errors_networkTimeout": {
+      "message": "The server response timed out. Wait a moment and try again."
+   },
+   "options_account_portal_errors_portalSessionFailed": {
+      "message": "Could not connect to billing management. Try again later or contact support."
+   },
+   "options_account_portal_errors_rateLimited": {
+      "message": "Too many requests were made in a short time. Try again in a few minutes."
+   },
+   "options_account_portal_errors_subscriptionInactive": {
+      "message": "No active subscription was found. Purchase again or contact support."
+   },
+   "options_account_portal_errors_tokenFailed": {
+      "message": "Could not retrieve your authentication details. Enter your verification code again and retry."
+   },
+   "options_account_portal_errors_unauthorized": {
+      "message": "Enter your verification code in the settings page to sign in to Grabit before opening billing management."
+   },
+   "options_account_portal_loading": {
+      "message": "Preparing the billing management page…"
+   },
+   "options_account_portal_success": {
+      "message": "Opened the billing management page in a new tab."
+   },
+   "options_account_proGuide_sectionTitle": {
+      "message": "Ready to purchase?"
+   },
+   "options_account_reauthBanner": {
+      "message": "Please sign in again."
+   },
+   "options_account_reauthBannerEmail": {
+      "message": "Please sign in again. Your previous email address has been filled in."
+   },
+   "options_account_security_notice": {
+      "message": "Your activation code enables Pro. Keep it private and do not share it with others."
+   },
+   "options_account_signedIn_billingAction": {
+      "message": "Manage billing"
+   },
+   "options_account_signedIn_cancelScheduledDateLabel": {
+      "message": "Cancellation date"
+   },
+   "options_account_signedIn_headerDescription": {
+      "message": "Check account information and manage your plan and billing."
+   },
+   "options_account_signedIn_loggedInText": {
+      "message": "Signed in"
+   },
+   "options_account_signedIn_logout": {
+      "message": "Sign out"
+   },
+   "options_account_signedIn_nextPeriodLabel": {
+      "message": "Next renewal"
+   },
+   "options_account_signedIn_registeredEmailLabel": {
+      "message": "Registered email"
+   },
+   "options_account_signedIn_verifiedBadge": {
+      "message": "Verified"
+   },
+   "options_account_status_cancelScheduled": {
+      "message": "Cancellation scheduled"
+   },
+   "options_account_status_canceled": {
+      "message": "Canceled"
+   },
+   "options_account_status_expired": {
+      "message": "Pro plan expired"
+   },
+   "options_account_status_free": {
+      "message": "Free plan"
+   },
+   "options_account_status_pastDue": {
+      "message": "Payment pending"
+   },
+   "options_account_status_pro": {
+      "message": "Pro plan"
+   },
+   "options_account_verification_authChecking": {
+      "message": "Checking sign-in status…"
+   },
+   "options_account_verification_authCheckingRetry": {
+      "message": "Reload"
+   },
+   "options_account_verification_authCheckingTimeout": {
+      "message": "Checking sign-in status is taking longer than expected. Please reload."
+   },
+   "options_account_verification_chromeWarning": {
+      "message": "Open this page from the browser extension settings. Verification cannot run in a regular browser tab."
+   },
+   "options_account_verification_clearButton": {
+      "message": "Clear"
+   },
+   "options_account_verification_codeDescription": {
+      "message": "Verification code received by email"
+   },
+   "options_account_verification_codeLabel": {
+      "message": "Verification code"
+   },
+   "options_account_verification_codePlaceholder": {
+      "message": "Ab12Cd34Ef56"
+   },
+   "options_account_verification_completedDescription": {
+      "message": "You can review your sign-in status."
+   },
+   "options_account_verification_completedTitle": {
+      "message": "Authenticated"
+   },
+   "options_account_verification_emailDescription": {
+      "message": "Email used for purchase"
+   },
+   "options_account_verification_emailLabel": {
+      "message": "Email address"
+   },
+   "options_account_verification_emailPlaceholder": {
+      "message": "you@example.com"
+   },
+   "options_account_verification_errorCodeLabel": {
+      "message": "Error code:"
+   },
+   "options_account_verification_finalizing": {
+      "message": "Signed in. Loading your plan details…"
+   },
+   "options_account_verification_loggedInSuffix": {
+      "message": " is currently signed in."
+   },
+   "options_account_verification_logout": {
+      "message": "Sign out"
+   },
+   "options_account_verification_logoutConfirmAction": {
+      "message": "Sign out"
+   },
+   "options_account_verification_logoutConfirmCancel": {
+      "message": "Cancel"
+   },
+   "options_account_verification_logoutConfirmDescription": {
+      "message": "Your verification will be cleared and you will return to the Free plan. Are you sure you want to continue?"
+   },
+   "options_account_verification_logoutConfirmTitle": {
+      "message": "Sign out?"
+   },
+   "options_account_verification_pricingCtaButton": {
+      "message": "Open pricing page"
+   },
+   "options_account_verification_pricingCtaMessage": {
+      "message": "Not on Pro yet? See our pricing plans."
+   },
+   "options_account_verification_registeredEmailLabel": {
+      "message": "Registered email:"
+   },
+   "options_account_verification_sectionTitle": {
+      "message": "Already purchased? Activate Pro"
+   },
+   "options_account_verification_signingOut": {
+      "message": "Signing out…"
+   },
+   "options_account_verification_slowNotice": {
+      "message": "This is taking longer than usual. Please wait a moment."
+   },
+   "options_account_verification_suspended": {
+      "message": "Pro features are temporarily limited because your subscription could not be verified. You remain signed in. Features will be restored automatically after successful verification."
+   },
+   "options_account_verification_verifyButton": {
+      "message": "Verify"
+   },
+   "options_account_verification_verifying": {
+      "message": "Verifying…"
+   },
+   "options_account_verify_errorWithCode": {
+      "message": "$1 (Error code: $2)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_verify_errors_authError": {
+      "message": "An authentication error occurred. Please try again."
+   },
+   "options_account_verify_errors_codeSuperseded": {
+      "message": "A newer verification code has been issued. Enter the latest code from your email."
+   },
+   "options_account_verify_errors_configError": {
+      "message": "Verification could not be completed because configuration is missing. Contact the administrator."
+   },
+   "options_account_verify_errors_customTokenFailed": {
+      "message": "Could not generate an authentication token. Contact support if the problem persists."
+   },
+   "options_account_verify_errors_internalError": {
+      "message": "A server error occurred. Wait a moment and try again."
+   },
+   "options_account_verify_errors_invalidInput": {
+      "message": "Invalid input. Check your email address and the 12-character alphanumeric verification code."
+   },
+   "options_account_verify_errors_networkError": {
+      "message": "A network error occurred. Check your connection and try again."
+   },
+   "options_account_verify_errors_networkTimeout": {
+      "message": "The server response timed out. Wait a moment and try again."
+   },
+   "options_account_verify_errors_noResponse": {
+      "message": "The background process is not responding. Check that the extension is enabled and try again."
+   },
+   "options_account_verify_errors_serverError": {
+      "message": "A server problem occurred. Wait a moment and try again."
+   },
+   "options_account_verify_errors_unknownError": {
+      "message": "An unknown error occurred. Wait a moment and try again."
+   },
+   "options_account_verify_errors_verificationFailed": {
+      "message": "Verification failed. Please check your input."
+   },
+   "options_account_verify_hints_codeLength": {
+      "message": "The verification code is $1 characters (enter $2 more).",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_verify_hints_codePattern": {
+      "message": "Use only alphanumeric characters for the verification code."
+   },
+   "options_account_verify_hints_emailFormat": {
+      "message": "Check the email address format."
+   },
+   "options_account_verify_rateLimit_description": {
+      "message": "You have reached the verification attempt limit. Please wait before trying again."
+   },
+   "options_account_verify_rateLimit_elapsed": {
+      "message": "The waiting period has ended. Please try verifying again."
+   },
+   "options_account_verify_rateLimit_remaining": {
+      "message": "Try again in about $1 min."
+   },
+   "options_account_verify_rateLimit_title": {
+      "message": "Verification is temporarily limited"
+   },
+   "options_account_verify_success_email": {
+      "message": "Registered email: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_verify_success_normal": {
+      "message": "Authentication succeeded. You are now signed in."
+   },
+   "options_account_verify_success_periodEnd": {
+      "message": "Next renewal: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_d_addSite": {
+      "message": "Add site"
+   },
+   "options_d_cardDesc_button": {
+      "message": "The save button shown at the top left of images"
+   },
+   "options_d_cardDesc_detect": {
+      "message": "Images that get a button or are bulk saved"
+   },
+   "options_d_cardDesc_display": {
+      "message": "Appearance and language of the extension"
+   },
+   "options_d_cardDesc_download": {
+      "message": "Which images to save and how fast"
+   },
+   "options_d_cardDesc_drag": {
+      "message": "Save images by dragging them"
+   },
+   "options_d_cardDesc_other": {
+      "message": "Usage data sharing"
+   },
+   "options_d_cardDesc_post": {
+      "message": "Posts on X, Instagram, pixiv and more"
+   },
+   "options_d_cardDesc_section": {
+      "message": "The area covered by bulk and auto-scroll saving"
+   },
+   "options_d_cardDesc_storage": {
+      "message": "Where files go in your Downloads folder and their names"
+   },
+   "options_d_card_display": {
+      "message": "Display"
+   },
+   "options_d_card_drag": {
+      "message": "Drag and drop"
+   },
+   "options_d_card_storage": {
+      "message": "Save location and file names"
+   },
+   "options_d_commonHeaderDescription": {
+      "message": "The basic behavior used on every site. Set exceptions for individual sites in [[Site settings]]."
+   },
+   "options_d_commonOnly": {
+      "message": "All sites"
+   },
+   "options_d_deleteSite": {
+      "message": "Delete this site's settings"
+   },
+   "options_d_downloadsPrefix": {
+      "message": "Downloads /"
+   },
+   "options_d_editorEmpty": {
+      "message": "Select a site on the left to edit it here."
+   },
+   "options_d_editorTabsLabel": {
+      "message": "Setting categories"
+   },
+   "options_d_hint_analytics": {
+      "message": "No personally identifying information is sent"
+   },
+   "options_d_hint_autoInsert": {
+      "message": "Even when off, you can show buttons temporarily from the popup"
+   },
+   "options_d_hint_covered": {
+      "message": "Hides buttons covered by other page elements"
+   },
+   "options_d_hint_drag": {
+      "message": "Choose Extended only for sites where Standard doesn't work"
+   },
+   "options_d_hint_folderName": {
+      "message": "Up to 30 characters"
+   },
+   "options_d_hint_format": {
+      "message": "Converting to JPG requires Pro"
+   },
+   "options_d_hint_legacy": {
+      "message": "May detect areas incorrectly"
+   },
+   "options_d_hint_minSize": {
+      "message": "Smaller images are skipped (except drag saving)"
+   },
+   "options_d_hint_original": {
+      "message": "Saves the high-resolution image from the link"
+   },
+   "options_d_hint_position": {
+      "message": "Adjust if the button overlaps other content"
+   },
+   "options_d_hint_postEnabled": {
+      "message": "Shows a button to save all images in a post"
+   },
+   "options_d_hint_recommendedSection": {
+      "message": "Suggests areas tailored to the site"
+   },
+   "options_d_hint_sectionEnabled": {
+      "message": "Save a chosen area while buttons are shown"
+   },
+   "options_d_hint_speed": {
+      "message": "If downloads fail, try Medium or slower"
+   },
+   "options_d_legend": {
+      "message": "settings can be changed for each site in [[Site settings]]. Other settings apply to all sites."
+   },
+   "options_d_noOverrides": {
+      "message": "None (all common settings)"
+   },
+   "options_d_notUsed": {
+      "message": "Off"
+   },
+   "options_d_noteAutoDelete": {
+      "message": "Everything follows the common settings. Saving will remove this site's entry."
+   },
+   "options_d_noteDisabled": {
+      "message": "This setting is disabled because the limit was exceeded. Saving will not apply it."
+   },
+   "options_d_noteSectionsKeep": {
+      "message": "This site's entry is kept because it has saved sections."
+   },
+   "options_d_overLimitBanner": {
+      "message": "$2 entries over the Free limit ($1) are disabled. Delete other entries or upgrade to Pro to enable them."
+   },
+   "options_d_overLimitBanner__one": {
+      "message": "$2 entry over the Free limit ($1) is disabled. Delete other entries or upgrade to Pro to enable it."
+   },
+   "options_d_overrideSites": {
+      "message": "Changed on $1 site(s)"
+   },
+   "options_d_pageFolder_always": {
+      "message": "Always"
+   },
+   "options_d_pageFolder_bulkOnly": {
+      "message": "Bulk only"
+   },
+   "options_d_resetDescription": {
+      "message": "Restores common settings and usage data sharing to their defaults. Site settings are not changed."
+   },
+   "options_d_rowOverrideCount": {
+      "message": "$1 site-only setting(s)"
+   },
+   "options_d_savedInstantly": {
+      "message": "Changes are saved automatically"
+   },
+   "options_d_savedSectionCount": {
+      "message": "$1 saved section(s)"
+   },
+   "options_d_scopeLabel": {
+      "message": "Applies to"
+   },
+   "options_d_searchSites": {
+      "message": "Search sites"
+   },
+   "options_d_seePro": {
+      "message": "See Pro"
+   },
+   "options_d_siteOnlySettings": {
+      "message": "Site-only settings"
+   },
+   "options_d_siteOverridable": {
+      "message": "Per-site"
+   },
+   "options_d_sitesCount": {
+      "message": "$1 registered / limit $2 (including sections)"
+   },
+   "options_d_sitesHeaderDescription": {
+      "message": "Register only the sites that should behave differently from the common settings. Anything you don't change follows the common settings."
+   },
+   "options_d_unsavedNote": {
+      "message": "Changes take effect after you save"
+   },
+   "options_domains_add_button": {
+      "message": "Add"
+   },
+   "options_domains_additionalSectionMode_description": {
+      "message": "Select how to specify additional sections to display separately from recommended sections."
+   },
+   "options_domains_additionalSectionMode_label": {
+      "message": "Additional section specification method"
+   },
+   "options_domains_additionalSectionMode_option_automatic": {
+      "message": "Automatic (not recommended)"
+   },
+   "options_domains_additionalSectionMode_option_manual": {
+      "message": "Manual"
+   },
+   "options_domains_additionalSectionMode_option_none": {
+      "message": "None"
+   },
+   "options_domains_bulkIncludePostImages_description": {
+      "message": "When running section bulk downloads and similar flows, prioritize post bulk download instead of normal download."
+   },
+   "options_domains_bulkIncludePostImages_label": {
+      "message": "Enable when included in other bulk downloads"
+   },
+   "options_domains_cancel_button": {
+      "message": "Cancel"
+   },
+   "options_domains_customAnchor_delete": {
+      "message": "Delete"
+   },
+   "options_domains_customAnchors_empty": {
+      "message": "No saved specifications exist for this URL scope."
+   },
+   "options_domains_customAnchors_title": {
+      "message": "Saved section specifications"
+   },
+   "options_domains_delete_button": {
+      "message": "Delete"
+   },
+   "options_domains_downloadButton_description": {
+      "message": "Override the automatic download button display for this site only."
+   },
+   "options_domains_downloadButton_label": {
+      "message": "Show"
+   },
+   "options_domains_downloadButton_option_common": {
+      "message": "Common"
+   },
+   "options_domains_downloadButton_option_hide": {
+      "message": "Hide"
+   },
+   "options_domains_downloadButton_option_show": {
+      "message": "Show"
+   },
+   "options_domains_downloadButton_position_description": {
+      "message": "Adjust if it interferes with other elements."
+   },
+   "options_domains_downloadButton_position_left": {
+      "message": "x"
+   },
+   "options_domains_downloadButton_position_title": {
+      "message": "Position"
+   },
+   "options_domains_downloadButton_position_top": {
+      "message": "y"
+   },
+   "options_domains_downloadButton_position_z": {
+      "message": "z"
+   },
+   "options_domains_dragDropMode_extended_note": {
+      "message": "Stronger image drag detection. Use only on sites where Standard doesn't work, as it may interfere with other drag interactions."
+   },
+   "options_domains_dragDropMode_option_disabled": {
+      "message": "Off"
+   },
+   "options_domains_dragDropMode_option_extended": {
+      "message": "Extended"
+   },
+   "options_domains_dragDropMode_option_normal": {
+      "message": "Standard"
+   },
+   "options_domains_dragDropMode_tip_disabled": {
+      "message": "Disables downloading via drag & drop."
+   },
+   "options_domains_dragDropMode_tip_normal": {
+      "message": "Standard detection mode that works on most sites without conflicting with other interactions."
+   },
+   "options_domains_dragDrop_description": {
+      "message": "Select the detection mode for dragging images. Standard is recommended unless you run into issues."
+   },
+   "options_domains_dragDrop_label": {
+      "message": "Drag detection"
+   },
+   "options_domains_edit_button": {
+      "message": "Edit"
+   },
+   "options_domains_error_invalid_host": {
+      "message": "Please enter a valid domain."
+   },
+   "options_domains_feedback_limit": {
+      "message": "Limit reached ($1)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_feedback_save_failed": {
+      "message": "Failed to save."
+   },
+   "options_domains_feedback_saved": {
+      "message": "Saved."
+   },
+   "options_domains_formTitle_add": {
+      "message": "Add setting"
+   },
+   "options_domains_formTitle_edit": {
+      "message": "Edit setting"
+   },
+   "options_domains_headerDescription": {
+      "message": "Configure per-domain or per-path settings."
+   },
+   "options_domains_headerTitle": {
+      "message": "Site settings"
+   },
+   "options_domains_host_label": {
+      "message": "Domain"
+   },
+   "options_domains_imageFormat_description": {
+      "message": "Some formats (e.g., GIF, SVG) cannot be converted to PNG or JPG. HEIC/HEIF is supported only for JPG."
+   },
+   "options_domains_imageFormat_label": {
+      "message": "Save format"
+   },
+   "options_domains_imageFormat_option_jpg": {
+      "message": "Convert to JPG"
+   },
+   "options_domains_imageFormat_option_original": {
+      "message": "Original"
+   },
+   "options_domains_imageFormat_option_png": {
+      "message": "Convert to PNG"
+   },
+   "options_domains_limit_dialog_close": {
+      "message": "Close"
+   },
+   "options_domains_limit_dialog_free_body": {
+      "message": "Upgrade to Pro to register up to $1 site settings.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_limit_dialog_free_title": {
+      "message": "You can't add more site settings on the Free plan."
+   },
+   "options_domains_limit_dialog_manage": {
+      "message": "Manage site settings"
+   },
+   "options_domains_limit_dialog_pro_body": {
+      "message": "Please remove unused site settings."
+   },
+   "options_domains_limit_dialog_pro_title": {
+      "message": "You've reached the limit of $1 site settings.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_limit_dialog_upgrade": {
+      "message": "Upgrade to Pro"
+   },
+   "options_domains_list_count_meta": {
+      "message": "Registered: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_list_empty": {
+      "message": "No entries yet."
+   },
+   "options_domains_list_limit_meta": {
+      "message": "Limit: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_list_meta": {
+      "message": "Limit: $1 / Registered: $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_domains_list_title": {
+      "message": "Registered entries"
+   },
+   "options_domains_loadError": {
+      "message": "Could not load the setting. Please retry."
+   },
+   "options_domains_loading": {
+      "message": "Loading…"
+   },
+   "options_domains_manualSectionSelectionButton_description": {
+      "message": "Shows a button near image download buttons for manually selecting a section."
+   },
+   "options_domains_manualSectionSelectionButton_label": {
+      "message": "Show section selection button on images"
+   },
+   "options_domains_minImageSize_common": {
+      "message": "Common"
+   },
+   "options_domains_minImageSize_description": {
+      "message": "Images smaller than this won’t be detected, so buttons won’t appear and they won’t be included in bulk downloads or auto-scroll downloads."
+   },
+   "options_domains_minImageSize_label": {
+      "message": "Minimum size to detect"
+   },
+   "options_domains_path_label": {
+      "message": "Path"
+   },
+   "options_domains_postBulk_downloadButton_description": {
+      "message": "Supports posts on some sites, including X, Instagram, and pixiv."
+   },
+   "options_domains_postBulk_downloadButton_label": {
+      "message": "Enable"
+   },
+   "options_domains_postBulk_section_description": {
+      "message": "For posts with multiple images, shows a button that downloads them in bulk. Available only when the normal download button is shown."
+   },
+   "options_domains_postBulk_section_title": {
+      "message": "Post bulk download"
+   },
+   "options_domains_preferOriginal_description": {
+      "message": "When available, download the highest-resolution version from the linked page."
+   },
+   "options_domains_preferOriginal_label": {
+      "message": "Prefer full size"
+   },
+   "options_domains_recommendedSectionDisplay_description": {
+      "message": "Shows the recommended sections provided for the site. User-designated sections are not affected."
+   },
+   "options_domains_recommendedSectionDisplay_label": {
+      "message": "Show recommended sections"
+   },
+   "options_domains_row_disabled": {
+      "message": "Disabled (limit reached)"
+   },
+   "options_domains_row_minImageSize": {
+      "message": "Min size to detect: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_row_updatedAt": {
+      "message": "Updated: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_save_button": {
+      "message": "Save"
+   },
+   "options_domains_scope_help": {
+      "message": "Applies to pages whose URL contains this text."
+   },
+   "options_domains_scope_label": {
+      "message": "Target URL (pattern)"
+   },
+   "options_domains_sectionAutoDetection_description": {
+      "message": "Enables legacy generic automatic detection. It may detect sections incorrectly and is not recommended."
+   },
+   "options_domains_sectionAutoDetection_label": {
+      "message": "Enable legacy mode (not recommended)"
+   },
+   "options_domains_sectionDownloadButtonInsertion_description": {
+      "message": "Specify the section range targeted by bulk and auto-scroll downloads. This option is shown only when download buttons are displayed."
+   },
+   "options_domains_sectionDownloadButtonInsertion_label": {
+      "message": "Enable"
+   },
+   "options_domains_sectionDownloadButtonInsertion_section_title": {
+      "message": "Section"
+   },
+   "options_domains_sectionShiftUp_description": {
+      "message": "Choose the position of section action buttons on this site."
+   },
+   "options_domains_sectionShiftUp_label": {
+      "message": "Section action button position"
+   },
+   "options_domains_section_detection": {
+      "message": "Image detection"
+   },
+   "options_domains_section_detection_description": {
+      "message": "Configures how images are detected for download buttons and bulk download targets. Drag & drop is not affected."
+   },
+   "options_domains_section_download": {
+      "message": "Download"
+   },
+   "options_domains_section_download_button": {
+      "message": "Download button"
+   },
+   "options_domains_section_download_button_description": {
+      "message": "Shows a download button in the top-left corner of images."
+   },
+   "options_domains_section_other": {
+      "message": "Drag & drop download"
+   },
+   "options_domains_section_other_description": {
+      "message": "Enables downloading images with drag and drop."
+   },
+   "options_domains_section_scope": {
+      "message": "Target URL (pattern)"
+   },
+   "options_domains_section_speed": {
+      "message": "Speed"
+   },
+   "options_domains_showPageSectionButton_description": {
+      "message": "Shows a section operation button for the whole page in the top-right corner of the screen."
+   },
+   "options_domains_showPageSectionButton_label": {
+      "message": "Show full-page section"
+   },
+   "options_domains_speed_description": {
+      "message": "During bulk downloads, faster speeds shorten the interval between downloads. If downloads fail, we recommend Medium or slower."
+   },
+   "options_domains_speed_label": {
+      "message": "Speed"
+   },
+   "options_domains_speed_option_high": {
+      "message": "High"
+   },
+   "options_domains_speed_option_low": {
+      "message": "Low"
+   },
+   "options_domains_speed_option_medium": {
+      "message": "Medium"
+   },
+   "options_domains_speed_option_ultra": {
+      "message": "Ultra"
+   },
+   "options_domains_speed_useCommon": {
+      "message": "Common settings"
+   },
+   "options_domains_useCommon_label": {
+      "message": "Common settings"
+   },
+   "options_download_additionalSectionMode_description": {
+      "message": "Select how to specify additional sections to display separately from recommended sections."
+   },
+   "options_download_additionalSectionMode_option_automatic": {
+      "message": "Automatic (not recommended)"
+   },
+   "options_download_additionalSectionMode_option_manual": {
+      "message": "Manual"
+   },
+   "options_download_additionalSectionMode_option_none": {
+      "message": "None"
+   },
+   "options_download_additionalSectionMode_title": {
+      "message": "Additional section specification method"
+   },
+   "options_download_analyticsConsent_aria": {
+      "message": "Allow usage data sharing"
+   },
+   "options_download_analyticsConsent_description": {
+      "message": "Automatically send usage statistics and crash reports to help improve Grabit."
+   },
+   "options_download_analyticsConsent_details": {
+      "message": "Details"
+   },
+   "options_download_analyticsConsent_error": {
+      "message": "Failed to save usage data sharing setting."
+   },
+   "options_download_analyticsConsent_label": {
+      "message": "I agree to share"
+   },
+   "options_download_analyticsConsent_loadError": {
+      "message": "Could not load the setting. Please retry."
+   },
+   "options_download_analyticsConsent_loading": {
+      "message": "Loading setting…"
+   },
+   "options_download_analyticsConsent_pending": {
+      "message": "Saving usage data sharing setting…"
+   },
+   "options_download_analyticsConsent_success": {
+      "message": "Saved usage data sharing setting."
+   },
+   "options_download_analyticsConsent_title": {
+      "message": "Send usage statistics and crash reports"
+   },
+   "options_download_autoInsert_description": {
+      "message": "Automatically shows the download button on page load for all pages."
+   },
+   "options_download_autoInsert_title": {
+      "message": "Show"
+   },
+   "options_download_bulkIncludePostImages_description": {
+      "message": "When running section bulk downloads and similar flows, prioritize post bulk download instead of normal download."
+   },
+   "options_download_bulkIncludePostImages_title": {
+      "message": "Enable when included in other bulk downloads"
+   },
+   "options_download_buttonSize_description": {
+      "message": "Set the download button display size."
+   },
+   "options_download_buttonSize_error": {
+      "message": "Failed to save button size."
+   },
+   "options_download_buttonSize_option_large": {
+      "message": "Large"
+   },
+   "options_download_buttonSize_option_medium": {
+      "message": "Medium"
+   },
+   "options_download_buttonSize_option_small": {
+      "message": "Small"
+   },
+   "options_download_buttonSize_pending": {
+      "message": "Saving button size…"
+   },
+   "options_download_buttonSize_success": {
+      "message": "Button size set to $1."
+   },
+   "options_download_buttonSize_title": {
+      "message": "Display size"
+   },
+   "options_download_commonDownloadButtonPosition_description": {
+      "message": "Default position (site recommendations take priority when available)."
+   },
+   "options_download_commonDownloadButtonPosition_left": {
+      "message": "x"
+   },
+   "options_download_commonDownloadButtonPosition_title": {
+      "message": "Button position"
+   },
+   "options_download_commonDownloadButtonPosition_top": {
+      "message": "y"
+   },
+   "options_download_commonDownloadButtonPosition_z": {
+      "message": "z"
+   },
+   "options_download_dateFolderFormat_error": {
+      "message": "Could not save date folder format."
+   },
+   "options_download_dateFolderFormat_pending": {
+      "message": "Saving date folder format…"
+   },
+   "options_download_dateFolderFormat_success": {
+      "message": "Saved date folder format."
+   },
+   "options_download_dateFolder_description": {
+      "message": "Creates a folder for the download date. If the dedicated folder is enabled, it is created inside it."
+   },
+   "options_download_dateFolder_disabled": {
+      "message": "Date folders disabled."
+   },
+   "options_download_dateFolder_enabled": {
+      "message": "Date folders enabled."
+   },
+   "options_download_dateFolder_error": {
+      "message": "Could not save date folder setting."
+   },
+   "options_download_dateFolder_format_title": {
+      "message": "Folder format"
+   },
+   "options_download_dateFolder_format_yyyy_mm_dd": {
+      "message": "YYYY-MM-DD"
+   },
+   "options_download_dateFolder_format_yyyymmdd": {
+      "message": "YYYYMMDD"
+   },
+   "options_download_dateFolder_pending": {
+      "message": "Saving date folder setting…"
+   },
+   "options_download_dateFolder_title": {
+      "message": "Save to date folders"
+   },
+   "options_download_dateFolder_toggleAria": {
+      "message": "Save to date folders"
+   },
+   "options_download_datetimePrefix_aria": {
+      "message": "Add date/time to the start"
+   },
+   "options_download_datetimePrefix_description": {
+      "message": "Prefix filenames with date/time (bulk and auto-scroll downloads use the batch start time)."
+   },
+   "options_download_datetimePrefix_error": {
+      "message": "Could not save timestamp prefix setting."
+   },
+   "options_download_datetimePrefix_option_date": {
+      "message": "YYYYMMDD"
+   },
+   "options_download_datetimePrefix_option_date_dash": {
+      "message": "YYYY-MM-DD"
+   },
+   "options_download_datetimePrefix_option_millis": {
+      "message": "YYYYMMDD_HHMMSS_SSS"
+   },
+   "options_download_datetimePrefix_option_none": {
+      "message": "Do not add"
+   },
+   "options_download_datetimePrefix_option_seconds": {
+      "message": "YYYYMMDD_HHMMSS"
+   },
+   "options_download_datetimePrefix_option_time_millis": {
+      "message": "HHMMSS_SSS"
+   },
+   "options_download_datetimePrefix_option_time_seconds": {
+      "message": "HHMMSS"
+   },
+   "options_download_datetimePrefix_pending": {
+      "message": "Saving timestamp prefix setting…"
+   },
+   "options_download_datetimePrefix_success": {
+      "message": "Timestamp prefix setting saved."
+   },
+   "options_download_datetimePrefix_title": {
+      "message": "Add date/time to the start"
+   },
+   "options_download_dedicatedFolder_checkboxAria": {
+      "message": "Save to a dedicated folder"
+   },
+   "options_download_dedicatedFolder_checkboxLabel": {
+      "message": "Enable"
+   },
+   "options_download_dedicatedFolder_description": {
+      "message": "Creates a dedicated Grabit folder inside the save location set in your browser."
+   },
+   "options_download_dedicatedFolder_disableLabel": {
+      "message": "Disable"
+   },
+   "options_download_dedicatedFolder_disabled": {
+      "message": "Dedicated folder disabled."
+   },
+   "options_download_dedicatedFolder_enabled": {
+      "message": "Dedicated folder enabled."
+   },
+   "options_download_dedicatedFolder_error": {
+      "message": "Failed to save dedicated folder setting."
+   },
+   "options_download_dedicatedFolder_pending": {
+      "message": "Saving dedicated folder setting…"
+   },
+   "options_download_dedicatedFolder_title": {
+      "message": "Save to a dedicated folder"
+   },
+   "options_download_destination_order_note": {
+      "message": "Saved in this order: dedicated folder / date folder / page folder."
+   },
+   "options_download_destination_section_title": {
+      "message": "Save destination"
+   },
+   "options_download_dragDropDisable_description": {
+      "message": "Select the detection mode for dragging images. Standard is recommended unless you run into issues."
+   },
+   "options_download_dragDropDisable_title": {
+      "message": "Drag detection"
+   },
+   "options_download_dragDropMode_extended_note": {
+      "message": "Stronger image drag detection. Use only on sites where Standard doesn't work, as it may interfere with other drag interactions."
+   },
+   "options_download_dragDropMode_option_disabled": {
+      "message": "Off"
+   },
+   "options_download_dragDropMode_option_extended": {
+      "message": "Extended"
+   },
+   "options_download_dragDropMode_option_normal": {
+      "message": "Standard"
+   },
+   "options_download_dragDropMode_tip_disabled": {
+      "message": "Disables downloading via drag & drop."
+   },
+   "options_download_dragDropMode_tip_normal": {
+      "message": "Standard detection mode that works on most sites without conflicting with other interactions."
+   },
+   "options_download_duplicate_description": {
+      "message": "How to handle files with the same name."
+   },
+   "options_download_duplicate_option_overwrite": {
+      "message": "Overwrite"
+   },
+   "options_download_duplicate_option_rename": {
+      "message": "Add a number and save"
+   },
+   "options_download_duplicate_option_skip": {
+      "message": "Skip"
+   },
+   "options_download_duplicate_title": {
+      "message": "Handling duplicate file names"
+   },
+   "options_download_feedback_closeAria": {
+      "message": "Close notification"
+   },
+   "options_download_feedback_detail_chromeUnavailable": {
+      "message": "The browser extension API is unavailable. Reopen the settings tab and try again."
+   },
+   "options_download_feedback_detail_errorCode": {
+      "message": "Error code: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_download_feedback_detail_saveFailed": {
+      "message": "The settings could not be saved. Wait a moment and try again."
+   },
+   "options_download_feedback_detail_timeout": {
+      "message": "The background process did not respond. Restart the extension and try again."
+   },
+   "options_download_feedback_reload": {
+      "message": "Reload"
+   },
+   "options_download_feedback_status_error": {
+      "message": "Failed to save settings."
+   },
+   "options_download_feedback_status_saving": {
+      "message": "Saving settings…"
+   },
+   "options_download_feedback_status_success": {
+      "message": "Settings saved."
+   },
+   "options_download_filenamePreferDisplayImageName_aria": {
+      "message": "Prefer the displayed image file name"
+   },
+   "options_download_filenamePreferDisplayImageName_description": {
+      "message": "When downloading an original-size image, saves it using the displayed image's file name instead of the original-size image's file name. The displayed image's name may include a size label such as “300x300”. However, if several images share the same name and cannot be told apart, the original-size image's file name is used."
+   },
+   "options_download_filenamePreferDisplayImageName_disabled": {
+      "message": "Disabled the displayed image file name preference."
+   },
+   "options_download_filenamePreferDisplayImageName_enabled": {
+      "message": "Enabled the displayed image file name preference."
+   },
+   "options_download_filenamePreferDisplayImageName_error": {
+      "message": "Could not save the displayed image file name preference."
+   },
+   "options_download_filenamePreferDisplayImageName_pending": {
+      "message": "Saving the displayed image file name preference…"
+   },
+   "options_download_filenamePreferDisplayImageName_title": {
+      "message": "Prefer the displayed image file name"
+   },
+   "options_download_filenameUsePageName_aria": {
+      "message": "Use the page title as the file name"
+   },
+   "options_download_filenameUsePageName_description": {
+      "message": "Uses the title of the page where the image was downloaded as the file name."
+   },
+   "options_download_filenameUsePageName_disabled": {
+      "message": "Disabled page-title file names."
+   },
+   "options_download_filenameUsePageName_enabled": {
+      "message": "Enabled page-title file names."
+   },
+   "options_download_filenameUsePageName_error": {
+      "message": "Could not save page-title file name setting."
+   },
+   "options_download_filenameUsePageName_pending": {
+      "message": "Saving page-title file name setting…"
+   },
+   "options_download_filenameUsePageName_title": {
+      "message": "Use the page title as the file name"
+   },
+   "options_download_filename_section_title": {
+      "message": "File name"
+   },
+   "options_download_folderName_description": {
+      "message": "Folder name created inside the save location set in your browser."
+   },
+   "options_download_folderName_error": {
+      "message": "Failed to save folder name."
+   },
+   "options_download_folderName_pending": {
+      "message": "Saving folder name…"
+   },
+   "options_download_folderName_success": {
+      "message": "Saved folder name."
+   },
+   "options_download_folderName_title": {
+      "message": "Folder name"
+   },
+   "options_download_folderName_validation_dotsOnly": {
+      "message": "A folder name cannot contain only dots."
+   },
+   "options_download_folderName_validation_invalidCharacters": {
+      "message": "The folder name contains invalid characters."
+   },
+   "options_download_folderName_validation_invalidEdges": {
+      "message": "The folder name cannot start or end with a dot, underscore, hyphen, or whitespace."
+   },
+   "options_download_folderName_validation_required": {
+      "message": "Enter a folder name."
+   },
+   "options_download_folderName_validation_reserved": {
+      "message": "This folder name is reserved and cannot be used."
+   },
+   "options_download_folderName_validation_tooLong": {
+      "message": "Use 30 characters or fewer for the folder name."
+   },
+   "options_download_headerDescription": {
+      "message": "Configure shared behavior such as download buttons and save options."
+   },
+   "options_download_headerTitle": {
+      "message": "Common settings"
+   },
+   "options_download_hideButtonWhenCovered_description": {
+      "message": "When a popup or other foreground element overlaps an image, the download button is not displayed over it. On some pages, transparent layers may prevent the button from appearing. Turn this off in that case."
+   },
+   "options_download_hideButtonWhenCovered_title": {
+      "message": "Hide when a foreground element is present"
+   },
+   "options_download_imageFormat_description": {
+      "message": "Some formats (e.g., GIF, SVG) cannot be converted to PNG or JPG. HEIC/HEIF is supported only for JPG."
+   },
+   "options_download_imageFormat_error": {
+      "message": "Failed to save image format."
+   },
+   "options_download_imageFormat_option_jpg": {
+      "message": "Convert to JPG"
+   },
+   "options_download_imageFormat_option_original": {
+      "message": "Original"
+   },
+   "options_download_imageFormat_option_png": {
+      "message": "Convert to PNG"
+   },
+   "options_download_imageFormat_pending": {
+      "message": "Saving image format…"
+   },
+   "options_download_imageFormat_success": {
+      "message": "Save format set to $1."
+   },
+   "options_download_imageFormat_title": {
+      "message": "Save format"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_centerSquare": {
+      "message": "Center square"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_description": {
+      "message": "Choose how the image area is sampled for average color matching."
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_error": {
+      "message": "Failed to save average color method."
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_fullImage": {
+      "message": "Downscale full image + center 32×32"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_pending": {
+      "message": "Saving average color method…"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_success": {
+      "message": "Saved average color method: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_title": {
+      "message": "Link-page max image average color method"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_description": {
+      "message": "Skip validation and download directly when the file exceeds this size."
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_error": {
+      "message": "Failed to save the link-page max image validation limit."
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_pending": {
+      "message": "Saving link-page max image validation limit…"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_success": {
+      "message": "Saved the link-page max image validation limit."
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_title": {
+      "message": "Link-page max image validation limit"
+   },
+   "options_download_log_saveFailed": {
+      "message": "Failed to save settings"
+   },
+   "options_download_manualSectionSelectionButton_description": {
+      "message": "Shows a button near image download buttons for manually selecting a section."
+   },
+   "options_download_manualSectionSelectionButton_title": {
+      "message": "Show section selection button on images"
+   },
+   "options_download_midStart_description": {
+      "message": "What to do when you start an auto-scroll bulk download partway down a page and images above can’t be saved."
+   },
+   "options_download_midStart_option_ask": {
+      "message": "Ask every time"
+   },
+   "options_download_midStart_option_here": {
+      "message": "Start here"
+   },
+   "options_download_midStart_option_top": {
+      "message": "Start from top"
+   },
+   "options_download_midStart_saveFailed": {
+      "message": "Couldn’t save the mid-page start setting."
+   },
+   "options_download_midStart_title": {
+      "message": "When starting mid-page"
+   },
+   "options_download_minImageSize_description": {
+      "message": "Images smaller than this won’t be detected, so buttons won’t appear and they won’t be included in bulk downloads or auto-scroll downloads."
+   },
+   "options_download_minImageSize_error": {
+      "message": "Could not save minimum size to detect."
+   },
+   "options_download_minImageSize_pending": {
+      "message": "Saving minimum size to detect…"
+   },
+   "options_download_minImageSize_success": {
+      "message": "Saved minimum size to detect."
+   },
+   "options_download_minImageSize_title": {
+      "message": "Minimum size to detect"
+   },
+   "options_download_pageFolder_bulkOnlyCheckbox": {
+      "message": "Bulk download only"
+   },
+   "options_download_pageFolder_checkboxAria": {
+      "message": "Save to page-specific folders"
+   },
+   "options_download_pageFolder_description": {
+      "message": "Creates a folder for each downloaded page. If dedicated or date folders are enabled, page folders are created inside them."
+   },
+   "options_download_pageFolder_error": {
+      "message": "Could not save page folder setting."
+   },
+   "options_download_pageFolder_option_always": {
+      "message": "Always"
+   },
+   "options_download_pageFolder_option_bulkOnly": {
+      "message": "Bulk download only"
+   },
+   "options_download_pageFolder_option_never": {
+      "message": "Do not use"
+   },
+   "options_download_pageFolder_pending": {
+      "message": "Saving page folder setting…"
+   },
+   "options_download_pageFolder_success": {
+      "message": "Saved page folder setting."
+   },
+   "options_download_pageFolder_title": {
+      "message": "Save to page-specific folders"
+   },
+   "options_download_postBulk_downloadButton_description": {
+      "message": "Supports posts on some sites, including X, Instagram, and pixiv."
+   },
+   "options_download_postBulk_downloadButton_title": {
+      "message": "Enable"
+   },
+   "options_download_postBulk_section_description": {
+      "message": "For posts with multiple images, shows a button that downloads them in bulk. Available only when the normal download button is shown."
+   },
+   "options_download_postBulk_section_title": {
+      "message": "Post bulk download"
+   },
+   "options_download_preferOriginalDisable_description": {
+      "message": "When available, download the highest-resolution version from the linked page."
+   },
+   "options_download_preferOriginalDisable_title": {
+      "message": "Prefer full size"
+   },
+   "options_download_recommendedSectionDisplay_description": {
+      "message": "Shows the recommended sections provided for the site. User-designated sections are not affected."
+   },
+   "options_download_recommendedSectionDisplay_title": {
+      "message": "Show recommended sections"
+   },
+   "options_download_reset_button": {
+      "message": "Restore defaults"
+   },
+   "options_download_reset_confirm_cancel": {
+      "message": "Cancel"
+   },
+   "options_download_reset_confirm_description": {
+      "message": "This will restore the common settings, including display language, and the usage data sharing setting to their defaults. Site-specific settings will not be changed."
+   },
+   "options_download_reset_confirm_ok": {
+      "message": "OK"
+   },
+   "options_download_reset_confirm_title": {
+      "message": "Restore the default settings?"
+   },
+   "options_download_reset_error": {
+      "message": "Could not restore the default settings."
+   },
+   "options_download_reset_pending": {
+      "message": "Restoring default settings…"
+   },
+   "options_download_reset_section_description": {
+      "message": "Restore the common settings, including display language, to their defaults. Site-specific settings will not be changed."
+   },
+   "options_download_reset_section_title": {
+      "message": "Reset settings"
+   },
+   "options_download_reset_success": {
+      "message": "Restored the default settings."
+   },
+   "options_download_sectionAutoDetection_description": {
+      "message": "Enables legacy generic automatic detection. It may detect sections incorrectly and is not recommended."
+   },
+   "options_download_sectionAutoDetection_title": {
+      "message": "Enable legacy mode (not recommended)"
+   },
+   "options_download_sectionDownloadButtonInsertion_description": {
+      "message": "Specify the section range targeted by bulk and auto-scroll downloads. This option is shown only when download buttons are displayed."
+   },
+   "options_download_sectionDownloadButtonInsertion_section_title": {
+      "message": "Section"
+   },
+   "options_download_sectionDownloadButtonInsertion_title": {
+      "message": "Enable"
+   },
+   "options_download_section_analytics": {
+      "message": "Usage analytics"
+   },
+   "options_download_section_detection": {
+      "message": "Image detection"
+   },
+   "options_download_section_detection_description": {
+      "message": "Configures how images are detected for download buttons and bulk download targets. Drag & drop is not affected."
+   },
+   "options_download_section_download_button": {
+      "message": "Download button"
+   },
+   "options_download_section_download_button_description": {
+      "message": "Shows a download button in the top-left corner of images."
+   },
+   "options_download_section_image_download": {
+      "message": "Download"
+   },
+   "options_download_section_misc": {
+      "message": "Other"
+   },
+   "options_download_section_other": {
+      "message": "Drag & drop download"
+   },
+   "options_download_section_other_description": {
+      "message": "Enables downloading images with drag and drop."
+   },
+   "options_download_section_speed": {
+      "message": "Speed"
+   },
+   "options_download_section_storage": {
+      "message": "Save options"
+   },
+   "options_download_sequence_aria": {
+      "message": "Add sequence numbers for bulk downloads"
+   },
+   "options_download_sequence_description": {
+      "message": "Prefix filenames with page order sequence numbers."
+   },
+   "options_download_sequence_error": {
+      "message": "Could not save bulk sequence setting."
+   },
+   "options_download_sequence_pending": {
+      "message": "Saving bulk sequence setting…"
+   },
+   "options_download_sequence_success": {
+      "message": "Saved bulk sequence setting."
+   },
+   "options_download_sequence_title": {
+      "message": "Add sequence numbers for bulk downloads"
+   },
+   "options_download_showPageSectionButton_description": {
+      "message": "Shows a section operation button for the whole page in the top-right corner of the screen."
+   },
+   "options_download_showPageSectionButton_title": {
+      "message": "Show full-page section"
+   },
+   "options_download_speed_description": {
+      "message": "During bulk downloads, faster speeds shorten the interval between downloads. If downloads fail, we recommend Medium or slower."
+   },
+   "options_download_speed_error": {
+      "message": "Failed to save speed settings."
+   },
+   "options_download_speed_limit_remaining_label": {
+      "message": "Uses at normal speed remaining (24 hours)"
+   },
+   "options_download_speed_limit_remaining_unlimited": {
+      "message": "Unlimited"
+   },
+   "options_download_speed_option_high": {
+      "message": "High"
+   },
+   "options_download_speed_option_low": {
+      "message": "Low"
+   },
+   "options_download_speed_option_medium": {
+      "message": "Medium"
+   },
+   "options_download_speed_option_ultra": {
+      "message": "Ultra"
+   },
+   "options_download_speed_pending": {
+      "message": "Saving speed settings…"
+   },
+   "options_download_speed_success": {
+      "message": "Speed set to $1."
+   },
+   "options_download_speed_title": {
+      "message": "Speed"
+   },
+   "options_download_uiLanguage_description": {
+      "message": "Choose the display language used inside the extension."
+   },
+   "options_download_uiLanguage_option_de": {
+      "message": "Deutsch"
+   },
+   "options_download_uiLanguage_option_en": {
+      "message": "English"
+   },
+   "options_download_uiLanguage_option_ja": {
+      "message": "日本語"
+   },
+   "options_download_uiLanguage_option_pl": {
+      "message": "Polski"
+   },
+   "options_download_uiLanguage_option_system": {
+      "message": "Follow browser language"
+   },
+   "options_download_uiLanguage_option_zh_CN": {
+      "message": "简体中文"
+   },
+   "options_download_uiLanguage_option_zh_TW": {
+      "message": "繁體中文"
+   },
+   "options_download_uiLanguage_title": {
+      "message": "Display language"
+   },
+   "options_download_usage_count_label": {
+      "message": "Bulk uses remaining (7 days)"
+   },
+   "options_download_usage_domain_label": {
+      "message": "Site settings you can still add"
+   },
+   "options_download_usage_remaining_suffix": {
+      "message": "remaining"
+   },
+   "options_download_usage_reset_action": {
+      "message": "Developer: reset usage"
+   },
+   "options_download_usage_reset_label": {
+      "message": "Reset"
+   },
+   "options_download_usage_section_title": {
+      "message": "Your remaining free allowance"
+   },
+   "options_download_useRecommendedButtonPosition_description": {
+      "message": "Automatically applies site-specific recommended settings, such as download button position, when available."
+   },
+   "options_download_useRecommendedButtonPosition_title": {
+      "message": "Use site recommendations"
+   },
+   "options_help_docs_action": {
+      "message": "Open"
+   },
+   "options_help_docs_description": {
+      "message": "How-to guides and FAQs."
+   },
+   "options_help_docs_title": {
+      "message": "Documentation"
+   },
+   "options_help_headerDescription": {
+      "message": "Check documentation or contact us."
+   },
+   "options_help_headerTitle": {
+      "message": "Contact & Resources"
+   },
+   "options_help_privacy_action": {
+      "message": "View policy"
+   },
+   "options_help_privacy_description": {
+      "message": "Handling of personal information."
+   },
+   "options_help_privacy_title": {
+      "message": "Privacy policy"
+   },
+   "options_help_request_description": {
+      "message": "Send bug reports or improvement requests."
+   },
+   "options_help_request_details_label": {
+      "message": "Details"
+   },
+   "options_help_request_details_placeholder": {
+      "message": "Describe steps, URLs, or what you want to improve (10–1000 chars)."
+   },
+   "options_help_request_error_config": {
+      "message": "This feature is not configured properly."
+   },
+   "options_help_request_error_invalid": {
+      "message": "Details must be between 10 and 1000 characters."
+   },
+   "options_help_request_error_invalid_email": {
+      "message": "Please check the email address format."
+   },
+   "options_help_request_error_network": {
+      "message": "Network error. Please check your connection."
+   },
+   "options_help_request_error_rateLimited": {
+      "message": "Too many requests. Try again in $1 seconds.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_help_request_error_rateLimited__one": {
+      "message": "Too many requests. Try again in $1 second.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_help_request_error_server": {
+      "message": "Failed to send. Please try again later."
+   },
+   "options_help_request_hint": {
+      "message": "* Replies may take time. Depending on the request, we may not be able to reply."
+   },
+   "options_help_request_note_link": {
+      "message": "this page"
+   },
+   "options_help_request_note_prefix": {
+      "message": "For support inquiries, please use"
+   },
+   "options_help_request_note_suffix": {
+      "message": "."
+   },
+   "options_help_request_reinstall_hint": {
+      "message": "* If the extension does not work correctly, reinstalling it may resolve the issue."
+   },
+   "options_help_request_reply_email_badge": {
+      "message": "Recommended"
+   },
+   "options_help_request_reply_email_help": {
+      "message": "We may contact you to ask for more details. Adding your email makes it more likely we can resolve the issue (used only for this request)."
+   },
+   "options_help_request_reply_email_label": {
+      "message": "Email address"
+   },
+   "options_help_request_reply_email_placeholder": {
+      "message": "example@gmail.com"
+   },
+   "options_help_request_submit": {
+      "message": "Send"
+   },
+   "options_help_request_submitting": {
+      "message": "Sending…"
+   },
+   "options_help_request_success": {
+      "message": "Sent. Thank you for your feedback."
+   },
+   "options_help_request_title": {
+      "message": "Feedback"
+   },
+   "options_help_request_type_label": {
+      "message": "Type"
+   },
+   "options_help_request_type_option_bug_report": {
+      "message": "Bug report"
+   },
+   "options_help_request_type_option_feature_request": {
+      "message": "Feature request"
+   },
+   "options_help_request_type_option_other": {
+      "message": "Other"
+   },
+   "options_help_request_type_option_site_support": {
+      "message": "Site support request"
+   },
+   "options_help_resources_title": {
+      "message": "Documentation & Policies"
+   },
+   "options_help_terms_action": {
+      "message": "View terms"
+   },
+   "options_help_terms_description": {
+      "message": "Service terms."
+   },
+   "options_help_terms_title": {
+      "message": "Terms of service"
+   },
+   "options_nav_account": {
+      "message": "Account"
+   },
+   "options_nav_domains": {
+      "message": "Site settings"
+   },
+   "options_nav_download": {
+      "message": "Common settings"
+   },
+   "options_nav_help": {
+      "message": "Contact & Resources"
+   },
+   "options_sp_block_moveLeft": {
+      "message": "Move $1 left",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_block_original": {
+      "message": "Original file name"
+   },
+   "options_sp_block_remove": {
+      "message": "Remove $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_block_saveDate": {
+      "message": "Save date"
+   },
+   "options_sp_block_saveDateFolder": {
+      "message": "Save day"
+   },
+   "options_sp_block_seq": {
+      "message": "Sequence number"
+   },
+   "options_sp_block_site": {
+      "message": "Site"
+   },
+   "options_sp_block_text": {
+      "message": "Text"
+   },
+   "options_sp_block_textPlaceholder": {
+      "message": "Enter text"
+   },
+   "options_sp_block_title": {
+      "message": "Page name"
+   },
+   "options_sp_blocks_add": {
+      "message": "Add item"
+   },
+   "options_sp_blocks_toCustom": {
+      "message": "Customize from this"
+   },
+   "options_sp_dateFolderFormat": {
+      "message": "Date format in folders"
+   },
+   "options_sp_datetimeFormat": {
+      "message": "Date format in file names"
+   },
+   "options_sp_digits": {
+      "message": "Sequence number digits"
+   },
+   "options_sp_digits_hint": {
+      "message": "Numbering for bulk saves. Instagram auto-scroll saves that include images inside posts always use “post-image” numbers (e.g. 0001-02)"
+   },
+   "options_sp_filename_empty": {
+      "message": "Saves with the original file name"
+   },
+   "options_sp_filename_title": {
+      "message": "File naming"
+   },
+   "options_sp_folder_add": {
+      "message": "Add level"
+   },
+   "options_sp_folder_bulkOnly": {
+      "message": "Bulk only"
+   },
+   "options_sp_folder_empty": {
+      "message": "Saves directly in the Downloads folder"
+   },
+   "options_sp_folder_hint": {
+      "message": "Each block is one folder level"
+   },
+   "options_sp_folder_title": {
+      "message": "Save folder"
+   },
+   "options_sp_originalSource": {
+      "message": "Name used for “Original file name”"
+   },
+   "options_sp_originalSource_display": {
+      "message": "Displayed image"
+   },
+   "options_sp_originalSource_origin": {
+      "message": "Full-size image"
+   },
+   "options_sp_preset_current": {
+      "message": "Date + original name"
+   },
+   "options_sp_preset_currentDesc": {
+      "message": "Default. Date, sequence number, then original name"
+   },
+   "options_sp_preset_custom": {
+      "message": "Custom"
+   },
+   "options_sp_preset_customDesc": {
+      "message": "Arrange items and text freely"
+   },
+   "options_sp_preset_original": {
+      "message": "Original name"
+   },
+   "options_sp_preset_originalDesc": {
+      "message": "Uses only the name from the image URL"
+   },
+   "options_sp_preset_page": {
+      "message": "Page name + number"
+   },
+   "options_sp_preset_pageDesc": {
+      "message": "Shows which page the image came from"
+   },
+   "options_sp_preview_bulk": {
+      "message": "Bulk save"
+   },
+   "options_sp_preview_bulkOnlyLegend": {
+      "message": "Added only in bulk saves"
+   },
+   "options_sp_preview_same": {
+      "message": "Same for bulk and single saves"
+   },
+   "options_sp_preview_sameName": {
+      "message": "Images with the same name get a number when saved"
+   },
+   "options_sp_preview_sample": {
+      "message": "Example page: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_preview_single": {
+      "message": "Single save"
+   },
+   "options_sp_preview_title": {
+      "message": "Example save location and name"
+   },
+   "options_sp_reset": {
+      "message": "Restore defaults"
+   },
+   "options_sp_resetAria": {
+      "message": "Restore save location and file name defaults"
+   },
+   "options_sp_resetDescription": {
+      "message": "Only the settings in this card are restored. Other settings stay the same."
+   },
+   "options_sp_resetExample": {
+      "message": "Example after restoring"
+   },
+   "options_sp_resetTitle": {
+      "message": "Restore the save location and file name defaults?"
+   },
+   "options_sp_separator": {
+      "message": "File name separator"
+   },
+   "options_sp_separator_space": {
+      "message": "Space"
+   },
+   "options_sp_seq_bulkOnlyHint": {
+      "message": "Sequence numbers are added only in bulk saves"
+   },
+   "page_contentScriptRecovery_description": {
+      "message": "Open the Grabit popup from your browser’s toolbar to check the connection. If the connection cannot be restored, follow the instructions in the popup."
+   },
+   "page_contentScriptRecovery_title": {
+      "message": "Connection to Grabit has been lost"
+   },
+   "page_saveLocationPrompt_edgeMessage": {
+      "message": "If Edge prompts you to choose a save location or save/open a file, open $1 and turn off “Ask me what to do with each download”."
+   },
+   "page_saveLocationPrompt_message": {
+      "message": "If a save location dialog appears, open $1 and turn off “Ask where to save each file before downloading”."
+   },
+   "popup_allTabs_busy": {
+      "message": "Nothing was reloaded because a download is in progress. Try again after it finishes."
+   },
+   "popup_allTabs_confirmed": {
+      "message": "Connection confirmed"
+   },
+   "popup_allTabs_error": {
+      "message": "The operation could not be completed. Press the button to try again."
+   },
+   "popup_allTabs_failed": {
+      "message": "Failed"
+   },
+   "popup_allTabs_progress": {
+      "message": "Processed"
+   },
+   "popup_allTabs_reload": {
+      "message": "Reload all tabs"
+   },
+   "popup_allTabs_reloaded": {
+      "message": "Reloaded"
+   },
+   "popup_allTabs_result": {
+      "message": "Results"
+   },
+   "popup_allTabs_running": {
+      "message": "Reloading and checking all tabs…"
+   },
+   "popup_allTabs_skipped": {
+      "message": "Skipped"
+   },
+   "popup_allTabs_unconfirmed": {
+      "message": "Connection unconfirmed"
+   },
+   "popup_allTabs_warning": {
+      "message": "Includes all windows. Form input or your viewing position may be lost. Tabs with active downloads, loading tabs, and unsupported pages are skipped."
+   },
+   "popup_autoInsert_checking": {
+      "message": "Checking status…"
+   },
+   "popup_autoInsert_close": {
+      "message": "Close"
+   },
+   "popup_autoInsert_label": {
+      "message": "Auto-display on this site"
+   },
+   "popup_autoInsert_limitFree_body": {
+      "message": "Pro allows up to 1,000 domains."
+   },
+   "popup_autoInsert_limitFree_title": {
+      "message": "You can't add more domains on the Free plan."
+   },
+   "popup_autoInsert_limitPro_toast": {
+      "message": "Limit reached (1,000)."
+   },
+   "popup_autoInsert_option_common": {
+      "message": "Common"
+   },
+   "popup_autoInsert_option_hide": {
+      "message": "Hide"
+   },
+   "popup_autoInsert_option_show": {
+      "message": "Show"
+   },
+   "popup_autoInsert_remaining": {
+      "message": "Registered $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "popup_autoInsert_saveFailed": {
+      "message": "Failed to save. Please try again later."
+   },
+   "popup_autoInsert_tooltip": {
+      "message": "Override the automatic display behavior for this site only."
+   },
+   "popup_autoInsert_unavailable": {
+      "message": "Not available on this page"
+   },
+   "popup_autoInsert_unknown": {
+      "message": "Status unavailable"
+   },
+   "popup_autoInsert_upgrade": {
+      "message": "Upgrade to Pro"
+   },
+   "popup_autoScrollDownload_tooltip": {
+      "message": "Automatically scrolls the page while downloading images in bulk."
+   },
+   "popup_autoScrollIconAria": {
+      "message": "Auto-scroll download icon"
+   },
+   "popup_basicFeatures": {
+      "message": "Basic features"
+   },
+   "popup_bulkDownload_tooltip": {
+      "message": "Bulk-downloads images loaded on the page."
+   },
+   "popup_bulkIconAria": {
+      "message": "Bulk download icon"
+   },
+   "popup_commonSettingsLoading": {
+      "message": "Loading common settings…"
+   },
+   "popup_connection_checking": {
+      "message": "Checking the connection…"
+   },
+   "popup_connection_help": {
+      "message": "About reloading"
+   },
+   "popup_connection_reloadOptional": {
+      "message": "Reload"
+   },
+   "popup_connection_repairing": {
+      "message": "Restoring the connection to this page…"
+   },
+   "popup_connection_slow": {
+      "message": "Checking connection"
+   },
+   "popup_contentScriptRecovery_description": {
+      "message": "Connection checks continue automatically."
+   },
+   "popup_contentScriptRecovery_disabled": {
+      "message": "Actions are unavailable until the page connection is confirmed."
+   },
+   "popup_contentScriptRecovery_failed": {
+      "message": "Automatic reload failed. Try reloading the page in your browser."
+   },
+   "popup_contentScriptRecovery_reload": {
+      "message": "Reload page and check"
+   },
+   "popup_contentScriptRecovery_reloading": {
+      "message": "Reloading the page…"
+   },
+   "popup_contentScriptRecovery_title": {
+      "message": "Unable to confirm the page connection"
+   },
+   "popup_contentScriptRecovery_waiting": {
+      "message": "Waiting for the page to finish loading…"
+   },
+   "popup_contentScriptRecovery_warning": {
+      "message": "Form input or your viewing position may be lost."
+   },
+   "popup_contractStatusLoadError": {
+      "message": "Could not check your plan."
+   },
+   "popup_d_allSites": {
+      "message": "All sites"
+   },
+   "popup_d_bulkDescription": {
+      "message": "Save loaded images"
+   },
+   "popup_d_buttonCardTitle": {
+      "message": "Show buttons on images"
+   },
+   "popup_d_detailEntry": {
+      "message": "Settings for this site"
+   },
+   "popup_d_followsAllSites": {
+      "message": "Follows the setting for all sites"
+   },
+   "popup_d_hasOverrides": {
+      "message": "Custom"
+   },
+   "popup_d_hideOnPageTooltip": {
+      "message": "Temporarily hides the download buttons on this page. They come back when you reload or open another page."
+   },
+   "popup_d_hideTemporaryTooltip": {
+      "message": "Hides the download buttons shown temporarily on this page."
+   },
+   "popup_d_limitReleased": {
+      "message": "The free usage limit has been lifted."
+   },
+   "popup_d_noOverride": {
+      "message": "Using common settings (doesn't count toward your limit)"
+   },
+   "popup_d_noOverrideRegistered": {
+      "message": "Using common settings (site saved)"
+   },
+   "popup_d_onlyHereHidden": {
+      "message": "Hidden on this site only"
+   },
+   "popup_d_onlyHereShown": {
+      "message": "Shown on this site only"
+   },
+   "popup_d_overrideCount": {
+      "message": "Site-only settings: $1"
+   },
+   "popup_d_resetAll": {
+      "message": "Reset all"
+   },
+   "popup_d_reshowTooltip": {
+      "message": "Shows the download buttons hidden on this page again."
+   },
+   "popup_d_retry": {
+      "message": "Retry"
+   },
+   "popup_d_saveFailed": {
+      "message": "Not saved"
+   },
+   "popup_d_saved": {
+      "message": "Saved"
+   },
+   "popup_d_saving": {
+      "message": "Saving…"
+   },
+   "popup_d_scrollDescription": {
+      "message": "Save while scrolling"
+   },
+   "popup_d_status_checking": {
+      "message": "Checking"
+   },
+   "popup_d_status_hidden": {
+      "message": "Buttons off"
+   },
+   "popup_d_status_shown": {
+      "message": "Buttons on"
+   },
+   "popup_d_status_temporary": {
+      "message": "Shown for now"
+   },
+   "popup_d_status_temporaryHidden": {
+      "message": "Hidden for now"
+   },
+   "popup_d_status_unavailable": {
+      "message": "Unavailable"
+   },
+   "popup_d_tab_button": {
+      "message": "Buttons"
+   },
+   "popup_d_tab_detect": {
+      "message": "Detect"
+   },
+   "popup_d_tab_download": {
+      "message": "Save"
+   },
+   "popup_d_tab_drag": {
+      "message": "Drag"
+   },
+   "popup_d_tab_post": {
+      "message": "Posts"
+   },
+   "popup_d_tab_section": {
+      "message": "Section"
+   },
+   "popup_d_tablistLabel": {
+      "message": "Setting categories"
+   },
+   "popup_d_thisSite": {
+      "message": "This site"
+   },
+   "popup_domainDisable_active": {
+      "message": "Disabled"
+   },
+   "popup_domainDisable_checking": {
+      "message": "Checking status…"
+   },
+   "popup_domainDisable_inactive": {
+      "message": "Normal"
+   },
+   "popup_domainDisable_label": {
+      "message": "Disable on this domain"
+   },
+   "popup_domainDisable_limitToast": {
+      "message": "Limit reached (1,000)."
+   },
+   "popup_domainDisable_saveFailed": {
+      "message": "Failed to save. Please try again later."
+   },
+   "popup_domainDisable_unavailable": {
+      "message": "This site can't be excluded from this page"
+   },
+   "popup_domainSetting_additionalSectionMode": {
+      "message": "Additional section specification method"
+   },
+   "popup_domainSetting_additionalSectionMode_automatic": {
+      "message": "Automatic (not recommended)"
+   },
+   "popup_domainSetting_additionalSectionMode_description": {
+      "message": "Select how to specify additional sections to display separately from recommended sections."
+   },
+   "popup_domainSetting_additionalSectionMode_manual": {
+      "message": "Manual"
+   },
+   "popup_domainSetting_additionalSectionMode_none": {
+      "message": "None"
+   },
+   "popup_domainSetting_appliesHere": {
+      "message": "Applies to this site"
+   },
+   "popup_domainSetting_back": {
+      "message": "Back"
+   },
+   "popup_domainSetting_bulkIncludePostImages": {
+      "message": "Enable when included in other bulk downloads"
+   },
+   "popup_domainSetting_bulkIncludePostImages_description": {
+      "message": "When running section bulk downloads and similar flows, prioritize post bulk download instead of normal download."
+   },
+   "popup_domainSetting_cancel": {
+      "message": "Cancel"
+   },
+   "popup_domainSetting_checking": {
+      "message": "Checking…"
+   },
+   "popup_domainSetting_commonSettingLoadError": {
+      "message": "Could not load common settings. Please try again."
+   },
+   "popup_domainSetting_commonSettingRetry": {
+      "message": "Retry"
+   },
+   "popup_domainSetting_count": {
+      "message": "Entries $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "popup_domainSetting_disabled": {
+      "message": "Disabled"
+   },
+   "popup_domainSetting_discardConfirm": {
+      "message": "Discard changes and go back?"
+   },
+   "popup_domainSetting_downloadButton": {
+      "message": "Show"
+   },
+   "popup_domainSetting_downloadButton_description": {
+      "message": "Override the automatic download button display for this site only."
+   },
+   "popup_domainSetting_downloadButton_option_common": {
+      "message": "Common"
+   },
+   "popup_domainSetting_downloadButton_option_hide": {
+      "message": "Hide"
+   },
+   "popup_domainSetting_downloadButton_option_show": {
+      "message": "Show"
+   },
+   "popup_domainSetting_downloadButton_position_description": {
+      "message": "Adjust if it interferes with other elements."
+   },
+   "popup_domainSetting_downloadButton_position_left": {
+      "message": "x"
+   },
+   "popup_domainSetting_downloadButton_position_title": {
+      "message": "Position"
+   },
+   "popup_domainSetting_downloadButton_position_top": {
+      "message": "y"
+   },
+   "popup_domainSetting_downloadButton_position_z": {
+      "message": "z"
+   },
+   "popup_domainSetting_dragDrop": {
+      "message": "Drag detection"
+   },
+   "popup_domainSetting_dragDropMode_extended_note": {
+      "message": "Stronger image drag detection. Use only on sites where Standard doesn't work, as it may interfere with other drag interactions."
+   },
+   "popup_domainSetting_dragDropMode_option_disabled": {
+      "message": "Off"
+   },
+   "popup_domainSetting_dragDropMode_option_extended": {
+      "message": "Extended"
+   },
+   "popup_domainSetting_dragDropMode_option_normal": {
+      "message": "Standard"
+   },
+   "popup_domainSetting_dragDropMode_tip_disabled": {
+      "message": "Disables downloading via drag & drop."
+   },
+   "popup_domainSetting_dragDropMode_tip_normal": {
+      "message": "Standard detection mode that works on most sites without conflicting with other interactions."
+   },
+   "popup_domainSetting_dragDrop_description": {
+      "message": "Select the detection mode for dragging images. Standard is recommended unless you run into issues."
+   },
+   "popup_domainSetting_editScope": {
+      "message": "Change scope"
+   },
+   "popup_domainSetting_editTitle": {
+      "message": "Site settings"
+   },
+   "popup_domainSetting_enabled": {
+      "message": "Enabled"
+   },
+   "popup_domainSetting_hostError": {
+      "message": "Use the current host or its parent domain."
+   },
+   "popup_domainSetting_hostLabel": {
+      "message": "Domain"
+   },
+   "popup_domainSetting_imageFormat": {
+      "message": "Save format"
+   },
+   "popup_domainSetting_imageFormat_description": {
+      "message": "Some formats (e.g., GIF, SVG) cannot be converted to PNG or JPG. HEIC/HEIF is supported only for JPG."
+   },
+   "popup_domainSetting_imageFormat_jpg": {
+      "message": "Convert to JPG"
+   },
+   "popup_domainSetting_imageFormat_original": {
+      "message": "Original"
+   },
+   "popup_domainSetting_imageFormat_png": {
+      "message": "Convert to PNG"
+   },
+   "popup_domainSetting_label": {
+      "message": "Site settings"
+   },
+   "popup_domainSetting_limitFree_body": {
+      "message": "Upgrade to Pro to register up to $1 site settings.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_limitFree_title": {
+      "message": "You can't add more site settings on the Free plan."
+   },
+   "popup_domainSetting_limitPro_body": {
+      "message": "Please remove unused site settings."
+   },
+   "popup_domainSetting_limitPro_title": {
+      "message": "You've reached the limit of $1 site settings.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_limitToast": {
+      "message": "Limit reached ($1)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_manage": {
+      "message": "Manage site settings"
+   },
+   "popup_domainSetting_manualSectionSelectionButton": {
+      "message": "Show section selection button on images"
+   },
+   "popup_domainSetting_manualSectionSelectionButton_description": {
+      "message": "Shows a button near image download buttons for manually selecting a section."
+   },
+   "popup_domainSetting_minImageSize": {
+      "message": "Minimum size to detect"
+   },
+   "popup_domainSetting_minImageSize_description": {
+      "message": "Images smaller than this won’t be detected, so buttons won’t appear and they won’t be included in bulk downloads or auto-scroll downloads."
+   },
+   "popup_domainSetting_pathError": {
+      "message": "Only the current page prefix can be set."
+   },
+   "popup_domainSetting_pathLabel": {
+      "message": "Path"
+   },
+   "popup_domainSetting_pathWarn": {
+      "message": "The path differs from the current page."
+   },
+   "popup_domainSetting_postBulk_downloadButton": {
+      "message": "Enable"
+   },
+   "popup_domainSetting_postBulk_downloadButton_description": {
+      "message": "Supports posts on some sites, including X, Instagram, and pixiv."
+   },
+   "popup_domainSetting_postBulk_section_description": {
+      "message": "For posts with multiple images, shows a button that downloads them in bulk. Available only when the normal download button is shown."
+   },
+   "popup_domainSetting_preferOriginal": {
+      "message": "Prefer full size"
+   },
+   "popup_domainSetting_preferOriginal_description": {
+      "message": "When available, download the highest-resolution version from the linked page."
+   },
+   "popup_domainSetting_recommendedBadge": {
+      "message": "Recommended applied"
+   },
+   "popup_domainSetting_recommendedSectionDisplay": {
+      "message": "Show recommended sections"
+   },
+   "popup_domainSetting_recommendedSectionDisplay_description": {
+      "message": "Show section candidates recommended by the site."
+   },
+   "popup_domainSetting_reset": {
+      "message": "Reset"
+   },
+   "popup_domainSetting_resetSite": {
+      "message": "Reset settings for this site"
+   },
+   "popup_domainSetting_save": {
+      "message": "Save"
+   },
+   "popup_domainSetting_saveFailed": {
+      "message": "Failed to save. Please try again later."
+   },
+   "popup_domainSetting_scopeHelp": {
+      "message": "Applies to pages whose URL contains this text."
+   },
+   "popup_domainSetting_scopeLabel": {
+      "message": "Target URL (pattern)"
+   },
+   "popup_domainSetting_sectionAutoDetection": {
+      "message": "Enable legacy mode (not recommended)"
+   },
+   "popup_domainSetting_sectionAutoDetection_description": {
+      "message": "Enables legacy generic automatic detection. It may detect sections incorrectly and is not recommended."
+   },
+   "popup_domainSetting_sectionDownloadButtonInsertion": {
+      "message": "Enable"
+   },
+   "popup_domainSetting_sectionDownloadButtonInsertion_description": {
+      "message": "Specify the section range targeted by bulk and auto-scroll downloads. This option is shown only when download buttons are displayed."
+   },
+   "popup_domainSetting_sectionSettingLoadError": {
+      "message": "Could not load section settings."
+   },
+   "popup_domainSetting_sectionSettingLoading": {
+      "message": "Loading section settings…"
+   },
+   "popup_domainSetting_sectionShiftUp": {
+      "message": "Section action button position"
+   },
+   "popup_domainSetting_sectionShiftUp_description": {
+      "message": "Choose the position of section action buttons on this site."
+   },
+   "popup_domainSetting_section_detection": {
+      "message": "Image detection"
+   },
+   "popup_domainSetting_section_detection_description": {
+      "message": "Configures how images are detected for download buttons and bulk download targets. Drag & drop is not affected."
+   },
+   "popup_domainSetting_section_download": {
+      "message": "Download"
+   },
+   "popup_domainSetting_section_download_button": {
+      "message": "Download button"
+   },
+   "popup_domainSetting_section_download_button_description": {
+      "message": "Shows a download button in the top-left corner of images."
+   },
+   "popup_domainSetting_section_other": {
+      "message": "Drag & drop download"
+   },
+   "popup_domainSetting_section_other_description": {
+      "message": "Enables downloading images with drag and drop."
+   },
+   "popup_domainSetting_section_postBulk": {
+      "message": "Post bulk download"
+   },
+   "popup_domainSetting_section_scope": {
+      "message": "Target URL (pattern)"
+   },
+   "popup_domainSetting_section_sectionDownloadButtonInsertion": {
+      "message": "Section"
+   },
+   "popup_domainSetting_section_speed": {
+      "message": "Speed"
+   },
+   "popup_domainSetting_showPageSectionButton": {
+      "message": "Show full-page section"
+   },
+   "popup_domainSetting_showPageSectionButton_description": {
+      "message": "Shows a section operation button for the whole page in the top-right corner of the screen."
+   },
+   "popup_domainSetting_speedLabel": {
+      "message": "Speed"
+   },
+   "popup_domainSetting_speedUseCommon": {
+      "message": "Common settings"
+   },
+   "popup_domainSetting_speed_description": {
+      "message": "During bulk downloads, faster speeds shorten the interval between downloads. If downloads fail, we recommend Medium or slower."
+   },
+   "popup_domainSetting_statusDirty": {
+      "message": "Unsaved changes"
+   },
+   "popup_domainSetting_statusError": {
+      "message": "Could not save"
+   },
+   "popup_domainSetting_statusSaved": {
+      "message": "Saved automatically"
+   },
+   "popup_domainSetting_statusSaving": {
+      "message": "Saving…"
+   },
+   "popup_domainSetting_titleSuffix": {
+      "message": " settings"
+   },
+   "popup_domainSetting_toggleClose": {
+      "message": "Close site settings"
+   },
+   "popup_domainSetting_toggleOpen": {
+      "message": "Open site settings"
+   },
+   "popup_domainSetting_unavailable": {
+      "message": "Site settings are not available on this page"
+   },
+   "popup_domainSetting_useCommon": {
+      "message": "Common settings"
+   },
+   "popup_domainSetting_useCommonFull": {
+      "message": "Use common settings"
+   },
+   "popup_dragHint": {
+      "message": "Images can also be downloaded by dragging"
+   },
+   "popup_extension_busy": {
+      "message": "Please restart after downloads have finished."
+   },
+   "popup_extension_manualRecovery": {
+      "message": "A safe restart could not be confirmed. After downloads finish, reload Grabit or turn it off and on in the extensions manager."
+   },
+   "popup_extension_openManager": {
+      "message": "Open extensions manager"
+   },
+   "popup_extension_restart": {
+      "message": "Restart Grabit"
+   },
+   "popup_extension_restartDescription": {
+      "message": "Restart Grabit to apply the update. Wait for downloads to finish."
+   },
+   "popup_extension_restartHelp": {
+      "message": "About restarting"
+   },
+   "popup_extension_restartRequired": {
+      "message": "An update needs to be applied"
+   },
+   "popup_extension_restartUnconfirmed": {
+      "message": "Restart could not be confirmed"
+   },
+   "popup_extension_restarting": {
+      "message": "Checking the restart…"
+   },
+   "popup_extension_unavailable": {
+      "message": "Checking the connection to Grabit…"
+   },
+   "popup_hintIconAria": {
+      "message": "Hint icon"
+   },
+   "popup_insertButtons_tooltip": {
+      "message": "Temporarily shows download buttons on the current page."
+   },
+   "popup_insertIconAria": {
+      "message": "Insert download button icon"
+   },
+   "popup_limitWarningAria": {
+      "message": "Limit reached warning"
+   },
+   "popup_manualInsertCancel": {
+      "message": "Stop insertion"
+   },
+   "popup_manualSettingReadError": {
+      "message": "Settings could not be checked. Check again."
+   },
+   "popup_pageBuild_changed": {
+      "message": "Reload this page to apply the Grabit update."
+   },
+   "popup_pageConnection_checking": {
+      "message": "Checking the connection to this page…"
+   },
+   "popup_pageState_check": {
+      "message": "The page state is unavailable. Connection checks continue automatically."
+   },
+   "popup_pageState_retry": {
+      "message": "Check page state again"
+   },
+   "popup_pageState_retryUnchanged": {
+      "message": "Checked again, but the connection is still unavailable. Checking does not reload the page."
+   },
+   "popup_proFeatures": {
+      "message": "Save in bulk"
+   },
+   "popup_scrollDownload": {
+      "message": "Scroll download"
+   },
+   "popup_siteRequest_description": {
+      "message": "Tell the developers what doesn’t work well on this site. Requests help us decide which sites to support."
+   },
+   "popup_siteRequest_detailsLabel": {
+      "message": "Details"
+   },
+   "popup_siteRequest_detailsPlaceholder": {
+      "message": "e.g. Enlarged product images are saved at a small size"
+   },
+   "popup_siteRequest_doneBody": {
+      "message": "We received your request for $1."
+   },
+   "popup_siteRequest_doneBodyNote": {
+      "message": "It helps us decide which sites to support."
+   },
+   "popup_siteRequest_doneNote": {
+      "message": "We don’t reply individually. If you need a reply, use the [[feedback form in Settings]]."
+   },
+   "popup_siteRequest_doneTitle": {
+      "message": "Request sent"
+   },
+   "popup_siteRequest_emailHelp": {
+      "message": "We usually don’t reply, but we may contact you to check details. Enter it if you really want this fixed."
+   },
+   "popup_siteRequest_emailLabel": {
+      "message": "Email"
+   },
+   "popup_siteRequest_includeUrl": {
+      "message": "Also send the URL of this page"
+   },
+   "popup_siteRequest_issue_bulk": {
+      "message": "Bulk download doesn’t work"
+   },
+   "popup_siteRequest_issue_button": {
+      "message": "Button missing or in the way"
+   },
+   "popup_siteRequest_issue_cannotSave": {
+      "message": "Images won’t save"
+   },
+   "popup_siteRequest_issue_other": {
+      "message": "Other"
+   },
+   "popup_siteRequest_issue_smallImage": {
+      "message": "Images save too small"
+   },
+   "popup_siteRequest_issue_wrongImage": {
+      "message": "The wrong image is saved"
+   },
+   "popup_siteRequest_issuesHint": {
+      "message": "Select all that apply"
+   },
+   "popup_siteRequest_issuesLabel": {
+      "message": "What’s the problem?"
+   },
+   "popup_siteRequest_optional": {
+      "message": "Optional"
+   },
+   "popup_siteRequest_sent": {
+      "message": "Request sent for this site"
+   },
+   "popup_siteRequest_submit": {
+      "message": "Send request"
+   },
+   "popup_siteRequest_title": {
+      "message": "Request support for this site"
+   },
+   "popup_speedLimited": {
+      "message": "Speed limited"
+   },
+   "popup_usageMayBeCounted": {
+      "message": "The download start could not be confirmed. Your usage count may have increased."
+   },
+   "popup_visibility_always": {
+      "message": "Always show"
+   },
+   "popup_visibility_alwaysAria": {
+      "message": "Always show download buttons (default for all sites)"
+   },
+   "popup_visibility_commonScope": {
+      "message": "Default for all sites"
+   },
+   "popup_visibility_hideOnPage": {
+      "message": "Hide temporarily"
+   },
+   "popup_visibility_hideTemporary": {
+      "message": "Hide buttons"
+   },
+   "popup_visibility_reshow": {
+      "message": "Show again"
+   },
+   "popup_visibility_siteLabel": {
+      "message": "Show on $1"
+   },
+   "popup_visibility_siteOverrideHint": {
+      "message": "To always show buttons on this site too, select “$1”."
+   },
+   "popup_visibility_temporary": {
+      "message": "Show temporarily"
+   },
+   "popup_weeklyUsageLimitReached": {
+      "message": "Weekly limit hit"
+   },
+   "proOnlyBadge_tooltip": {
+      "message": "Available on Pro plan"
+   },
+   "progress_close": {
+      "message": "Close"
+   },
+   "progress_failure_access_denied": {
+      "message": "Blocked by the site (you may need to sign in)"
+   },
+   "progress_failure_network": {
+      "message": "Network error or timeout"
+   },
+   "progress_failure_not_found": {
+      "message": "Image not found (removed or moved)"
+   },
+   "progress_failure_other": {
+      "message": "Other errors"
+   },
+   "progress_failure_retry_blocked": {
+      "message": "You can retry after the other bulk download finishes."
+   },
+   "progress_failure_title": {
+      "message": "Why downloads failed"
+   },
+   "progress_failure_unavailable": {
+      "message": "Some images ($1) can't be found on the page, so they can't be retried. Reload the page and save them again.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_retry_failed": {
+      "message": "Retry failed ($1)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_speed_label": {
+      "message": "Speed: $1"
+   },
+   "progress_speed_limit_body": {
+      "message": "Go Pro to remove the speed limit."
+   },
+   "progress_status_completed_with_failures": {
+      "message": "Done with failures"
+   },
+   "progress_status_retrying": {
+      "message": "Waiting to retry"
+   },
+   "progress_total_count": {
+      "message": "/ $1 items",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_total_count__one": {
+      "message": "/ $1 item",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_upgrade_to_pro": {
+      "message": "Upgrade to Pro"
+   },
+   "removeDownloadButtons": {
+      "message": "Remove download buttons"
+   },
+   "review_prompt_body": {
+      "message": "Tell us the first thing that comes to mind about your experience so far."
+   },
+   "review_prompt_close": {
+      "message": "Close"
+   },
+   "review_prompt_concern": {
+      "message": "I still have concerns"
+   },
+   "review_prompt_feedback_back": {
+      "message": "Back"
+   },
+   "review_prompt_feedback_cancel": {
+      "message": "Cancel"
+   },
+   "review_prompt_feedback_error": {
+      "message": "Failed to send. Please try again in a moment."
+   },
+   "review_prompt_feedback_follow_up_browser_freeze_or_crash": {
+      "message": "The browser froze or crashed"
+   },
+   "review_prompt_feedback_follow_up_bulk_download_failed": {
+      "message": "Bulk download failed"
+   },
+   "review_prompt_feedback_follow_up_bulk_download_progress_slow": {
+      "message": "The page became heavy during bulk or auto-scroll download"
+   },
+   "review_prompt_feedback_follow_up_bulk_partial_saved": {
+      "message": "Only some images were saved"
+   },
+   "review_prompt_feedback_follow_up_bulk_too_slow": {
+      "message": "Saving took too long"
+   },
+   "review_prompt_feedback_follow_up_button_always_visible": {
+      "message": "The button stayed visible when I did not need it"
+   },
+   "review_prompt_feedback_follow_up_button_not_shown": {
+      "message": "The download button did not appear"
+   },
+   "review_prompt_feedback_follow_up_conversion_feature_limit": {
+      "message": "JPEG/PNG conversion or other Pro feature limits did not fit my needs"
+   },
+   "review_prompt_feedback_follow_up_download_flow_confusing": {
+      "message": "The download flow was hard to understand"
+   },
+   "review_prompt_feedback_follow_up_download_never_started": {
+      "message": "Saving never started"
+   },
+   "review_prompt_feedback_follow_up_download_started_but_failed": {
+      "message": "Saving started but failed partway through"
+   },
+   "review_prompt_feedback_follow_up_dynamic_image_miss": {
+      "message": "The button did not appear after scrolling or loading more images"
+   },
+   "review_prompt_feedback_follow_up_filename_not_preserved": {
+      "message": "The file name was not what I expected"
+   },
+   "review_prompt_feedback_follow_up_free_weekly_quota_limit": {
+      "message": "The Free weekly usage limit did not fit my needs"
+   },
+   "review_prompt_feedback_follow_up_image_miss": {
+      "message": "The button did not appear on the image I wanted"
+   },
+   "review_prompt_feedback_follow_up_login_required_site_issue": {
+      "message": "It did not work on a site that requires login"
+   },
+   "review_prompt_feedback_follow_up_original_image_not_saved": {
+      "message": "The original-size image was not saved"
+   },
+   "review_prompt_feedback_follow_up_other": {
+      "message": "Other"
+   },
+   "review_prompt_feedback_follow_up_page_open_or_button_slow": {
+      "message": "After opening the page, the button took too long to appear"
+   },
+   "review_prompt_feedback_follow_up_popup_hard_to_use": {
+      "message": "The popup was hard to use"
+   },
+   "review_prompt_feedback_follow_up_pricing_unclear": {
+      "message": "Pricing or Pro features were hard to understand"
+   },
+   "review_prompt_feedback_follow_up_pro_daily_speed_limit": {
+      "message": "The daily speed limit did not fit my needs"
+   },
+   "review_prompt_feedback_follow_up_pro_feature_pricing_unclear": {
+      "message": "It was unclear which features require Pro"
+   },
+   "review_prompt_feedback_follow_up_pro_limit_too_strict": {
+      "message": "The Free plan limits were too strict"
+   },
+   "review_prompt_feedback_follow_up_pro_speed_limit": {
+      "message": "The bulk or auto-scroll download speed limit did not fit my needs"
+   },
+   "review_prompt_feedback_follow_up_saved_image_low_quality": {
+      "message": "The saved image was low quality"
+   },
+   "review_prompt_feedback_follow_up_saved_image_too_small": {
+      "message": "A small image was saved"
+   },
+   "review_prompt_feedback_follow_up_scroll_became_heavy": {
+      "message": "Scrolling became heavy"
+   },
+   "review_prompt_feedback_follow_up_scroll_download_failed": {
+      "message": "Auto-scroll download failed"
+   },
+   "review_prompt_feedback_follow_up_section_bulk_failed": {
+      "message": "Bulk download for the selected area failed"
+   },
+   "review_prompt_feedback_follow_up_section_button_intrusive": {
+      "message": "The section operation button was intrusive"
+   },
+   "review_prompt_feedback_follow_up_section_button_not_shown": {
+      "message": "The section operation button did not appear"
+   },
+   "review_prompt_feedback_follow_up_section_button_wrong_area": {
+      "message": "The button appeared in the wrong area"
+   },
+   "review_prompt_feedback_follow_up_section_scroll_failed": {
+      "message": "Auto-scroll download for the selected area failed"
+   },
+   "review_prompt_feedback_follow_up_settings_hard_to_understand": {
+      "message": "The settings were hard to understand"
+   },
+   "review_prompt_feedback_follow_up_single_download_failed": {
+      "message": "Saving one image failed"
+   },
+   "review_prompt_feedback_follow_up_site_settings_limit": {
+      "message": "The site-specific settings limit did not fit my needs"
+   },
+   "review_prompt_feedback_follow_up_site_specific_broken": {
+      "message": "A site that used to work stopped working"
+   },
+   "review_prompt_feedback_follow_up_target_button_slow": {
+      "message": "It took too long for the button to appear"
+   },
+   "review_prompt_feedback_follow_up_temporary_uninstall": {
+      "message": "I do not need it now, or I am removing it temporarily"
+   },
+   "review_prompt_feedback_follow_up_thumbnail_saved_instead": {
+      "message": "A thumbnail was saved"
+   },
+   "review_prompt_feedback_follow_up_title": {
+      "message": "Tell us a little more"
+   },
+   "review_prompt_feedback_follow_up_too_many_clicks": {
+      "message": "It required too many clicks"
+   },
+   "review_prompt_feedback_follow_up_unsupported_site": {
+      "message": "The site I wanted was not supported"
+   },
+   "review_prompt_feedback_follow_up_wrong_image_detected": {
+      "message": "The button appeared on unrelated images"
+   },
+   "review_prompt_feedback_follow_up_wrong_image_saved": {
+      "message": "A different image was saved"
+   },
+   "review_prompt_feedback_free_text_hint": {
+      "message": "If you share details, some issues can be addressed in as little as one week."
+   },
+   "review_prompt_feedback_next": {
+      "message": "Next"
+   },
+   "review_prompt_feedback_placeholder": {
+      "message": "Tell us the page you struggled with or what you want improved"
+   },
+   "review_prompt_feedback_problem_site_label": {
+      "message": "Site where the issue happened"
+   },
+   "review_prompt_feedback_problem_site_placeholder": {
+      "message": "Example: example.com"
+   },
+   "review_prompt_feedback_question": {
+      "message": "What could we improve?\u003Cbr/>Choose the closest option."
+   },
+   "review_prompt_feedback_rate_limited": {
+      "message": "Too many submissions in a short time. Please try again later."
+   },
+   "review_prompt_feedback_reason_bulk_or_scroll_failed": {
+      "message": "Bulk or auto-scroll download did not work"
+   },
+   "review_prompt_feedback_reason_download_failed": {
+      "message": "I could not save images"
+   },
+   "review_prompt_feedback_reason_not_needed_or_limit_other": {
+      "message": "Not needed right now, Free plan limits, or other"
+   },
+   "review_prompt_feedback_reason_not_needed_or_other": {
+      "message": "Other"
+   },
+   "review_prompt_feedback_reason_other": {
+      "message": "Other"
+   },
+   "review_prompt_feedback_reason_pro_limit": {
+      "message": "Pro feature usage limits"
+   },
+   "review_prompt_feedback_reason_pro_limit_issue": {
+      "message": "Pro feature limits did not fit my needs"
+   },
+   "review_prompt_feedback_reason_saved_result_bad": {
+      "message": "The saved image was small, blurry, or had the wrong name"
+   },
+   "review_prompt_feedback_reason_section_feature_issue": {
+      "message": "Section operation buttons or range selection did not work"
+   },
+   "review_prompt_feedback_reason_single_download_failed": {
+      "message": "I could not save images"
+   },
+   "review_prompt_feedback_reason_site_not_working": {
+      "message": "It did not work on the site I wanted to use"
+   },
+   "review_prompt_feedback_reason_slow": {
+      "message": "It feels slow / heavy"
+   },
+   "review_prompt_feedback_reason_slow_or_heavy": {
+      "message": "It was slow, or the page became heavy"
+   },
+   "review_prompt_feedback_reason_target_image_button_missing": {
+      "message": "The button did not appear on the image I wanted"
+   },
+   "review_prompt_feedback_reason_ui_hard_to_use": {
+      "message": "The buttons or controls were confusing or intrusive"
+   },
+   "review_prompt_feedback_reason_unsupported_site": {
+      "message": "It does not support the site I want to download from"
+   },
+   "review_prompt_feedback_reason_usability": {
+      "message": "It is hard to use"
+   },
+   "review_prompt_feedback_send_note": {
+      "message": "We send your answers and any site information you enter, along with usage counts, plan, version, and similar details. Domains and diagnostic history are attached automatically only when usage statistics and crash reports are enabled."
+   },
+   "review_prompt_feedback_sent": {
+      "message": "Thanks for your feedback."
+   },
+   "review_prompt_feedback_submit": {
+      "message": "Send feedback"
+   },
+   "review_prompt_feedback_title": {
+      "message": "Help us improve"
+   },
+   "review_prompt_later": {
+      "message": "Later"
+   },
+   "review_prompt_like": {
+      "message": "I like it"
+   },
+   "review_prompt_review_button": {
+      "message": "Review on Web Store"
+   },
+   "review_prompt_thanks_body": {
+      "message": "If Grabit has been helpful, we’d really appreciate a review on the Chrome Web Store.\u003Cbr/>\u003Cbr/>Your feedback helps us improve and keep building."
+   },
+   "review_prompt_thanks_title": {
+      "message": "Thank you!"
+   },
+   "review_prompt_title": {
+      "message": "Is Grabit helping?"
+   },
+   "runningBadge": {
+      "message": "Running"
+   },
+   "sectionAutomaticDisableFailedNotice": {
+      "message": "Could not turn off automatic section detection"
+   },
+   "sectionAutomaticDisabledNotice": {
+      "message": "Automatic section detection turned off"
+   },
+   "sectionBulkBusyNotice": {
+      "message": "Another download is being prepared or is running. Please wait until it finishes."
+   },
+   "sectionBulkCancelledNotice": {
+      "message": "Bulk download preparation canceled"
+   },
+   "sectionBulkDownloadTitle": {
+      "message": "Bulk download"
+   },
+   "sectionBulkDownloadTitleWithCount": {
+      "message": "Bulk download ($1 images)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionBulkDownloadTitleWithCount__one": {
+      "message": "Bulk download ($1 image)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionBulkDownloadTitleWithName": {
+      "message": "Bulk download: $1 ($2 images)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "sectionBulkDownloadTitleWithName__one": {
+      "message": "Bulk download: $1 ($2 image)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "sectionBulkPreparingNotice": {
+      "message": "Preparing bulk download"
+   },
+   "sectionBulkStartFailedNotice": {
+      "message": "Could not start the bulk download. Please try again."
+   },
+   "sectionBulkStartTimeoutNotice": {
+      "message": "Bulk download preparation timed out. Please try again."
+   },
+   "sectionBulkTargetChangedNotice": {
+      "message": "The section has changed. Please select it again."
+   },
+   "sectionBulkUnavailableNotice": {
+      "message": "There are not enough images to save. Please select the section again."
+   },
+   "sectionButtonPositionDown": {
+      "message": "Move down"
+   },
+   "sectionButtonPositionLabel": {
+      "message": "Button position (this site only)"
+   },
+   "sectionButtonPositionNormal": {
+      "message": "Normal"
+   },
+   "sectionButtonPositionUp": {
+      "message": "Move up"
+   },
+   "sectionCopyUrls": {
+      "message": "Copy image URLs"
+   },
+   "sectionCopyUrlsEmpty": {
+      "message": "No image URLs are available to copy"
+   },
+   "sectionCopyUrlsFailed": {
+      "message": "Could not copy image URLs. Please try again."
+   },
+   "sectionCopyUrlsPartial": {
+      "message": "Copied $1 image URLs ($2 unavailable)"
+   },
+   "sectionCopyUrlsPartial__one": {
+      "message": "Copied $1 image URL ($2 unavailable)"
+   },
+   "sectionCopyUrlsPreparing": {
+      "message": "Retrieving image URLs…"
+   },
+   "sectionCopyUrlsSuccess": {
+      "message": "Copied $1 image URLs"
+   },
+   "sectionCopyUrlsSuccess__one": {
+      "message": "Copied $1 image URL"
+   },
+   "sectionCopyUrlsUsage": {
+      "message": "Uses one bulk download"
+   },
+   "sectionDeleteSavedAction": {
+      "message": "Delete section"
+   },
+   "sectionDeleteSavedFailedNotice": {
+      "message": "Could not delete the section"
+   },
+   "sectionDeleteSavedNotice": {
+      "message": "The section was deleted"
+   },
+   "sectionDisableAutomaticAction": {
+      "message": "Turn off automatic section detection"
+   },
+   "sectionDisablePageAction": {
+      "message": "Turn off full-page section"
+   },
+   "sectionDisableRecommendedAction": {
+      "message": "Turn off recommended sections"
+   },
+   "sectionMenuGeneric": {
+      "message": "Section · $1 items"
+   },
+   "sectionMenuGeneric__one": {
+      "message": "Section · $1 item"
+   },
+   "sectionMenuManual": {
+      "message": "Selected section · $1 items"
+   },
+   "sectionMenuManual__one": {
+      "message": "Selected section · $1 item"
+   },
+   "sectionMenuPage": {
+      "message": "Full page · $1 items"
+   },
+   "sectionMenuPage__one": {
+      "message": "Full page · $1 item"
+   },
+   "sectionMenuRecommended": {
+      "message": "Recommended section · $1 items"
+   },
+   "sectionMenuRecommended__one": {
+      "message": "Recommended section · $1 item"
+   },
+   "sectionMenuRemember": {
+      "message": "Remember this section"
+   },
+   "sectionMenuRememberRepeated": {
+      "message": "Remember matching sections too"
+   },
+   "sectionMenuSaved": {
+      "message": "Saved section · $1 items"
+   },
+   "sectionMenuSaved__one": {
+      "message": "Saved section · $1 item"
+   },
+   "sectionMenuScroll": {
+      "message": "Auto-scroll download"
+   },
+   "sectionOutlineToggle": {
+      "message": "Section actions (pin outline)"
+   },
+   "sectionPageDisableFailedNotice": {
+      "message": "Could not turn off full-page section"
+   },
+   "sectionPageDisabledNotice": {
+      "message": "Full-page section turned off"
+   },
+   "sectionRecommendedDisableFailedNotice": {
+      "message": "Could not turn off recommended sections"
+   },
+   "sectionRecommendedDisabledNotice": {
+      "message": "Recommended sections have been turned off"
+   },
+   "sectionSavedDetailsHide": {
+      "message": "Hide details"
+   },
+   "sectionSavedDetailsShow": {
+      "message": "Show details"
+   },
+   "sectionSavedDetailsTitle": {
+      "message": "Information at save time"
+   },
+   "sectionSavedPageYLabel": {
+      "message": "Page position"
+   },
+   "sectionSavedPathLabel": {
+      "message": "Saved path"
+   },
+   "sectionSavedPathUnavailable": {
+      "message": "The path was not recorded when this section was saved."
+   },
+   "sectionSavedPositionUnavailable": {
+      "message": "The position and size were not recorded when this section was saved."
+   },
+   "sectionSavedRepeatModeLabel": {
+      "message": "Sections of the same format"
+   },
+   "sectionSavedSectionsEmpty": {
+      "message": "No saved sections."
+   },
+   "sectionSavedSectionsTitle": {
+      "message": "Saved sections"
+   },
+   "sectionSavedSingleModeLabel": {
+      "message": "Selected section"
+   },
+   "sectionSavedSiteRootPath": {
+      "message": "Entire site"
+   },
+   "sectionSavedSizeLabel": {
+      "message": "Size"
+   },
+   "sectionScrollDownloadTitleWithCount": {
+      "message": "Auto-scroll download ($1 images)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionScrollDownloadTitleWithCountNoBeta": {
+      "message": "Auto-scroll download ($1 images)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionScrollDownloadTitleWithCountNoBeta__one": {
+      "message": "Auto-scroll download ($1 image)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionScrollDownloadTitleWithCount__one": {
+      "message": "Auto-scroll download ($1 image)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionShiftUpDisable": {
+      "message": "Restore normal position"
+   },
+   "sectionShiftUpEnable": {
+      "message": "Shift up (this site only)"
+   },
+   "sectionTemporarilyHide": {
+      "message": "Hide for 10 seconds"
+   },
+   "settingOperationAcceptCurrent": {
+      "message": "Use the current settings and continue"
+   },
+   "settingOperationCapacityError": {
+      "message": "Settings cannot be prepared for saving. Restart the browser, then reopen settings."
+   },
+   "settingOperationCheckCurrent": {
+      "message": "Check current settings"
+   },
+   "settingOperationCurrentRead": {
+      "message": "The latest settings were loaded. Review them before continuing."
+   },
+   "settingOperationDurability": {
+      "message": "Settings were saved, but the saved result record could not be confirmed."
+   },
+   "settingOperationInherited": {
+      "message": "Inherited (parent or common settings)"
+   },
+   "settingOperationLegacy": {
+      "message": "Update the extension to confirm save results."
+   },
+   "settingOperationNoEntries": {
+      "message": "There are no site settings."
+   },
+   "settingOperationOff": {
+      "message": "OFF"
+   },
+   "settingOperationOn": {
+      "message": "ON"
+   },
+   "settingOperationPartial": {
+      "message": "Only some settings were applied."
+   },
+   "settingOperationPending": {
+      "message": "Saving settings."
+   },
+   "settingOperationPrepareError": {
+      "message": "Settings could not be prepared for saving. Try again."
+   },
+   "settingOperationPreparing": {
+      "message": "Preparing to save…"
+   },
+   "settingOperationReadError": {
+      "message": "The latest settings could not be confirmed. Try again."
+   },
+   "settingOperationReload": {
+      "message": "Reload settings"
+   },
+   "settingOperationReloadDiscard": {
+      "message": "Reloading discards unsaved edits."
+   },
+   "settingOperationRetry": {
+      "message": "Try again"
+   },
+   "settingOperationUnknown": {
+      "message": "The save result could not be confirmed."
+   },
+   "settingOperationVideoButton": {
+      "message": "Video download buttons"
+   },
+   "siteOverride_followsCommon": {
+      "message": "Uses default"
+   },
+   "siteOverride_followsParent": {
+      "message": "Inherits from $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "siteOverride_onlyThisSite": {
+      "message": "This site only"
+   },
+   "siteOverride_resetToCommon": {
+      "message": "Reset to default"
+   },
+   "siteOverride_resetToInherited": {
+      "message": "Restore inheritance"
+   },
+   "siteSettingStartOpenSettings": {
+      "message": "Open settings"
+   },
+   "siteSettingStartPending": {
+      "message": "Settings are being saved. Check again when saving finishes."
+   },
+   "siteSettingStartReadError": {
+      "message": "Settings could not be loaded. Check the state again."
+   },
+   "siteSettingStartRecheck": {
+      "message": "Check state again"
+   },
+   "siteSettingStartTitle": {
+      "message": "Check settings"
+   },
+   "siteSettingStartUnknown": {
+      "message": "The settings save result is unavailable. Open settings to check the current state."
+   },
+   "small": {
+      "message": "Small"
+   },
+   "stopAutoScrollDownload": {
+      "message": "Stop"
+   },
+   "stopBulkDownload": {
+      "message": "Stop"
+   },
+   "title": {
+      "message": "One-click image downloader - Grabit"
+   },
+   "tryTomorrow": {
+      "message": "Continue saving one image at a time for free"
+   },
+   "uiThemeDark": {
+      "message": "Dark"
+   },
+   "uiThemeLabel": {
+      "message": "Appearance"
+   },
+   "uiThemeLight": {
+      "message": "Light"
+   },
+   "uiThemeLoadError": {
+      "message": "Could not load the theme."
+   },
+   "uiThemeLoading": {
+      "message": "Loading theme…"
+   },
+   "uiThemeRetry": {
+      "message": "Retry"
+   },
+   "uiThemeSaveError": {
+      "message": "Could not save. Please select again."
+   },
+   "uiThemeTitle": {
+      "message": "Theme"
+   },
+   "ui_pin_step1": {
+      "message": "Open the extensions menu at the top right of your browser"
+   },
+   "ui_pin_step2": {
+      "message": "Click the pin next to Grabit"
+   },
+   "unlimitedNow": {
+      "message": "Unlimited (Pro plan)"
+   },
+   "upgradeNow": {
+      "message": "View plans"
+   },
+   "usageLabel": {
+      "message": "Bulk download usage"
+   }
+}

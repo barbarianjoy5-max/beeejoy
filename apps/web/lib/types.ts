@@ -336,3 +336,112 @@ export interface SellerFinancialSummary {
   pendingCount: number;
 }
 
+export type DownloadProvider = 
+  | "insforge_storage"
+  | "vercel_blob"
+  | "google_drive"
+  | "mega"
+  | "pixeldrain"
+  | "gofile"
+  | "up4ever"
+  | "custom_url";
+
+export type DownloadSourceStatus = "active" | "inactive" | "error";
+
+// Runtime values for validation
+export const DOWNLOAD_PROVIDERS: DownloadProvider[] = [
+  "insforge_storage",
+  "vercel_blob",
+  "google_drive",
+  "mega",
+  "pixeldrain",
+  "gofile",
+  "up4ever",
+  "custom_url",
+];
+
+export const DOWNLOAD_SOURCE_STATUSES: DownloadSourceStatus[] = [
+  "active",
+  "inactive",
+  "error",
+];
+
+export interface ProductDownloadSource {
+  id: string;
+  product_id: string;
+  provider: DownloadProvider;
+  display_name: string;
+  priority: number;
+  is_primary: boolean;
+  status: DownloadSourceStatus;
+  config: Record<string, any>;
+  direct_download_url: string | null;
+  file_name: string | null;
+  file_size_bytes: number | null;
+  checksum_sha256: string | null;
+  last_verified_at: string | null;
+  error_message: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CreateDownloadSourceInput {
+  product_id: string;
+  provider: DownloadProvider;
+  display_name: string;
+  priority?: number;
+  is_primary?: boolean;
+  config: Record<string, any>;
+  direct_download_url?: string | null;
+  file_name?: string | null;
+  file_size_bytes?: number | null;
+  checksum_sha256?: string | null;
+}
+
+export interface UpdateDownloadSourceInput {
+  display_name?: string;
+  priority?: number;
+  is_primary?: boolean;
+  status?: DownloadSourceStatus;
+  config?: Record<string, any>;
+  direct_download_url?: string | null;
+  file_name?: string | null;
+  file_size_bytes?: number | null;
+  checksum_sha256?: string | null;
+}
+
+export interface StorageEgressLog {
+  id: string;
+  bucket_name: string;
+  object_path: string;
+  bytes_transferred: number;
+  product_id: string | null;
+  download_source_id: string | null;
+  downloaded_by: string | null;
+  downloaded_at: string;
+  user_agent: string | null;
+  referrer: string | null;
+}
+
+export interface StorageQuotaAlert {
+  id: string;
+  bucket_name: string;
+  quota_bytes: number;
+  used_bytes: number;
+  threshold_percent: number;
+  alert_triggered: boolean;
+  alert_sent_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FreeDownloadControl {
+  id: string;
+  is_paused: boolean;
+  paused_by: string | null;
+  paused_at: string | null;
+  pause_reason: string | null;
+  created_at: string;
+  updated_at: string;
+}
+

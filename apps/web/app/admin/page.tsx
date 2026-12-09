@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useAuth, getClientAccessToken } from "../../lib/auth-context";
 import { insforge } from "../../lib/insforge";
-import { Product, formatPrice, HomepageAnimationConfig, VisorVideoConfig, HeroMediaConfig, SiteBrandingConfig, HeroContentConfig, SiteThemeColors, SiteThemeFonts } from "../../lib/types";
+import { Product, formatPrice, HomepageAnimationConfig, VisorVideoConfig, HeroMediaConfig, SiteBrandingConfig, HeroContentConfig, SiteThemeColors, SiteThemeFonts, DownloadProvider, DownloadSourceStatus, ProductDownloadSource, CreateDownloadSourceInput } from "../../lib/types";
 import { DEFAULT_HERO_CONTENT, HERO_LIMITS, normalizeHeroContent } from "../../lib/hero-content";
 import {
   BRANDING_SIZE_LIMITS,
@@ -74,6 +74,22 @@ import {
   History,
   Glasses,
   Clapperboard,
+  Server,
+  HardDrive,
+  Globe,
+  Link as LinkIcon,
+  Star,
+  StarHalf,
+  Minus,
+  ChevronUp,
+  ChevronDown,
+  Copy,
+  CheckCheck,
+  X as XIcon,
+  Settings,
+  Shield,
+  Cloud,
+  Database,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -257,6 +273,71 @@ export default function AdminDashboardPage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [zipFile, setZipFile] = useState<File | null>(null);
   const [existingThumbnailUrl, setExistingThumbnailUrl] = useState<string | null>(null);
+
+  // Download Sources state
+  const [downloadSources, setDownloadSources] = useState<ProductDownloadSource[]>([]);
+  const [loadingDownloadSources, setLoadingDownloadSources] = useState(false);
+  const [editingDownloadSourceId, setEditingDownloadSourceId] = useState<string | null>(null);
+  const [downloadSourceForm, setDownloadSourceForm] = useState<Partial<CreateDownloadSourceInput>>({
+    provider: "insforge_storage",
+    display_name: "",
+    priority: 100,
+    is_primary: false,
+    config: {},
+  });
+  const [downloadSourceFeedback, setDownloadSourceFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const [downloadSourceActionLoading, setDownloadSourceActionLoading] = useState<string | null>(null);
+
+  // Helper functions for download sources
+  const getConfigPlaceholder = (provider: string): string => {
+    const placeholders: Record<string, string> = {
+      insforge_storage: '{\n  "bucket": "product-files",\n  "path": "vendor_id/product_id/filename.zip",\n  "file_size_bytes": 12345678\n}',
+      vercel_blob: '{\n  "blob_url": "https://xxx.blob.vercel-storage.com/...",\n  "pathname": "...",\n  "file_size_bytes": 12345678\n}',
+      google_drive: '{\n  "file_id": "1abc...",\n  "file_name": "software.zip",\n  "file_size_bytes": 12345678\n}',
+      mega: '{\n  "file_id": "abc123",\n  "file_key": "xyz",\n  "file_name": "software.zip",\n  "file_size_bytes": 12345678\n}',
+      pixeldrain: '{\n  "file_id": "abc123",\n  "file_name": "software.zip",\n  "file_size_bytes": 12345678\n}',
+      gofile: '{\n  "file_id": "abc123",\n  "file_name": "software.zip",\n  "file_size_bytes": 12345678\n}',
+      up4ever: '{\n  "file_code": "ABC123",\n  "file_name": "software.zip",\n  "file_size_bytes": 12345678,\n  "public_url": "https://..."\n}',
+      custom_url: '{\n  "url": "https://example.com/file.zip",\n  "file_name": "software.zip",\n  "file_size_bytes": 12345678,\n  "headers": {}\n}',
+    };
+    return placeholders[provider] || "{}";
+  };
+
+  const getConfigHelpText = (provider: string): string => {
+    const helpTexts: Record<string, string> = {
+      insforge_storage: "Bucket name and file path in InsForge Storage. File must be uploaded to the bucket first.",
+      vercel_blob: "Vercel Blob URL and pathname. Requires BLOB_READ_WRITE_TOKEN in Vercel project.",
+      google_drive: "Google Drive file ID (from shareable link). File must be publicly accessible or use service account.",
+      mega: "MEGA file ID and decryption key. Obtain from MEGA export or API.",
+      pixeldrain: "Pixeldrain file ID from the download page URL.",
+      gofile: "Gofile file ID from the download page.",
+      up4ever: "Up4ever file code from the upload. Public URL optional for direct access.",
+      custom_url: "Direct download URL. Optional headers for authentication. File size helps show progress.",
+    };
+    return helpTexts[provider] || "Provider-specific configuration in JSON format.";
+  };
+
+  const getProviderLabel = (provider: string): string => {
+    const labels: Record<string, string> = {
+      insforge_storage: "InsForge Storage",
+      vercel_blob: "Vercel Blob",
+      google_drive: "Google Drive",
+      mega: "MEGA",
+      pixeldrain: "Pixeldrain",
+      gofile: "Gofile",
+      up4ever: "Up4ever",
+      custom_url: "Custom URL",
+    };
+    return labels[provider] || provider;
+  };
+
+  const formatBytes = (bytes: number): string => {
+    if (bytes === 0) return "0 B";
+    const k = 1024;
+    const sizes = ["B", "KB", "MB", "GB"];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
+  };
 
   // Load products list from database
   const loadProducts = async () => {
@@ -1525,6 +1606,16 @@ export default function AdminDashboardPage() {
     setImagePreview(null);
     setZipFile(null);
     setExistingThumbnailUrl(null);
+    setDownloadSources([]);
+    setEditingDownloadSourceId(null);
+    setDownloadSourceForm({
+      provider: "insforge_storage",
+      display_name: "",
+      priority: 100,
+      is_primary: false,
+      config: {},
+    });
+    setDownloadSourceFeedback(null);
   };
 
   // Start editing a product
@@ -1546,6 +1637,8 @@ export default function AdminDashboardPage() {
     setZipFile(null);
     setAdminTab("products");
     window.scrollTo({ top: 0, behavior: "smooth" });
+    // Load download sources for this product
+    loadDownloadSources(prod.id);
   };
 
   // Submit product (Create or Edit)
@@ -1757,6 +1850,202 @@ export default function AdminDashboardPage() {
       setFeedback({ type: "error", message: err?.message || "Admin download failed" });
     } finally {
       setActionLoading(null);
+    }
+};
+
+// Load download sources for a product
+  const loadDownloadSources = async (productId: string) => {
+    setLoadingDownloadSources(true);
+    setDownloadSourceFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch(`/api/admin/products/${productId}/download-sources`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to load download sources");
+      setDownloadSources(data.sources || []);
+    } catch (err: any) {
+      console.error("Error loading download sources:", err);
+      setDownloadSourceFeedback({ type: "error", message: err?.message || "Failed to load download sources" });
+    } finally {
+      setLoadingDownloadSources(false);
+    }
+  };
+
+  // Reset download source form
+  const resetDownloadSourceForm = () => {
+    setEditingDownloadSourceId(null);
+    setDownloadSourceForm({
+      provider: "insforge_storage",
+      display_name: "",
+      priority: 100,
+      is_primary: false,
+      config: {},
+    });
+    setDownloadSourceFeedback(null);
+  };
+
+  // Start editing a download source
+  const startEditDownloadSource = (source: ProductDownloadSource) => {
+    setEditingDownloadSourceId(source.id);
+    setDownloadSourceForm({
+      provider: source.provider,
+      display_name: source.display_name,
+      priority: source.priority,
+      is_primary: source.is_primary,
+      config: source.config,
+    });
+  };
+
+  // Handle download source form input changes
+  const handleDownloadSourceFormChange = (field: string, value: any) => {
+    setDownloadSourceForm((prev) => ({ ...prev, [field]: value }));
+  };
+
+  // Handle config JSON input
+  const handleDownloadSourceConfigChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    try {
+      const config = JSON.parse(e.target.value);
+      setDownloadSourceForm((prev) => ({ ...prev, config }));
+      setDownloadSourceFeedback(null);
+    } catch (err) {
+      setDownloadSourceFeedback({ type: "error", message: "Invalid JSON configuration" });
+    }
+  };
+
+  // Submit download source (Create or Edit)
+  const handleSubmitDownloadSource = async (e: React.FormEvent, productId: string) => {
+    e.preventDefault();
+    setDownloadSourceActionLoading(editingDownloadSourceId ? "edit" : "create");
+    setDownloadSourceFeedback(null);
+
+    try {
+      const token = await getClientAccessToken();
+      const url = editingDownloadSourceId
+        ? `/api/admin/products/${productId}/download-sources/${editingDownloadSourceId}`
+        : `/api/admin/products/${productId}/download-sources`;
+      const method = editingDownloadSourceId ? "PATCH" : "POST";
+
+      const res = await fetch(url, {
+        method,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(downloadSourceForm),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to save download source");
+
+      setDownloadSourceFeedback({
+        type: "success",
+        message: editingDownloadSourceId
+          ? "Download source updated successfully!"
+          : "Download source added successfully!",
+      });
+      resetDownloadSourceForm();
+      await loadDownloadSources(productId);
+    } catch (err: any) {
+      setDownloadSourceFeedback({ type: "error", message: err?.message || "Failed to save download source" });
+    } finally {
+      setDownloadSourceActionLoading(null);
+    }
+  };
+
+  // Delete download source
+  const handleDeleteDownloadSource = async (productId: string, sourceId: string) => {
+    if (!confirm("Are you sure you want to delete this download source?")) return;
+    setDownloadSourceActionLoading(`delete_${sourceId}`);
+    setDownloadSourceFeedback(null);
+
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch(`/api/admin/products/${productId}/download-sources/${sourceId}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to delete download source");
+
+      setDownloadSourceFeedback({ type: "success", message: "Download source deleted successfully!" });
+      await loadDownloadSources(productId);
+    } catch (err: any) {
+      setDownloadSourceFeedback({ type: "error", message: err?.message || "Failed to delete download source" });
+    } finally {
+      setDownloadSourceActionLoading(null);
+    }
+  };
+
+  // Toggle download source active/inactive
+  const handleToggleDownloadSourceStatus = async (productId: string, source: ProductDownloadSource) => {
+    setDownloadSourceActionLoading(`toggle_${source.id}`);
+    setDownloadSourceFeedback(null);
+
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch(`/api/admin/products/${productId}/download-sources/${source.id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ status: source.status === "active" ? "inactive" : "active" }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to update download source status");
+
+      setDownloadSourceFeedback({ type: "success", message: `Download source ${source.status === "active" ? "deactivated" : "activated"}!` });
+      await loadDownloadSources(productId);
+    } catch (err: any) {
+      setDownloadSourceFeedback({ type: "error", message: err?.message || "Failed to update download source status" });
+    } finally {
+      setDownloadSourceActionLoading(null);
+    }
+  };
+
+  // Reorder download sources (move up/down)
+  const handleReorderDownloadSource = async (productId: string, sourceId: string, direction: "up" | "down") => {
+    const source = downloadSources.find((s) => s.id === sourceId);
+    if (!source) return;
+
+    const sortedSources = [...downloadSources].sort((a, b) => a.priority - b.priority);
+    const currentIndex = sortedSources.findIndex((s) => s.id === sourceId);
+    const targetIndex = direction === "up" ? currentIndex - 1 : currentIndex + 1;
+
+    if (targetIndex < 0 || targetIndex >= sortedSources.length) return;
+
+    const newPriority = sortedSources[targetIndex].priority;
+    sortedSources[targetIndex].priority = source.priority;
+
+    setDownloadSourceActionLoading(`reorder_${sourceId}`);
+    setDownloadSourceFeedback(null);
+
+    try {
+      const token = await getClientAccessToken();
+      // Update both sources' priorities
+      const updates = [
+        { id: sourceId, priority: newPriority },
+        { id: sortedSources[targetIndex].id, priority: source.priority },
+      ];
+
+      for (const update of updates) {
+        const res = await fetch(`/api/admin/products/${productId}/download-sources/${update.id}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ priority: update.priority }),
+        });
+        if (!res.ok) throw new Error("Failed to reorder download sources");
+      }
+
+      await loadDownloadSources(productId);
+    } catch (err: any) {
+      setDownloadSourceFeedback({ type: "error", message: err?.message || "Failed to reorder download sources" });
+    } finally {
+      setDownloadSourceActionLoading(null);
     }
   };
 
@@ -5924,6 +6213,276 @@ export default function AdminDashboardPage() {
               </form>
             </div>
           </div>
+
+          {/* Download Sources Management (appears when editing a product) */}
+          {editingProductId && (
+            <div className="lg:col-span-5">
+              <div className="sticky top-24 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 shadow-xl">
+                <div className="flex items-center justify-between border-b border-zinc-800 pb-4 mb-6">
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                      <Server className="h-4 w-4" />
+                    </div>
+                    <h2 className="text-base font-bold text-white">Download Sources</h2>
+                  </div>
+                  <span className="text-xs text-zinc-500">Manage multiple download sources with fallback</span>
+                </div>
+
+                {downloadSourceFeedback && (
+                  <div className={`mb-4 rounded-xl border p-4 ${downloadSourceFeedback.type === "success" ? "border-emerald-500/30 bg-emerald-500/8" : "border-rose-500/30 bg-rose-500/8"}`}>
+                    <p className={`text-sm font-medium ${downloadSourceFeedback.type === "success" ? "text-emerald-300" : "text-rose-300"}`}>
+                      {downloadSourceFeedback.message}
+                    </p>
+                    <button type="button" onClick={() => setDownloadSourceFeedback(null)} className="ml-auto text-zinc-500 hover:text-zinc-300">
+                      <XIcon className="h-4 w-4" />
+                    </button>
+                  </div>
+                )}
+
+                {/* Add/Edit Download Source Form */}
+                <form onSubmit={(e) => handleSubmitDownloadSource(e, editingProductId!)} className="space-y-4 text-xs mb-6">
+                  <div className="flex items-center gap-2 p-3 rounded-xl border border-zinc-800 bg-zinc-950">
+                    <label className="text-xs font-bold uppercase text-zinc-400 w-24">Provider</label>
+                    <select
+                      value={downloadSourceForm.provider}
+                      onChange={(e) => handleDownloadSourceFormChange("provider", e.target.value)}
+                      className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-zinc-100 focus:border-amber-500 focus:outline-none cursor-pointer"
+                    >
+                      <option value="insforge_storage">InsForge Storage (Private, Signed URLs)</option>
+                      <option value="vercel_blob">Vercel Blob</option>
+                      <option value="google_drive">Google Drive</option>
+                      <option value="mega">MEGA</option>
+                      <option value="pixeldrain">Pixeldrain</option>
+                      <option value="gofile">Gofile</option>
+                      <option value="up4ever">Up4ever</option>
+                      <option value="custom_url">Custom URL</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block font-bold uppercase text-zinc-400 mb-1.5">
+                      Display Name <span className="text-rose-400">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={downloadSourceForm.display_name}
+                      onChange={(e) => handleDownloadSourceFormChange("display_name", e.target.value)}
+                      placeholder={downloadSourceForm.is_primary ? "Primary Download" : "Backup Download"}
+                      className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-zinc-100 placeholder-zinc-500 focus:border-amber-500 focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block font-bold uppercase text-zinc-400 mb-1.5">Priority</label>
+                      <input
+                        type="number"
+                        min="1"
+                        max="1000"
+                        value={downloadSourceForm.priority || 100}
+                        onChange={(e) => handleDownloadSourceFormChange("priority", parseInt(e.target.value) || 100)}
+                        className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-zinc-100 focus:border-amber-500 focus:outline-none font-mono"
+                      />
+                      <p className="mt-1 text-[10px] text-zinc-500">Lower = higher priority (1 = primary)</p>
+                    </div>
+                    <div className="flex items-center pt-6">
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={downloadSourceForm.is_primary || false}
+                          onChange={(e) => handleDownloadSourceFormChange("is_primary", e.target.checked)}
+                          className="h-4 w-4 rounded accent-amber-500"
+                        />
+                        <span className="text-xs font-bold uppercase text-zinc-400">Set as Primary</span>
+                      </label>
+                    </div>
+                  </div>
+
+                    <div>
+                      <label className="block font-bold uppercase text-zinc-400 mb-1.5">
+                        Configuration (JSON) <span className="text-zinc-500 font-normal">(Provider-specific)</span>
+                      </label>
+                      <textarea
+                        rows={6}
+                        value={JSON.stringify(downloadSourceForm.config, null, 2)}
+                        onChange={handleDownloadSourceConfigChange}
+                        placeholder={getConfigPlaceholder(downloadSourceForm.provider || "insforge_storage")}
+                        className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2 font-mono text-[10px] text-zinc-100 placeholder-zinc-500 focus:border-amber-500 focus:outline-none"
+                      />
+                      <p className="mt-1 text-[10px] text-zinc-500">
+                        {getConfigHelpText(downloadSourceForm.provider || "insforge_storage")}
+                      </p>
+                    </div>
+
+                  <button
+                    type="submit"
+                    disabled={!!downloadSourceActionLoading}
+                    className="w-full rounded-xl bg-blue-500 py-3 text-xs font-bold text-zinc-950 hover:bg-blue-400 shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                  >
+                    {downloadSourceActionLoading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : editingDownloadSourceId ? (
+                      <>
+                        <Save className="h-4 w-4" />
+                        <span>Update Download Source</span>
+                      </>
+                    ) : (
+                      <>
+                        <Plus className="h-4 w-4" />
+                        <span>Add Download Source</span>
+                      </>
+                    )}
+                  </button>
+
+                  {editingDownloadSourceId && (
+                    <button
+                      type="button"
+                      onClick={resetDownloadSourceForm}
+                      className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2 text-xs font-bold text-zinc-400 hover:border-zinc-700 hover:text-white transition-all"
+                    >
+                      Cancel Editing
+                    </button>
+                  )}
+                </form>
+
+                {/* Existing Download Sources List */}
+                <div className="border-t border-zinc-800 pt-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-sm font-bold text-white">Configured Sources ({downloadSources.length})</h3>
+                    {loadingDownloadSources && <Loader2 className="h-4 w-4 animate-spin text-amber-500" />}
+                  </div>
+
+                  {downloadSources.length === 0 ? (
+                    <div className="rounded-xl border border-zinc-800 bg-zinc-900/30 p-8 text-center">
+                      <Server className="h-10 w-10 text-zinc-600 mx-auto mb-3" />
+                      <h4 className="text-sm font-bold text-white">No download sources configured</h4>
+                      <p className="mt-1 text-xs text-zinc-400">Add download sources above to enable flexible, redundant downloads for customers.</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {downloadSources
+                        .sort((a, b) => a.priority - b.priority)
+                        .map((source) => (
+                          <div
+                            key={source.id}
+                            className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border p-3 transition-all ${
+                              source.is_primary
+                                ? "border-amber-500/30 bg-amber-500/5"
+                                : "border-zinc-800 bg-zinc-900/50"
+                            }`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <span className={`flex h-6 w-6 items-center justify-center rounded font-bold text-xs font-mono ${
+                                source.is_primary
+                                  ? "bg-amber-500 text-zinc-950"
+                                  : "bg-zinc-800 text-zinc-400"
+                              }`}>
+                                {source.priority}
+                              </span>
+                              <div>
+                                <div className="flex items-center gap-2">
+                                  <h4 className="text-sm font-bold text-white">{source.display_name}</h4>
+                                  {source.is_primary && (
+                                    <span className="rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 px-2 py-0.5 text-[9px] font-bold uppercase">Primary</span>
+                                  )}
+                                  <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase ${
+                                    source.status === "active"
+                                      ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                                      : source.status === "error"
+                                      ? "bg-rose-500/10 text-rose-400 border border-rose-500/30"
+                                      : "bg-zinc-700/20 text-zinc-400 border border-zinc-700/40"
+                                  }`}>
+                                    {source.status}
+                                  </span>
+                                  <span className="rounded-full px-2 py-0.5 text-[9px] font-bold uppercase text-zinc-400 bg-zinc-800 border border-zinc-700">
+                                    {getProviderLabel(source.provider)}
+                                  </span>
+                                </div>
+                                {source.file_name && (
+                                  <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
+                                    {source.file_name} {source.file_size_bytes && `(${formatBytes(source.file_size_bytes)})`}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-1.5 self-end sm:self-center">
+                              <button
+                                type="button"
+                                onClick={() => startEditDownloadSource(source)}
+                                title="Edit"
+                                disabled={!!downloadSourceActionLoading}
+                                className="rounded-lg border border-zinc-800 bg-zinc-900 p-2 text-zinc-400 hover:border-zinc-700 hover:text-white transition-colors"
+                              >
+                                <Edit2 className="h-4 w-4" />
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() => handleToggleDownloadSourceStatus(editingProductId!, source)}
+                                title={source.status === "active" ? "Deactivate" : "Activate"}
+                                disabled={downloadSourceActionLoading === `toggle_${source.id}`}
+                                className={`rounded-lg border p-2 text-xs transition-colors ${
+                                  source.status === "active"
+                                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20"
+                                    : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700 hover:text-white"
+                                }`}
+                              >
+                                {downloadSourceActionLoading === `toggle_${source.id}` ? (
+                                  <Loader2 className="h-4 w-4 animate-spin" />
+                                ) : source.status === "active" ? (
+                                  <Shield className="h-4 w-4" />
+                                ) : (
+                                  <ShieldCheck className="h-4 w-4" />
+                                )}
+                              </button>
+
+                              <div className="flex items-center gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => handleReorderDownloadSource(editingProductId!, source.id, "up")}
+                                  title="Move up (higher priority)"
+                                  disabled={
+                                    !!downloadSourceActionLoading ||
+                                    (downloadSources.length > 0 && source.priority === Math.min(...downloadSources.map((s) => s.priority)))
+                                  }
+                                  className="rounded-lg border border-zinc-800 bg-zinc-900 p-2 text-zinc-400 hover:border-zinc-700 hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                                >
+                                  <ChevronUp className="h-4 w-4" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleReorderDownloadSource(editingProductId!, source.id, "down")}
+                                  title="Move down (lower priority)"
+                                  disabled={
+                                    !!downloadSourceActionLoading ||
+                                    (downloadSources.length > 0 && source.priority === Math.max(...downloadSources.map((s) => s.priority)))
+                                  }
+                                  className="rounded-lg border border-zinc-800 bg-zinc-900 p-2 text-zinc-400 hover:border-zinc-700 hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                                >
+                                  <ChevronDown className="h-4 w-4" />
+                                </button>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteDownloadSource(editingProductId!, source.id)}
+                                title="Delete"
+                                disabled={downloadSourceActionLoading === `delete_${source.id}`}
+                                className="rounded-lg border border-zinc-800 bg-zinc-900 p-2 text-zinc-500 hover:border-rose-500/40 hover:text-rose-400 transition-colors"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Right Column: Existing Products Table */}
           <div className="lg:col-span-7 space-y-4">

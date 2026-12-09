@@ -1,0 +1,185 @@
+﻿### categories
+  - id : uuid null=False pk=True uniq=True def=gen_random_uuid()
+  - name : string null=False pk=False uniq=False def=
+  - slug : string null=False pk=False uniq=True def=
+  - description : string null=True pk=False uniq=False def=
+  - icon : string null=True pk=False uniq=False def=
+  - display_order : integer null=False pk=False uniq=False def=0
+  - created_at : datetime null=False pk=False uniq=False def=now()
+
+### license_activations
+  - id : uuid null=False pk=True uniq=True def=gen_random_uuid()
+  - license_id : uuid null=False pk=False uniq=True def=
+  - machine_fingerprint : string null=False pk=False uniq=True def=
+  - device_name : string null=True pk=False uniq=False def=
+  - os_info : string null=True pk=False uniq=False def=
+  - host_app_version : string null=True pk=False uniq=False def=
+  - last_ping_at : datetime null=False pk=False uniq=False def=now()
+  - created_at : datetime null=False pk=False uniq=False def=now()
+
+### licenses
+  - id : uuid null=False pk=True uniq=True def=gen_random_uuid()
+  - order_id : uuid null=False pk=False uniq=True def=
+  - customer_id : uuid null=False pk=False uniq=False def=
+  - product_id : uuid null=False pk=False uniq=True def=
+  - license_key_hash : string null=False pk=False uniq=True def=
+  - key_prefix : string null=False pk=False uniq=False def=
+  - status : string null=False pk=False uniq=False def=active
+  - max_activations : integer null=False pk=False uniq=False def=2
+  - current_activations : integer null=False pk=False uniq=False def=0
+  - grace_period_days : integer null=False pk=False uniq=False def=7
+  - expires_at : datetime null=True pk=False uniq=False def=
+  - created_at : datetime null=False pk=False uniq=False def=now()
+  - updated_at : datetime null=False pk=False uniq=False def=now()
+
+### manual_payment_submissions
+  - id : uuid null=False pk=True uniq=True def=gen_random_uuid()
+  - order_id : uuid null=False pk=False uniq=False def=
+  - payment_channel : string null=False pk=False uniq=False def=
+  - sender_identifier : string null=False pk=False uniq=False def=
+  - transaction_ref : string null=False pk=False uniq=False def=
+  - receipt_storage_path : string null=True pk=False uniq=False def=
+  - status : string null=False pk=False uniq=False def=submitted
+  - reviewed_by : uuid null=True pk=False uniq=False def=
+  - reviewed_at : datetime null=True pk=False uniq=False def=
+  - admin_notes : string null=True pk=False uniq=False def=
+  - created_at : datetime null=False pk=False uniq=False def=now()
+
+### order_items
+  - id : uuid null=False pk=True uniq=True def=gen_random_uuid()
+  - order_id : uuid null=False pk=False uniq=False def=
+  - product_id : uuid null=False pk=False uniq=False def=
+  - release_id : uuid null=True pk=False uniq=False def=
+  - vendor_id : uuid null=False pk=False uniq=False def=
+  - unit_price_cents : integer null=False pk=False uniq=False def=
+  - vendor_payout_cents : integer null=False pk=False uniq=False def=0
+  - created_at : datetime null=False pk=False uniq=False def=now()
+
+### orders
+  - id : uuid null=False pk=True uniq=True def=gen_random_uuid()
+  - order_number : string null=False pk=False uniq=True def=
+  - customer_id : uuid null=False pk=False uniq=False def=
+  - total_amount_cents : integer null=False pk=False uniq=False def=0
+  - currency : string null=False pk=False uniq=False def=BDT
+  - payment_method : string null=False pk=False uniq=False def=
+  - status : string null=False pk=False uniq=False def=pending_payment
+  - notes : string null=True pk=False uniq=False def=
+  - created_at : datetime null=False pk=False uniq=False def=now()
+  - updated_at : datetime null=False pk=False uniq=False def=now()
+
+### products
+  - id : uuid null=False pk=True uniq=True def=gen_random_uuid()
+  - vendor_id : uuid null=True pk=False uniq=False def=
+  - category_id : uuid null=True pk=False uniq=False def=
+  - title : string null=False pk=False uniq=False def=
+  - slug : string null=False pk=False uniq=True def=
+  - tagline : string null=True pk=False uniq=False def=
+  - description : string null=True pk=False uniq=False def=
+  - product_type : string null=False pk=False uniq=False def=cep_extension
+  - price_cents : integer null=False pk=False uniq=False def=0
+  - currency : string null=False pk=False uniq=False def=BDT
+  - status : string null=False pk=False uniq=False def=draft
+  - thumbnail_url : string null=True pk=False uniq=False def=
+  - screenshots : json null=False pk=False uniq=False def=[]
+  - metadata : json null=False pk=False uniq=False def={}
+  - is_featured : boolean null=False pk=False uniq=False def=false
+  - created_at : datetime null=False pk=False uniq=False def=now()
+  - updated_at : datetime null=False pk=False uniq=False def=now()
+
+### profiles
+  - id : uuid null=False pk=True uniq=True def=
+  - email : string null=False pk=False uniq=False def=
+  - full_name : string null=True pk=False uniq=False def=
+  - avatar_url : string null=True pk=False uniq=False def=
+  - phone : string null=True pk=False uniq=False def=
+  - role : string null=False pk=False uniq=False def=customer
+  - created_at : datetime null=False pk=False uniq=False def=now()
+  - updated_at : datetime null=False pk=False uniq=False def=now()
+
+### site_settings
+  - key : string null=False pk=True uniq=True def=
+  - value : json null=False pk=False uniq=False def={}
+  - updated_at : datetime null=False pk=False uniq=False def=now()
+
+### software_releases
+  - id : uuid null=False pk=True uniq=True def=gen_random_uuid()
+  - product_id : uuid null=False pk=False uniq=True def=
+  - version_str : string null=False pk=False uniq=True def=
+  - changelog : string null=True pk=False uniq=False def=
+  - storage_path : string null=False pk=False uniq=False def=
+  - file_checksum_sha256 : string null=True pk=False uniq=False def=
+  - file_size_bytes : integer null=True pk=False uniq=False def=
+  - min_host_version : string null=True pk=False uniq=False def=
+  - max_host_version : string null=True pk=False uniq=False def=
+  - is_active : boolean null=False pk=False uniq=False def=true
+  - created_at : datetime null=False pk=False uniq=False def=now()
+
+### vendors
+  - id : uuid null=False pk=True uniq=True def=gen_random_uuid()
+  - user_id : uuid null=False pk=False uniq=True def=
+  - store_name : string null=False pk=False uniq=False def=
+  - slug : string null=False pk=False uniq=True def=
+  - bio : string null=True pk=False uniq=False def=
+  - status : string null=False pk=False uniq=False def=pending
+  - commission_rate : float null=False pk=False uniq=False def=15.00
+  - payout_info : json null=False pk=False uniq=False def={}
+  - created_at : datetime null=False pk=False uniq=False def=now()
+  - updated_at : datetime null=False pk=False uniq=False def=now()
+  - cover_url : string null=True pk=False uniq=False def=
+
+### POLICIES
+  - [categories] Admins manage categories cmd=ALL roles={public} using=is_admin() check=
+  - [categories] Public read categories cmd=SELECT roles={public} using=true check=
+  - [license_activations] Admins manage activations cmd=ALL roles={public} using=is_admin() check=
+  - [license_activations] Customers view own activations cmd=SELECT roles={public} using=((license_id IN ( SELECT licenses.id
+   FROM licenses
+  WHERE (licenses.customer_id = auth.uid()))) OR is_admin()) check=
+  - [licenses] Admins manage licenses cmd=ALL roles={public} using=is_admin() check=
+  - [licenses] Customers view own active licenses cmd=SELECT roles={public} using=((customer_id = auth.uid()) OR is_admin()) check=
+  - [manual_payment_submissions] Admins review payment submissions cmd=ALL roles={public} using=is_admin() check=
+  - [manual_payment_submissions] Customers submit payment proof cmd=INSERT roles={public} using= check=((order_id IN ( SELECT orders.id
+   FROM orders
+  WHERE (orders.customer_id = auth.uid()))) AND (status = 'submitted'::text))
+  - [manual_payment_submissions] Customers view own payment submissions cmd=SELECT roles={public} using=((order_id IN ( SELECT orders.id
+   FROM orders
+  WHERE (orders.customer_id = auth.uid()))) OR is_admin()) check=
+  - [order_items] Admins manage order items cmd=ALL roles={public} using=is_admin() check=
+  - [order_items] Customers delete own pending order items cmd=DELETE roles={public} using=(order_id IN ( SELECT orders.id
+   FROM orders
+  WHERE ((orders.customer_id = auth.uid()) AND (orders.status = 'pending_payment'::text)))) check=
+  - [order_items] Customers insert own order items cmd=INSERT roles={public} using= check=(order_id IN ( SELECT orders.id
+   FROM orders
+  WHERE ((orders.customer_id = auth.uid()) AND (orders.status = 'pending_payment'::text))))
+  - [order_items] Customers view own order items cmd=SELECT roles={public} using=((order_id IN ( SELECT orders.id
+   FROM orders
+  WHERE (orders.customer_id = auth.uid()))) OR (vendor_id IN ( SELECT vendors.id
+   FROM vendors
+  WHERE (vendors.user_id = auth.uid()))) OR is_admin()) check=
+  - [orders] Admins manage all orders cmd=ALL roles={public} using=is_admin() check=
+  - [orders] Customers insert pending orders cmd=INSERT roles={public} using= check=((customer_id = auth.uid()) AND (status = 'pending_payment'::text))
+  - [orders] Customers update own pending orders cmd=UPDATE roles={public} using=((customer_id = auth.uid()) AND (status = 'pending_payment'::text)) check=
+  - [orders] Customers view own orders cmd=SELECT roles={public} using=((customer_id = auth.uid()) OR is_admin()) check=
+  - [products] Active vendors insert products cmd=INSERT roles={public} using= check=((vendor_id IN ( SELECT vendors.id
+   FROM vendors
+  WHERE ((vendors.user_id = auth.uid()) AND (vendors.status = 'active'::text)))) OR is_admin())
+  - [products] Admins delete products cmd=DELETE roles={public} using=is_admin() check=
+  - [products] Public read published products cmd=SELECT roles={public} using=((status = 'published'::text) OR (vendor_id IN ( SELECT vendors.id
+   FROM vendors
+  WHERE (vendors.user_id = auth.uid()))) OR is_admin()) check=
+  - [products] Vendors update own products cmd=UPDATE roles={public} using=((vendor_id IN ( SELECT vendors.id
+   FROM vendors
+  WHERE (vendors.user_id = auth.uid()))) OR is_admin()) check=
+  - [profiles] Admins full access on profiles cmd=ALL roles={public} using=is_admin() check=
+  - [profiles] Users can read own profile cmd=SELECT roles={public} using=(auth.uid() = id) check=
+  - [profiles] Users can update own non-role fields cmd=UPDATE roles={public} using=(auth.uid() = id) check=(auth.uid() = id)
+  - [site_settings] Allow admin full access on site_settings cmd=ALL roles={public} using=is_admin() check=is_admin()
+  - [site_settings] Allow public read on homepage animation setting cmd=SELECT roles={public} using=(key = 'homepage_hero_animation'::text) check=
+  - [software_releases] Vendors and admins manage releases cmd=ALL roles={public} using=((product_id IN ( SELECT products.id
+   FROM products
+  WHERE (products.vendor_id IN ( SELECT vendors.id
+           FROM vendors
+          WHERE (vendors.user_id = auth.uid()))))) OR is_admin()) check=
+  - [vendors] Admins manage all vendors cmd=ALL roles={public} using=is_admin() check=
+  - [vendors] Users apply to be vendor cmd=INSERT roles={public} using= check=((user_id = auth.uid()) AND (status = 'pending'::text) AND (commission_rate = 15.00))
+  - [vendors] Vendors and admins read base vendor record cmd=SELECT roles={public} using=((user_id = auth.uid()) OR is_admin()) check=
+  - [vendors] Vendors update own store cmd=UPDATE roles={public} using=((user_id = auth.uid()) OR is_admin()) check=

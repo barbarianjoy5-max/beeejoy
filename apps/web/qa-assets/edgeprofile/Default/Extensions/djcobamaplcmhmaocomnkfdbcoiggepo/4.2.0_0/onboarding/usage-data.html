@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja" data-i18n-title="onboarding_usage_page_title">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>使用統計データと障害レポートについて</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../icon_32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../icon_16.png" />
+    <link rel="shortcut icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" sizes="128x128" href="../icon_128.png" />
+    <!-- 見た目は案Dの共通スタイル（theme.css）。ダーク切替は theme.js -->
+    <link rel="stylesheet" href="theme.css" />
+    <script src="theme.js" defer></script>
+    <script src="./ui-locale-catalog.js" defer></script>
+    <script src="./ui-locale.js" defer></script>
+    <script src="./usage-data.js" defer></script>
+  </head>
+  <body>
+    <main class="panel wide">
+      <header class="header">
+        <!-- Options／ポップアップと同じロゴ（マスターSVG） -->
+        <img class="logo" src="../grabit-icon.svg" alt="" />
+        <div>
+          <h1 data-i18n="onboarding_usage_title">使用統計データと障害レポートについて</h1>
+          <p class="sub" data-i18n="onboarding_usage_intro">
+            Grabit は機能改善と不具合修正のため、使用統計データと障害レポートを自動送信します。
+          </p>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- 「送信する」区分だけ赤系アイコン、それ以外は中立色 -->
+        <section class="block">
+          <div class="block-head">
+            <span class="block-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg></span>
+            <h2 class="block-title" data-i18n="onboarding_usage_send_title">送信する情報</h2>
+          </div>
+          <ul class="list">
+            <li data-i18n="onboarding_usage_send_item1">拡張内の操作イベントや機能の利用回数</li>
+            <li data-i18n="onboarding_usage_send_item2">
+              機能の利用状況に紐づく追加情報（例: エラーの種類・閲覧サイトのホスト名）
+            </li>
+            <li data-i18n="onboarding_usage_send_item3">
+              失敗やエラーの種類、発生状況（氏名・メールアドレス・決済情報は含みません）
+            </li>
+            <li data-i18n="onboarding_usage_send_item4">
+              閲覧したサイトのホスト名（サブドメインを含みます。URLのパス、クエリ、画像URLは含みません）
+            </li>
+          </ul>
+        </section>
+
+        <section class="block">
+          <div class="block-head">
+            <span class="block-icon neutral" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M6 6l12 12" /></svg></span>
+            <h2 class="block-title" data-i18n="onboarding_usage_no_send_title">送信しない情報</h2>
+          </div>
+          <ul class="list">
+            <li data-i18n="onboarding_usage_no_send_item1">ページのURLパスやクエリ</li>
+            <li data-i18n="onboarding_usage_no_send_item2">画像URLや保存ファイル名</li>
+            <li data-i18n="onboarding_usage_no_send_item3">氏名・メールアドレス・決済情報</li>
+          </ul>
+        </section>
+
+        <section class="block">
+          <div class="block-head">
+            <span class="block-icon neutral" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r=".8" /></svg></span>
+            <h2 class="block-title" data-i18n="onboarding_usage_purpose_title">送信の目的</h2>
+          </div>
+          <ul class="list">
+            <li data-i18n="onboarding_usage_purpose_item1">機能の改善と使いやすさの向上</li>
+            <li data-i18n="onboarding_usage_purpose_item2">不具合の検知と品質向上</li>
+          </ul>
+        </section>
+
+        <section class="block">
+          <div class="block-head">
+            <span class="block-icon neutral" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="5" /><circle cx="8" cy="12" r="2.5" /></svg></span>
+            <h2 class="block-title" data-i18n="onboarding_usage_control_title">停止方法</h2>
+          </div>
+          <p class="text" data-i18n="onboarding_usage_control_text">
+            設定画面の「利用情報の送信」からいつでも停止できます。
+          </p>
+        </section>
+      </div>
+
+      <div class="footer">
+        <button id="close" class="btn" type="button" data-i18n="onboarding_usage_close">閉じる</button>
+      </div>
+    </main>
+  </body>
+</html>

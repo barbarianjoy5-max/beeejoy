@@ -34,3 +34,6 @@ dist/
 deploy.ps1
 gcm_*.txt
 
+
+.vercel
+.env*

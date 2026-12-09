@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja" data-i18n-title="onboarding_setup_page_title">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grabit を使うための準備をしよう！</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../icon_32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../icon_16.png" />
+    <link rel="shortcut icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" sizes="128x128" href="../icon_128.png" />
+    <!-- 見た目は案Dの共通スタイル（theme.css）。ダーク切替は theme.js -->
+    <link rel="stylesheet" href="theme.css" />
+    <script src="theme.js" defer></script>
+    <script src="./ui-locale-catalog.js" defer></script>
+    <script src="./ui-locale.js" defer></script>
+    <script src="./site-config.js" defer></script>
+    <script src="./setup.js" defer></script>
+  </head>
+  <body>
+    <main class="panel">
+      <header class="header center">
+        <!-- Options／ポップアップと同じロゴ（マスターSVG） -->
+        <img class="logo lg" src="../grabit-icon.svg" alt="" />
+        <div>
+          <h1 data-i18n="onboarding_setup_title">Grabit を使うための準備をしよう！</h1>
+          <p class="sub" data-i18n="onboarding_setup_subtitle">
+            ピン留めは任意です。右上からすぐ開けるようにしておくと便利です。
+          </p>
+        </div>
+      </header>
+
+      <figure class="figure">
+        <div class="shot">
+          <img
+            src="./pin.gif"
+            alt="拡張機能メニューを開き、Grabitのピンを押してツールバーに固定する手順"
+            data-i18n-attr="alt:onboarding_setup_image_alt"
+          />
+        </div>
+      </figure>
+
+      <section
+        class="block"
+        aria-label="使用統計データと障害レポートの送信"
+        data-i18n-attr="aria-label:onboarding_setup_usage_aria"
+      >
+        <div class="block-head">
+          <span class="block-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6" /></svg></span>
+          <p class="block-title" data-i18n="onboarding_setup_usage_title">
+            使用統計データと障害レポートの送信
+          </p>
+        </div>
+        <p class="text">
+          <span data-i18n="onboarding_setup_usage_text">
+            使用統計データと障害レポートを自動送信して、Grabitの機能向上にご協力ください。
+          </span>
+          <a
+            class="inline-link"
+            href="./usage-data.html"
+            target="_blank"
+            rel="noopener"
+            data-i18n="onboarding_setup_usage_link"
+          >
+            詳細
+          </a>
+        </p>
+        <p id="consent-error" class="text" role="alert" hidden></p>
+        <div class="actions">
+          <button id="agree" class="btn primary" type="button" data-i18n="onboarding_setup_agree">
+            送信に同意して使い始める
+          </button>
+          <button id="later" class="btn" type="button" data-i18n="onboarding_setup_later">
+            送信せずに使い始める
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

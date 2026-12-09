@@ -1,0 +1,38 @@
+{
+   "action": {
+   },
+   "background": {
+      "service_worker": "worker.js"
+   },
+   "commands": {
+      "_execute_action": {
+      }
+   },
+   "default_locale": "en",
+   "description": "__MSG_description__",
+   "homepage_url": "https://webextension.org/listing/download-with.html?from=fdm",
+   "icons": {
+      "128": "data/icons/128.png",
+      "16": "data/icons/16.png",
+      "256": "data/icons/256.png",
+      "32": "data/icons/32.png",
+      "48": "data/icons/48.png",
+      "512": "data/icons/512.png",
+      "64": "data/icons/64.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjck80c55tXt9wuzcsgqQynRpNK0G+6Y7NAmgKcB6Zo9ae2wBqJLGwLOHpGs0eSKcXAhQJPr/YXfYpadUijO39IhBxSJcN0EQ1V60YBQyaXnCmQjsuSCigkcJZSoY0E6st+K5LIzRPl0jsHrl8b/9iSuCLbIptpuD5cK1iMZd764zH8Gsd9afKtQ5AypwAuaKe17xt8LjqPsDFeh2er9RHtNCCyFCCNexgmrupxl7rWpA+q48pFUApqSYwc1Get2U12ZdWQG3N88weLhP16F9hAg11jfq+8J082Mdw9oJtD3DSHGwxpFzAkoYNwciUsSNH9woZ/yJ6QhpWtM0tdTwVQIDAQAB",
+   "manifest_version": 3,
+   "name": "Download with Free Download Manager (FDM)",
+   "optional_host_permissions": [ "*://*/*" ],
+   "options_ui": {
+      "open_in_tab": true,
+      "page": "data/options/index.html"
+   },
+   "permissions": [ "storage", "nativeMessaging", "notifications", "downloads", "contextMenus", "activeTab", "scripting" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "0.3.5",
+   "web_accessible_resources": [ {
+      "matches": [ "*://*/*" ],
+      "resources": [ "data/grab/index.html" ]
+   } ]
+}

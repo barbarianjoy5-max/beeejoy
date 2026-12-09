@@ -1,0 +1,4477 @@
+{
+   "actionTitle": {
+      "message": "Ein-Klick-Bilddownloader - Grabit"
+   },
+   "authCodeRecovery_hint": {
+      "message": "Sie finden Ihren Bestätigungscode nicht? Prüfen Sie die beim Kauf verwendete E-Mail-Adresse und Ihren Spamordner."
+   },
+   "authCodeRecovery_reissue": {
+      "message": "Code fehlt oder vergessen?"
+   },
+   "authCodeRecovery_support": {
+      "message": "Bei fehlender E-Mail oder verlorenem Code den Support kontaktieren"
+   },
+   "autoProgress_count": {
+      "message": "Fertig $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "autoProgress_detail": {
+      "message": "Erfolgreich $1 · Fehlgeschlagen $2 · Verbleibend $3 · Lädt $4",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         }
+      }
+   },
+   "autoProgress_status_completed": {
+      "message": "Abgeschlossen"
+   },
+   "autoProgress_status_downloading": {
+      "message": "Herunterladen"
+   },
+   "autoProgress_status_empty": {
+      "message": "Keine geeigneten Bilder"
+   },
+   "autoProgress_status_idle": {
+      "message": "Bereit"
+   },
+   "autoProgress_status_preparing": {
+      "message": "Vorbereitung…"
+   },
+   "autoProgress_status_resolving": {
+      "message": "Beiträge werden analysiert"
+   },
+   "autoProgress_status_retry_wait": {
+      "message": "Warten auf Analyse-Wiederholung"
+   },
+   "autoProgress_status_stopped": {
+      "message": "Angehalten"
+   },
+   "autoProgress_title": {
+      "message": "Auto-Scroll-Stapel-Download"
+   },
+   "autoProgress_x_rate_limit": {
+      "description": "Xの読み込み制限によるスクロールDLの途中停止",
+      "message": "Wegen des Ladelimits von X vorzeitig gestoppt."
+   },
+   "autoProgress_x_rate_limit_until": {
+      "description": "Xの読み込み制限による途中停止と再開可能時刻（$1: 現地時刻HH:MM）",
+      "message": "Wegen des Ladelimits von X vorzeitig gestoppt. Sie können ab $1 fortfahren."
+   },
+   "autoScrollDownload": {
+      "message": "Auto-Scroll-Stapel-Download"
+   },
+   "autoScrollStartChoice_body": {
+      "message": "Wenn Sie hier beginnen, werden Bilder oberhalb nicht gespeichert."
+   },
+   "autoScrollStartChoice_changeSetting": {
+      "message": "Einstellung ändern"
+   },
+   "autoScrollStartChoice_close": {
+      "message": "Schließen (nicht starten)"
+   },
+   "autoScrollStartChoice_here": {
+      "message": "Hier starten"
+   },
+   "autoScrollStartChoice_moving": {
+      "message": "Zum Seitenanfang"
+   },
+   "autoScrollStartChoice_movingBody": {
+      "message": "Grabit scrollt zum Seitenanfang und startet dann."
+   },
+   "autoScrollStartChoice_remember": {
+      "message": "Nicht mehr fragen"
+   },
+   "autoScrollStartChoice_remembered": {
+      "message": "Sie haben festgelegt, immer vom Seitenanfang zu starten."
+   },
+   "autoScrollStartChoice_top": {
+      "message": "Vom Seitenanfang starten"
+   },
+   "bulkDownload": {
+      "message": "Stapel-Download"
+   },
+   "bulkProgress_count": {
+      "message": "Fertig $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "bulkProgress_count_with_skip": {
+      "message": "Fertig $1 / $2 (übersprungen $3)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         }
+      }
+   },
+   "bulkProgress_detail": {
+      "message": "Erfolgreich $1 · Fehlgeschlagen $2 · Verbleibend $3 · Lädt $4",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         }
+      }
+   },
+   "bulkProgress_metric_completed": {
+      "message": "Fertig"
+   },
+   "bulkProgress_metric_downloading": {
+      "message": "Aktiv"
+   },
+   "bulkProgress_metric_failed": {
+      "message": "Fehler"
+   },
+   "bulkProgress_metric_pending": {
+      "message": "Übrig"
+   },
+   "bulkProgress_metric_success": {
+      "message": "Erfolgreich"
+   },
+   "bulkProgress_status_completed": {
+      "message": "Abgeschlossen"
+   },
+   "bulkProgress_status_downloading": {
+      "message": "Herunterladen"
+   },
+   "bulkProgress_status_empty": {
+      "message": "Keine geeigneten Bilder"
+   },
+   "bulkProgress_status_idle": {
+      "message": "Bereit"
+   },
+   "bulkProgress_status_stopped": {
+      "message": "Angehalten"
+   },
+   "bulkProgress_title_failed_retry": {
+      "message": "Fehlgeschlagene erneut versuchen"
+   },
+   "buttonSize": {
+      "message": "Schaltflächengröße"
+   },
+   "commandBulkDownload": {
+      "message": "Bilder in diesem Tab gesammelt herunterladen (stoppt, falls aktiv)"
+   },
+   "commandToggleDownloadButtons": {
+      "message": "Download-Schaltflächen ein- oder ausblenden"
+   },
+   "content_download_bulk_post_aria": {
+      "message": "Alle Bilder im Beitrag herunterladen"
+   },
+   "content_download_bulk_post_downloaded_aria": {
+      "message": "Beitragsbilder gespeichert, teilweise in angezeigter Größe"
+   },
+   "content_download_bulk_post_downloaded_original_aria": {
+      "message": "Die Bilder im Beitrag wurden bereits in Originalgröße heruntergeladen"
+   },
+   "content_download_bulk_post_downloaded_original_tooltip": {
+      "message": "Die Bilder im Beitrag wurden bereits in Originalgröße heruntergeladen."
+   },
+   "content_download_bulk_post_downloaded_tooltip": {
+      "message": "Die Bilder dieses Beitrags wurden gespeichert, teilweise in der angezeigten Größe."
+   },
+   "content_download_bulk_post_downloading_aria": {
+      "message": "Bilder im Beitrag werden heruntergeladen"
+   },
+   "content_download_bulk_post_downloading_tooltip": {
+      "message": "Bilder im Beitrag werden heruntergeladen."
+   },
+   "content_download_bulk_post_failed_aria": {
+      "message": "Einige Bilder im Beitrag konnten nicht heruntergeladen werden"
+   },
+   "content_download_bulk_post_failed_tooltip": {
+      "message": "Einige Bilder im Beitrag konnten nicht heruntergeladen werden. Klicken Sie, um es erneut zu versuchen."
+   },
+   "content_download_bulk_post_partial_aria": {
+      "message": "Einige Beitragsbilder gespeichert, andere fehlgeschlagen. Zum Wiederholen klicken"
+   },
+   "content_download_bulk_post_partial_tooltip": {
+      "message": "Einige Bilder dieses Beitrags wurden gespeichert, bei anderen ist der Download fehlgeschlagen. Zum Wiederholen klicken."
+   },
+   "content_download_bulk_post_queued_aria": {
+      "message": "Download der Beitragsbilder wartet auf den Start"
+   },
+   "content_download_bulk_post_queued_tooltip": {
+      "message": "Der Download der Bilder in diesem Beitrag wartet auf den Start."
+   },
+   "content_download_bulk_post_retry_wait_aria": {
+      "message": "Download der Beitragsbilder wartet auf automatische Wiederholung"
+   },
+   "content_download_bulk_post_retry_wait_tooltip": {
+      "message": "Der Download der Beitragsbilder ist fehlgeschlagen. Ein automatischer Wiederholungsversuch steht aus."
+   },
+   "content_download_bulk_post_retrying_after_failure_aria": {
+      "message": "Download der Beitragsbilder wird nach einem Fehler fortgesetzt"
+   },
+   "content_download_bulk_post_retrying_after_failure_tooltip": {
+      "message": "Der erste Versuch ist fehlgeschlagen. Der Download der Beitragsbilder wird fortgesetzt."
+   },
+   "content_download_bulk_post_tooltip": {
+      "message": "Klicken Sie, um alle Bilder im Beitrag herunterzuladen. (Pro-Funktion)"
+   },
+   "content_download_single_aria": {
+      "message": "Bild herunterladen"
+   },
+   "content_download_single_downloaded_aria": {
+      "message": "Angezeigtes Bild gespeichert"
+   },
+   "content_download_single_downloaded_original_aria": {
+      "message": "Das Bild wurde bereits in Originalgröße heruntergeladen"
+   },
+   "content_download_single_downloaded_original_tooltip": {
+      "message": "Das Bild wurde bereits in Originalgröße heruntergeladen."
+   },
+   "content_download_single_downloaded_tooltip": {
+      "message": "Das angezeigte Bild wurde gespeichert."
+   },
+   "content_download_single_downloading_aria": {
+      "message": "Bild wird heruntergeladen"
+   },
+   "content_download_single_downloading_tooltip": {
+      "message": "Bild wird heruntergeladen."
+   },
+   "content_download_single_failed_aria": {
+      "message": "Das Herunterladen des Bildes ist fehlgeschlagen"
+   },
+   "content_download_single_failed_tooltip": {
+      "message": "Das Herunterladen des Bildes ist fehlgeschlagen. Klicken Sie, um es erneut zu versuchen."
+   },
+   "content_download_single_queued_aria": {
+      "message": "Bilddownload wartet auf den Start"
+   },
+   "content_download_single_queued_tooltip": {
+      "message": "Der Bilddownload wartet auf den Start."
+   },
+   "content_download_single_retry_wait_aria": {
+      "message": "Bilddownload wartet auf automatische Wiederholung"
+   },
+   "content_download_single_retry_wait_tooltip": {
+      "message": "Der Bilddownload ist fehlgeschlagen. Ein automatischer Wiederholungsversuch steht aus."
+   },
+   "content_download_single_retrying_after_failure_aria": {
+      "message": "Bild-Download wird nach einem Fehler fortgesetzt"
+   },
+   "content_download_single_retrying_after_failure_tooltip": {
+      "message": "Der erste Versuch ist fehlgeschlagen. Der Bild-Download wird fortgesetzt."
+   },
+   "content_download_single_tooltip": {
+      "message": "Klicken Sie, um das Bild herunterzuladen."
+   },
+   "contextMenuSaveImage": {
+      "message": "Mit Grabit in Originalgröße speichern"
+   },
+   "contractVerification_authRecovery": {
+      "message": "Ihr Anmeldestatus konnte nicht bestätigt werden."
+   },
+   "contractVerification_automatic": {
+      "message": "Wir prüfen automatisch erneut. Sie müssen nichts tun."
+   },
+   "contractVerification_checking": {
+      "message": "Wird geprüft…"
+   },
+   "contractVerification_compactTitle": {
+      "message": "Abo nicht geprüft (Pro weiter verfügbar)"
+   },
+   "contractVerification_failed": {
+      "message": "Ihre Abonnementdaten konnten nicht aktualisiert werden."
+   },
+   "contractVerification_failedPro": {
+      "message": "Ihre Abonnementdaten konnten nicht aktualisiert werden. Pro-Funktionen sind weiterhin verfügbar."
+   },
+   "contractVerification_lastKnown": {
+      "message": "Zuletzt bestätigte Abonnementdaten"
+   },
+   "contractVerification_lastShort": {
+      "message": "Zuletzt geprüft $1"
+   },
+   "contractVerification_loginRequired": {
+      "message": "Ihre Anmeldung konnte nicht wiederhergestellt werden. Bitte melden Sie sich erneut an."
+   },
+   "contractVerification_loginRequiredShort": {
+      "message": "Anmeldung abgelaufen. Bitte erneut anmelden."
+   },
+   "contractVerification_payment": {
+      "message": "Bitte prüfen Sie Ihren Zahlungsstatus."
+   },
+   "contractVerification_pending": {
+      "message": "Pro (Bestätigung ausstehend)"
+   },
+   "contractVerification_retry": {
+      "message": "Erneut prüfen"
+   },
+   "contractVerification_retryFailed": {
+      "message": "Prüfung fehlgeschlagen. Bitte Verbindung prüfen."
+   },
+   "contractVerification_signInAgain": {
+      "message": "Erneut anmelden"
+   },
+   "contractVerification_signInAgainConfirm": {
+      "message": "Sie werden abgemeldet und zur Anmeldung geleitet. Pro ist bis dahin nicht verfügbar."
+   },
+   "contractVerification_signInAgainProceed": {
+      "message": "Abmelden und öffnen"
+   },
+   "contractVerification_supportHint": {
+      "message": "Ihr Anmeldestatus, die Abonnementprüfung und vorübergehende Einschränkungen werden zur Fehlerdiagnose mitgesendet. Bestätigungscodes und Tokens sind nicht enthalten."
+   },
+   "contractVerification_suspended": {
+      "message": "Da Ihr Abonnement nicht bestätigt werden konnte, sind Funktionen vorübergehend eingeschränkt. Nach erfolgreicher Bestätigung werden sie wieder freigegeben."
+   },
+   "contractVerification_useFree": {
+      "message": "Free nutzen"
+   },
+   "contractVerification_useFreeConfirmFree": {
+      "message": "Sie werden abgemeldet. Nutzungszähler und Einstellungen bleiben erhalten."
+   },
+   "contractVerification_useFreeConfirmPro": {
+      "message": "Sie werden abgemeldet und nutzen Free. Für Pro melden Sie sich erneut an."
+   },
+   "contractVerification_useFreeProceed": {
+      "message": "Abmelden"
+   },
+   "downloadFeedback_canceled": {
+      "message": "Speichern abgebrochen"
+   },
+   "downloadFeedback_downloading": {
+      "message": "Wird heruntergeladen…"
+   },
+   "downloadFeedback_failed": {
+      "message": "Download fehlgeschlagen"
+   },
+   "downloadFeedback_imageNotFound": {
+      "message": "Hier wurde kein Bild zum Speichern gefunden"
+   },
+   "downloadFeedback_saved": {
+      "message": "Gespeichert"
+   },
+   "downloadFeedback_savedDisplay": {
+      "message": "Angezeigtes Bild gespeichert"
+   },
+   "downloadFeedback_savedOriginal": {
+      "message": "Originalgröße gespeichert"
+   },
+   "downloadRecoveryChecking": {
+      "message": "Wird geprüft…"
+   },
+   "downloadRecoveryClose": {
+      "message": "Schließen"
+   },
+   "downloadRecoveryLedgerWriteFailed": {
+      "message": "Der Downloadeintrag konnte nicht aktualisiert werden. Prüfen Sie Ihren Downloadverlauf."
+   },
+   "downloadRecoveryOpenHistory": {
+      "message": "Downloadverlauf öffnen"
+   },
+   "downloadRecoveryRecheck": {
+      "message": "Status erneut prüfen"
+   },
+   "downloadRecoveryRestoreFailed": {
+      "message": "Der Downloadstatus konnte nicht geladen werden. Prüfen Sie erneut."
+   },
+   "downloadRecoveryStartUnknown": {
+      "message": "Der Downloadstart konnte nicht bestätigt werden. Prüfen Sie Ihren Downloadverlauf."
+   },
+   "downloadRecoveryTitle": {
+      "message": "Downloadstatus prüfen"
+   },
+   "downloadSpeed_high": {
+      "message": "Hoch"
+   },
+   "downloadSpeed_low": {
+      "message": "Niedrig"
+   },
+   "downloadSpeed_medium": {
+      "message": "Mittel"
+   },
+   "downloadSpeed_proOnlySuffix": {
+      "message": "Pro"
+   },
+   "downloadSpeed_ultra": {
+      "message": "Sehr hoch"
+   },
+   "downloadSpeed_ultra_warning": {
+      "message": "Höhere Geschwindigkeiten können die Serverlast erhöhen. Bitte nehmen Sie Rücksicht auf die Zielseite."
+   },
+   "dropHere": {
+      "message": "Hier ablegen"
+   },
+   "dropHereToSave": {
+      "message": "Zum Speichern hier ablegen"
+   },
+   "dropReleaseToSave": {
+      "message": "Zum Speichern loslassen"
+   },
+   "dropSaveHint": {
+      "message": "Wird am festgelegten Speicherort gespeichert"
+   },
+   "dropZone": {
+      "message": "Bilder herunterladen"
+   },
+   "dropbox_downloadIconAria": {
+      "message": "Download-Symbol"
+   },
+   "extDescription": {
+      "message": "Bilder in Originalgröße mit einem Klick speichern. Leistungsstarker Downloader mit Stapel-Downloads und Auto-Scroll-Erfassung."
+   },
+   "extName": {
+      "message": "Ein-Klick-Bilddownloader - Grabit"
+   },
+   "extraLarge": {
+      "message": "Sehr groß"
+   },
+   "freeUsage_badge": {
+      "message": "50×/Woche kostenlos"
+   },
+   "freeUsage_limitBadge": {
+      "message": "Gratislimit erreicht"
+   },
+   "freeUsage_lowSpeedNotice": {
+      "message": "Ihr kostenloses Kontingent für normale Geschwindigkeit ist aufgebraucht. Downloads werden mit niedriger Geschwindigkeit fortgesetzt."
+   },
+   "freeUsage_remaining": {
+      "message": "Kostenlos: noch $1",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "freeUsage_resetsAt": {
+      "message": "Kostenloses Kontingent erneuert sich: $1",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "freeUsage_rules": {
+      "message": "Stapel-, Auto-Scroll- und Beitragsdownloads teilen sich 50 kostenlose Nutzungen pro 7 Tage. Eine Nutzung ist der Start eines Stapels, nicht ein einzelnes Bild. Normale Geschwindigkeit gilt für 10 Nutzungen pro 24 Stunden; danach geht es mit niedriger Geschwindigkeit weiter."
+   },
+   "freeUsage_singleStillAvailable": {
+      "message": "Einzelbilder können Sie weiterhin kostenlos und unbegrenzt speichern."
+   },
+   "header_openSettings": {
+      "message": "Einstellungen öffnen"
+   },
+   "header_proBadgeAria": {
+      "message": "Pro-Abzeichen"
+   },
+   "hidden": {
+      "message": "Ausgeblendet"
+   },
+   "hoverButton_always": {
+      "message": "Immer"
+   },
+   "hoverButton_description": {
+      "message": "Download-Schaltflächen erscheinen, wenn der Mauszeiger über einem Bild liegt. Abschnittsschaltflächen erscheinen beim Darüberfahren über den Abschnitt. Auf Touchscreens sind die Schaltflächen immer sichtbar."
+   },
+   "hoverButton_homeDescription": {
+      "message": "Download-Schaltflächen für Bilder und Abschnittsschaltflächen nur beim Darüberfahren anzeigen (alle Websites)."
+   },
+   "hoverButton_hover": {
+      "message": "Bei Hover"
+   },
+   "hoverButton_open": {
+      "message": "Öffnen"
+   },
+   "hoverButton_sectionNotice": {
+      "message": "Die Anzeige folgt der Einstellung unter „Download-Schaltfläche“ (aktuell: nur beim Darüberfahren)."
+   },
+   "hoverButton_sectionNoticeCompact": {
+      "message": "Anzeige wie im Tab „Schaltflächen“ (nur beim Darüberfahren)."
+   },
+   "hoverButton_siteAlways": {
+      "message": "Hier immer sichtbar"
+   },
+   "hoverButton_siteHover": {
+      "message": "Hier nur beim Darüberfahren"
+   },
+   "hoverButton_title": {
+      "message": "Nur beim Darüberfahren anzeigen"
+   },
+   "insertDownloadButtons": {
+      "message": "Schaltflächen auf dieser Seite anzeigen"
+   },
+   "keepDownloadedButtons_description": {
+      "message": "Auch wenn Schaltflächen ausgeblendet sind, bleiben die Schaltflächen gespeicherter Bilder (abgeschlossen oder fehlgeschlagen) auf der Seite."
+   },
+   "keepDownloadedButtons_title": {
+      "message": "Schaltflächen gespeicherter Bilder auch ausgeblendet behalten"
+   },
+   "large": {
+      "message": "Groß"
+   },
+   "legacySectionNotice_body": {
+      "message": "Diese Funktion wird nicht mehr empfohlen. In den gemeinsamen und websitespezifischen Einstellungen ausschalten?"
+   },
+   "legacySectionNotice_disable": {
+      "message": "Ausschalten"
+   },
+   "legacySectionNotice_error": {
+      "message": "Einige Einstellungen konnten nicht geändert werden. Bitte versuchen Sie es erneut."
+   },
+   "legacySectionNotice_keep": {
+      "message": "Beibehalten"
+   },
+   "legacySectionNotice_title": {
+      "message": "Automatische Abschnittserkennung"
+   },
+   "limitReachedBanner": {
+      "message": "Wöchentliches Limit erreicht"
+   },
+   "limitReachedBody": {
+      "message": "Das gemeinsame kostenlose Kontingent für Stapel-, Auto-Scroll- und Beitragsdownloads ist aufgebraucht. Mit Pro geht es ohne Nutzungslimit weiter."
+   },
+   "limitReachedTitle": {
+      "message": "Limit für kostenlose Stapel-Downloads erreicht"
+   },
+   "manualSectionAlreadySavedNotice": {
+      "message": "Dieser Abschnitt ist bereits gespeichert"
+   },
+   "manualSectionForgetFailedNotice": {
+      "message": "Der gespeicherte Abschnitt konnte nicht entfernt werden"
+   },
+   "manualSectionForgottenNotice": {
+      "message": "Der gespeicherte Abschnitt wurde entfernt"
+   },
+   "manualSectionRememberAction": {
+      "message": "Diesen Abschnitt merken (nur ausgewählter Abschnitt)"
+   },
+   "manualSectionRememberFailedNotice": {
+      "message": "Dieser Abschnitt konnte nicht gespeichert werden"
+   },
+   "manualSectionRememberRepeatedAction": {
+      "message": "Diesen Abschnitt merken (Abschnitte gleichen Formats einschließen)"
+   },
+   "manualSectionRememberedNotice": {
+      "message": "Dieser Abschnitt wurde gespeichert"
+   },
+   "manualSectionRepeatUnavailableNotice": {
+      "message": "Mindestens zwei passende Abschnitte wurden nicht gefunden"
+   },
+   "manualSectionRepeatedCandidateLabel": {
+      "message": "Gleiches Format"
+   },
+   "manualSectionSaveSiteFailedNotice": {
+      "message": "Der Website-Abschnitt konnte nicht gespeichert werden"
+   },
+   "manualSectionSavedSiteNotice": {
+      "message": "Der Abschnitt wurde in den Website-Einstellungen gespeichert"
+   },
+   "manualSectionSelectionAnyElement": {
+      "message": "Auch Text und freie Flächen sind wählbar"
+   },
+   "manualSectionSelectionButton": {
+      "message": "Abschnitt auswählen"
+   },
+   "manualSectionSelectionCancel": {
+      "message": "Abbrechen"
+   },
+   "manualSectionSelectionCancelButton": {
+      "message": "Abschnittsauswahl abbrechen"
+   },
+   "manualSectionSelectionCount": {
+      "message": "Elemente: $1"
+   },
+   "manualSectionSelectionInstruction": {
+      "message": "Abschnitt für den Stapel-Download auswählen · Weiteren Punkt anklicken · Esc zum Abbrechen"
+   },
+   "manualSectionSelectionNextPoint": {
+      "message": "Einen weiteren Punkt für den Abschnitt anklicken"
+   },
+   "manualSectionSelectionOriginLabel": {
+      "message": "Erster Punkt"
+   },
+   "manualSectionSelectionStatus": {
+      "message": "Ziel für Stapel-Download: $1 Elemente · $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "manualSectionSelectionStatus__one": {
+      "message": "Ziel für Stapel-Download: $1 Element · $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "manualSectionSelectionTitle": {
+      "message": "Abschnitt auswählen"
+   },
+   "medium": {
+      "message": "Mittel"
+   },
+   "minimumImageSize": {
+      "message": "Zu erkennende Mindestgröße"
+   },
+   "onboarding_setup_agree": {
+      "message": "Zustimmen und starten"
+   },
+   "onboarding_setup_image_alt": {
+      "message": "Schritte zum Öffnen des Erweiterungsmenüs und Anheften von Grabit an die Symbolleiste über die Stecknadel neben Grabit."
+   },
+   "onboarding_setup_later": {
+      "message": "Ohne optionale Statistiken oder Fehlerberichte starten"
+   },
+   "onboarding_setup_page_title": {
+      "message": "Machen Sie Grabit bereit!"
+   },
+   "onboarding_setup_save_error": {
+      "message": "Ihre Auswahl konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+   },
+   "onboarding_setup_step1_desc": {
+      "message": "Klicken Sie oben rechts auf das Erweiterungssymbol."
+   },
+   "onboarding_setup_step1_title": {
+      "message": "Öffnen Sie das Erweiterungsmenü"
+   },
+   "onboarding_setup_step2_desc": {
+      "message": "Klicken Sie auf die Stecknadel in der Liste, um Grabit in der Symbolleiste anzuzeigen."
+   },
+   "onboarding_setup_step2_title": {
+      "message": "Grabit anheften"
+   },
+   "onboarding_setup_steps_aria": {
+      "message": "Schritte zum Anheften"
+   },
+   "onboarding_setup_steps_title": {
+      "message": "Schritte zum Anheften"
+   },
+   "onboarding_setup_subtitle": {
+      "message": "Anheften ist optional. So öffnen Sie Grabit schnell über die Symbolleiste."
+   },
+   "onboarding_setup_title": {
+      "message": "Machen Sie Grabit bereit!"
+   },
+   "onboarding_setup_usage_aria": {
+      "message": "Nutzungsstatistiken und Absturzberichte senden"
+   },
+   "onboarding_setup_usage_link": {
+      "message": "Einzelheiten"
+   },
+   "onboarding_setup_usage_text": {
+      "message": "Senden Sie automatisch Nutzungsstatistiken und Absturzberichte, um Grabit zu verbessern."
+   },
+   "onboarding_setup_usage_title": {
+      "message": "Nutzungsstatistiken und Absturzberichte senden"
+   },
+   "onboarding_usage_close": {
+      "message": "Schließen"
+   },
+   "onboarding_usage_control_text": {
+      "message": "Deaktivieren Sie optionale Übertragungen in der Einstellung „Nutzungsstatistiken und Absturzberichte senden“. Die Kommunikation für Nutzungslimits, Authentifizierung, Bildabruf und andere Dienstfunktionen bleibt bestehen."
+   },
+   "onboarding_usage_control_title": {
+      "message": "So deaktivieren Sie die Übertragung"
+   },
+   "onboarding_usage_intro": {
+      "message": "Mit Ihrer Einwilligung sendet Grabit optionale Nutzungsstatistiken und automatische Fehlerberichte zur Verbesserung der Funktionen und Fehlerbehebung. Das Deaktivieren dieser Einstellung stoppt nicht die für Nutzungslimits, Authentifizierung und andere Dienstfunktionen erforderliche Kommunikation."
+   },
+   "onboarding_usage_no_send_item1": {
+      "message": "URL-Pfade oder Abfragezeichenfolgen von Seiten"
+   },
+   "onboarding_usage_no_send_item2": {
+      "message": "Bild-URLs oder gespeicherte Dateinamen"
+   },
+   "onboarding_usage_no_send_item3": {
+      "message": "Namen, E-Mail-Adressen oder Zahlungsdetails"
+   },
+   "onboarding_usage_no_send_title": {
+      "message": "Von optionalen Statistiken und automatischen Fehlerberichten ausgeschlossene Informationen"
+   },
+   "onboarding_usage_page_title": {
+      "message": "Über Nutzungsstatistiken und Absturzberichte"
+   },
+   "onboarding_usage_purpose_item1": {
+      "message": "Funktionen und Benutzerfreundlichkeit verbessern"
+   },
+   "onboarding_usage_purpose_item2": {
+      "message": "Probleme schneller erkennen und beheben"
+   },
+   "onboarding_usage_purpose_title": {
+      "message": "Warum wir das sammeln"
+   },
+   "onboarding_usage_send_item1": {
+      "message": "Ereignisse und Anzahl der Aktionen innerhalb der Erweiterung"
+   },
+   "onboarding_usage_send_item2": {
+      "message": "Informationen zur Funktionsnutzung, zu Einstellungsaktionen und Fehlern (z. B. Fehlerarten)"
+   },
+   "onboarding_usage_send_item3": {
+      "message": "Art und Umstände von Fehlern, nicht reagierende Seiten, letzter Verarbeitungsschritt und Erweiterungsversion (ohne Namen, E-Mail-Adressen oder Zahlungsinformationen)"
+   },
+   "onboarding_usage_send_item4": {
+      "message": "Hostnamen von Websites oder Bildservern im Zusammenhang mit der Nutzung von Grabit-Funktionen, Einstellungsaktionen oder Fehlern, einschließlich Subdomains (keine URL-Pfade, Abfragezeichenfolgen oder Bild-URLs)"
+   },
+   "onboarding_usage_send_title": {
+      "message": "Informationen, die wir senden"
+   },
+   "onboarding_usage_title": {
+      "message": "Über Nutzungsstatistiken und Absturzberichte"
+   },
+   "openDownloadFolder": {
+      "message": "Download-Ordner öffnen"
+   },
+   "option": {
+      "message": "Optionen"
+   },
+   "options_account_billing_action": {
+      "message": "Rechnungsdaten verwalten"
+   },
+   "options_account_billing_cardDescription": {
+      "message": "Aktualisieren Sie Kartendetails oder sehen Sie sich Rechnungen auf der Seite zur Zahlungsverwaltung an."
+   },
+   "options_account_billing_cardTitle": {
+      "message": "Rechnungsinformationen verwalten"
+   },
+   "options_account_billing_loading": {
+      "message": "Vorbereiten…"
+   },
+   "options_account_billing_paymentFailedAt": {
+      "message": "Letzter Fehler: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_billing_paymentFailedBody": {
+      "message": "Aktualisieren Sie Ihre Zahlungsmethode über „Rechnungsdaten verwalten“."
+   },
+   "options_account_billing_paymentFailedTitle": {
+      "message": "Die Zahlung ist fehlgeschlagen"
+   },
+   "options_account_billing_sectionTitle": {
+      "message": "Zahlungsverwaltung"
+   },
+   "options_account_cancel_back": {
+      "message": "Zurück"
+   },
+   "options_account_cancel_confirmBody": {
+      "message": "Pro endet am $1, danach erfolgt keine Abbuchung mehr. Bis dahin können Sie jederzeit fortsetzen.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_cancel_continueCancel": {
+      "message": "Mit der Kündigung fortfahren"
+   },
+   "options_account_cancel_description": {
+      "message": "Wenn Sie jetzt kündigen, wird die automatische Verlängerung am Ende des aktuellen Abrechnungszeitraums gestoppt. Sie können die Funktionen von Pro bis zu diesem Datum weiterhin nutzen."
+   },
+   "options_account_cancel_detailsLabel": {
+      "message": "Rückmeldung (optional)"
+   },
+   "options_account_cancel_detailsPlaceholder": {
+      "message": "Ihr Feedback hilft uns, Grabit zu verbessern"
+   },
+   "options_account_cancel_entryLink": {
+      "message": "Automatische Verlängerung beenden (kündigen)"
+   },
+   "options_account_cancel_error_alreadyScheduled": {
+      "message": "Die Kündigung ist bereits vorgemerkt."
+   },
+   "options_account_cancel_error_authRequired": {
+      "message": "Bitte melden Sie sich erneut an und bestätigen Sie Ihren Code, bevor Sie kündigen."
+   },
+   "options_account_cancel_error_authUnavailable": {
+      "message": "Wir konnten Ihre Anmeldeinformationen nicht abrufen. Bitte versuchen Sie es später noch einmal."
+   },
+   "options_account_cancel_error_config": {
+      "message": "Die Dienstkonfiguration ist unvollständig. Bitte wenden Sie sich an den Support."
+   },
+   "options_account_cancel_error_generic": {
+      "message": "Etwas ist schiefgelaufen. Bitte versuchen Sie es später noch einmal."
+   },
+   "options_account_cancel_error_invalidResponse": {
+      "message": "Vom Server kam eine unerwartete Antwort. Bitte versuchen Sie es später noch einmal."
+   },
+   "options_account_cancel_error_network": {
+      "message": "Ein Netzwerkfehler ist aufgetreten. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+   },
+   "options_account_cancel_error_stripe": {
+      "message": "Stripe hat einen Fehler gemeldet. Bitte versuchen Sie es später noch einmal oder wenden Sie sich an den Support."
+   },
+   "options_account_cancel_error_subscriptionNotFound": {
+      "message": "Wir konnten kein aktives Abonnement finden. Bitte wenden Sie sich an den Support."
+   },
+   "options_account_cancel_error_timeout": {
+      "message": "Die Antwort des Servers dauerte zu lange. Bitte versuchen Sie es gleich noch einmal."
+   },
+   "options_account_cancel_keepPro": {
+      "message": "Pro behalten"
+   },
+   "options_account_cancel_keepUntil": {
+      "message": "Sie können Pro bis $1 weiter nutzen",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_cancel_lossJpg": {
+      "message": "JPG-Umwandlung"
+   },
+   "options_account_cancel_lossSiteSettings": {
+      "message": "Bis zu 1.000 Website-Einstellungen (Free: 10)"
+   },
+   "options_account_cancel_lossSupport": {
+      "message": "Bevorzugter Support"
+   },
+   "options_account_cancel_lossTitle": {
+      "message": "Nach der Kündigung entfallen diese Funktionen"
+   },
+   "options_account_cancel_lossUltraSpeed": {
+      "message": "Ultraschnelle Downloads"
+   },
+   "options_account_cancel_lossUnlimited": {
+      "message": "Unbegrenzte Stapel-, Auto-Scroll- und Beitrags-Downloads (Free: 50 pro Woche)"
+   },
+   "options_account_cancel_next": {
+      "message": "Weiter"
+   },
+   "options_account_cancel_offerBugAction": {
+      "message": "Problem melden"
+   },
+   "options_account_cancel_offerBugBody": {
+      "message": "Senden Sie uns den Namen und die URL der Website, wir prüfen das Problem vorrangig."
+   },
+   "options_account_cancel_offerBugTitle": {
+      "message": "Haben Sie Probleme?"
+   },
+   "options_account_cancel_offerFeedbackAction": {
+      "message": "Wunsch senden"
+   },
+   "options_account_cancel_offerFeedbackBody": {
+      "message": "Sagen Sie uns, welche Funktionen fehlen. Ihr Feedback fließt in künftige Updates ein."
+   },
+   "options_account_cancel_offerFeedbackTitle": {
+      "message": "Teilen Sie uns Ihre Wünsche mit"
+   },
+   "options_account_cancel_offerGuideAction": {
+      "message": "Anleitung öffnen"
+   },
+   "options_account_cancel_offerGuideBody": {
+      "message": "Mit Stapel- und Auto-Scroll-Downloads speichern Sie alle Bilder einer Seite auf einmal."
+   },
+   "options_account_cancel_offerGuideTitle": {
+      "message": "Probieren Sie diese praktischen Funktionen aus"
+   },
+   "options_account_cancel_offerKeepBody": {
+      "message": "Auch nach der Kündigung können Sie Pro bis zum Ende des aktuellen Abrechnungszeitraums nutzen und bis dahin jederzeit fortsetzen."
+   },
+   "options_account_cancel_offerKeepTitle": {
+      "message": "Pro bleibt bis zum Ende des Zeitraums aktiv"
+   },
+   "options_account_cancel_offerTitle": {
+      "message": "Bevor Sie kündigen, beachten Sie Folgendes"
+   },
+   "options_account_cancel_reasonLabel": {
+      "message": "Wenn Sie möchten, nennen Sie uns den Kündigungsgrund"
+   },
+   "options_account_cancel_reason_bugs": {
+      "message": "Ich bin auf zu viele Fehler gestoßen"
+   },
+   "options_account_cancel_reason_notUsing": {
+      "message": "Ich verwende Grabit nicht mehr oft"
+   },
+   "options_account_cancel_reason_other": {
+      "message": "Andere"
+   },
+   "options_account_cancel_reason_switching": {
+      "message": "Ich wechsle zu einem anderen Tool"
+   },
+   "options_account_cancel_reason_temporary": {
+      "message": "Ich brauche nur eine vorübergehende Pause"
+   },
+   "options_account_cancel_reason_tooExpensive": {
+      "message": "Der Preis ist zu hoch"
+   },
+   "options_account_cancel_retentionAlreadyUsed": {
+      "message": "Diese E-Mail-Adresse hat den Rabatt bereits genutzt."
+   },
+   "options_account_cancel_retentionApply": {
+      "message": "Mit 50 % Rabatt weiter nutzen"
+   },
+   "options_account_cancel_retentionApplying": {
+      "message": "Rabatt wird angewendet…"
+   },
+   "options_account_cancel_retentionBody": {
+      "message": "50 % Rabatt auf eine Verlängerung, monatlich oder jährlich. Danach gilt der reguläre Preis. Einmal pro E-Mail-Adresse."
+   },
+   "options_account_cancel_retentionError": {
+      "message": "Der Rabatt konnte nicht angewendet werden. Versuchen Sie es erneut oder fahren Sie mit der Kündigung fort."
+   },
+   "options_account_cancel_retentionNotEligible": {
+      "message": "Ihr aktuelles Abonnement ist für diesen Rabatt nicht berechtigt."
+   },
+   "options_account_cancel_retentionProcessing": {
+      "message": "Der Rabatt wird geprüft. Bitte warten Sie kurz und versuchen Sie es erneut."
+   },
+   "options_account_cancel_retentionSuccess": {
+      "message": "Ihre nächste Rechnung wird um 50 % reduziert. Danach gilt der reguläre Preis."
+   },
+   "options_account_cancel_retentionTitle": {
+      "message": "Mit 50 % Rabatt bei der nächsten Verlängerung fortfahren"
+   },
+   "options_account_cancel_submit": {
+      "message": "Automatische Verlängerung beenden"
+   },
+   "options_account_cancel_submitting": {
+      "message": "Kündigung wird verarbeitet…"
+   },
+   "options_account_cancel_successAlreadyScheduled": {
+      "message": "Eine Kündigung ist bereits vorgemerkt. Setzen Sie die automatische Verlängerung fort, wenn Sie Pro behalten möchten."
+   },
+   "options_account_cancel_successRequested": {
+      "message": "Ihre Kündigung ist eingegangen. Pro-Funktionen bleiben bis zum Ende des aktuellen Zeitraums verfügbar."
+   },
+   "options_account_cancel_title": {
+      "message": "Automatische Verlängerung beenden?"
+   },
+   "options_account_cancel_toastAlreadyScheduled": {
+      "message": "Eine Kündigung ist bereits vorgemerkt."
+   },
+   "options_account_cancel_toastScheduled": {
+      "message": "Kündigung vorgemerkt. Pro bleibt bis $1 verfügbar.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_header_description": {
+      "message": "Prüfen Sie Ihre Kontoinformationen und verifizieren Sie den Pro-Zugang."
+   },
+   "options_account_header_title": {
+      "message": "Konto"
+   },
+   "options_account_plan_confirmResume": {
+      "message": "Dadurch wird die vorgemerkte Kündigung aufgehoben und die automatische Verlängerung zum nächsten Rechnungsdatum fortgesetzt. Fortfahren?"
+   },
+   "options_account_plan_loadingDetail": {
+      "message": "Status wird geladen…"
+   },
+   "options_account_plan_loadingShort": {
+      "message": "Laden…"
+   },
+   "options_account_plan_manageButton": {
+      "message": "Verwalten"
+   },
+   "options_account_plan_menuResume": {
+      "message": "Pro-Plan fortsetzen"
+   },
+   "options_account_plan_menuUpgrade": {
+      "message": "Plan upgraden"
+   },
+   "options_account_plan_metaEmailLabel": {
+      "message": "Registrierte E-Mail:"
+   },
+   "options_account_plan_metaNextPeriodLabel": {
+      "message": "Nächste Verlängerung:"
+   },
+   "options_account_plan_resumeAlreadyActive": {
+      "message": "Die automatische Verlängerung ist bereits aktiv."
+   },
+   "options_account_plan_resumeNote": {
+      "message": "Um die automatische Verlängerung fortzusetzen, wählen Sie „Pro-Plan fortsetzen“."
+   },
+   "options_account_plan_resumeSuccess": {
+      "message": "Die automatische Verlängerung wurde wieder aufgenommen."
+   },
+   "options_account_plan_resume_error_authRequired": {
+      "message": "Wir konnten Ihre Anmeldesitzung nicht überprüfen. Bitte melden Sie sich erneut an und versuchen Sie es erneut."
+   },
+   "options_account_plan_resume_error_chromeUnavailable": {
+      "message": "Die Kommunikation mit dem Browser ist fehlgeschlagen. Laden Sie die Erweiterung neu und versuchen Sie es erneut."
+   },
+   "options_account_plan_resume_error_config": {
+      "message": "Die Anfrage konnte aufgrund eines Serverkonfigurationsproblems nicht abgeschlossen werden. Bitte versuchen Sie es später noch einmal."
+   },
+   "options_account_plan_resume_error_emailMismatch": {
+      "message": "Das angemeldete Konto stimmt nicht mit der registrierten E-Mail-Adresse überein. Möglicherweise sind Sie mit einem anderen Konto angemeldet."
+   },
+   "options_account_plan_resume_error_emailNotFound": {
+      "message": "Wir konnten Ihre E-Mail-Adresse aus der aktuellen Sitzung nicht ermitteln. Bitte melden Sie sich erneut an und versuchen Sie es erneut."
+   },
+   "options_account_plan_resume_error_emailUnavailable": {
+      "message": "Die registrierte E-Mail-Adresse konnte nicht abgerufen werden. Bitte melden Sie sich erneut an, bevor Sie es erneut versuchen."
+   },
+   "options_account_plan_resume_error_generic": {
+      "message": "Die Anfrage ist fehlgeschlagen. Bitte versuchen Sie es später noch einmal."
+   },
+   "options_account_plan_resume_error_genericWithCode": {
+      "message": "Die Anfrage ist fehlgeschlagen (Fehlercode: $1). Bitte versuchen Sie es später noch einmal."
+   },
+   "options_account_plan_resume_error_network": {
+      "message": "Die Anfrage ist aufgrund eines Netzwerkproblems fehlgeschlagen. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+   },
+   "options_account_plan_resume_error_scheduledCancellationNotFound": {
+      "message": "Wir konnten keine vorgemerkte Kündigung finden. Wir haben Ihren Status aktualisiert. Bitte überprüfen Sie den aktuellen Planstatus."
+   },
+   "options_account_plan_resume_error_subscriptionAlreadyCanceled": {
+      "message": "Das Abonnement wurde bereits vollständig gekündigt und kann nicht wieder aufgenommen werden. Bei Bedarf erneut kaufen."
+   },
+   "options_account_plan_resume_error_subscriptionNotFound": {
+      "message": "Wir konnten die Abonnementinformationen nicht finden. Bitte wenden Sie sich an den Support."
+   },
+   "options_account_plan_sectionTitle": {
+      "message": "Plan verwalten"
+   },
+   "options_account_plan_statusActive": {
+      "message": "Der Pro-Plan ist aktiv."
+   },
+   "options_account_plan_statusCancelScheduled": {
+      "message": "Die Kündigung ist vorgemerkt. Sie können Pro weiterhin verwenden, bis der aktuelle Zeitraum endet."
+   },
+   "options_account_plan_statusCancelScheduledWithDate": {
+      "message": "Ihr Plan wird am $1 gekündigt."
+   },
+   "options_account_plan_statusExpired": {
+      "message": "Ihr Pro-Zugriff ist beendet. Um Pro erneut zu nutzen, wählen Sie „Plan upgraden“."
+   },
+   "options_account_plan_statusFreeDescription": {
+      "message": "Sie nutzen derzeit den Free-Plan. Geben Sie Ihren Pro-Code ein, um sofort zu wechseln."
+   },
+   "options_account_plan_statusIncomplete": {
+      "message": "Ihre Zahlung ist noch nicht abgeschlossen. Bitte schließen Sie die Zahlung und die gegebenenfalls erforderliche Authentifizierung ab."
+   },
+   "options_account_plan_statusIncompleteExpired": {
+      "message": "Die Frist für Ihre Zahlung ist abgelaufen. Bitte schließen Sie das Abonnement erneut ab."
+   },
+   "options_account_plan_statusPastDue": {
+      "message": "Die Zahlung ist fehlgeschlagen. Aktualisieren Sie Ihre Rechnungsdaten, um Ihr Abonnement fortzusetzen."
+   },
+   "options_account_portal_errorWithCode": {
+      "message": "$1 (Fehlercode: $2)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_portal_errors_authRecovering": {
+      "message": "Anmeldestatus wird überprüft. Wir versuchen es gleich automatisch erneut."
+   },
+   "options_account_portal_errors_chromeUnavailable": {
+      "message": "Die Browser-Erweiterungs-API ist nicht verfügbar. Laden Sie die Erweiterung neu und versuchen Sie es erneut."
+   },
+   "options_account_portal_errors_customerIdMissing": {
+      "message": "Informationen zum Zahlungsdienst wurden nicht gefunden. Wenn Sie gerade gekauft haben, warten Sie einige Minuten und versuchen Sie es erneut."
+   },
+   "options_account_portal_errors_customerNotFound": {
+      "message": "Informationen zum Zahlungsdienst wurden nicht gefunden. Bitte kontaktieren Sie den Support."
+   },
+   "options_account_portal_errors_networkError": {
+      "message": "Ein Netzwerkfehler ist aufgetreten. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+   },
+   "options_account_portal_errors_networkTimeout": {
+      "message": "Zeitüberschreitung bei der Serverantwort. Warten Sie einen Moment und versuchen Sie es erneut."
+   },
+   "options_account_portal_errors_portalSessionFailed": {
+      "message": "Die Verbindung zur Zahlungsverwaltung ist fehlgeschlagen. Versuchen Sie es später erneut oder kontaktieren Sie den Support."
+   },
+   "options_account_portal_errors_rateLimited": {
+      "message": "Zu viele Anfragen in kurzer Zeit. Versuchen Sie es in einigen Minuten erneut."
+   },
+   "options_account_portal_errors_subscriptionInactive": {
+      "message": "Es wurde kein aktives Abonnement gefunden. Kaufen Sie erneut oder kontaktieren Sie den Support."
+   },
+   "options_account_portal_errors_tokenFailed": {
+      "message": "Ihre Anmeldedaten konnten nicht abgerufen werden. Geben Sie Ihren Bestätigungscode erneut ein und versuchen Sie es noch einmal."
+   },
+   "options_account_portal_errors_unauthorized": {
+      "message": "Geben Sie Ihren Bestätigungscode auf der Einstellungsseite ein, um sich vor dem Öffnen der Zahlungsverwaltung bei Grabit anzumelden."
+   },
+   "options_account_portal_loading": {
+      "message": "Die Rechnungsverwaltungsseite wird vorbereitet…"
+   },
+   "options_account_portal_success": {
+      "message": "Die Rechnungsverwaltungsseite wurde in einem neuen Tab geöffnet."
+   },
+   "options_account_proGuide_sectionTitle": {
+      "message": "Sie möchten Pro kaufen?"
+   },
+   "options_account_reauthBanner": {
+      "message": "Bitte melden Sie sich erneut an."
+   },
+   "options_account_reauthBannerEmail": {
+      "message": "Bitte melden Sie sich erneut an. Ihre bisherige E-Mail-Adresse wurde bereits eingetragen."
+   },
+   "options_account_security_notice": {
+      "message": "Ihr Bestätigungscode schaltet Pro frei. Bewahren Sie ihn sicher auf und geben Sie ihn nicht weiter."
+   },
+   "options_account_signedIn_billingAction": {
+      "message": "Rechnungsdaten verwalten"
+   },
+   "options_account_signedIn_cancelScheduledDateLabel": {
+      "message": "Kündigungsdatum"
+   },
+   "options_account_signedIn_headerDescription": {
+      "message": "Kontoinformationen prüfen sowie Plan und Zahlungen verwalten."
+   },
+   "options_account_signedIn_loggedInText": {
+      "message": "Angemeldet"
+   },
+   "options_account_signedIn_logout": {
+      "message": "Abmelden"
+   },
+   "options_account_signedIn_nextPeriodLabel": {
+      "message": "Nächste Verlängerung"
+   },
+   "options_account_signedIn_registeredEmailLabel": {
+      "message": "Registrierte E-Mail"
+   },
+   "options_account_signedIn_verifiedBadge": {
+      "message": "Verifiziert"
+   },
+   "options_account_status_cancelScheduled": {
+      "message": "Kündigung vorgemerkt"
+   },
+   "options_account_status_canceled": {
+      "message": "Gekündigt"
+   },
+   "options_account_status_expired": {
+      "message": "Pro-Plan abgelaufen"
+   },
+   "options_account_status_free": {
+      "message": "Free-Plan"
+   },
+   "options_account_status_pastDue": {
+      "message": "Zahlung ausstehend"
+   },
+   "options_account_status_pro": {
+      "message": "Pro-Plan"
+   },
+   "options_account_verification_authChecking": {
+      "message": "Anmeldestatus wird überprüft…"
+   },
+   "options_account_verification_authCheckingRetry": {
+      "message": "Neu laden"
+   },
+   "options_account_verification_authCheckingTimeout": {
+      "message": "Die Überprüfung des Anmeldestatus dauert länger als erwartet. Bitte neu laden."
+   },
+   "options_account_verification_chromeWarning": {
+      "message": "Öffnen Sie diese Seite über die Einstellungen der Browser-Erweiterung. Die Verifizierung ist in einem normalen Browser-Tab nicht möglich."
+   },
+   "options_account_verification_clearButton": {
+      "message": "Zurücksetzen"
+   },
+   "options_account_verification_codeDescription": {
+      "message": "Bestätigungscode per E-Mail erhalten"
+   },
+   "options_account_verification_codeLabel": {
+      "message": "Bestätigungscode"
+   },
+   "options_account_verification_codePlaceholder": {
+      "message": "Ab12Cd34Ef56"
+   },
+   "options_account_verification_completedDescription": {
+      "message": "Sie können Ihren Anmeldestatus überprüfen."
+   },
+   "options_account_verification_completedTitle": {
+      "message": "Authentifiziert"
+   },
+   "options_account_verification_emailDescription": {
+      "message": "Für den Kauf verwendete E-Mail-Adresse"
+   },
+   "options_account_verification_emailLabel": {
+      "message": "E-Mail-Adresse"
+   },
+   "options_account_verification_emailPlaceholder": {
+      "message": "name@example.com"
+   },
+   "options_account_verification_errorCodeLabel": {
+      "message": "Fehlercode:"
+   },
+   "options_account_verification_finalizing": {
+      "message": "Angemeldet. Plandetails werden geladen…"
+   },
+   "options_account_verification_loggedInSuffix": {
+      "message": "ist derzeit angemeldet."
+   },
+   "options_account_verification_logout": {
+      "message": "Abmelden"
+   },
+   "options_account_verification_logoutConfirmAction": {
+      "message": "Abmelden"
+   },
+   "options_account_verification_logoutConfirmCancel": {
+      "message": "Abbrechen"
+   },
+   "options_account_verification_logoutConfirmDescription": {
+      "message": "Ihre Verifizierung wird gelöscht und Sie kehren zum Free-Plan zurück. Sind Sie sicher, dass Sie fortfahren möchten?"
+   },
+   "options_account_verification_logoutConfirmTitle": {
+      "message": "Abmelden?"
+   },
+   "options_account_verification_pricingCtaButton": {
+      "message": "Preisseite öffnen"
+   },
+   "options_account_verification_pricingCtaMessage": {
+      "message": "Noch nicht auf Pro? Sehen Sie sich von hier aus die Preispläne an."
+   },
+   "options_account_verification_registeredEmailLabel": {
+      "message": "Registrierte E-Mail:"
+   },
+   "options_account_verification_sectionTitle": {
+      "message": "Bereits gekauft? Pro aktivieren"
+   },
+   "options_account_verification_signingOut": {
+      "message": "Abmeldung läuft…"
+   },
+   "options_account_verification_slowNotice": {
+      "message": "Das dauert länger als erwartet. Bitte einen Moment warten."
+   },
+   "options_account_verification_suspended": {
+      "message": "Pro-Funktionen sind vorübergehend eingeschränkt, da Ihr Abonnement nicht bestätigt werden konnte. Sie bleiben angemeldet. Nach erfolgreicher Überprüfung werden die Funktionen automatisch wieder freigegeben."
+   },
+   "options_account_verification_verifyButton": {
+      "message": "Verifizieren"
+   },
+   "options_account_verification_verifying": {
+      "message": "Wird überprüft…"
+   },
+   "options_account_verify_errorWithCode": {
+      "message": "$1 (Fehlercode: $2)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_verify_errors_authError": {
+      "message": "Ein Authentifizierungsfehler ist aufgetreten. Bitte versuchen Sie es erneut."
+   },
+   "options_account_verify_errors_codeSuperseded": {
+      "message": "Ein neuerer Bestätigungscode wurde ausgestellt. Geben Sie den neuesten Code aus Ihrer E-Mail ein."
+   },
+   "options_account_verify_errors_configError": {
+      "message": "Die Verifizierung konnte wegen fehlender Konfiguration nicht abgeschlossen werden. Wenden Sie sich an den Administrator."
+   },
+   "options_account_verify_errors_customTokenFailed": {
+      "message": "Das Authentifizierungstoken konnte nicht erstellt werden. Wenden Sie sich an den Support, wenn das Problem weiterhin besteht."
+   },
+   "options_account_verify_errors_internalError": {
+      "message": "Ein Serverfehler ist aufgetreten. Warten Sie einen Moment und versuchen Sie es erneut."
+   },
+   "options_account_verify_errors_invalidInput": {
+      "message": "Ungültige Eingabe. Prüfen Sie Ihre E-Mail-Adresse und den 12-stelligen alphanumerischen Bestätigungscode."
+   },
+   "options_account_verify_errors_networkError": {
+      "message": "Ein Netzwerkfehler ist aufgetreten. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+   },
+   "options_account_verify_errors_networkTimeout": {
+      "message": "Zeitüberschreitung bei der Serverantwort. Warten Sie einen Moment und versuchen Sie es erneut."
+   },
+   "options_account_verify_errors_noResponse": {
+      "message": "Der Hintergrundprozess antwortet nicht. Prüfen Sie, ob die Erweiterung aktiviert ist, und versuchen Sie es erneut."
+   },
+   "options_account_verify_errors_serverError": {
+      "message": "Ein Serverproblem ist aufgetreten. Warten Sie einen Moment und versuchen Sie es erneut."
+   },
+   "options_account_verify_errors_unknownError": {
+      "message": "Ein unbekannter Fehler ist aufgetreten. Warten Sie einen Moment und versuchen Sie es erneut."
+   },
+   "options_account_verify_errors_verificationFailed": {
+      "message": "Die Verifizierung ist fehlgeschlagen. Bitte prüfen Sie Ihre Eingaben."
+   },
+   "options_account_verify_hints_codeLength": {
+      "message": "Der Bestätigungscode besteht aus $1 Zeichen (geben Sie weitere $2 ein).",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_verify_hints_codePattern": {
+      "message": "Verwenden Sie für den Bestätigungscode nur alphanumerische Zeichen."
+   },
+   "options_account_verify_hints_emailFormat": {
+      "message": "Überprüfen Sie das E-Mail-Adressformat."
+   },
+   "options_account_verify_rateLimit_description": {
+      "message": "Sie haben die maximale Anzahl an Verifizierungsversuchen erreicht. Bitte warten Sie, bevor Sie es erneut versuchen."
+   },
+   "options_account_verify_rateLimit_elapsed": {
+      "message": "Die Wartezeit ist vorbei. Bitte versuchen Sie die Verifizierung erneut."
+   },
+   "options_account_verify_rateLimit_remaining": {
+      "message": "Versuchen Sie es in etwa $1 Min. erneut."
+   },
+   "options_account_verify_rateLimit_title": {
+      "message": "Verifizierung vorübergehend eingeschränkt"
+   },
+   "options_account_verify_success_email": {
+      "message": "Registrierte E-Mail: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_verify_success_normal": {
+      "message": "Die Authentifizierung war erfolgreich. Sie sind jetzt angemeldet."
+   },
+   "options_account_verify_success_periodEnd": {
+      "message": "Nächste Verlängerung: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_d_addSite": {
+      "message": "Website hinzufügen"
+   },
+   "options_d_cardDesc_button": {
+      "message": "Download-Schaltfläche oben links auf Bildern"
+   },
+   "options_d_cardDesc_detect": {
+      "message": "Bilder für Schaltflächen und Stapel-Downloads"
+   },
+   "options_d_cardDesc_display": {
+      "message": "Aussehen und Sprache der Erweiterung"
+   },
+   "options_d_cardDesc_download": {
+      "message": "Welche Bilder gespeichert werden und wie schnell"
+   },
+   "options_d_cardDesc_drag": {
+      "message": "Bilder per Ziehen speichern"
+   },
+   "options_d_cardDesc_other": {
+      "message": "Nutzungsdatenfreigabe"
+   },
+   "options_d_cardDesc_post": {
+      "message": "Beiträge auf X, Instagram, pixiv usw."
+   },
+   "options_d_cardDesc_section": {
+      "message": "Abschnitt für Stapel- und Scroll-Downloads"
+   },
+   "options_d_cardDesc_storage": {
+      "message": "Ablageort im Download-Ordner und Dateinamen"
+   },
+   "options_d_card_display": {
+      "message": "Anzeige"
+   },
+   "options_d_card_drag": {
+      "message": "Drag & Drop"
+   },
+   "options_d_card_storage": {
+      "message": "Speicherort und Dateinamen"
+   },
+   "options_d_commonHeaderDescription": {
+      "message": "Das Grundverhalten für alle Websites. Ausnahmen für einzelne Websites legen Sie in den [[Website-Einstellungen]] fest."
+   },
+   "options_d_commonOnly": {
+      "message": "Alle Websites"
+   },
+   "options_d_deleteSite": {
+      "message": "Einstellungen dieser Website löschen"
+   },
+   "options_d_downloadsPrefix": {
+      "message": "Downloads /"
+   },
+   "options_d_editorEmpty": {
+      "message": "Wählen Sie links eine Website aus, um sie hier zu bearbeiten."
+   },
+   "options_d_editorTabsLabel": {
+      "message": "Einstellungsbereiche"
+   },
+   "options_d_hint_analytics": {
+      "message": "Es werden keine personenbezogenen Daten gesendet"
+   },
+   "options_d_hint_autoInsert": {
+      "message": "Auch wenn aus, können Sie Schaltflächen über das Popup vorübergehend anzeigen"
+   },
+   "options_d_hint_covered": {
+      "message": "Blendet Schaltflächen aus, die von anderen Elementen verdeckt werden"
+   },
+   "options_d_hint_drag": {
+      "message": "Wählen Sie „Erweitert“ nur, wenn der Standardmodus nicht funktioniert"
+   },
+   "options_d_hint_folderName": {
+      "message": "Bis zu 30 Zeichen"
+   },
+   "options_d_hint_format": {
+      "message": "Die Umwandlung in JPG ist mit Pro verfügbar"
+   },
+   "options_d_hint_legacy": {
+      "message": "Kann Abschnitte falsch erkennen"
+   },
+   "options_d_hint_minSize": {
+      "message": "Kleinere Bilder werden ignoriert (außer beim Ziehen)"
+   },
+   "options_d_hint_original": {
+      "message": "Speichert das hochaufgelöste Bild aus dem Link"
+   },
+   "options_d_hint_position": {
+      "message": "Anpassen, wenn die Schaltfläche andere Inhalte überdeckt"
+   },
+   "options_d_hint_postEnabled": {
+      "message": "Zeigt eine Schaltfläche zum Speichern aller Bilder eines Beitrags"
+   },
+   "options_d_hint_recommendedSection": {
+      "message": "Schlägt passende Abschnitte für die Website vor"
+   },
+   "options_d_hint_sectionEnabled": {
+      "message": "Bei angezeigten Schaltflächen einen Abschnitt auswählen und speichern"
+   },
+   "options_d_hint_speed": {
+      "message": "Bei Fehlern wird „Mittel“ oder langsamer empfohlen"
+   },
+   "options_d_legend": {
+      "message": "Einstellungen mit dieser Kennzeichnung lassen sich unter [[Website-Einstellungen]] je Website ändern. Alle anderen gelten für alle Websites."
+   },
+   "options_d_noOverrides": {
+      "message": "Keine (alle gemeinsam)"
+   },
+   "options_d_notUsed": {
+      "message": "Aus"
+   },
+   "options_d_noteAutoDelete": {
+      "message": "Alles folgt den gemeinsamen Einstellungen. Beim Speichern wird der Eintrag dieser Website entfernt."
+   },
+   "options_d_noteDisabled": {
+      "message": "Diese Einstellung ist deaktiviert, weil das Limit überschritten wurde. Speichern hat keine Wirkung."
+   },
+   "options_d_noteSectionsKeep": {
+      "message": "Der Eintrag dieser Website bleibt erhalten, da gespeicherte Abschnitte vorhanden sind."
+   },
+   "options_d_overLimitBanner": {
+      "message": "$2 Einträge über dem Free-Limit ($1) sind deaktiviert. Löschen Sie andere Einträge oder wechseln Sie zu Pro, um sie zu aktivieren."
+   },
+   "options_d_overLimitBanner__one": {
+      "message": "$2 Eintrag über dem Free-Limit ($1) ist deaktiviert. Löschen Sie andere Einträge oder wechseln Sie zu Pro, um ihn zu aktivieren."
+   },
+   "options_d_overrideSites": {
+      "message": "Auf $1 Website(s) geändert"
+   },
+   "options_d_pageFolder_always": {
+      "message": "Immer"
+   },
+   "options_d_pageFolder_bulkOnly": {
+      "message": "Nur Stapel-Download"
+   },
+   "options_d_resetDescription": {
+      "message": "Setzt die gemeinsamen Einstellungen und die Nutzungsdatenfreigabe zurück. Website-Einstellungen bleiben unverändert."
+   },
+   "options_d_rowOverrideCount": {
+      "message": "$1 eigene Einstellung(en)"
+   },
+   "options_d_savedInstantly": {
+      "message": "Änderungen werden sofort gespeichert"
+   },
+   "options_d_savedSectionCount": {
+      "message": "$1 gespeicherte Abschnitte"
+   },
+   "options_d_scopeLabel": {
+      "message": "Gilt für"
+   },
+   "options_d_searchSites": {
+      "message": "Websites suchen"
+   },
+   "options_d_seePro": {
+      "message": "Pro ansehen"
+   },
+   "options_d_siteOnlySettings": {
+      "message": "Nur für diese Website"
+   },
+   "options_d_siteOverridable": {
+      "message": "Je Website"
+   },
+   "options_d_sitesCount": {
+      "message": "$1 registriert / Limit $2 (inkl. Abschnitte)"
+   },
+   "options_d_sitesHeaderDescription": {
+      "message": "Registrieren Sie nur Websites, die sich anders als die gemeinsamen Einstellungen verhalten sollen. Alles, was Sie nicht ändern, folgt den gemeinsamen Einstellungen."
+   },
+   "options_d_unsavedNote": {
+      "message": "Änderungen gelten erst nach dem Speichern"
+   },
+   "options_domains_add_button": {
+      "message": "Hinzufügen"
+   },
+   "options_domains_additionalSectionMode_description": {
+      "message": "Legen Sie fest, wie zusätzliche Abschnitte getrennt von empfohlenen Abschnitten angegeben werden."
+   },
+   "options_domains_additionalSectionMode_label": {
+      "message": "Methode für zusätzliche Abschnittsdefinitionen"
+   },
+   "options_domains_additionalSectionMode_option_automatic": {
+      "message": "Automatisch (nicht empfohlen)"
+   },
+   "options_domains_additionalSectionMode_option_manual": {
+      "message": "Manuell"
+   },
+   "options_domains_additionalSectionMode_option_none": {
+      "message": "Keine"
+   },
+   "options_domains_bulkIncludePostImages_description": {
+      "message": "Bei Abschnitts-Stapel-Downloads und ähnlichen Abläufen wird der Beitrags-Stapel-Download gegenüber dem normalen Download bevorzugt."
+   },
+   "options_domains_bulkIncludePostImages_label": {
+      "message": "Aktivieren, wenn in anderen Stapel-Downloads enthalten"
+   },
+   "options_domains_cancel_button": {
+      "message": "Abbrechen"
+   },
+   "options_domains_customAnchor_delete": {
+      "message": "Löschen"
+   },
+   "options_domains_customAnchors_empty": {
+      "message": "Für diesen URL-Bereich sind keine Definitionen gespeichert."
+   },
+   "options_domains_customAnchors_title": {
+      "message": "Gespeicherte Abschnittsdefinitionen"
+   },
+   "options_domains_delete_button": {
+      "message": "Löschen"
+   },
+   "options_domains_downloadButton_description": {
+      "message": "Überschreibt die automatische Anzeige der Download-Schaltfläche nur für diese Website."
+   },
+   "options_domains_downloadButton_label": {
+      "message": "Anzeigen"
+   },
+   "options_domains_downloadButton_option_common": {
+      "message": "Gemeinsame Einstellungen"
+   },
+   "options_domains_downloadButton_option_hide": {
+      "message": "Ausblenden"
+   },
+   "options_domains_downloadButton_option_show": {
+      "message": "Anzeigen"
+   },
+   "options_domains_downloadButton_position_description": {
+      "message": "Passen Sie dies an, wenn andere Elemente dadurch gestört werden."
+   },
+   "options_domains_downloadButton_position_left": {
+      "message": "x"
+   },
+   "options_domains_downloadButton_position_title": {
+      "message": "Positionierung"
+   },
+   "options_domains_downloadButton_position_top": {
+      "message": "y"
+   },
+   "options_domains_downloadButton_position_z": {
+      "message": "z"
+   },
+   "options_domains_dragDropMode_extended_note": {
+      "message": "Stärkere Erkennung für das Ziehen von Bildern. Nur auf Websites verwenden, auf denen Standard nicht funktioniert, da andere Drag-Interaktionen beeinträchtigt werden können."
+   },
+   "options_domains_dragDropMode_option_disabled": {
+      "message": "Aus"
+   },
+   "options_domains_dragDropMode_option_extended": {
+      "message": "Erweitert"
+   },
+   "options_domains_dragDropMode_option_normal": {
+      "message": "Standardmodus"
+   },
+   "options_domains_dragDropMode_tip_disabled": {
+      "message": "Deaktiviert das Herunterladen per Drag & Drop."
+   },
+   "options_domains_dragDropMode_tip_normal": {
+      "message": "Standard-Erkennungsmodus, der auf den meisten Websites funktioniert, ohne andere Interaktionen zu stören."
+   },
+   "options_domains_dragDrop_description": {
+      "message": "Wählen Sie den Erkennungsmodus für das Ziehen von Bildern. Standard wird empfohlen, sofern keine Probleme auftreten."
+   },
+   "options_domains_dragDrop_label": {
+      "message": "Erkennung beim Ziehen"
+   },
+   "options_domains_edit_button": {
+      "message": "Bearbeiten"
+   },
+   "options_domains_error_invalid_host": {
+      "message": "Bitte geben Sie eine gültige Domain ein."
+   },
+   "options_domains_feedback_limit": {
+      "message": "Limit erreicht ($1)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_feedback_save_failed": {
+      "message": "Speichern fehlgeschlagen."
+   },
+   "options_domains_feedback_saved": {
+      "message": "Gespeichert."
+   },
+   "options_domains_formTitle_add": {
+      "message": "Einstellung hinzufügen"
+   },
+   "options_domains_formTitle_edit": {
+      "message": "Einstellung bearbeiten"
+   },
+   "options_domains_headerDescription": {
+      "message": "Konfigurieren Sie Einstellungen pro Domain oder Pfad."
+   },
+   "options_domains_headerTitle": {
+      "message": "Website-Einstellungen"
+   },
+   "options_domains_host_label": {
+      "message": "Domain"
+   },
+   "options_domains_imageFormat_description": {
+      "message": "Einige Formate (z. B. GIF, SVG) können nicht in PNG oder JPG konvertiert werden. HEIC/HEIF wird nur für JPG unterstützt."
+   },
+   "options_domains_imageFormat_label": {
+      "message": "Speicherformat"
+   },
+   "options_domains_imageFormat_option_jpg": {
+      "message": "In JPG konvertieren"
+   },
+   "options_domains_imageFormat_option_original": {
+      "message": "Originalformat"
+   },
+   "options_domains_imageFormat_option_png": {
+      "message": "In PNG konvertieren"
+   },
+   "options_domains_limit_dialog_close": {
+      "message": "Schließen"
+   },
+   "options_domains_limit_dialog_free_body": {
+      "message": "Wechseln Sie zu Pro, um bis zu $1 Website-Einstellungen zu registrieren.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_limit_dialog_free_title": {
+      "message": "Im Free-Plan können keine weiteren Website-Einstellungen registriert werden."
+   },
+   "options_domains_limit_dialog_manage": {
+      "message": "Website-Einstellungen verwalten"
+   },
+   "options_domains_limit_dialog_pro_body": {
+      "message": "Entfernen Sie bitte nicht verwendete Website-Einstellungen."
+   },
+   "options_domains_limit_dialog_pro_title": {
+      "message": "Sie haben das Limit von $1 Website-Einstellungen erreicht.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_limit_dialog_upgrade": {
+      "message": "Auf Pro upgraden"
+   },
+   "options_domains_list_count_meta": {
+      "message": "Registriert: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_list_empty": {
+      "message": "Noch keine Einträge."
+   },
+   "options_domains_list_limit_meta": {
+      "message": "Obergrenze: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_list_meta": {
+      "message": "Limit: $1 / Registriert: $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_domains_list_title": {
+      "message": "Registrierte Einträge"
+   },
+   "options_domains_loadError": {
+      "message": "Die Einstellung konnte nicht geladen werden. Bitte erneut versuchen."
+   },
+   "options_domains_loading": {
+      "message": "Laden…"
+   },
+   "options_domains_manualSectionSelectionButton_description": {
+      "message": "Zeigt neben den Download-Schaltflächen auf Bildern eine Schaltfläche zur manuellen Auswahl eines Abschnitts an."
+   },
+   "options_domains_manualSectionSelectionButton_label": {
+      "message": "Schaltfläche zur Abschnittsauswahl auf Bildern anzeigen"
+   },
+   "options_domains_minImageSize_common": {
+      "message": "Gemeinsame Einstellungen"
+   },
+   "options_domains_minImageSize_description": {
+      "message": "Bilder, die kleiner als dieser Wert sind, werden nicht erkannt. Für sie erscheinen keine Schaltflächen und sie werden weder in den Stapel-Download noch in den Auto-Scroll-Stapel-Download aufgenommen."
+   },
+   "options_domains_minImageSize_label": {
+      "message": "Zu erkennende Mindestgröße"
+   },
+   "options_domains_path_label": {
+      "message": "Pfad"
+   },
+   "options_domains_postBulk_downloadButton_description": {
+      "message": "Unterstützt Beiträge auf einigen Websites, darunter X, Instagram und pixiv."
+   },
+   "options_domains_postBulk_downloadButton_label": {
+      "message": "Aktivieren"
+   },
+   "options_domains_postBulk_section_description": {
+      "message": "Bei Beiträgen mit mehreren Bildern wird eine Schaltfläche angezeigt, mit der sie gesammelt heruntergeladen werden können. Nur verfügbar, wenn die normale Download-Schaltfläche angezeigt wird."
+   },
+   "options_domains_postBulk_section_title": {
+      "message": "Beitrags-Stapel-Download"
+   },
+   "options_domains_preferOriginal_description": {
+      "message": "Falls verfügbar, wird die Version mit der höchsten Auflösung von der verlinkten Seite heruntergeladen."
+   },
+   "options_domains_preferOriginal_label": {
+      "message": "Originalgröße bevorzugen"
+   },
+   "options_domains_recommendedSectionDisplay_description": {
+      "message": "Zeigt die für diese Website bereitgestellten empfohlenen Abschnitte an. Nutzerdefinierte Abschnitte bleiben unverändert."
+   },
+   "options_domains_recommendedSectionDisplay_label": {
+      "message": "Empfohlene Abschnitte anzeigen"
+   },
+   "options_domains_row_disabled": {
+      "message": "Deaktiviert (Grenze erreicht)"
+   },
+   "options_domains_row_minImageSize": {
+      "message": "Zu erkennende Mindestgröße: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_row_updatedAt": {
+      "message": "Aktualisiert: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_save_button": {
+      "message": "Speichern"
+   },
+   "options_domains_scope_help": {
+      "message": "Gilt für Seiten, deren URL diesen Text enthält."
+   },
+   "options_domains_scope_label": {
+      "message": "Ziel-URL (Muster)"
+   },
+   "options_domains_sectionAutoDetection_description": {
+      "message": "Aktiviert die bisherige allgemeine automatische Erkennung. Sie kann Abschnitte falsch erkennen und wird nicht empfohlen."
+   },
+   "options_domains_sectionAutoDetection_label": {
+      "message": "Legacy-Modus aktivieren (nicht empfohlen)"
+   },
+   "options_domains_sectionDownloadButtonInsertion_description": {
+      "message": "Legen Sie den Abschnittsbereich für Stapel- und Scroll-Downloads fest. Diese Option wird nur angezeigt, wenn Download-Schaltflächen angezeigt werden."
+   },
+   "options_domains_sectionDownloadButtonInsertion_label": {
+      "message": "Aktivieren"
+   },
+   "options_domains_sectionDownloadButtonInsertion_section_title": {
+      "message": "Abschnitt"
+   },
+   "options_domains_sectionShiftUp_description": {
+      "message": "Wählen Sie die Position der Abschnittsschaltflächen auf dieser Website."
+   },
+   "options_domains_sectionShiftUp_label": {
+      "message": "Position der Abschnittsschaltflächen"
+   },
+   "options_domains_section_detection": {
+      "message": "Bilderkennung"
+   },
+   "options_domains_section_detection_description": {
+      "message": "Legt fest, wie Bilder für Download-Schaltflächen und Ziele des Stapel-Downloads erkannt werden. Drag & Drop ist davon nicht betroffen."
+   },
+   "options_domains_section_download": {
+      "message": "Herunterladen"
+   },
+   "options_domains_section_download_button": {
+      "message": "Download-Schaltfläche"
+   },
+   "options_domains_section_download_button_description": {
+      "message": "Zeigt in der oberen linken Ecke von Bildern eine Download-Schaltfläche an."
+   },
+   "options_domains_section_other": {
+      "message": "Drag-&-Drop-Download"
+   },
+   "options_domains_section_other_description": {
+      "message": "Ermöglicht das Herunterladen von Bildern per Drag & Drop."
+   },
+   "options_domains_section_scope": {
+      "message": "Ziel-URL (Muster)"
+   },
+   "options_domains_section_speed": {
+      "message": "Geschwindigkeit"
+   },
+   "options_domains_showPageSectionButton_description": {
+      "message": "Zeigt eine Abschnittsaktionsschaltfläche für die gesamte Seite oben rechts auf dem Bildschirm an."
+   },
+   "options_domains_showPageSectionButton_label": {
+      "message": "Abschnitt für die gesamte Seite anzeigen"
+   },
+   "options_domains_speed_description": {
+      "message": "Bei Stapel-Downloads verkürzen höhere Geschwindigkeiten den Abstand zwischen Downloads. Wenn Downloads fehlschlagen, empfehlen wir Mittel oder langsamer."
+   },
+   "options_domains_speed_label": {
+      "message": "Geschwindigkeit"
+   },
+   "options_domains_speed_option_high": {
+      "message": "Hoch"
+   },
+   "options_domains_speed_option_low": {
+      "message": "Niedrig"
+   },
+   "options_domains_speed_option_medium": {
+      "message": "Mittel"
+   },
+   "options_domains_speed_option_ultra": {
+      "message": "Sehr hoch"
+   },
+   "options_domains_speed_useCommon": {
+      "message": "Gemeinsame Einstellungen"
+   },
+   "options_domains_useCommon_label": {
+      "message": "Gemeinsame Einstellungen"
+   },
+   "options_download_additionalSectionMode_description": {
+      "message": "Legen Sie fest, wie zusätzliche Abschnitte getrennt von empfohlenen Abschnitten angegeben werden."
+   },
+   "options_download_additionalSectionMode_option_automatic": {
+      "message": "Automatisch (nicht empfohlen)"
+   },
+   "options_download_additionalSectionMode_option_manual": {
+      "message": "Manuell"
+   },
+   "options_download_additionalSectionMode_option_none": {
+      "message": "Keine"
+   },
+   "options_download_additionalSectionMode_title": {
+      "message": "Methode für zusätzliche Abschnittsdefinitionen"
+   },
+   "options_download_analyticsConsent_aria": {
+      "message": "Weitergabe von Nutzungsdaten erlauben"
+   },
+   "options_download_analyticsConsent_description": {
+      "message": "Sendet automatisch Nutzungsstatistiken und Absturzberichte, um Grabit zu verbessern."
+   },
+   "options_download_analyticsConsent_details": {
+      "message": "Einzelheiten"
+   },
+   "options_download_analyticsConsent_error": {
+      "message": "Einstellung zur Weitergabe von Nutzungsdaten konnte nicht gespeichert werden."
+   },
+   "options_download_analyticsConsent_label": {
+      "message": "Ich stimme der Weitergabe zu"
+   },
+   "options_download_analyticsConsent_loadError": {
+      "message": "Die Einstellung konnte nicht geladen werden. Bitte erneut versuchen."
+   },
+   "options_download_analyticsConsent_loading": {
+      "message": "Einstellung wird geladen…"
+   },
+   "options_download_analyticsConsent_pending": {
+      "message": "Einstellung zur Weitergabe von Nutzungsdaten wird gespeichert…"
+   },
+   "options_download_analyticsConsent_success": {
+      "message": "Einstellung zur Weitergabe von Nutzungsdaten gespeichert."
+   },
+   "options_download_analyticsConsent_title": {
+      "message": "Nutzungsstatistiken und Absturzberichte senden"
+   },
+   "options_download_autoInsert_description": {
+      "message": "Zeigt die Download-Schaltfläche beim Laden der Seite automatisch auf allen Seiten an."
+   },
+   "options_download_autoInsert_title": {
+      "message": "Anzeigen"
+   },
+   "options_download_bulkIncludePostImages_description": {
+      "message": "Bei Abschnitts-Stapel-Downloads und ähnlichen Abläufen wird der Beitrags-Stapel-Download gegenüber dem normalen Download bevorzugt."
+   },
+   "options_download_bulkIncludePostImages_title": {
+      "message": "Aktivieren, wenn in anderen Stapel-Downloads enthalten"
+   },
+   "options_download_buttonSize_description": {
+      "message": "Legt die Anzeigegröße der Download-Schaltfläche fest."
+   },
+   "options_download_buttonSize_error": {
+      "message": "Schaltflächengröße konnte nicht gespeichert werden."
+   },
+   "options_download_buttonSize_option_large": {
+      "message": "Groß"
+   },
+   "options_download_buttonSize_option_medium": {
+      "message": "Mittel"
+   },
+   "options_download_buttonSize_option_small": {
+      "message": "Klein"
+   },
+   "options_download_buttonSize_pending": {
+      "message": "Schaltflächengröße wird gespeichert…"
+   },
+   "options_download_buttonSize_success": {
+      "message": "Schaltflächengröße auf $1 gesetzt."
+   },
+   "options_download_buttonSize_title": {
+      "message": "Anzeigegröße"
+   },
+   "options_download_commonDownloadButtonPosition_description": {
+      "message": "Standardposition (Website-Empfehlungen haben Vorrang, wenn verfügbar)."
+   },
+   "options_download_commonDownloadButtonPosition_left": {
+      "message": "x"
+   },
+   "options_download_commonDownloadButtonPosition_title": {
+      "message": "Position der Schaltfläche"
+   },
+   "options_download_commonDownloadButtonPosition_top": {
+      "message": "y"
+   },
+   "options_download_commonDownloadButtonPosition_z": {
+      "message": "z"
+   },
+   "options_download_dateFolderFormat_error": {
+      "message": "Datumsordnerformat konnte nicht gespeichert werden."
+   },
+   "options_download_dateFolderFormat_pending": {
+      "message": "Datumsordnerformat wird gespeichert…"
+   },
+   "options_download_dateFolderFormat_success": {
+      "message": "Datumsordnerformat gespeichert."
+   },
+   "options_download_dateFolder_description": {
+      "message": "Erstellt einen Ordner für das Download-Datum. Wenn der eigene Ordner aktiv ist, wird er darin erstellt."
+   },
+   "options_download_dateFolder_disabled": {
+      "message": "Datumsordner deaktiviert."
+   },
+   "options_download_dateFolder_enabled": {
+      "message": "Datumsordner aktiviert."
+   },
+   "options_download_dateFolder_error": {
+      "message": "Datumsordnereinstellung konnte nicht gespeichert werden."
+   },
+   "options_download_dateFolder_format_title": {
+      "message": "Ordnerformat"
+   },
+   "options_download_dateFolder_format_yyyy_mm_dd": {
+      "message": "JJJJ-MM-TT"
+   },
+   "options_download_dateFolder_format_yyyymmdd": {
+      "message": "JJJJMMTT"
+   },
+   "options_download_dateFolder_pending": {
+      "message": "Datumsordnereinstellung wird gespeichert…"
+   },
+   "options_download_dateFolder_title": {
+      "message": "In Datumsordnern speichern"
+   },
+   "options_download_dateFolder_toggleAria": {
+      "message": "In Datumsordnern speichern"
+   },
+   "options_download_datetimePrefix_aria": {
+      "message": "Datum/Uhrzeit voranstellen"
+   },
+   "options_download_datetimePrefix_description": {
+      "message": "Stellt Dateinamen Datum und Uhrzeit voran (bei Stapel-Download / Auto-Scroll-Stapel-Download wird der Startzeitpunkt des Durchlaufs verwendet)."
+   },
+   "options_download_datetimePrefix_error": {
+      "message": "Einstellung für den Zeitstempel am Anfang konnte nicht gespeichert werden."
+   },
+   "options_download_datetimePrefix_option_date": {
+      "message": "JJJJMMTT"
+   },
+   "options_download_datetimePrefix_option_date_dash": {
+      "message": "JJJJ-MM-TT"
+   },
+   "options_download_datetimePrefix_option_millis": {
+      "message": "JJJJMMTT_HHMMSS_SSS"
+   },
+   "options_download_datetimePrefix_option_none": {
+      "message": "Nicht hinzufügen"
+   },
+   "options_download_datetimePrefix_option_seconds": {
+      "message": "JJJJMMTT_HHMMSS"
+   },
+   "options_download_datetimePrefix_option_time_millis": {
+      "message": "HHMMSS_SSS"
+   },
+   "options_download_datetimePrefix_option_time_seconds": {
+      "message": "HHMMSS"
+   },
+   "options_download_datetimePrefix_pending": {
+      "message": "Einstellung für den Zeitstempel am Anfang wird gespeichert…"
+   },
+   "options_download_datetimePrefix_success": {
+      "message": "Einstellung für den Zeitstempel am Anfang wurde gespeichert."
+   },
+   "options_download_datetimePrefix_title": {
+      "message": "Datum/Uhrzeit voranstellen"
+   },
+   "options_download_dedicatedFolder_checkboxAria": {
+      "message": "In eigenem Ordner speichern"
+   },
+   "options_download_dedicatedFolder_checkboxLabel": {
+      "message": "Aktivieren"
+   },
+   "options_download_dedicatedFolder_description": {
+      "message": "Erstellt einen eigenen Grabit-Ordner am im Browser festgelegten Speicherort."
+   },
+   "options_download_dedicatedFolder_disableLabel": {
+      "message": "Deaktivieren"
+   },
+   "options_download_dedicatedFolder_disabled": {
+      "message": "Eigener Ordner deaktiviert."
+   },
+   "options_download_dedicatedFolder_enabled": {
+      "message": "Eigener Ordner aktiviert."
+   },
+   "options_download_dedicatedFolder_error": {
+      "message": "Einstellung für den eigenen Ordner konnte nicht gespeichert werden."
+   },
+   "options_download_dedicatedFolder_pending": {
+      "message": "Einstellung für den eigenen Ordner wird gespeichert…"
+   },
+   "options_download_dedicatedFolder_title": {
+      "message": "In eigenem Ordner speichern"
+   },
+   "options_download_destination_order_note": {
+      "message": "Speichert in dieser Reihenfolge: eigener Ordner / Datumsordner / Seitenordner."
+   },
+   "options_download_destination_section_title": {
+      "message": "Speicherort"
+   },
+   "options_download_dragDropDisable_description": {
+      "message": "Wählen Sie den Erkennungsmodus für das Ziehen von Bildern. Standard wird empfohlen, sofern keine Probleme auftreten."
+   },
+   "options_download_dragDropDisable_title": {
+      "message": "Erkennung beim Ziehen"
+   },
+   "options_download_dragDropMode_extended_note": {
+      "message": "Stärkere Erkennung für das Ziehen von Bildern. Nur auf Websites verwenden, auf denen Standard nicht funktioniert, da andere Drag-Interaktionen beeinträchtigt werden können."
+   },
+   "options_download_dragDropMode_option_disabled": {
+      "message": "Aus"
+   },
+   "options_download_dragDropMode_option_extended": {
+      "message": "Erweitert"
+   },
+   "options_download_dragDropMode_option_normal": {
+      "message": "Standardmodus"
+   },
+   "options_download_dragDropMode_tip_disabled": {
+      "message": "Deaktiviert das Herunterladen per Drag & Drop."
+   },
+   "options_download_dragDropMode_tip_normal": {
+      "message": "Standard-Erkennungsmodus, der auf den meisten Websites funktioniert, ohne andere Interaktionen zu stören."
+   },
+   "options_download_duplicate_description": {
+      "message": "Legt fest, wie mit Dateien gleichen Namens umgegangen wird."
+   },
+   "options_download_duplicate_option_overwrite": {
+      "message": "Überschreiben"
+   },
+   "options_download_duplicate_option_rename": {
+      "message": "Mit laufender Nummer speichern"
+   },
+   "options_download_duplicate_option_skip": {
+      "message": "Überspringen"
+   },
+   "options_download_duplicate_title": {
+      "message": "Umgang mit doppelten Dateinamen"
+   },
+   "options_download_feedback_closeAria": {
+      "message": "Benachrichtigung schließen"
+   },
+   "options_download_feedback_detail_chromeUnavailable": {
+      "message": "Die Browser-Erweiterungs-API ist nicht verfügbar. Öffnen Sie den Einstellungstab erneut und versuchen Sie es noch einmal."
+   },
+   "options_download_feedback_detail_errorCode": {
+      "message": "Fehlercode: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_download_feedback_detail_saveFailed": {
+      "message": "Die Einstellungen konnten nicht gespeichert werden. Warten Sie einen Moment und versuchen Sie es erneut."
+   },
+   "options_download_feedback_detail_timeout": {
+      "message": "Der Hintergrundprozess hat nicht geantwortet. Starten Sie die Erweiterung neu und versuchen Sie es erneut."
+   },
+   "options_download_feedback_reload": {
+      "message": "Neu laden"
+   },
+   "options_download_feedback_status_error": {
+      "message": "Einstellungen konnten nicht gespeichert werden."
+   },
+   "options_download_feedback_status_saving": {
+      "message": "Einstellungen werden gespeichert…"
+   },
+   "options_download_feedback_status_success": {
+      "message": "Einstellungen gespeichert."
+   },
+   "options_download_filenamePreferDisplayImageName_aria": {
+      "message": "Dateinamen des angezeigten Bildes bevorzugen"
+   },
+   "options_download_filenamePreferDisplayImageName_description": {
+      "message": "Auch beim Herunterladen des Bildes in Originalgröße wird der Dateiname des angezeigten Bildes gegenüber dem Dateinamen des Bildes in Originalgröße bevorzugt. Der Name des angezeigten Bildes kann eine Größenangabe wie „300x300“ enthalten. Haben jedoch mehrere Bilder denselben Namen und lassen sich nicht unterscheiden, wird der Dateiname des Bildes in Originalgröße verwendet."
+   },
+   "options_download_filenamePreferDisplayImageName_disabled": {
+      "message": "Dateiname des angezeigten Bildes deaktiviert."
+   },
+   "options_download_filenamePreferDisplayImageName_enabled": {
+      "message": "Dateiname des angezeigten Bildes aktiviert."
+   },
+   "options_download_filenamePreferDisplayImageName_error": {
+      "message": "Einstellung für den Dateinamen des angezeigten Bildes konnte nicht gespeichert werden."
+   },
+   "options_download_filenamePreferDisplayImageName_pending": {
+      "message": "Einstellung für den Dateinamen des angezeigten Bildes wird gespeichert…"
+   },
+   "options_download_filenamePreferDisplayImageName_title": {
+      "message": "Dateinamen des angezeigten Bildes bevorzugen"
+   },
+   "options_download_filenameUsePageName_aria": {
+      "message": "Seitentitel als Dateinamen verwenden"
+   },
+   "options_download_filenameUsePageName_description": {
+      "message": "Verwendet den Titel der Seite, von der das Bild heruntergeladen wurde, als Dateinamen."
+   },
+   "options_download_filenameUsePageName_disabled": {
+      "message": "Seitentitel als Dateinamen deaktiviert."
+   },
+   "options_download_filenameUsePageName_enabled": {
+      "message": "Seitentitel als Dateinamen aktiviert."
+   },
+   "options_download_filenameUsePageName_error": {
+      "message": "Einstellung für Seitentitel als Dateinamen konnte nicht gespeichert werden."
+   },
+   "options_download_filenameUsePageName_pending": {
+      "message": "Einstellung für Seitentitel als Dateinamen wird gespeichert…"
+   },
+   "options_download_filenameUsePageName_title": {
+      "message": "Seitentitel als Dateinamen verwenden"
+   },
+   "options_download_filename_section_title": {
+      "message": "Dateiname"
+   },
+   "options_download_folderName_description": {
+      "message": "Name des Ordners, der am im Browser festgelegten Speicherort erstellt wird."
+   },
+   "options_download_folderName_error": {
+      "message": "Ordnername konnte nicht gespeichert werden."
+   },
+   "options_download_folderName_pending": {
+      "message": "Ordnername wird gespeichert…"
+   },
+   "options_download_folderName_success": {
+      "message": "Ordnername gespeichert."
+   },
+   "options_download_folderName_title": {
+      "message": "Ordnername"
+   },
+   "options_download_folderName_validation_dotsOnly": {
+      "message": "Ein Ordnername darf nicht nur aus Punkten bestehen."
+   },
+   "options_download_folderName_validation_invalidCharacters": {
+      "message": "Der Ordnername enthält unzulässige Zeichen."
+   },
+   "options_download_folderName_validation_invalidEdges": {
+      "message": "Der Ordnername darf nicht mit einem Punkt, Unterstrich, Bindestrich oder Leerraum beginnen oder enden."
+   },
+   "options_download_folderName_validation_required": {
+      "message": "Geben Sie einen Ordnernamen ein."
+   },
+   "options_download_folderName_validation_reserved": {
+      "message": "Dieser Ordnername ist reserviert und kann nicht verwendet werden."
+   },
+   "options_download_folderName_validation_tooLong": {
+      "message": "Der Ordnername darf höchstens 30 Zeichen enthalten."
+   },
+   "options_download_headerDescription": {
+      "message": "Konfigurieren Sie gemeinsame Einstellungen wie Download-Schaltflächen und Speicheroptionen."
+   },
+   "options_download_headerTitle": {
+      "message": "Gemeinsame Einstellungen"
+   },
+   "options_download_hideButtonWhenCovered_description": {
+      "message": "Wenn ein Popup oder ein anderes Vordergrundelement ein Bild überlagert, wird die Download-Schaltfläche nicht darüber angezeigt. Auf einigen Seiten können transparente Ebenen verhindern, dass die Schaltfläche erscheint. Deaktivieren Sie die Einstellung in diesem Fall."
+   },
+   "options_download_hideButtonWhenCovered_title": {
+      "message": "Ausblenden, wenn ein Vordergrundelement vorhanden ist"
+   },
+   "options_download_imageFormat_description": {
+      "message": "Einige Formate (z. B. GIF, SVG) können nicht in PNG oder JPG konvertiert werden. HEIC/HEIF wird nur für JPG unterstützt."
+   },
+   "options_download_imageFormat_error": {
+      "message": "Bildformat konnte nicht gespeichert werden."
+   },
+   "options_download_imageFormat_option_jpg": {
+      "message": "In JPG konvertieren"
+   },
+   "options_download_imageFormat_option_original": {
+      "message": "Originalformat"
+   },
+   "options_download_imageFormat_option_png": {
+      "message": "In PNG konvertieren"
+   },
+   "options_download_imageFormat_pending": {
+      "message": "Bildformat wird gespeichert…"
+   },
+   "options_download_imageFormat_success": {
+      "message": "Speicherformat auf $1 festgelegt."
+   },
+   "options_download_imageFormat_title": {
+      "message": "Speicherformat"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_centerSquare": {
+      "message": "Mittelquadrat"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_description": {
+      "message": "Wählen Sie aus, wie der Bildbereich für den Abgleich der Durchschnittsfarbe abgetastet wird."
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_error": {
+      "message": "Die Methode für die Durchschnittsfarbe konnte nicht gespeichert werden."
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_fullImage": {
+      "message": "Vollbild + Mitte 32×32 verkleinern"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_pending": {
+      "message": "Methode für die Durchschnittsfarbe wird gespeichert…"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_success": {
+      "message": "Methode für die Durchschnittsfarbe gespeichert: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_title": {
+      "message": "Methode zur Durchschnittsfarbe des größten Bilds auf der Zielseite"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_description": {
+      "message": "Validierung überspringen und direkt herunterladen, wenn die Datei diese Größe überschreitet."
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_error": {
+      "message": "Das Limit für die Validierung von Maximalbildern auf verlinkten Seiten konnte nicht gespeichert werden."
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_pending": {
+      "message": "Das maximale Bildvalidierungslimit für die Linkseite wird gespeichert…"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_success": {
+      "message": "Das Limit für die Validierung von Maximalbildern auf verlinkten Seiten wurde gespeichert."
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_title": {
+      "message": "Maximales Bildvalidierungslimit für die Linkseite"
+   },
+   "options_download_log_saveFailed": {
+      "message": "Einstellungen konnten nicht gespeichert werden"
+   },
+   "options_download_manualSectionSelectionButton_description": {
+      "message": "Zeigt neben den Download-Schaltflächen auf Bildern eine Schaltfläche zur manuellen Auswahl eines Abschnitts an."
+   },
+   "options_download_manualSectionSelectionButton_title": {
+      "message": "Schaltfläche zur Abschnittsauswahl auf Bildern anzeigen"
+   },
+   "options_download_midStart_description": {
+      "message": "Verhalten, wenn Sie das automatische Scrollen und Herunterladen mitten auf einer Seite starten und Bilder oberhalb nicht gespeichert werden können."
+   },
+   "options_download_midStart_option_ask": {
+      "message": "Jedes Mal fragen"
+   },
+   "options_download_midStart_option_here": {
+      "message": "Hier starten"
+   },
+   "options_download_midStart_option_top": {
+      "message": "Vom Seitenanfang starten"
+   },
+   "options_download_midStart_saveFailed": {
+      "message": "Die Einstellung für den Start mitten auf der Seite konnte nicht gespeichert werden."
+   },
+   "options_download_midStart_title": {
+      "message": "Start mitten auf der Seite"
+   },
+   "options_download_minImageSize_description": {
+      "message": "Bilder, die kleiner als dieser Wert sind, werden nicht erkannt. Für sie erscheinen keine Schaltflächen und sie werden weder in den Stapel-Download noch in den Auto-Scroll-Stapel-Download aufgenommen."
+   },
+   "options_download_minImageSize_error": {
+      "message": "Die Mindestgröße für die Erkennung konnte nicht gespeichert werden."
+   },
+   "options_download_minImageSize_pending": {
+      "message": "Mindestgröße zur Erkennung wird gespeichert…"
+   },
+   "options_download_minImageSize_success": {
+      "message": "Mindestgröße zur Erkennung gespeichert."
+   },
+   "options_download_minImageSize_title": {
+      "message": "Zu erkennende Mindestgröße"
+   },
+   "options_download_pageFolder_bulkOnlyCheckbox": {
+      "message": "Nur Stapel-Download"
+   },
+   "options_download_pageFolder_checkboxAria": {
+      "message": "In seitenbezogenen Ordnern speichern"
+   },
+   "options_download_pageFolder_description": {
+      "message": "Erstellt für jede heruntergeladene Seite einen Ordner. Wenn eigener Ordner oder Datumsordner aktiv sind, werden Seitenordner darin erstellt."
+   },
+   "options_download_pageFolder_error": {
+      "message": "Einstellung für Seitenordner konnte nicht gespeichert werden."
+   },
+   "options_download_pageFolder_option_always": {
+      "message": "Immer"
+   },
+   "options_download_pageFolder_option_bulkOnly": {
+      "message": "Nur Stapel-Download"
+   },
+   "options_download_pageFolder_option_never": {
+      "message": "Nicht verwenden"
+   },
+   "options_download_pageFolder_pending": {
+      "message": "Seitenordnereinstellung wird gespeichert…"
+   },
+   "options_download_pageFolder_success": {
+      "message": "Seitenordnereinstellung gespeichert."
+   },
+   "options_download_pageFolder_title": {
+      "message": "In seitenbezogenen Ordnern speichern"
+   },
+   "options_download_postBulk_downloadButton_description": {
+      "message": "Unterstützt Beiträge auf einigen Websites, darunter X, Instagram und pixiv."
+   },
+   "options_download_postBulk_downloadButton_title": {
+      "message": "Aktivieren"
+   },
+   "options_download_postBulk_section_description": {
+      "message": "Bei Beiträgen mit mehreren Bildern wird eine Schaltfläche angezeigt, mit der sie gesammelt heruntergeladen werden können. Nur verfügbar, wenn die normale Download-Schaltfläche angezeigt wird."
+   },
+   "options_download_postBulk_section_title": {
+      "message": "Beitrags-Stapel-Download"
+   },
+   "options_download_preferOriginalDisable_description": {
+      "message": "Falls verfügbar, wird die Version mit der höchsten Auflösung von der verlinkten Seite heruntergeladen."
+   },
+   "options_download_preferOriginalDisable_title": {
+      "message": "Originalgröße bevorzugen"
+   },
+   "options_download_recommendedSectionDisplay_description": {
+      "message": "Zeigt die für diese Website bereitgestellten empfohlenen Abschnitte an. Nutzerdefinierte Abschnitte bleiben unverändert."
+   },
+   "options_download_recommendedSectionDisplay_title": {
+      "message": "Empfohlene Abschnitte anzeigen"
+   },
+   "options_download_reset_button": {
+      "message": "Standardeinstellungen wiederherstellen"
+   },
+   "options_download_reset_confirm_cancel": {
+      "message": "Abbrechen"
+   },
+   "options_download_reset_confirm_description": {
+      "message": "Dadurch werden die gemeinsamen Einstellungen einschließlich Anzeigesprache und die Freigabe von Nutzungsdaten auf ihre Standardwerte zurückgesetzt. Website-spezifische Einstellungen werden nicht geändert."
+   },
+   "options_download_reset_confirm_ok": {
+      "message": "OK"
+   },
+   "options_download_reset_confirm_title": {
+      "message": "Standardeinstellungen wiederherstellen?"
+   },
+   "options_download_reset_error": {
+      "message": "Standardeinstellungen konnten nicht wiederhergestellt werden."
+   },
+   "options_download_reset_pending": {
+      "message": "Standardeinstellungen werden wiederhergestellt…"
+   },
+   "options_download_reset_section_description": {
+      "message": "Stellt die gemeinsamen Einstellungen einschließlich Anzeigesprache auf ihre Standardwerte zurück. Website-spezifische Einstellungen werden nicht geändert."
+   },
+   "options_download_reset_section_title": {
+      "message": "Einstellungen zurücksetzen"
+   },
+   "options_download_reset_success": {
+      "message": "Standardeinstellungen wiederhergestellt."
+   },
+   "options_download_sectionAutoDetection_description": {
+      "message": "Aktiviert die bisherige allgemeine automatische Erkennung. Sie kann Abschnitte falsch erkennen und wird nicht empfohlen."
+   },
+   "options_download_sectionAutoDetection_title": {
+      "message": "Legacy-Modus aktivieren (nicht empfohlen)"
+   },
+   "options_download_sectionDownloadButtonInsertion_description": {
+      "message": "Legen Sie den Abschnittsbereich für Stapel- und Scroll-Downloads fest. Diese Option wird nur angezeigt, wenn Download-Schaltflächen angezeigt werden."
+   },
+   "options_download_sectionDownloadButtonInsertion_section_title": {
+      "message": "Abschnitt"
+   },
+   "options_download_sectionDownloadButtonInsertion_title": {
+      "message": "Aktivieren"
+   },
+   "options_download_section_analytics": {
+      "message": "Nutzungsanalyse"
+   },
+   "options_download_section_detection": {
+      "message": "Bilderkennung"
+   },
+   "options_download_section_detection_description": {
+      "message": "Legt fest, wie Bilder für Download-Schaltflächen und Ziele des Stapel-Downloads erkannt werden. Drag & Drop ist davon nicht betroffen."
+   },
+   "options_download_section_download_button": {
+      "message": "Download-Schaltfläche"
+   },
+   "options_download_section_download_button_description": {
+      "message": "Zeigt in der oberen linken Ecke von Bildern eine Download-Schaltfläche an."
+   },
+   "options_download_section_image_download": {
+      "message": "Herunterladen"
+   },
+   "options_download_section_misc": {
+      "message": "Andere"
+   },
+   "options_download_section_other": {
+      "message": "Drag-&-Drop-Download"
+   },
+   "options_download_section_other_description": {
+      "message": "Ermöglicht das Herunterladen von Bildern per Drag & Drop."
+   },
+   "options_download_section_speed": {
+      "message": "Geschwindigkeit"
+   },
+   "options_download_section_storage": {
+      "message": "Speicheroptionen"
+   },
+   "options_download_sequence_aria": {
+      "message": "Fortlaufende Nummern für Stapel-Downloads hinzufügen"
+   },
+   "options_download_sequence_description": {
+      "message": "Stellt Dateinamen fortlaufende Nummern in Seitenreihenfolge voran."
+   },
+   "options_download_sequence_error": {
+      "message": "Einstellung für fortlaufende Nummern konnte nicht gespeichert werden."
+   },
+   "options_download_sequence_pending": {
+      "message": "Einstellung für fortlaufende Nummern wird gespeichert…"
+   },
+   "options_download_sequence_success": {
+      "message": "Einstellung für fortlaufende Nummern gespeichert."
+   },
+   "options_download_sequence_title": {
+      "message": "Fortlaufende Nummern für Stapel-Downloads hinzufügen"
+   },
+   "options_download_showPageSectionButton_description": {
+      "message": "Zeigt eine Abschnittsaktionsschaltfläche für die gesamte Seite oben rechts auf dem Bildschirm an."
+   },
+   "options_download_showPageSectionButton_title": {
+      "message": "Abschnitt für die gesamte Seite anzeigen"
+   },
+   "options_download_speed_description": {
+      "message": "Bei Stapel-Downloads verkürzen höhere Geschwindigkeiten den Abstand zwischen Downloads. Wenn Downloads fehlschlagen, empfehlen wir Mittel oder langsamer."
+   },
+   "options_download_speed_error": {
+      "message": "Geschwindigkeitseinstellungen konnten nicht gespeichert werden."
+   },
+   "options_download_speed_limit_remaining_label": {
+      "message": "Nutzungen mit normaler Geschwindigkeit (24 Stunden)"
+   },
+   "options_download_speed_limit_remaining_unlimited": {
+      "message": "Unbegrenzt"
+   },
+   "options_download_speed_option_high": {
+      "message": "Hoch"
+   },
+   "options_download_speed_option_low": {
+      "message": "Niedrig"
+   },
+   "options_download_speed_option_medium": {
+      "message": "Mittel"
+   },
+   "options_download_speed_option_ultra": {
+      "message": "Sehr hoch"
+   },
+   "options_download_speed_pending": {
+      "message": "Geschwindigkeitseinstellung wird gespeichert…"
+   },
+   "options_download_speed_success": {
+      "message": "Geschwindigkeit auf $1 eingestellt."
+   },
+   "options_download_speed_title": {
+      "message": "Geschwindigkeit"
+   },
+   "options_download_uiLanguage_description": {
+      "message": "Wählen Sie die Sprache, die in der Erweiterung verwendet wird."
+   },
+   "options_download_uiLanguage_option_de": {
+      "message": "Deutsch"
+   },
+   "options_download_uiLanguage_option_en": {
+      "message": "English"
+   },
+   "options_download_uiLanguage_option_ja": {
+      "message": "日本語"
+   },
+   "options_download_uiLanguage_option_pl": {
+      "message": "Polski"
+   },
+   "options_download_uiLanguage_option_system": {
+      "message": "Browsersprache verwenden"
+   },
+   "options_download_uiLanguage_option_zh_CN": {
+      "message": "简体中文"
+   },
+   "options_download_uiLanguage_option_zh_TW": {
+      "message": "繁體中文"
+   },
+   "options_download_uiLanguage_title": {
+      "message": "Anzeigesprache"
+   },
+   "options_download_usage_count_label": {
+      "message": "Verbleibende Stapel-Nutzungen (7 Tage)"
+   },
+   "options_download_usage_domain_label": {
+      "message": "Noch hinzufügbare Website-Einstellungen"
+   },
+   "options_download_usage_remaining_suffix": {
+      "message": "verbleibend"
+   },
+   "options_download_usage_reset_action": {
+      "message": "Entwickler: Nutzung zurücksetzen"
+   },
+   "options_download_usage_reset_label": {
+      "message": "Zurücksetzen"
+   },
+   "options_download_usage_section_title": {
+      "message": "Gratis-Kontingent"
+   },
+   "options_download_useRecommendedButtonPosition_description": {
+      "message": "Wendet verfügbare empfohlene Einstellungen der jeweiligen Website automatisch an, zum Beispiel die Position der Download-Schaltfläche."
+   },
+   "options_download_useRecommendedButtonPosition_title": {
+      "message": "Website-Empfehlungen verwenden"
+   },
+   "options_help_docs_action": {
+      "message": "Öffnen"
+   },
+   "options_help_docs_description": {
+      "message": "Anleitungen und FAQs."
+   },
+   "options_help_docs_title": {
+      "message": "Dokumentation"
+   },
+   "options_help_headerDescription": {
+      "message": "Dokumentation ansehen oder Kontakt aufnehmen."
+   },
+   "options_help_headerTitle": {
+      "message": "Kontakt & Hilfe"
+   },
+   "options_help_privacy_action": {
+      "message": "Richtlinie anzeigen"
+   },
+   "options_help_privacy_description": {
+      "message": "Umgang mit personenbezogenen Daten."
+   },
+   "options_help_privacy_title": {
+      "message": "Datenschutzrichtlinie"
+   },
+   "options_help_request_description": {
+      "message": "Senden Sie Fehlerberichte oder Verbesserungswünsche."
+   },
+   "options_help_request_details_label": {
+      "message": "Einzelheiten"
+   },
+   "options_help_request_details_placeholder": {
+      "message": "Beschreiben Sie Schritte, URLs oder was Sie verbessern möchten (10–1000 Zeichen)."
+   },
+   "options_help_request_error_config": {
+      "message": "Diese Funktion ist nicht richtig konfiguriert."
+   },
+   "options_help_request_error_invalid": {
+      "message": "Die Angaben müssen zwischen 10 und 1000 Zeichen lang sein."
+   },
+   "options_help_request_error_invalid_email": {
+      "message": "Bitte prüfen Sie das Format der E-Mail-Adresse."
+   },
+   "options_help_request_error_network": {
+      "message": "Netzwerkfehler. Bitte überprüfen Sie Ihre Verbindung."
+   },
+   "options_help_request_error_rateLimited": {
+      "message": "Zu viele Anfragen. Versuchen Sie es in $1 Sekunden erneut.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_help_request_error_rateLimited__one": {
+      "message": "Zu viele Anfragen. Versuchen Sie es in $1 Sekunde erneut.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_help_request_error_server": {
+      "message": "Senden fehlgeschlagen. Bitte versuchen Sie es später noch einmal."
+   },
+   "options_help_request_hint": {
+      "message": "* Antworten können Zeit in Anspruch nehmen. Je nach Inhalt können wir möglicherweise nicht antworten."
+   },
+   "options_help_request_note_link": {
+      "message": "diese Seite"
+   },
+   "options_help_request_note_prefix": {
+      "message": "Für Supportanfragen nutzen Sie bitte"
+   },
+   "options_help_request_note_suffix": {
+      "message": "."
+   },
+   "options_help_request_reinstall_hint": {
+      "message": "* Wenn die Erweiterung nicht richtig funktioniert, kann eine Neuinstallation das Problem beheben."
+   },
+   "options_help_request_reply_email_badge": {
+      "message": "Empfohlen"
+   },
+   "options_help_request_reply_email_help": {
+      "message": "Wir melden uns ggf. bei Ihnen, um Details zu klären. Mit Ihrer E-Mail-Adresse können wir das Problem eher lösen (wird nur für diese Anfrage verwendet)."
+   },
+   "options_help_request_reply_email_label": {
+      "message": "E-Mail-Adresse"
+   },
+   "options_help_request_reply_email_placeholder": {
+      "message": "example@gmail.com"
+   },
+   "options_help_request_submit": {
+      "message": "Senden"
+   },
+   "options_help_request_submitting": {
+      "message": "Wird gesendet…"
+   },
+   "options_help_request_success": {
+      "message": "Gesendet. Vielen Dank für Ihr Feedback."
+   },
+   "options_help_request_title": {
+      "message": "Rückmeldung"
+   },
+   "options_help_request_type_label": {
+      "message": "Typ"
+   },
+   "options_help_request_type_option_bug_report": {
+      "message": "Fehlerbericht"
+   },
+   "options_help_request_type_option_feature_request": {
+      "message": "Funktionsanfrage"
+   },
+   "options_help_request_type_option_other": {
+      "message": "Andere"
+   },
+   "options_help_request_type_option_site_support": {
+      "message": "Supportanfrage für die Website"
+   },
+   "options_help_resources_title": {
+      "message": "Dokumentation und Richtlinien"
+   },
+   "options_help_terms_action": {
+      "message": "Bedingungen anzeigen"
+   },
+   "options_help_terms_description": {
+      "message": "Servicebedingungen."
+   },
+   "options_help_terms_title": {
+      "message": "Nutzungsbedingungen"
+   },
+   "options_nav_account": {
+      "message": "Konto"
+   },
+   "options_nav_domains": {
+      "message": "Website-Einstellungen"
+   },
+   "options_nav_download": {
+      "message": "Allgemein"
+   },
+   "options_nav_help": {
+      "message": "Kontakt & Hilfe"
+   },
+   "options_sp_block_moveLeft": {
+      "message": "$1 nach vorne",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_block_original": {
+      "message": "Ursprünglicher Dateiname"
+   },
+   "options_sp_block_remove": {
+      "message": "$1 entfernen",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_block_saveDate": {
+      "message": "Speicherdatum"
+   },
+   "options_sp_block_saveDateFolder": {
+      "message": "Speichertag"
+   },
+   "options_sp_block_seq": {
+      "message": "Laufende Nummer"
+   },
+   "options_sp_block_site": {
+      "message": "Website"
+   },
+   "options_sp_block_text": {
+      "message": "Freitext"
+   },
+   "options_sp_block_textPlaceholder": {
+      "message": "Text eingeben"
+   },
+   "options_sp_block_title": {
+      "message": "Seitenname"
+   },
+   "options_sp_blocks_add": {
+      "message": "Element hinzufügen"
+   },
+   "options_sp_blocks_toCustom": {
+      "message": "Hiervon ausgehend anpassen"
+   },
+   "options_sp_dateFolderFormat": {
+      "message": "Datumsformat im Ordner"
+   },
+   "options_sp_datetimeFormat": {
+      "message": "Datumsformat im Dateinamen"
+   },
+   "options_sp_digits": {
+      "message": "Stellen der laufenden Nummer"
+   },
+   "options_sp_digits_hint": {
+      "message": "Nummerierung beim Mehrfachspeichern. Beim automatischen Scrollen auf Instagram mit Bildern in Beiträgen immer „Beitrag-Bild“ (z. B. 0001-02)"
+   },
+   "options_sp_filename_empty": {
+      "message": "Speichert mit dem ursprünglichen Dateinamen"
+   },
+   "options_sp_filename_title": {
+      "message": "Dateibenennung"
+   },
+   "options_sp_folder_add": {
+      "message": "Ebene hinzufügen"
+   },
+   "options_sp_folder_bulkOnly": {
+      "message": "Nur mehrfach"
+   },
+   "options_sp_folder_empty": {
+      "message": "Speichert direkt im Download-Ordner"
+   },
+   "options_sp_folder_hint": {
+      "message": "Jeder Block ist eine Ordnerebene"
+   },
+   "options_sp_folder_title": {
+      "message": "Speicherordner"
+   },
+   "options_sp_originalSource": {
+      "message": "Name für „Ursprünglicher Dateiname“"
+   },
+   "options_sp_originalSource_display": {
+      "message": "Angezeigtes Bild"
+   },
+   "options_sp_originalSource_origin": {
+      "message": "Bild in Originalgröße"
+   },
+   "options_sp_preset_current": {
+      "message": "Datum + Originalname"
+   },
+   "options_sp_preset_currentDesc": {
+      "message": "Standard. Datum, laufende Nummer, dann Originalname"
+   },
+   "options_sp_preset_custom": {
+      "message": "Eigene Reihenfolge"
+   },
+   "options_sp_preset_customDesc": {
+      "message": "Elemente und Text frei anordnen"
+   },
+   "options_sp_preset_original": {
+      "message": "Originalname behalten"
+   },
+   "options_sp_preset_originalDesc": {
+      "message": "Nur der Name aus der Bild-URL"
+   },
+   "options_sp_preset_page": {
+      "message": "Seitenname + Nummer"
+   },
+   "options_sp_preset_pageDesc": {
+      "message": "Zeigt, von welcher Seite das Bild stammt"
+   },
+   "options_sp_preview_bulk": {
+      "message": "Mehrfachspeicherung"
+   },
+   "options_sp_preview_bulkOnlyLegend": {
+      "message": "Nur beim Mehrfachspeichern"
+   },
+   "options_sp_preview_same": {
+      "message": "Gleich bei Mehrfach- und Einzelspeicherung"
+   },
+   "options_sp_preview_sameName": {
+      "message": "Bilder mit gleichem Namen erhalten beim Speichern eine Nummer"
+   },
+   "options_sp_preview_sample": {
+      "message": "Beispielseite: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_preview_single": {
+      "message": "Einzeln speichern"
+   },
+   "options_sp_preview_title": {
+      "message": "Beispiel für Speicherort und Namen"
+   },
+   "options_sp_reset": {
+      "message": "Standard wiederherstellen"
+   },
+   "options_sp_resetAria": {
+      "message": "Speicherort und Dateinamen auf Standard zurücksetzen"
+   },
+   "options_sp_resetDescription": {
+      "message": "Nur die Einstellungen dieser Karte werden zurückgesetzt. Andere Einstellungen bleiben unverändert."
+   },
+   "options_sp_resetExample": {
+      "message": "Beispiel nach dem Zurücksetzen"
+   },
+   "options_sp_resetTitle": {
+      "message": "Speicherort und Dateinamen auf Standard zurücksetzen?"
+   },
+   "options_sp_separator": {
+      "message": "Trennzeichen im Dateinamen"
+   },
+   "options_sp_separator_space": {
+      "message": "Leerzeichen"
+   },
+   "options_sp_seq_bulkOnlyHint": {
+      "message": "Laufende Nummern werden nur beim Mehrfachspeichern angefügt"
+   },
+   "page_contentScriptRecovery_description": {
+      "message": "Öffnen Sie das Grabit-Popup über die Symbolleiste Ihres Browsers, um die Verbindung zu prüfen. Wenn die Verbindung nicht wiederhergestellt werden kann, folgen Sie den Anweisungen im Popup."
+   },
+   "page_contentScriptRecovery_title": {
+      "message": "Die Verbindung zu Grabit wurde unterbrochen"
+   },
+   "page_saveLocationPrompt_edgeMessage": {
+      "message": "Wenn Edge nach dem Speicherort oder dem Speichern/Öffnen einer Datei fragt, öffnen Sie $1 und deaktivieren Sie die Abfrage für jeden Download."
+   },
+   "page_saveLocationPrompt_message": {
+      "message": "Wenn ein Dialog zur Auswahl des Speicherorts erscheint, öffnen Sie $1 und deaktivieren Sie „Vor dem Download von Dateien nach dem Speicherort fragen“."
+   },
+   "popup_allTabs_busy": {
+      "message": "Es wurde nichts neu geladen, da ein Download läuft. Versuchen Sie es nach dessen Abschluss erneut."
+   },
+   "popup_allTabs_confirmed": {
+      "message": "Verbindung bestätigt"
+   },
+   "popup_allTabs_error": {
+      "message": "Der Vorgang konnte nicht abgeschlossen werden. Klicken Sie zum Wiederholen auf die Schaltfläche."
+   },
+   "popup_allTabs_failed": {
+      "message": "Fehlgeschlagen"
+   },
+   "popup_allTabs_progress": {
+      "message": "Bearbeitet"
+   },
+   "popup_allTabs_reload": {
+      "message": "Alle Tabs neu laden"
+   },
+   "popup_allTabs_reloaded": {
+      "message": "Neu geladen"
+   },
+   "popup_allTabs_result": {
+      "message": "Ergebnisse"
+   },
+   "popup_allTabs_running": {
+      "message": "Alle Tabs werden neu geladen und geprüft…"
+   },
+   "popup_allTabs_skipped": {
+      "message": "Übersprungen"
+   },
+   "popup_allTabs_unconfirmed": {
+      "message": "Verbindung unbestätigt"
+   },
+   "popup_allTabs_warning": {
+      "message": "Gilt für alle Fenster. Formulareingaben oder die Leseposition können verloren gehen. Tabs mit laufenden Downloads, ladende Tabs und nicht unterstützte Seiten werden übersprungen."
+   },
+   "popup_autoInsert_checking": {
+      "message": "Status wird geprüft…"
+   },
+   "popup_autoInsert_close": {
+      "message": "Schließen"
+   },
+   "popup_autoInsert_label": {
+      "message": "Automatisch auf dieser Website anzeigen"
+   },
+   "popup_autoInsert_limitFree_body": {
+      "message": "Pro ermöglicht bis zu 1000 Domains."
+   },
+   "popup_autoInsert_limitFree_title": {
+      "message": "Im Free-Plan können keine weiteren Domains registriert werden."
+   },
+   "popup_autoInsert_limitPro_toast": {
+      "message": "Limit erreicht (1000)."
+   },
+   "popup_autoInsert_option_common": {
+      "message": "Gemeinsame Einstellungen"
+   },
+   "popup_autoInsert_option_hide": {
+      "message": "Ausblenden"
+   },
+   "popup_autoInsert_option_show": {
+      "message": "Anzeigen"
+   },
+   "popup_autoInsert_remaining": {
+      "message": "Registriert $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "popup_autoInsert_saveFailed": {
+      "message": "Speichern fehlgeschlagen. Bitte versuchen Sie es später erneut."
+   },
+   "popup_autoInsert_tooltip": {
+      "message": "Überschreibt das automatische Anzeigeverhalten nur für diese Website."
+   },
+   "popup_autoInsert_unavailable": {
+      "message": "Auf dieser Seite nicht verfügbar"
+   },
+   "popup_autoInsert_unknown": {
+      "message": "Status nicht verfügbar"
+   },
+   "popup_autoInsert_upgrade": {
+      "message": "Auf Pro upgraden"
+   },
+   "popup_autoScrollDownload_tooltip": {
+      "message": "Scrollt die Seite automatisch und lädt dabei die Bilder per Stapel-Download herunter."
+   },
+   "popup_autoScrollIconAria": {
+      "message": "Symbol für Auto-Scroll-Stapel-Download"
+   },
+   "popup_basicFeatures": {
+      "message": "Grundfunktionen"
+   },
+   "popup_bulkDownload_tooltip": {
+      "message": "Lädt alle auf der Seite geladenen Bilder auf einmal herunter."
+   },
+   "popup_bulkIconAria": {
+      "message": "Symbol für Stapel-Download"
+   },
+   "popup_commonSettingsLoading": {
+      "message": "Allgemeine Einstellungen werden geladen…"
+   },
+   "popup_connection_checking": {
+      "message": "Verbindung wird geprüft…"
+   },
+   "popup_connection_help": {
+      "message": "Hinweise zum Neuladen"
+   },
+   "popup_connection_reloadOptional": {
+      "message": "Neu laden"
+   },
+   "popup_connection_repairing": {
+      "message": "Verbindung zur Seite wird wiederhergestellt…"
+   },
+   "popup_connection_slow": {
+      "message": "Verbindung wird geprüft"
+   },
+   "popup_contentScriptRecovery_description": {
+      "message": "Die Verbindung wird automatisch weiter geprüft."
+   },
+   "popup_contentScriptRecovery_disabled": {
+      "message": "Aktionen sind nicht möglich, bis die Verbindung zur Seite bestätigt wurde."
+   },
+   "popup_contentScriptRecovery_failed": {
+      "message": "Automatisches Neuladen fehlgeschlagen. Bitte versuchen Sie, die Seite im Browser neu zu laden."
+   },
+   "popup_contentScriptRecovery_reload": {
+      "message": "Seite neu laden und prüfen"
+   },
+   "popup_contentScriptRecovery_reloading": {
+      "message": "Seite wird neu geladen…"
+   },
+   "popup_contentScriptRecovery_title": {
+      "message": "Die Verbindung zur Seite konnte nicht bestätigt werden"
+   },
+   "popup_contentScriptRecovery_waiting": {
+      "message": "Auf den Abschluss des Seitenladens wird gewartet…"
+   },
+   "popup_contentScriptRecovery_warning": {
+      "message": "Formulareingaben oder die Anzeigeposition können verloren gehen."
+   },
+   "popup_contractStatusLoadError": {
+      "message": "Ihr Tarif konnte nicht geprüft werden."
+   },
+   "popup_d_allSites": {
+      "message": "Alle Websites"
+   },
+   "popup_d_bulkDescription": {
+      "message": "Geladene Bilder speichern"
+   },
+   "popup_d_buttonCardTitle": {
+      "message": "Schaltflächen auf Bildern anzeigen"
+   },
+   "popup_d_detailEntry": {
+      "message": "Einstellungen für diese Website"
+   },
+   "popup_d_followsAllSites": {
+      "message": "Folgt der Einstellung für alle Websites"
+   },
+   "popup_d_hasOverrides": {
+      "message": "Angepasst"
+   },
+   "popup_d_hideOnPageTooltip": {
+      "message": "Blendet die Download-Schaltflächen nur auf dieser Seite vorübergehend aus. Nach dem Neuladen oder auf einer anderen Seite werden sie wieder angezeigt."
+   },
+   "popup_d_hideTemporaryTooltip": {
+      "message": "Blendet die vorübergehend angezeigten Download-Schaltflächen auf dieser Seite aus."
+   },
+   "popup_d_limitReleased": {
+      "message": "Die kostenlose Nutzungsgrenze wurde aufgehoben."
+   },
+   "popup_d_noOverride": {
+      "message": "Alles Standard (kein Platz belegt)"
+   },
+   "popup_d_noOverrideRegistered": {
+      "message": "Nur gemeinsame Einstellungen (Website registriert)"
+   },
+   "popup_d_onlyHereHidden": {
+      "message": "Nur hier ausgeblendet"
+   },
+   "popup_d_onlyHereShown": {
+      "message": "Nur hier angezeigt"
+   },
+   "popup_d_overrideCount": {
+      "message": "Eigene Einstellungen: $1"
+   },
+   "popup_d_resetAll": {
+      "message": "Alle zurücksetzen"
+   },
+   "popup_d_reshowTooltip": {
+      "message": "Zeigt die auf dieser Seite ausgeblendeten Download-Schaltflächen wieder an."
+   },
+   "popup_d_retry": {
+      "message": "Erneut versuchen"
+   },
+   "popup_d_saveFailed": {
+      "message": "Nicht gespeichert"
+   },
+   "popup_d_saved": {
+      "message": "Gespeichert"
+   },
+   "popup_d_saving": {
+      "message": "Speichern…"
+   },
+   "popup_d_scrollDescription": {
+      "message": "Beim Scrollen speichern"
+   },
+   "popup_d_status_checking": {
+      "message": "Wird geprüft"
+   },
+   "popup_d_status_hidden": {
+      "message": "Schaltflächen aus"
+   },
+   "popup_d_status_shown": {
+      "message": "Schaltflächen an"
+   },
+   "popup_d_status_temporary": {
+      "message": "Vorübergehend"
+   },
+   "popup_d_status_temporaryHidden": {
+      "message": "Ausgeblendet"
+   },
+   "popup_d_status_unavailable": {
+      "message": "Nicht verfügbar"
+   },
+   "popup_d_tab_button": {
+      "message": "Button"
+   },
+   "popup_d_tab_detect": {
+      "message": "Erkennen"
+   },
+   "popup_d_tab_download": {
+      "message": "Speichern"
+   },
+   "popup_d_tab_drag": {
+      "message": "Ziehen"
+   },
+   "popup_d_tab_post": {
+      "message": "Beiträge"
+   },
+   "popup_d_tab_section": {
+      "message": "Abschnitt"
+   },
+   "popup_d_tablistLabel": {
+      "message": "Einstellungsbereiche"
+   },
+   "popup_d_thisSite": {
+      "message": "Diese Website"
+   },
+   "popup_domainDisable_active": {
+      "message": "Deaktiviert"
+   },
+   "popup_domainDisable_checking": {
+      "message": "Status wird geprüft…"
+   },
+   "popup_domainDisable_inactive": {
+      "message": "Aktiv"
+   },
+   "popup_domainDisable_label": {
+      "message": "Auf dieser Domain deaktivieren"
+   },
+   "popup_domainDisable_limitToast": {
+      "message": "Limit erreicht (1000)."
+   },
+   "popup_domainDisable_saveFailed": {
+      "message": "Speichern fehlgeschlagen. Bitte versuchen Sie es später erneut."
+   },
+   "popup_domainDisable_unavailable": {
+      "message": "Das Deaktivieren für diese Domain ist auf dieser Seite nicht verfügbar"
+   },
+   "popup_domainSetting_additionalSectionMode": {
+      "message": "Methode für zusätzliche Abschnittsdefinitionen"
+   },
+   "popup_domainSetting_additionalSectionMode_automatic": {
+      "message": "Automatisch (nicht empfohlen)"
+   },
+   "popup_domainSetting_additionalSectionMode_description": {
+      "message": "Legen Sie fest, wie zusätzliche Abschnitte getrennt von empfohlenen Abschnitten angegeben werden."
+   },
+   "popup_domainSetting_additionalSectionMode_manual": {
+      "message": "Manuell"
+   },
+   "popup_domainSetting_additionalSectionMode_none": {
+      "message": "Keine"
+   },
+   "popup_domainSetting_appliesHere": {
+      "message": "Gilt für diese Website"
+   },
+   "popup_domainSetting_back": {
+      "message": "Zurück"
+   },
+   "popup_domainSetting_bulkIncludePostImages": {
+      "message": "Aktivieren, wenn in anderen Stapel-Downloads enthalten"
+   },
+   "popup_domainSetting_bulkIncludePostImages_description": {
+      "message": "Bei Abschnitts-Stapel-Downloads und ähnlichen Abläufen wird der Beitrags-Stapel-Download gegenüber dem normalen Download bevorzugt."
+   },
+   "popup_domainSetting_cancel": {
+      "message": "Abbrechen"
+   },
+   "popup_domainSetting_checking": {
+      "message": "Überprüfung…"
+   },
+   "popup_domainSetting_commonSettingLoadError": {
+      "message": "Die gemeinsamen Einstellungen konnten nicht geladen werden. Bitte erneut versuchen."
+   },
+   "popup_domainSetting_commonSettingRetry": {
+      "message": "Erneut versuchen"
+   },
+   "popup_domainSetting_count": {
+      "message": "Einträge $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "popup_domainSetting_disabled": {
+      "message": "Deaktiviert"
+   },
+   "popup_domainSetting_discardConfirm": {
+      "message": "Änderungen verwerfen und zurückgehen?"
+   },
+   "popup_domainSetting_downloadButton": {
+      "message": "Anzeigen"
+   },
+   "popup_domainSetting_downloadButton_description": {
+      "message": "Überschreibt die automatische Anzeige der Download-Schaltfläche nur für diese Website."
+   },
+   "popup_domainSetting_downloadButton_option_common": {
+      "message": "Gemeinsame Einstellungen"
+   },
+   "popup_domainSetting_downloadButton_option_hide": {
+      "message": "Ausblenden"
+   },
+   "popup_domainSetting_downloadButton_option_show": {
+      "message": "Anzeigen"
+   },
+   "popup_domainSetting_downloadButton_position_description": {
+      "message": "Passen Sie dies an, wenn andere Elemente dadurch gestört werden."
+   },
+   "popup_domainSetting_downloadButton_position_left": {
+      "message": "x"
+   },
+   "popup_domainSetting_downloadButton_position_title": {
+      "message": "Positionierung"
+   },
+   "popup_domainSetting_downloadButton_position_top": {
+      "message": "y"
+   },
+   "popup_domainSetting_downloadButton_position_z": {
+      "message": "z"
+   },
+   "popup_domainSetting_dragDrop": {
+      "message": "Erkennung beim Ziehen"
+   },
+   "popup_domainSetting_dragDropMode_extended_note": {
+      "message": "Stärkere Erkennung für das Ziehen von Bildern. Nur auf Websites verwenden, auf denen Standard nicht funktioniert, da andere Drag-Interaktionen beeinträchtigt werden können."
+   },
+   "popup_domainSetting_dragDropMode_option_disabled": {
+      "message": "Aus"
+   },
+   "popup_domainSetting_dragDropMode_option_extended": {
+      "message": "Erweitert"
+   },
+   "popup_domainSetting_dragDropMode_option_normal": {
+      "message": "Standardmodus"
+   },
+   "popup_domainSetting_dragDropMode_tip_disabled": {
+      "message": "Deaktiviert das Herunterladen per Drag & Drop."
+   },
+   "popup_domainSetting_dragDropMode_tip_normal": {
+      "message": "Standard-Erkennungsmodus, der auf den meisten Websites funktioniert, ohne andere Interaktionen zu stören."
+   },
+   "popup_domainSetting_dragDrop_description": {
+      "message": "Wählen Sie den Erkennungsmodus für das Ziehen von Bildern. Standard wird empfohlen, sofern keine Probleme auftreten."
+   },
+   "popup_domainSetting_editScope": {
+      "message": "Bereich ändern"
+   },
+   "popup_domainSetting_editTitle": {
+      "message": "Website-Einstellungen"
+   },
+   "popup_domainSetting_enabled": {
+      "message": "Aktiviert"
+   },
+   "popup_domainSetting_hostError": {
+      "message": "Verwenden Sie den aktuellen Host oder seine übergeordnete Domain."
+   },
+   "popup_domainSetting_hostLabel": {
+      "message": "Domain"
+   },
+   "popup_domainSetting_imageFormat": {
+      "message": "Speicherformat"
+   },
+   "popup_domainSetting_imageFormat_description": {
+      "message": "Einige Formate (z. B. GIF, SVG) können nicht in PNG oder JPG konvertiert werden. HEIC/HEIF wird nur für JPG unterstützt."
+   },
+   "popup_domainSetting_imageFormat_jpg": {
+      "message": "In JPG konvertieren"
+   },
+   "popup_domainSetting_imageFormat_original": {
+      "message": "Originalformat"
+   },
+   "popup_domainSetting_imageFormat_png": {
+      "message": "In PNG konvertieren"
+   },
+   "popup_domainSetting_label": {
+      "message": "Website-Einstellungen"
+   },
+   "popup_domainSetting_limitFree_body": {
+      "message": "Wechseln Sie zu Pro, um bis zu $1 Website-Einstellungen zu registrieren.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_limitFree_title": {
+      "message": "Im Free-Plan können keine weiteren Website-Einstellungen registriert werden."
+   },
+   "popup_domainSetting_limitPro_body": {
+      "message": "Entfernen Sie bitte nicht verwendete Website-Einstellungen."
+   },
+   "popup_domainSetting_limitPro_title": {
+      "message": "Sie haben das Limit von $1 Website-Einstellungen erreicht.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_limitToast": {
+      "message": "Limit erreicht ($1)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_manage": {
+      "message": "Website-Einstellungen verwalten"
+   },
+   "popup_domainSetting_manualSectionSelectionButton": {
+      "message": "Schaltfläche zur Abschnittsauswahl auf Bildern anzeigen"
+   },
+   "popup_domainSetting_manualSectionSelectionButton_description": {
+      "message": "Zeigt neben den Download-Schaltflächen auf Bildern eine Schaltfläche zur manuellen Auswahl eines Abschnitts an."
+   },
+   "popup_domainSetting_minImageSize": {
+      "message": "Zu erkennende Mindestgröße"
+   },
+   "popup_domainSetting_minImageSize_description": {
+      "message": "Bilder, die kleiner als dieser Wert sind, werden nicht erkannt. Für sie erscheinen keine Schaltflächen und sie werden weder in den Stapel-Download noch in den Auto-Scroll-Stapel-Download aufgenommen."
+   },
+   "popup_domainSetting_pathError": {
+      "message": "Es kann nur das Präfix der aktuellen Seite festgelegt werden."
+   },
+   "popup_domainSetting_pathLabel": {
+      "message": "Pfad"
+   },
+   "popup_domainSetting_pathWarn": {
+      "message": "Der Pfad unterscheidet sich von der aktuellen Seite."
+   },
+   "popup_domainSetting_postBulk_downloadButton": {
+      "message": "Aktivieren"
+   },
+   "popup_domainSetting_postBulk_downloadButton_description": {
+      "message": "Unterstützt Beiträge auf einigen Websites, darunter X, Instagram und pixiv."
+   },
+   "popup_domainSetting_postBulk_section_description": {
+      "message": "Bei Beiträgen mit mehreren Bildern wird eine Schaltfläche angezeigt, mit der sie gesammelt heruntergeladen werden können. Nur verfügbar, wenn die normale Download-Schaltfläche angezeigt wird."
+   },
+   "popup_domainSetting_preferOriginal": {
+      "message": "Originalgröße bevorzugen"
+   },
+   "popup_domainSetting_preferOriginal_description": {
+      "message": "Falls verfügbar, wird die Version mit der höchsten Auflösung von der verlinkten Seite heruntergeladen."
+   },
+   "popup_domainSetting_recommendedBadge": {
+      "message": "Empfohlene Einstellungen aktiv"
+   },
+   "popup_domainSetting_recommendedSectionDisplay": {
+      "message": "Empfohlene Abschnitte anzeigen"
+   },
+   "popup_domainSetting_recommendedSectionDisplay_description": {
+      "message": "Von der Website empfohlene Abschnittskandidaten anzeigen."
+   },
+   "popup_domainSetting_reset": {
+      "message": "Zurücksetzen"
+   },
+   "popup_domainSetting_resetSite": {
+      "message": "Einstellungen dieser Website zurücksetzen"
+   },
+   "popup_domainSetting_save": {
+      "message": "Speichern"
+   },
+   "popup_domainSetting_saveFailed": {
+      "message": "Speichern fehlgeschlagen. Bitte versuchen Sie es später erneut."
+   },
+   "popup_domainSetting_scopeHelp": {
+      "message": "Gilt für Seiten, deren URL diesen Text enthält."
+   },
+   "popup_domainSetting_scopeLabel": {
+      "message": "Ziel-URL (Muster)"
+   },
+   "popup_domainSetting_sectionAutoDetection": {
+      "message": "Legacy-Modus aktivieren (nicht empfohlen)"
+   },
+   "popup_domainSetting_sectionAutoDetection_description": {
+      "message": "Aktiviert die bisherige allgemeine automatische Erkennung. Sie kann Abschnitte falsch erkennen und wird nicht empfohlen."
+   },
+   "popup_domainSetting_sectionDownloadButtonInsertion": {
+      "message": "Aktivieren"
+   },
+   "popup_domainSetting_sectionDownloadButtonInsertion_description": {
+      "message": "Legen Sie den Abschnittsbereich für Stapel- und Scroll-Downloads fest. Diese Option wird nur angezeigt, wenn Download-Schaltflächen angezeigt werden."
+   },
+   "popup_domainSetting_sectionSettingLoadError": {
+      "message": "Abschnittseinstellungen konnten nicht geladen werden."
+   },
+   "popup_domainSetting_sectionSettingLoading": {
+      "message": "Abschnittseinstellungen werden geladen…"
+   },
+   "popup_domainSetting_sectionShiftUp": {
+      "message": "Position der Abschnittsschaltflächen"
+   },
+   "popup_domainSetting_sectionShiftUp_description": {
+      "message": "Wählen Sie die Position der Abschnittsschaltflächen auf dieser Website."
+   },
+   "popup_domainSetting_section_detection": {
+      "message": "Bilderkennung"
+   },
+   "popup_domainSetting_section_detection_description": {
+      "message": "Legt fest, wie Bilder für Download-Schaltflächen und Ziele des Stapel-Downloads erkannt werden. Drag & Drop ist davon nicht betroffen."
+   },
+   "popup_domainSetting_section_download": {
+      "message": "Herunterladen"
+   },
+   "popup_domainSetting_section_download_button": {
+      "message": "Download-Schaltfläche"
+   },
+   "popup_domainSetting_section_download_button_description": {
+      "message": "Zeigt in der oberen linken Ecke von Bildern eine Download-Schaltfläche an."
+   },
+   "popup_domainSetting_section_other": {
+      "message": "Drag-&-Drop-Download"
+   },
+   "popup_domainSetting_section_other_description": {
+      "message": "Ermöglicht das Herunterladen von Bildern per Drag & Drop."
+   },
+   "popup_domainSetting_section_postBulk": {
+      "message": "Beitrags-Stapel-Download"
+   },
+   "popup_domainSetting_section_scope": {
+      "message": "Ziel-URL (Muster)"
+   },
+   "popup_domainSetting_section_sectionDownloadButtonInsertion": {
+      "message": "Abschnitt"
+   },
+   "popup_domainSetting_section_speed": {
+      "message": "Geschwindigkeit"
+   },
+   "popup_domainSetting_showPageSectionButton": {
+      "message": "Abschnitt für die gesamte Seite anzeigen"
+   },
+   "popup_domainSetting_showPageSectionButton_description": {
+      "message": "Zeigt eine Abschnittsaktionsschaltfläche für die gesamte Seite oben rechts auf dem Bildschirm an."
+   },
+   "popup_domainSetting_speedLabel": {
+      "message": "Geschwindigkeit"
+   },
+   "popup_domainSetting_speedUseCommon": {
+      "message": "Gemeinsame Einstellungen"
+   },
+   "popup_domainSetting_speed_description": {
+      "message": "Bei Stapel-Downloads verkürzen höhere Geschwindigkeiten den Abstand zwischen Downloads. Wenn Downloads fehlschlagen, empfehlen wir Mittel oder langsamer."
+   },
+   "popup_domainSetting_statusDirty": {
+      "message": "Ungespeicherte Änderungen"
+   },
+   "popup_domainSetting_statusError": {
+      "message": "Speichern fehlgeschlagen"
+   },
+   "popup_domainSetting_statusSaved": {
+      "message": "Automatisch gespeichert"
+   },
+   "popup_domainSetting_statusSaving": {
+      "message": "Wird gespeichert…"
+   },
+   "popup_domainSetting_titleSuffix": {
+      "message": " Einstellungen"
+   },
+   "popup_domainSetting_toggleClose": {
+      "message": "Website-Einstellungen schließen"
+   },
+   "popup_domainSetting_toggleOpen": {
+      "message": "Website-Einstellungen öffnen"
+   },
+   "popup_domainSetting_unavailable": {
+      "message": "Website-Einstellungen sind auf dieser Seite nicht verfügbar"
+   },
+   "popup_domainSetting_useCommon": {
+      "message": "Gemeinsame Einstellungen"
+   },
+   "popup_domainSetting_useCommonFull": {
+      "message": "Gemeinsame Einstellungen verwenden"
+   },
+   "popup_dragHint": {
+      "message": "Bilder auch per Ziehen herunterladen"
+   },
+   "popup_extension_busy": {
+      "message": "Bitte warten Sie mit dem Neustart, bis die Downloads abgeschlossen sind."
+   },
+   "popup_extension_manualRecovery": {
+      "message": "Ein sicherer Neustart konnte nicht bestätigt werden. Laden Sie Grabit nach Abschluss der Downloads in der Erweiterungsverwaltung neu oder schalten Sie es aus und wieder ein."
+   },
+   "popup_extension_openManager": {
+      "message": "Erweiterungsverwaltung öffnen"
+   },
+   "popup_extension_restart": {
+      "message": "Grabit neu starten"
+   },
+   "popup_extension_restartDescription": {
+      "message": "Starten Sie Grabit neu, um das Update anzuwenden. Warten Sie, bis Downloads abgeschlossen sind."
+   },
+   "popup_extension_restartHelp": {
+      "message": "Informationen zum Neustart"
+   },
+   "popup_extension_restartRequired": {
+      "message": "Ein Update muss angewendet werden"
+   },
+   "popup_extension_restartUnconfirmed": {
+      "message": "Neustart konnte nicht bestätigt werden"
+   },
+   "popup_extension_restarting": {
+      "message": "Neustart wird geprüft…"
+   },
+   "popup_extension_unavailable": {
+      "message": "Verbindung zu Grabit wird geprüft…"
+   },
+   "popup_hintIconAria": {
+      "message": "Hinweissymbol"
+   },
+   "popup_insertButtons_tooltip": {
+      "message": "Zeigt vorübergehend Download-Schaltflächen auf der aktuellen Seite an."
+   },
+   "popup_insertIconAria": {
+      "message": "Symbol zum Einblenden der Download-Schaltfläche"
+   },
+   "popup_limitWarningAria": {
+      "message": "Warnung „Limit erreicht“."
+   },
+   "popup_manualInsertCancel": {
+      "message": "Einfügen stoppen"
+   },
+   "popup_manualSettingReadError": {
+      "message": "Einstellungen konnten nicht geprüft werden. Bitte erneut prüfen."
+   },
+   "popup_pageBuild_changed": {
+      "message": "Laden Sie diese Seite neu, um das Grabit-Update anzuwenden."
+   },
+   "popup_pageConnection_checking": {
+      "message": "Verbindung zu dieser Seite wird geprüft…"
+   },
+   "popup_pageState_check": {
+      "message": "Der Seitenstatus ist nicht verfügbar. Die Verbindung wird automatisch weiter geprüft."
+   },
+   "popup_pageState_retry": {
+      "message": "Seitenstatus erneut prüfen"
+   },
+   "popup_pageState_retryUnchanged": {
+      "message": "Erneut geprüft, aber die Verbindung ist weiterhin nicht verfügbar. Beim Prüfen wird die Seite nicht neu geladen."
+   },
+   "popup_proFeatures": {
+      "message": "Mehrere Bilder speichern"
+   },
+   "popup_scrollDownload": {
+      "message": "Scroll-Download"
+   },
+   "popup_siteRequest_description": {
+      "message": "Teilen Sie uns mit, was auf dieser Website nicht gut funktioniert."
+   },
+   "popup_siteRequest_detailsLabel": {
+      "message": "Einzelheiten"
+   },
+   "popup_siteRequest_detailsPlaceholder": {
+      "message": "z. B. Vergrößerte Produktbilder werden in kleiner Größe gespeichert"
+   },
+   "popup_siteRequest_doneBody": {
+      "message": "Ihre Anfrage für $1 ist eingegangen."
+   },
+   "popup_siteRequest_doneBodyNote": {
+      "message": "Sie hilft uns zu entscheiden, welche Websites wir unterstützen."
+   },
+   "popup_siteRequest_doneNote": {
+      "message": "Wir antworten nicht einzeln. Wenn Sie eine Antwort benötigen, nutzen Sie das [[Rückmeldeformular in den Einstellungen]]."
+   },
+   "popup_siteRequest_doneTitle": {
+      "message": "Anfrage gesendet"
+   },
+   "popup_siteRequest_emailHelp": {
+      "message": "Wir antworten in der Regel nicht, melden uns aber ggf. für Rückfragen. Geben Sie sie an, wenn Ihnen eine Lösung wichtig ist."
+   },
+   "popup_siteRequest_emailLabel": {
+      "message": "E-Mail-Adresse"
+   },
+   "popup_siteRequest_includeUrl": {
+      "message": "URL dieser Seite mitsenden"
+   },
+   "popup_siteRequest_issue_bulk": {
+      "message": "Stapel-Download funktioniert nicht"
+   },
+   "popup_siteRequest_issue_button": {
+      "message": "Schaltfläche fehlt oder stört"
+   },
+   "popup_siteRequest_issue_cannotSave": {
+      "message": "Bilder lassen sich nicht speichern"
+   },
+   "popup_siteRequest_issue_other": {
+      "message": "Sonstiges"
+   },
+   "popup_siteRequest_issue_smallImage": {
+      "message": "Bilder werden zu klein gespeichert"
+   },
+   "popup_siteRequest_issue_wrongImage": {
+      "message": "Falsches Bild wird gespeichert"
+   },
+   "popup_siteRequest_issuesHint": {
+      "message": "Mehrfachauswahl möglich"
+   },
+   "popup_siteRequest_issuesLabel": {
+      "message": "Was ist das Problem?"
+   },
+   "popup_siteRequest_optional": {
+      "message": "freiwillig"
+   },
+   "popup_siteRequest_sent": {
+      "message": "Anfrage für diese Website gesendet"
+   },
+   "popup_siteRequest_submit": {
+      "message": "Anfrage senden"
+   },
+   "popup_siteRequest_title": {
+      "message": "Website-Support anfragen"
+   },
+   "popup_speedLimited": {
+      "message": "Gedrosselt"
+   },
+   "popup_usageMayBeCounted": {
+      "message": "Der Downloadstart konnte nicht bestätigt werden. Die Nutzung wurde möglicherweise bereits gezählt."
+   },
+   "popup_visibility_always": {
+      "message": "Immer anzeigen"
+   },
+   "popup_visibility_alwaysAria": {
+      "message": "Download-Schaltflächen immer anzeigen (Standard für alle Websites)"
+   },
+   "popup_visibility_commonScope": {
+      "message": "Standard für alle Websites"
+   },
+   "popup_visibility_hideOnPage": {
+      "message": "Vorübergehend ausblenden"
+   },
+   "popup_visibility_hideTemporary": {
+      "message": "Schaltflächen ausblenden"
+   },
+   "popup_visibility_reshow": {
+      "message": "Wieder anzeigen"
+   },
+   "popup_visibility_siteLabel": {
+      "message": "Auf $1 anzeigen"
+   },
+   "popup_visibility_siteOverrideHint": {
+      "message": "Um Schaltflächen auch auf dieser Website immer anzuzeigen, „$1“ wählen."
+   },
+   "popup_visibility_temporary": {
+      "message": "Vorübergehend anzeigen"
+   },
+   "popup_weeklyUsageLimitReached": {
+      "message": "Wochenlimit voll"
+   },
+   "proOnlyBadge_tooltip": {
+      "message": "Verfügbar im Pro-Plan"
+   },
+   "progress_close": {
+      "message": "Schließen"
+   },
+   "progress_failure_access_denied": {
+      "message": "Von der Website abgelehnt (evtl. Anmeldung nötig)"
+   },
+   "progress_failure_network": {
+      "message": "Netzwerkfehler oder Zeitüberschreitung"
+   },
+   "progress_failure_not_found": {
+      "message": "Bild nicht gefunden (gelöscht oder verschoben)"
+   },
+   "progress_failure_other": {
+      "message": "Sonstige Fehler"
+   },
+   "progress_failure_retry_blocked": {
+      "message": "Sie können es erneut versuchen, sobald der andere Stapel-Download abgeschlossen ist."
+   },
+   "progress_failure_title": {
+      "message": "Fehlerursachen"
+   },
+   "progress_failure_unavailable": {
+      "message": "Einige Bilder ($1) wurden auf der Seite nicht gefunden und können nicht erneut versucht werden. Laden Sie die Seite neu und speichern Sie sie erneut.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_retry_failed": {
+      "message": "Fehlgeschlagene erneut versuchen ($1)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_speed_label": {
+      "message": "Geschwindigkeit: $1"
+   },
+   "progress_speed_limit_body": {
+      "message": "Mit Pro entfällt das Geschwindigkeitslimit."
+   },
+   "progress_status_completed_with_failures": {
+      "message": "Fertig mit Fehlern"
+   },
+   "progress_status_retrying": {
+      "message": "Warten auf Wiederholung"
+   },
+   "progress_total_count": {
+      "message": "/ $1 Elemente",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_total_count__one": {
+      "message": "/ $1 Element",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_upgrade_to_pro": {
+      "message": "Auf Pro upgraden"
+   },
+   "removeDownloadButtons": {
+      "message": "Download-Schaltflächen ausblenden"
+   },
+   "review_prompt_body": {
+      "message": "Erzählen Sie uns, was Ihnen als Erstes an Ihren bisherigen Erfahrungen einfällt."
+   },
+   "review_prompt_close": {
+      "message": "Schließen"
+   },
+   "review_prompt_concern": {
+      "message": "Ich habe immer noch Bedenken"
+   },
+   "review_prompt_feedback_back": {
+      "message": "Zurück"
+   },
+   "review_prompt_feedback_cancel": {
+      "message": "Abbrechen"
+   },
+   "review_prompt_feedback_error": {
+      "message": "Senden fehlgeschlagen. Bitte versuchen Sie es gleich noch einmal."
+   },
+   "review_prompt_feedback_follow_up_browser_freeze_or_crash": {
+      "message": "Der Browser fror ein oder stürzte ab"
+   },
+   "review_prompt_feedback_follow_up_bulk_download_failed": {
+      "message": "Der Stapel-Download ist fehlgeschlagen"
+   },
+   "review_prompt_feedback_follow_up_bulk_download_progress_slow": {
+      "message": "Während des Stapel- oder Scroll-Downloads wurde die Seite träge"
+   },
+   "review_prompt_feedback_follow_up_bulk_partial_saved": {
+      "message": "Nur ein Teil der Bilder wurde gespeichert"
+   },
+   "review_prompt_feedback_follow_up_bulk_too_slow": {
+      "message": "Das Speichern dauerte zu lange"
+   },
+   "review_prompt_feedback_follow_up_button_always_visible": {
+      "message": "Die Schaltfläche blieb sichtbar, obwohl sie nicht benötigt wurde"
+   },
+   "review_prompt_feedback_follow_up_button_not_shown": {
+      "message": "Die Download-Schaltfläche erschien nicht"
+   },
+   "review_prompt_feedback_follow_up_conversion_feature_limit": {
+      "message": "Limits für JPEG/PNG-Konvertierung oder andere Pro-Funktionen passten nicht"
+   },
+   "review_prompt_feedback_follow_up_download_flow_confusing": {
+      "message": "Der Download-Ablauf war schwer verständlich"
+   },
+   "review_prompt_feedback_follow_up_download_never_started": {
+      "message": "Das Speichern startete nicht"
+   },
+   "review_prompt_feedback_follow_up_download_started_but_failed": {
+      "message": "Das Speichern startete, brach aber ab"
+   },
+   "review_prompt_feedback_follow_up_dynamic_image_miss": {
+      "message": "Nach Scrollen oder Nachladen erschien keine Schaltfläche"
+   },
+   "review_prompt_feedback_follow_up_filename_not_preserved": {
+      "message": "Der Dateiname entsprach nicht der Erwartung"
+   },
+   "review_prompt_feedback_follow_up_free_weekly_quota_limit": {
+      "message": "Das wöchentliche Free-Nutzungslimit passte nicht"
+   },
+   "review_prompt_feedback_follow_up_image_miss": {
+      "message": "Die Schaltfläche erschien nicht beim gewünschten Bild"
+   },
+   "review_prompt_feedback_follow_up_login_required_site_issue": {
+      "message": "Es funktionierte auf einer Website mit Login nicht"
+   },
+   "review_prompt_feedback_follow_up_original_image_not_saved": {
+      "message": "Das Bild in Originalgröße wurde nicht gespeichert"
+   },
+   "review_prompt_feedback_follow_up_other": {
+      "message": "Sonstiges"
+   },
+   "review_prompt_feedback_follow_up_page_open_or_button_slow": {
+      "message": "Nach dem Öffnen der Seite erschien die Schaltfläche zu langsam"
+   },
+   "review_prompt_feedback_follow_up_popup_hard_to_use": {
+      "message": "Das Popup war schwer zu bedienen"
+   },
+   "review_prompt_feedback_follow_up_pricing_unclear": {
+      "message": "Preise oder Pro-Funktionen waren unklar"
+   },
+   "review_prompt_feedback_follow_up_pro_daily_speed_limit": {
+      "message": "Das tägliche Geschwindigkeitslimit passte nicht"
+   },
+   "review_prompt_feedback_follow_up_pro_feature_pricing_unclear": {
+      "message": "Es war unklar, welche Funktionen Pro benötigen"
+   },
+   "review_prompt_feedback_follow_up_pro_limit_too_strict": {
+      "message": "Die Limits des kostenlosen Plans waren zu streng"
+   },
+   "review_prompt_feedback_follow_up_pro_speed_limit": {
+      "message": "Das Geschwindigkeitslimit für Stapel- oder Scroll-Downloads passte nicht"
+   },
+   "review_prompt_feedback_follow_up_saved_image_low_quality": {
+      "message": "Das gespeicherte Bild hatte niedrige Qualität"
+   },
+   "review_prompt_feedback_follow_up_saved_image_too_small": {
+      "message": "Ein kleines Bild wurde gespeichert"
+   },
+   "review_prompt_feedback_follow_up_scroll_became_heavy": {
+      "message": "Das Scrollen wurde träge"
+   },
+   "review_prompt_feedback_follow_up_scroll_download_failed": {
+      "message": "Der Scroll-Download ist fehlgeschlagen"
+   },
+   "review_prompt_feedback_follow_up_section_bulk_failed": {
+      "message": "Der Stapel-Download des ausgewählten Abschnitts schlug fehl"
+   },
+   "review_prompt_feedback_follow_up_section_button_intrusive": {
+      "message": "Die Abschnittsaktionsschaltfläche störte"
+   },
+   "review_prompt_feedback_follow_up_section_button_not_shown": {
+      "message": "Die Abschnittsaktionsschaltfläche erschien nicht"
+   },
+   "review_prompt_feedback_follow_up_section_button_wrong_area": {
+      "message": "Die Schaltfläche erschien im falschen Abschnitt"
+   },
+   "review_prompt_feedback_follow_up_section_scroll_failed": {
+      "message": "Der Scroll-Download des ausgewählten Abschnitts schlug fehl"
+   },
+   "review_prompt_feedback_follow_up_settings_hard_to_understand": {
+      "message": "Die Einstellungen waren schwer verständlich"
+   },
+   "review_prompt_feedback_follow_up_single_download_failed": {
+      "message": "Das Speichern eines einzelnen Bildes ist fehlgeschlagen"
+   },
+   "review_prompt_feedback_follow_up_site_settings_limit": {
+      "message": "Das Limit für Website-Einstellungen passte nicht"
+   },
+   "review_prompt_feedback_follow_up_site_specific_broken": {
+      "message": "Eine früher funktionierende Website funktionierte nicht mehr"
+   },
+   "review_prompt_feedback_follow_up_target_button_slow": {
+      "message": "Es dauerte zu lange, bis die Schaltfläche erschien"
+   },
+   "review_prompt_feedback_follow_up_temporary_uninstall": {
+      "message": "Derzeit nicht nötig oder nur vorübergehend entfernt"
+   },
+   "review_prompt_feedback_follow_up_thumbnail_saved_instead": {
+      "message": "Ein Vorschaubild wurde gespeichert"
+   },
+   "review_prompt_feedback_follow_up_title": {
+      "message": "Erzählen Sie uns bitte mehr"
+   },
+   "review_prompt_feedback_follow_up_too_many_clicks": {
+      "message": "Es waren zu viele Klicks nötig"
+   },
+   "review_prompt_feedback_follow_up_unsupported_site": {
+      "message": "Die gewünschte Website wurde nicht unterstützt"
+   },
+   "review_prompt_feedback_follow_up_wrong_image_detected": {
+      "message": "Die Schaltfläche erschien bei nicht relevanten Bildern"
+   },
+   "review_prompt_feedback_follow_up_wrong_image_saved": {
+      "message": "Ein anderes Bild wurde gespeichert"
+   },
+   "review_prompt_feedback_free_text_hint": {
+      "message": "Wenn Sie Details mitteilen, können einige Probleme in nur einer Woche behoben werden."
+   },
+   "review_prompt_feedback_next": {
+      "message": "Weiter"
+   },
+   "review_prompt_feedback_placeholder": {
+      "message": "Sagen Sie uns, mit welcher Seite Sie Probleme hatten oder was Sie verbessern möchten"
+   },
+   "review_prompt_feedback_problem_site_label": {
+      "message": "Website, auf der das Problem auftrat"
+   },
+   "review_prompt_feedback_problem_site_placeholder": {
+      "message": "Beispiel: example.com"
+   },
+   "review_prompt_feedback_question": {
+      "message": "Was können wir verbessern?\u003Cbr/>Wählen Sie die passendste Option."
+   },
+   "review_prompt_feedback_rate_limited": {
+      "message": "Zu viele Einsendungen in kurzer Zeit. Bitte versuchen Sie es später noch einmal."
+   },
+   "review_prompt_feedback_reason_bulk_or_scroll_failed": {
+      "message": "Stapel- oder Scroll-Download funktionierte nicht"
+   },
+   "review_prompt_feedback_reason_download_failed": {
+      "message": "Ich konnte Bilder nicht speichern"
+   },
+   "review_prompt_feedback_reason_not_needed_or_limit_other": {
+      "message": "Derzeit nicht nötig, Limits oder Sonstiges"
+   },
+   "review_prompt_feedback_reason_not_needed_or_other": {
+      "message": "Sonstiges"
+   },
+   "review_prompt_feedback_reason_other": {
+      "message": "Andere"
+   },
+   "review_prompt_feedback_reason_pro_limit": {
+      "message": "Weil es Nutzungsbeschränkungen für Pro-Funktionen gibt"
+   },
+   "review_prompt_feedback_reason_pro_limit_issue": {
+      "message": "Die Pro-Funktionslimits passten nicht zu meinem Bedarf"
+   },
+   "review_prompt_feedback_reason_saved_result_bad": {
+      "message": "Das gespeicherte Bild war klein, unscharf oder hatte den falschen Namen"
+   },
+   "review_prompt_feedback_reason_section_feature_issue": {
+      "message": "Abschnittsaktionsschaltflächen oder Abschnittsauswahl funktionierten nicht"
+   },
+   "review_prompt_feedback_reason_single_download_failed": {
+      "message": "Ich konnte Bilder nicht speichern"
+   },
+   "review_prompt_feedback_reason_site_not_working": {
+      "message": "Es funktionierte auf der gewünschten Website nicht"
+   },
+   "review_prompt_feedback_reason_slow": {
+      "message": "Es fühlt sich langsam/schwer an"
+   },
+   "review_prompt_feedback_reason_slow_or_heavy": {
+      "message": "Es war langsam oder die Seite wurde träge"
+   },
+   "review_prompt_feedback_reason_target_image_button_missing": {
+      "message": "Die Schaltfläche erschien nicht beim gewünschten Bild"
+   },
+   "review_prompt_feedback_reason_ui_hard_to_use": {
+      "message": "Schaltflächen oder Bedienung waren unklar oder störend"
+   },
+   "review_prompt_feedback_reason_unsupported_site": {
+      "message": "Die Website, von der ich herunterladen möchte, wird nicht unterstützt"
+   },
+   "review_prompt_feedback_reason_usability": {
+      "message": "Es ist schwer zu verwenden"
+   },
+   "review_prompt_feedback_send_note": {
+      "message": "Wir senden Ihre Antworten und eingegebenen Website-Angaben sowie Nutzungszahlen, Plan, Version und ähnliche Angaben. Domains und Diagnoseverlauf werden nur automatisch angehängt, wenn Nutzungsstatistiken und Absturzberichte aktiviert sind."
+   },
+   "review_prompt_feedback_sent": {
+      "message": "Vielen Dank für Ihr Feedback."
+   },
+   "review_prompt_feedback_submit": {
+      "message": "Feedback senden"
+   },
+   "review_prompt_feedback_title": {
+      "message": "Wir würden uns gerne verbessern, sagen Sie es uns bitte"
+   },
+   "review_prompt_later": {
+      "message": "Später"
+   },
+   "review_prompt_like": {
+      "message": "Mir gefällt es"
+   },
+   "review_prompt_review_button": {
+      "message": "Rezension im Web Store"
+   },
+   "review_prompt_thanks_body": {
+      "message": "Wenn Grabit hilfreich war, würden wir uns sehr über eine Bewertung im Chrome Web Store freuen.\u003Cbr/>\u003Cbr/>Ihr Feedback hilft uns, uns zu verbessern und weiter auszubauen."
+   },
+   "review_prompt_thanks_title": {
+      "message": "Danke schön!"
+   },
+   "review_prompt_title": {
+      "message": "Hilft Grabit?"
+   },
+   "runningBadge": {
+      "message": "Läuft"
+   },
+   "sectionAutomaticDisableFailedNotice": {
+      "message": "Automatische Abschnittserkennung konnte nicht ausgeschaltet werden"
+   },
+   "sectionAutomaticDisabledNotice": {
+      "message": "Automatische Abschnittserkennung ausgeschaltet"
+   },
+   "sectionBulkBusyNotice": {
+      "message": "Ein anderer Download wird vorbereitet oder ausgeführt. Bitte warten Sie, bis er abgeschlossen ist."
+   },
+   "sectionBulkCancelledNotice": {
+      "message": "Vorbereitung des Stapel-Downloads abgebrochen"
+   },
+   "sectionBulkDownloadTitle": {
+      "message": "Stapel-Download"
+   },
+   "sectionBulkDownloadTitleWithCount": {
+      "message": "Stapel-Download ($1 Bilder)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionBulkDownloadTitleWithCount__one": {
+      "message": "Stapel-Download ($1 Bild)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionBulkDownloadTitleWithName": {
+      "message": "Stapel-Download: $1 ($2 Bilder)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "sectionBulkDownloadTitleWithName__one": {
+      "message": "Stapel-Download: $1 ($2 Bild)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "sectionBulkPreparingNotice": {
+      "message": "Stapel-Download wird vorbereitet"
+   },
+   "sectionBulkStartFailedNotice": {
+      "message": "Der Stapel-Download konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
+   },
+   "sectionBulkStartTimeoutNotice": {
+      "message": "Zeitüberschreitung bei der Vorbereitung des Stapel-Downloads. Bitte versuchen Sie es erneut."
+   },
+   "sectionBulkTargetChangedNotice": {
+      "message": "Der Abschnitt hat sich geändert. Bitte wählen Sie ihn erneut aus."
+   },
+   "sectionBulkUnavailableNotice": {
+      "message": "Es sind nicht genügend Bilder zum Speichern vorhanden. Bitte wählen Sie den Abschnitt erneut aus."
+   },
+   "sectionButtonPositionDown": {
+      "message": "Nach unten"
+   },
+   "sectionButtonPositionLabel": {
+      "message": "Schaltflächenposition (nur diese Website)"
+   },
+   "sectionButtonPositionNormal": {
+      "message": "Standard"
+   },
+   "sectionButtonPositionUp": {
+      "message": "Nach oben"
+   },
+   "sectionCopyUrls": {
+      "message": "Bild-URLs kopieren"
+   },
+   "sectionCopyUrlsEmpty": {
+      "message": "Keine Bild-URLs zum Kopieren verfügbar"
+   },
+   "sectionCopyUrlsFailed": {
+      "message": "Bild-URLs konnten nicht kopiert werden. Bitte erneut versuchen."
+   },
+   "sectionCopyUrlsPartial": {
+      "message": "$1 Bild-URLs kopiert ($2 nicht verfügbar)"
+   },
+   "sectionCopyUrlsPartial__one": {
+      "message": "$1 Bild-URL kopiert ($2 nicht verfügbar)"
+   },
+   "sectionCopyUrlsPreparing": {
+      "message": "Bild-URLs werden abgerufen…"
+   },
+   "sectionCopyUrlsSuccess": {
+      "message": "$1 Bild-URLs kopiert"
+   },
+   "sectionCopyUrlsSuccess__one": {
+      "message": "$1 Bild-URL kopiert"
+   },
+   "sectionCopyUrlsUsage": {
+      "message": "Zählt als eine Stapel-Nutzung"
+   },
+   "sectionDeleteSavedAction": {
+      "message": "Abschnitt löschen"
+   },
+   "sectionDeleteSavedFailedNotice": {
+      "message": "Der Abschnitt konnte nicht gelöscht werden"
+   },
+   "sectionDeleteSavedNotice": {
+      "message": "Der Abschnitt wurde gelöscht"
+   },
+   "sectionDisableAutomaticAction": {
+      "message": "Automatische Abschnittserkennung ausschalten"
+   },
+   "sectionDisablePageAction": {
+      "message": "Abschnitt für die gesamte Seite ausschalten"
+   },
+   "sectionDisableRecommendedAction": {
+      "message": "Empfohlene Abschnitte deaktivieren"
+   },
+   "sectionMenuGeneric": {
+      "message": "Abschnitt · $1 Elemente"
+   },
+   "sectionMenuGeneric__one": {
+      "message": "Abschnitt · $1 Element"
+   },
+   "sectionMenuManual": {
+      "message": "Ausgewählter Abschnitt · $1 Elemente"
+   },
+   "sectionMenuManual__one": {
+      "message": "Ausgewählter Abschnitt · $1 Element"
+   },
+   "sectionMenuPage": {
+      "message": "Gesamte Seite · $1 Elemente"
+   },
+   "sectionMenuPage__one": {
+      "message": "Gesamte Seite · $1 Element"
+   },
+   "sectionMenuRecommended": {
+      "message": "Empfohlener Abschnitt · $1 Elemente"
+   },
+   "sectionMenuRecommended__one": {
+      "message": "Empfohlener Abschnitt · $1 Element"
+   },
+   "sectionMenuRemember": {
+      "message": "Diesen Abschnitt merken"
+   },
+   "sectionMenuRememberRepeated": {
+      "message": "Ähnliche Abschnitte ebenfalls merken"
+   },
+   "sectionMenuSaved": {
+      "message": "Gespeicherter Abschnitt · $1 Elemente"
+   },
+   "sectionMenuSaved__one": {
+      "message": "Gespeicherter Abschnitt · $1 Element"
+   },
+   "sectionMenuScroll": {
+      "message": "Scroll-Download"
+   },
+   "sectionOutlineToggle": {
+      "message": "Abschnittsaktionen (Rahmen fixieren)"
+   },
+   "sectionPageDisableFailedNotice": {
+      "message": "Abschnitt für die gesamte Seite konnte nicht ausgeschaltet werden"
+   },
+   "sectionPageDisabledNotice": {
+      "message": "Abschnitt für die gesamte Seite ausgeschaltet"
+   },
+   "sectionRecommendedDisableFailedNotice": {
+      "message": "Empfohlene Abschnitte konnten nicht deaktiviert werden"
+   },
+   "sectionRecommendedDisabledNotice": {
+      "message": "Empfohlene Abschnitte wurden deaktiviert"
+   },
+   "sectionSavedDetailsHide": {
+      "message": "Details ausblenden"
+   },
+   "sectionSavedDetailsShow": {
+      "message": "Details anzeigen"
+   },
+   "sectionSavedDetailsTitle": {
+      "message": "Informationen beim Speichern"
+   },
+   "sectionSavedPageYLabel": {
+      "message": "Position auf der Seite"
+   },
+   "sectionSavedPathLabel": {
+      "message": "Gespeicherter Pfad"
+   },
+   "sectionSavedPathUnavailable": {
+      "message": "Der Pfad wurde beim Speichern dieses Abschnitts nicht erfasst."
+   },
+   "sectionSavedPositionUnavailable": {
+      "message": "Position und Größe wurden beim Speichern dieses Abschnitts nicht erfasst."
+   },
+   "sectionSavedRepeatModeLabel": {
+      "message": "Abschnitte gleichen Formats"
+   },
+   "sectionSavedSectionsEmpty": {
+      "message": "Keine gespeicherten Abschnitte."
+   },
+   "sectionSavedSectionsTitle": {
+      "message": "Gespeicherte Abschnitte"
+   },
+   "sectionSavedSingleModeLabel": {
+      "message": "Ausgewählter Abschnitt"
+   },
+   "sectionSavedSiteRootPath": {
+      "message": "Gesamte Website"
+   },
+   "sectionSavedSizeLabel": {
+      "message": "Größe"
+   },
+   "sectionScrollDownloadTitleWithCount": {
+      "message": "Auto-Scroll-Stapel-Download ($1 Bilder)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionScrollDownloadTitleWithCountNoBeta": {
+      "message": "Auto-Scroll-Stapel-Download ($1 Bilder)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionScrollDownloadTitleWithCountNoBeta__one": {
+      "message": "Auto-Scroll-Stapel-Download ($1 Bild)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionScrollDownloadTitleWithCount__one": {
+      "message": "Auto-Scroll-Stapel-Download ($1 Bild)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionShiftUpDisable": {
+      "message": "Normale Position wiederherstellen"
+   },
+   "sectionShiftUpEnable": {
+      "message": "Nach oben verschieben (nur diese Website)"
+   },
+   "sectionTemporarilyHide": {
+      "message": "Für 10 Sekunden ausblenden"
+   },
+   "settingOperationAcceptCurrent": {
+      "message": "Mit den aktuellen Einstellungen fortfahren"
+   },
+   "settingOperationCapacityError": {
+      "message": "Einstellungen können nicht zum Speichern vorbereitet werden. Starten Sie den Browser neu und öffnen Sie dann die Einstellungen erneut."
+   },
+   "settingOperationCheckCurrent": {
+      "message": "Aktuelle Einstellungen prüfen"
+   },
+   "settingOperationCurrentRead": {
+      "message": "Die aktuellen Einstellungen wurden geladen. Prüfen Sie sie, bevor Sie fortfahren."
+   },
+   "settingOperationDurability": {
+      "message": "Die Einstellungen wurden gespeichert. Der Ergebnisdatensatz konnte nicht bestätigt werden."
+   },
+   "settingOperationInherited": {
+      "message": "Geerbt (übergeordnete oder allgemeine Einstellungen)"
+   },
+   "settingOperationLegacy": {
+      "message": "Aktualisieren Sie die Erweiterung, um Speicherergebnisse zu bestätigen."
+   },
+   "settingOperationNoEntries": {
+      "message": "Es sind keine Website-Einstellungen vorhanden."
+   },
+   "settingOperationOff": {
+      "message": "AUS"
+   },
+   "settingOperationOn": {
+      "message": "EIN"
+   },
+   "settingOperationPartial": {
+      "message": "Nur einige Einstellungen wurden übernommen."
+   },
+   "settingOperationPending": {
+      "message": "Einstellungen werden gespeichert."
+   },
+   "settingOperationPrepareError": {
+      "message": "Die Einstellungen konnten nicht zum Speichern vorbereitet werden. Versuchen Sie es erneut."
+   },
+   "settingOperationPreparing": {
+      "message": "Speichern wird vorbereitet…"
+   },
+   "settingOperationReadError": {
+      "message": "Die aktuellen Einstellungen konnten nicht bestätigt werden. Versuchen Sie es erneut."
+   },
+   "settingOperationReload": {
+      "message": "Einstellungen neu laden"
+   },
+   "settingOperationReloadDiscard": {
+      "message": "Nicht gespeicherte Änderungen gehen beim Neuladen verloren."
+   },
+   "settingOperationRetry": {
+      "message": "Erneut versuchen"
+   },
+   "settingOperationUnknown": {
+      "message": "Das Speicherergebnis konnte nicht bestätigt werden."
+   },
+   "settingOperationVideoButton": {
+      "message": "Download-Schaltflächen für Videos"
+   },
+   "siteOverride_followsCommon": {
+      "message": "Standard"
+   },
+   "siteOverride_followsParent": {
+      "message": "Übernimmt von $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "siteOverride_onlyThisSite": {
+      "message": "Nur diese Website"
+   },
+   "siteOverride_resetToCommon": {
+      "message": "Auf Standard zurücksetzen"
+   },
+   "siteOverride_resetToInherited": {
+      "message": "Vererbung wiederherstellen"
+   },
+   "siteSettingStartOpenSettings": {
+      "message": "Einstellungen öffnen"
+   },
+   "siteSettingStartPending": {
+      "message": "Einstellungen werden gespeichert. Bitte danach erneut prüfen."
+   },
+   "siteSettingStartReadError": {
+      "message": "Einstellungen konnten nicht geladen werden. Bitte erneut prüfen."
+   },
+   "siteSettingStartRecheck": {
+      "message": "Status erneut prüfen"
+   },
+   "siteSettingStartTitle": {
+      "message": "Einstellungen prüfen"
+   },
+   "siteSettingStartUnknown": {
+      "message": "Das Speicherergebnis ist nicht verfügbar. Prüfen Sie den aktuellen Stand in den Einstellungen."
+   },
+   "small": {
+      "message": "Klein"
+   },
+   "stopAutoScrollDownload": {
+      "message": "Anhalten"
+   },
+   "stopBulkDownload": {
+      "message": "Stopp"
+   },
+   "title": {
+      "message": "Ein-Klick-Bilddownloader - Grabit"
+   },
+   "tryTomorrow": {
+      "message": "Einzelbilder weiterhin kostenlos speichern"
+   },
+   "uiThemeDark": {
+      "message": "Dunkel"
+   },
+   "uiThemeLabel": {
+      "message": "Darstellung"
+   },
+   "uiThemeLight": {
+      "message": "Hell"
+   },
+   "uiThemeLoadError": {
+      "message": "Design konnte nicht geladen werden."
+   },
+   "uiThemeLoading": {
+      "message": "Design wird geladen…"
+   },
+   "uiThemeRetry": {
+      "message": "Erneut versuchen"
+   },
+   "uiThemeSaveError": {
+      "message": "Speichern fehlgeschlagen. Bitte erneut auswählen."
+   },
+   "uiThemeTitle": {
+      "message": "Design"
+   },
+   "ui_pin_step1": {
+      "message": "Öffnen Sie das Erweiterungsmenü oben rechts im Browser"
+   },
+   "ui_pin_step2": {
+      "message": "Klicken Sie auf die Stecknadel neben Grabit"
+   },
+   "unlimitedNow": {
+      "message": "Unbegrenzt (Pro-Plan)"
+   },
+   "upgradeNow": {
+      "message": "Pläne ansehen"
+   },
+   "usageLabel": {
+      "message": "Nutzung der Stapel-Downloads"
+   }
+}

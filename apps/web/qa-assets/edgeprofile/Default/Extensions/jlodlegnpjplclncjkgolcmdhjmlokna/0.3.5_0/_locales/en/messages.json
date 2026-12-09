@@ -1,0 +1,38 @@
+{
+   "bg_download_link": {
+      "message": "Download Link"
+   },
+   "bg_download_links": {
+      "message": "Download all Links"
+   },
+   "bg_download_media": {
+      "message": "Download Media or Image"
+   },
+   "bg_empty": {
+      "message": "Execution command is empty. Use the options page to define a command."
+   },
+   "bg_extract_links": {
+      "message": "Extract Links from Selection"
+   },
+   "bg_no_link": {
+      "message": "Cannot extract any link from the selected content"
+   },
+   "bg_not_found": {
+      "message": "Your Free Download Manager application cannot be located. Go to the options page and fix the path."
+   },
+   "bg_options": {
+      "message": "Options"
+   },
+   "bg_permission_extract": {
+      "message": "To extract links from all the frame elements, this permission is needed"
+   },
+   "bg_permission_links": {
+      "message": "To extract links and display the interface, this permission is needed"
+   },
+   "bg_sample_page": {
+      "message": "Open Sample Download Page"
+   },
+   "description": {
+      "message": "Sends your downloading jobs to the Free Download Manager by pausing the built-in download manager"
+   }
+}

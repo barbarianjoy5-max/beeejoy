@@ -1,0 +1,4391 @@
+{
+   "actionTitle": {
+      "message": "ワンクリック画像ダウンローダー - Grabit"
+   },
+   "authCodeRecovery_hint": {
+      "message": "認証コードが見つからない場合は、購入時のメールアドレスと迷惑メールをご確認ください。"
+   },
+   "authCodeRecovery_reissue": {
+      "message": "認証コードが届かない・忘れた方"
+   },
+   "authCodeRecovery_support": {
+      "message": "届かない・紛失した場合はサポートへ"
+   },
+   "autoProgress_count": {
+      "message": "完了 $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "autoProgress_detail": {
+      "message": "成功 $1・失敗 $2・残り $3・ダウンロード中 $4",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         }
+      }
+   },
+   "autoProgress_status_completed": {
+      "message": "完了"
+   },
+   "autoProgress_status_downloading": {
+      "message": "ダウンロード中"
+   },
+   "autoProgress_status_empty": {
+      "message": "対象なし"
+   },
+   "autoProgress_status_idle": {
+      "message": "待機中"
+   },
+   "autoProgress_status_preparing": {
+      "message": "準備中…"
+   },
+   "autoProgress_status_resolving": {
+      "message": "投稿を解析中"
+   },
+   "autoProgress_status_retry_wait": {
+      "message": "解析を再試行待ち"
+   },
+   "autoProgress_status_stopped": {
+      "message": "停止"
+   },
+   "autoProgress_title": {
+      "message": "自動スクロール一括ダウンロード"
+   },
+   "autoProgress_x_rate_limit": {
+      "description": "Xの読み込み制限によるスクロールDLの途中停止",
+      "message": "Xの読み込み制限により途中で停止しました。"
+   },
+   "autoProgress_x_rate_limit_until": {
+      "description": "Xの読み込み制限による途中停止と再開可能時刻（$1: 現地時刻HH:MM）",
+      "message": "Xの読み込み制限により途中で停止しました。$1 以降に再開できます。"
+   },
+   "autoScrollDownload": {
+      "message": "自動スクロール一括ダウンロード"
+   },
+   "autoScrollStartChoice_body": {
+      "message": "ここから始めると、上の画像は保存されません。"
+   },
+   "autoScrollStartChoice_changeSetting": {
+      "message": "設定を変更"
+   },
+   "autoScrollStartChoice_close": {
+      "message": "閉じる（開始しない）"
+   },
+   "autoScrollStartChoice_here": {
+      "message": "ここから開始"
+   },
+   "autoScrollStartChoice_moving": {
+      "message": "先頭へ移動中"
+   },
+   "autoScrollStartChoice_movingBody": {
+      "message": "ページの先頭へ移動してから開始します。"
+   },
+   "autoScrollStartChoice_remember": {
+      "message": "次回から確認しない"
+   },
+   "autoScrollStartChoice_remembered": {
+      "message": "「先頭から開始」を毎回使う設定です。"
+   },
+   "autoScrollStartChoice_top": {
+      "message": "先頭から開始"
+   },
+   "bulkDownload": {
+      "message": "一括ダウンロード"
+   },
+   "bulkProgress_count": {
+      "message": "完了 $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "bulkProgress_count_with_skip": {
+      "message": "完了 $1 / $2（スキップ $3）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         }
+      }
+   },
+   "bulkProgress_detail": {
+      "message": "成功 $1・失敗 $2・残り $3・ダウンロード中 $4",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         }
+      }
+   },
+   "bulkProgress_metric_completed": {
+      "message": "完了"
+   },
+   "bulkProgress_metric_downloading": {
+      "message": "DL中"
+   },
+   "bulkProgress_metric_failed": {
+      "message": "失敗"
+   },
+   "bulkProgress_metric_pending": {
+      "message": "残り"
+   },
+   "bulkProgress_metric_success": {
+      "message": "成功"
+   },
+   "bulkProgress_status_completed": {
+      "message": "完了"
+   },
+   "bulkProgress_status_downloading": {
+      "message": "ダウンロード中"
+   },
+   "bulkProgress_status_empty": {
+      "message": "対象なし"
+   },
+   "bulkProgress_status_idle": {
+      "message": "待機中"
+   },
+   "bulkProgress_status_stopped": {
+      "message": "停止"
+   },
+   "bulkProgress_title_failed_retry": {
+      "message": "失敗分の再試行"
+   },
+   "buttonSize": {
+      "message": "ボタンサイズ"
+   },
+   "commandBulkDownload": {
+      "message": "このタブの画像を一括ダウンロード（実行中は停止）"
+   },
+   "commandToggleDownloadButtons": {
+      "message": "ダウンロードボタンの表示を切り替え"
+   },
+   "content_download_bulk_post_aria": {
+      "message": "投稿内の画像をまとめてダウンロード"
+   },
+   "content_download_bulk_post_downloaded_aria": {
+      "message": "投稿内の画像は保存済み（表示画像での保存を含む）"
+   },
+   "content_download_bulk_post_downloaded_original_aria": {
+      "message": "投稿内の画像は原寸でダウンロード済み"
+   },
+   "content_download_bulk_post_downloaded_original_tooltip": {
+      "message": "投稿内の画像は原寸でダウンロード済みです。"
+   },
+   "content_download_bulk_post_downloaded_tooltip": {
+      "message": "表示画像での保存を含め、投稿内の画像は保存済みです。"
+   },
+   "content_download_bulk_post_downloading_aria": {
+      "message": "投稿内の画像をダウンロード中"
+   },
+   "content_download_bulk_post_downloading_tooltip": {
+      "message": "投稿内の画像をダウンロード中です。"
+   },
+   "content_download_bulk_post_failed_aria": {
+      "message": "投稿内の一部画像のダウンロードに失敗"
+   },
+   "content_download_bulk_post_failed_tooltip": {
+      "message": "投稿内の一部画像のダウンロードに失敗しました。クリックで再試行できます。"
+   },
+   "content_download_bulk_post_partial_aria": {
+      "message": "投稿内の一部画像は保存済み、一部失敗。クリックで再試行"
+   },
+   "content_download_bulk_post_partial_tooltip": {
+      "message": "投稿内の一部画像は保存済みですが、一部の保存に失敗しました。クリックで再試行できます。"
+   },
+   "content_download_bulk_post_queued_aria": {
+      "message": "投稿内の画像のダウンロード開始待ち"
+   },
+   "content_download_bulk_post_queued_tooltip": {
+      "message": "投稿内の画像のダウンロード開始を待っています。"
+   },
+   "content_download_bulk_post_retry_wait_aria": {
+      "message": "投稿内の画像の自動再試行待ち"
+   },
+   "content_download_bulk_post_retry_wait_tooltip": {
+      "message": "投稿内の画像のダウンロードに失敗しました。自動再試行を待っています。"
+   },
+   "content_download_bulk_post_retrying_after_failure_aria": {
+      "message": "一度失敗した後も投稿内画像のダウンロード処理中"
+   },
+   "content_download_bulk_post_retrying_after_failure_tooltip": {
+      "message": "一度失敗しました。投稿内画像のダウンロード処理を続けています。"
+   },
+   "content_download_bulk_post_tooltip": {
+      "message": "押すと投稿内の画像をまとめてダウンロードします。（Pro機能）"
+   },
+   "content_download_single_aria": {
+      "message": "画像をダウンロード"
+   },
+   "content_download_single_downloaded_aria": {
+      "message": "表示画像は保存済み"
+   },
+   "content_download_single_downloaded_original_aria": {
+      "message": "画像は原寸でダウンロード済み"
+   },
+   "content_download_single_downloaded_original_tooltip": {
+      "message": "画像は原寸でダウンロード済みです。"
+   },
+   "content_download_single_downloaded_tooltip": {
+      "message": "表示画像は保存済みです。"
+   },
+   "content_download_single_downloading_aria": {
+      "message": "画像をダウンロード中"
+   },
+   "content_download_single_downloading_tooltip": {
+      "message": "画像をダウンロード中です。"
+   },
+   "content_download_single_failed_aria": {
+      "message": "画像のダウンロードに失敗"
+   },
+   "content_download_single_failed_tooltip": {
+      "message": "画像のダウンロードに失敗しました。クリックで再試行できます。"
+   },
+   "content_download_single_queued_aria": {
+      "message": "画像のダウンロード開始待ち"
+   },
+   "content_download_single_queued_tooltip": {
+      "message": "画像のダウンロード開始を待っています。"
+   },
+   "content_download_single_retry_wait_aria": {
+      "message": "画像のダウンロードの自動再試行待ち"
+   },
+   "content_download_single_retry_wait_tooltip": {
+      "message": "画像のダウンロードに失敗しました。自動再試行を待っています。"
+   },
+   "content_download_single_retrying_after_failure_aria": {
+      "message": "一度失敗した後も画像のダウンロード処理中"
+   },
+   "content_download_single_retrying_after_failure_tooltip": {
+      "message": "一度失敗しました。画像のダウンロード処理を続けています。"
+   },
+   "content_download_single_tooltip": {
+      "message": "押すと画像をダウンロードします。"
+   },
+   "contextMenuSaveImage": {
+      "message": "Grabitで原寸保存"
+   },
+   "contractVerification_authRecovery": {
+      "message": "ログイン状態を確認できませんでした。"
+   },
+   "contractVerification_automatic": {
+      "message": "自動で再確認します。操作は不要です。"
+   },
+   "contractVerification_checking": {
+      "message": "確認中…"
+   },
+   "contractVerification_compactTitle": {
+      "message": "契約を確認できていません（Proは利用可）"
+   },
+   "contractVerification_failed": {
+      "message": "契約情報を更新できませんでした。"
+   },
+   "contractVerification_failedPro": {
+      "message": "契約情報を更新できませんでした。Pro機能は引き続き利用できます。"
+   },
+   "contractVerification_lastKnown": {
+      "message": "最後に確認できた契約情報"
+   },
+   "contractVerification_lastShort": {
+      "message": "最終確認 $1"
+   },
+   "contractVerification_loginRequired": {
+      "message": "ログイン情報を復元できませんでした。再ログインしてください。"
+   },
+   "contractVerification_loginRequiredShort": {
+      "message": "ログインが切れています。再ログインしてください。"
+   },
+   "contractVerification_payment": {
+      "message": "お支払い状況をご確認ください。"
+   },
+   "contractVerification_pending": {
+      "message": "Pro（確認待ち）"
+   },
+   "contractVerification_retry": {
+      "message": "再確認"
+   },
+   "contractVerification_retryFailed": {
+      "message": "再確認できませんでした。通信状態をご確認ください。"
+   },
+   "contractVerification_signInAgain": {
+      "message": "再ログイン"
+   },
+   "contractVerification_signInAgainConfirm": {
+      "message": "ログアウトして、ログイン画面を開きます。ログインし直すまでPro機能は使えません。"
+   },
+   "contractVerification_signInAgainProceed": {
+      "message": "ログアウトして開く"
+   },
+   "contractVerification_supportHint": {
+      "message": "ログイン・契約確認・一時制限の状態を診断情報として一緒に送信します。認証コードやトークンは含みません。"
+   },
+   "contractVerification_suspended": {
+      "message": "契約を確認できないため、機能を一時的に制限しています。確認できると自動で解除されます。"
+   },
+   "contractVerification_useFree": {
+      "message": "Freeで使う"
+   },
+   "contractVerification_useFreeConfirmFree": {
+      "message": "ログアウトします。利用回数と設定はそのまま使えます。"
+   },
+   "contractVerification_useFreeConfirmPro": {
+      "message": "ログアウトしてFreeで使います。Proを使うときは、もう一度ログインしてください。"
+   },
+   "contractVerification_useFreeProceed": {
+      "message": "ログアウトする"
+   },
+   "downloadFeedback_canceled": {
+      "message": "保存を取り消しました"
+   },
+   "downloadFeedback_downloading": {
+      "message": "ダウンロード中…"
+   },
+   "downloadFeedback_failed": {
+      "message": "ダウンロードに失敗しました"
+   },
+   "downloadFeedback_imageNotFound": {
+      "message": "保存できる画像が見つかりませんでした"
+   },
+   "downloadFeedback_saved": {
+      "message": "保存しました"
+   },
+   "downloadFeedback_savedDisplay": {
+      "message": "表示画像を保存しました"
+   },
+   "downloadFeedback_savedOriginal": {
+      "message": "原寸画像を保存しました"
+   },
+   "downloadRecoveryChecking": {
+      "message": "確認中…"
+   },
+   "downloadRecoveryClose": {
+      "message": "閉じる"
+   },
+   "downloadRecoveryLedgerWriteFailed": {
+      "message": "保存記録を更新できません。保存履歴を確認してください。"
+   },
+   "downloadRecoveryOpenHistory": {
+      "message": "保存履歴を見る"
+   },
+   "downloadRecoveryRecheck": {
+      "message": "状態を再確認"
+   },
+   "downloadRecoveryRestoreFailed": {
+      "message": "保存状態を読み込めません。再確認してください。"
+   },
+   "downloadRecoveryStartUnknown": {
+      "message": "保存開始の結果を確認できません。保存履歴を確認してください。"
+   },
+   "downloadRecoveryTitle": {
+      "message": "保存状態を確認してください"
+   },
+   "downloadSpeed_high": {
+      "message": "高速"
+   },
+   "downloadSpeed_low": {
+      "message": "低速"
+   },
+   "downloadSpeed_medium": {
+      "message": "中速"
+   },
+   "downloadSpeed_proOnlySuffix": {
+      "message": "Pro"
+   },
+   "downloadSpeed_ultra": {
+      "message": "超高速"
+   },
+   "downloadSpeed_ultra_warning": {
+      "message": "サーバーの負荷を高める恐れがあるため、対象サイトへの配慮をお願いします。"
+   },
+   "dropHere": {
+      "message": "ここにドロップ"
+   },
+   "dropHereToSave": {
+      "message": "ここにドロップして保存"
+   },
+   "dropReleaseToSave": {
+      "message": "離して保存"
+   },
+   "dropSaveHint": {
+      "message": "設定した保存先に保存します"
+   },
+   "dropZone": {
+      "message": "画像をダウンロード"
+   },
+   "dropbox_downloadIconAria": {
+      "message": "ダウンロードアイコン"
+   },
+   "extDescription": {
+      "message": "ワンクリックで原寸画像をサクッと保存。一括ダウンロード・自動スクロール取得に対応した高機能ダウンローダー。"
+   },
+   "extName": {
+      "message": "ワンクリック画像ダウンローダー - Grabit"
+   },
+   "extraLarge": {
+      "message": "特大"
+   },
+   "freeUsage_badge": {
+      "message": "週50回まで無料"
+   },
+   "freeUsage_limitBadge": {
+      "message": "無料枠の上限"
+   },
+   "freeUsage_lowSpeedNotice": {
+      "message": "通常速度の無料枠を使い切ったため、低速で保存します。"
+   },
+   "freeUsage_remaining": {
+      "message": "無料枠 後$1回",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "freeUsage_resetsAt": {
+      "message": "無料枠の回復：$1",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "freeUsage_rules": {
+      "message": "一括・スクロール・投稿一括は、7日間で合計50回まで無料です。1回は画像の枚数ではなく、まとめて保存を開始する操作です。通常速度は24時間で10回まで。以降は低速で続けられます。"
+   },
+   "freeUsage_singleStillAvailable": {
+      "message": "1枚ずつの保存は、引き続き無料・回数制限なしで使えます。"
+   },
+   "header_openSettings": {
+      "message": "設定を開く"
+   },
+   "header_proBadgeAria": {
+      "message": "Proプランバッジ"
+   },
+   "hidden": {
+      "message": "非表示"
+   },
+   "hoverButton_always": {
+      "message": "常に"
+   },
+   "hoverButton_description": {
+      "message": "画像にマウスを乗せると保存ボタンを表示します。セクションの操作ボタンにも適用され、セクションにマウスを乗せたときに表示します。タッチ操作の画面では常に表示します"
+   },
+   "hoverButton_homeDescription": {
+      "message": "画像の保存ボタンとセクションの操作ボタンを、マウスを乗せたときだけ表示します（すべてのサイト）"
+   },
+   "hoverButton_hover": {
+      "message": "ホバー時"
+   },
+   "hoverButton_open": {
+      "message": "開く"
+   },
+   "hoverButton_sectionNotice": {
+      "message": "ボタンの表示方法は「ダウンロードボタン」の設定に従います（現在: マウスを乗せたときだけ）"
+   },
+   "hoverButton_sectionNoticeCompact": {
+      "message": "表示方法は「ボタン」タブに従います（マウスを乗せたときだけ）"
+   },
+   "hoverButton_siteAlways": {
+      "message": "このサイトは常に表示中"
+   },
+   "hoverButton_siteHover": {
+      "message": "このサイトはホバー時に表示中"
+   },
+   "hoverButton_title": {
+      "message": "マウスを乗せたときだけ表示"
+   },
+   "insertDownloadButtons": {
+      "message": "このページにボタンを表示"
+   },
+   "keepDownloadedButtons_description": {
+      "message": "ボタンを表示していないときも、保存した画像（完了・失敗）のボタンをそのページに残します。"
+   },
+   "keepDownloadedButtons_title": {
+      "message": "表示OFFでも保存した画像のボタンを残す"
+   },
+   "large": {
+      "message": "大"
+   },
+   "legacySectionNotice_body": {
+      "message": "この機能は非推奨になりました。共通・サイト別設定の自動検出をOFFにしますか？"
+   },
+   "legacySectionNotice_disable": {
+      "message": "OFFにする"
+   },
+   "legacySectionNotice_error": {
+      "message": "一部の設定を変更できませんでした。もう一度お試しください。"
+   },
+   "legacySectionNotice_keep": {
+      "message": "変更しない"
+   },
+   "legacySectionNotice_title": {
+      "message": "セクション自動検出について"
+   },
+   "limitReachedBanner": {
+      "message": "週間の制限に達しました"
+   },
+   "limitReachedBody": {
+      "message": "一括・スクロール・投稿一括で共有する無料枠を使い切りました。Proなら回数制限なく続けられます。"
+   },
+   "limitReachedTitle": {
+      "message": "無料の一括保存は上限に達しました"
+   },
+   "manualSectionAlreadySavedNotice": {
+      "message": "このセクションは保存済みです"
+   },
+   "manualSectionForgetFailedNotice": {
+      "message": "セクションの記憶を解除できませんでした"
+   },
+   "manualSectionForgottenNotice": {
+      "message": "セクションの記憶を解除しました"
+   },
+   "manualSectionRememberAction": {
+      "message": "セクションを記憶する（選択したセクションのみ）"
+   },
+   "manualSectionRememberFailedNotice": {
+      "message": "セクションを記憶できませんでした"
+   },
+   "manualSectionRememberRepeatedAction": {
+      "message": "セクションを記憶する（同じ形式のセクションを含む）"
+   },
+   "manualSectionRememberedNotice": {
+      "message": "このセクションを記憶しました"
+   },
+   "manualSectionRepeatUnavailableNotice": {
+      "message": "同じ形式のセクションを2つ以上見つけられませんでした"
+   },
+   "manualSectionRepeatedCandidateLabel": {
+      "message": "同じ形式"
+   },
+   "manualSectionSaveSiteFailedNotice": {
+      "message": "セクション指定を保存できませんでした"
+   },
+   "manualSectionSavedSiteNotice": {
+      "message": "セクション指定をサイト別設定に保存しました"
+   },
+   "manualSectionSelectionAnyElement": {
+      "message": "本文や余白も選べます"
+   },
+   "manualSectionSelectionButton": {
+      "message": "セクションを指定"
+   },
+   "manualSectionSelectionCancel": {
+      "message": "キャンセル"
+   },
+   "manualSectionSelectionCancelButton": {
+      "message": "セクション指定をキャンセル"
+   },
+   "manualSectionSelectionCount": {
+      "message": "対象 $1件"
+   },
+   "manualSectionSelectionInstruction": {
+      "message": "一括ダウンロード対象のセクションを選択してください · もう1点をクリック · Escでキャンセル"
+   },
+   "manualSectionSelectionNextPoint": {
+      "message": "もう1点をクリックして範囲を指定"
+   },
+   "manualSectionSelectionOriginLabel": {
+      "message": "1点目"
+   },
+   "manualSectionSelectionStatus": {
+      "message": "一括ダウンロード対象: $1件 · $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "manualSectionSelectionTitle": {
+      "message": "セクションを選択"
+   },
+   "medium": {
+      "message": "中"
+   },
+   "minimumImageSize": {
+      "message": "検出する画像の最小サイズ"
+   },
+   "onboarding_setup_agree": {
+      "message": "送信に同意して使い始める"
+   },
+   "onboarding_setup_image_alt": {
+      "message": "拡張機能メニューを開き、Grabitのピンを押してツールバーに固定する手順"
+   },
+   "onboarding_setup_later": {
+      "message": "任意の統計・障害報告を送信せずに使い始める"
+   },
+   "onboarding_setup_page_title": {
+      "message": "Grabit を使うための準備をしよう！"
+   },
+   "onboarding_setup_save_error": {
+      "message": "設定を保存できませんでした。もう一度お試しください。"
+   },
+   "onboarding_setup_step1_desc": {
+      "message": "右上の拡張機能アイコンをクリックします。"
+   },
+   "onboarding_setup_step1_title": {
+      "message": "拡張機能メニューを開く"
+   },
+   "onboarding_setup_step2_desc": {
+      "message": "一覧のピンを押すとツールバーに表示されます。"
+   },
+   "onboarding_setup_step2_title": {
+      "message": "Grabit をピン留め"
+   },
+   "onboarding_setup_steps_aria": {
+      "message": "ピン留めの手順"
+   },
+   "onboarding_setup_steps_title": {
+      "message": "ピン留めの手順"
+   },
+   "onboarding_setup_subtitle": {
+      "message": "ピン留めは任意です。右上からすぐ開けるようにしておくと便利です。"
+   },
+   "onboarding_setup_title": {
+      "message": "Grabit を使うための準備をしよう！"
+   },
+   "onboarding_setup_usage_aria": {
+      "message": "使用統計データと障害レポートの送信"
+   },
+   "onboarding_setup_usage_link": {
+      "message": "詳細"
+   },
+   "onboarding_setup_usage_text": {
+      "message": "使用統計データと障害レポートを自動送信して、Grabitの機能向上にご協力ください。"
+   },
+   "onboarding_setup_usage_title": {
+      "message": "使用統計データと障害レポートの送信"
+   },
+   "onboarding_usage_close": {
+      "message": "閉じる"
+   },
+   "onboarding_usage_control_text": {
+      "message": "設定画面の「使用統計データと障害レポートの送信」で任意送信をOFFにできます。利用枠管理・認証・画像取得などの通信は停止しません。"
+   },
+   "onboarding_usage_control_title": {
+      "message": "停止方法"
+   },
+   "onboarding_usage_intro": {
+      "message": "同意された場合、Grabitの機能改善と不具合修正のため、任意の使用統計データと自動障害レポートを送信します。この設定をOFFにしても、利用枠管理・認証などに必要な通信は行います。"
+   },
+   "onboarding_usage_no_send_item1": {
+      "message": "ページのURLパスやクエリ"
+   },
+   "onboarding_usage_no_send_item2": {
+      "message": "画像URLや保存ファイル名"
+   },
+   "onboarding_usage_no_send_item3": {
+      "message": "氏名・メールアドレス・決済情報"
+   },
+   "onboarding_usage_no_send_title": {
+      "message": "任意の統計・自動障害報告に含めない情報"
+   },
+   "onboarding_usage_page_title": {
+      "message": "使用統計データと障害レポートについて"
+   },
+   "onboarding_usage_purpose_item1": {
+      "message": "機能の改善と使いやすさの向上"
+   },
+   "onboarding_usage_purpose_item2": {
+      "message": "不具合の検知と品質向上"
+   },
+   "onboarding_usage_purpose_title": {
+      "message": "送信の目的"
+   },
+   "onboarding_usage_send_item1": {
+      "message": "拡張内の操作イベントや機能の利用回数"
+   },
+   "onboarding_usage_send_item2": {
+      "message": "機能利用・設定操作・エラーに関する情報（例: エラーの種類）"
+   },
+   "onboarding_usage_send_item3": {
+      "message": "失敗やエラーの種類、発生状況、ページの応答停止と直前の処理段階・拡張バージョン（氏名・メールアドレス・決済情報は含みません）"
+   },
+   "onboarding_usage_send_item4": {
+      "message": "Grabitの機能利用・設定操作・エラーに関連するサイトや画像配信元のホスト名（サブドメインを含みます。URLのパス、クエリ、画像URLは含みません）"
+   },
+   "onboarding_usage_send_title": {
+      "message": "送信する情報"
+   },
+   "onboarding_usage_title": {
+      "message": "使用統計データと障害レポートについて"
+   },
+   "openDownloadFolder": {
+      "message": "保存先フォルダを開く"
+   },
+   "option": {
+      "message": "オプション"
+   },
+   "options_account_billing_action": {
+      "message": "請求情報を管理"
+   },
+   "options_account_billing_cardDescription": {
+      "message": "カード情報の変更や請求履歴の確認は専用の管理ページで行えます。"
+   },
+   "options_account_billing_cardTitle": {
+      "message": "お支払い情報を管理"
+   },
+   "options_account_billing_loading": {
+      "message": "準備中…"
+   },
+   "options_account_billing_paymentFailedAt": {
+      "message": "最終失敗: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_billing_paymentFailedBody": {
+      "message": "「請求情報を管理」から決済手段を更新してください。"
+   },
+   "options_account_billing_paymentFailedTitle": {
+      "message": "お支払いに失敗しました"
+   },
+   "options_account_billing_sectionTitle": {
+      "message": "支払い管理"
+   },
+   "options_account_cancel_back": {
+      "message": "戻る"
+   },
+   "options_account_cancel_confirmBody": {
+      "message": "$1にProが終了し、以降は請求されません。期限内なら、いつでも再開できます。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_cancel_continueCancel": {
+      "message": "解約手続きを続ける"
+   },
+   "options_account_cancel_description": {
+      "message": "キャンセルを受け付けると現在の請求期間の終了時に自動更新が停止します。期間が終了するまではPro機能を引き続き利用できます。"
+   },
+   "options_account_cancel_detailsLabel": {
+      "message": "ご意見（任意）"
+   },
+   "options_account_cancel_detailsPlaceholder": {
+      "message": "改善のため、ご意見があればお聞かせください"
+   },
+   "options_account_cancel_entryLink": {
+      "message": "自動更新を停止（解約）する"
+   },
+   "options_account_cancel_error_alreadyScheduled": {
+      "message": "すでにキャンセル手続きが完了しています。"
+   },
+   "options_account_cancel_error_authRequired": {
+      "message": "サインインが必要です。認証コードを再入力してから再度お試しください。"
+   },
+   "options_account_cancel_error_authUnavailable": {
+      "message": "認証情報を取得できませんでした。時間を置いて再試行してください。"
+   },
+   "options_account_cancel_error_config": {
+      "message": "設定が不足しているため処理を完了できません。管理者にお問い合わせください。"
+   },
+   "options_account_cancel_error_generic": {
+      "message": "処理に失敗しました。時間を置いて再試行してください。"
+   },
+   "options_account_cancel_error_invalidResponse": {
+      "message": "サーバーからの応答が不正です。時間を置いて再試行してください。"
+   },
+   "options_account_cancel_error_network": {
+      "message": "ネットワークエラーが発生しました。通信環境を確認してから再試行してください。"
+   },
+   "options_account_cancel_error_stripe": {
+      "message": "決済システムでエラーが発生しました。時間を置いて再実行するか、サポートにお問い合わせください。"
+   },
+   "options_account_cancel_error_subscriptionNotFound": {
+      "message": "アクティブなサブスクリプションが見つかりませんでした。サポートにお問い合わせください。"
+   },
+   "options_account_cancel_error_timeout": {
+      "message": "サーバーの応答がタイムアウトしました。少し待ってから再度お試しください。"
+   },
+   "options_account_cancel_keepPro": {
+      "message": "Proを続ける"
+   },
+   "options_account_cancel_keepUntil": {
+      "message": "$1までは引き続きProを利用できます",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_cancel_lossJpg": {
+      "message": "JPG変換"
+   },
+   "options_account_cancel_lossSiteSettings": {
+      "message": "サイト別設定 1,000件（Freeは10件まで）"
+   },
+   "options_account_cancel_lossSupport": {
+      "message": "優先サポート"
+   },
+   "options_account_cancel_lossTitle": {
+      "message": "解約すると、次の機能が使えなくなります"
+   },
+   "options_account_cancel_lossUltraSpeed": {
+      "message": "超高速ダウンロード"
+   },
+   "options_account_cancel_lossUnlimited": {
+      "message": "一括・自動スクロール・投稿一括の回数無制限（Freeは週50回まで）"
+   },
+   "options_account_cancel_next": {
+      "message": "次へ"
+   },
+   "options_account_cancel_offerBugAction": {
+      "message": "不具合を報告する"
+   },
+   "options_account_cancel_offerBugBody": {
+      "message": "サイト名とURLを送っていただければ、優先して調査します。"
+   },
+   "options_account_cancel_offerBugTitle": {
+      "message": "不具合で困っている場合"
+   },
+   "options_account_cancel_offerFeedbackAction": {
+      "message": "要望を送る"
+   },
+   "options_account_cancel_offerFeedbackBody": {
+      "message": "足りない機能があれば教えてください。今後の改善の参考にします。"
+   },
+   "options_account_cancel_offerFeedbackTitle": {
+      "message": "ご要望をお聞かせください"
+   },
+   "options_account_cancel_offerGuideAction": {
+      "message": "使い方ガイドを開く"
+   },
+   "options_account_cancel_offerGuideBody": {
+      "message": "一括ダウンロードや自動スクロールで、ページ内の画像をまとめて保存できます。"
+   },
+   "options_account_cancel_offerGuideTitle": {
+      "message": "便利な使い方を試してみませんか"
+   },
+   "options_account_cancel_offerKeepBody": {
+      "message": "解約しても、現在の請求期間が終わるまではProを利用できます。期限内なら、いつでも再開できます。"
+   },
+   "options_account_cancel_offerKeepTitle": {
+      "message": "期限まではProを使えます"
+   },
+   "options_account_cancel_offerTitle": {
+      "message": "解約の前に、こちらもご検討ください"
+   },
+   "options_account_cancel_reasonLabel": {
+      "message": "差し支えなければ、解約理由を教えてください"
+   },
+   "options_account_cancel_reason_bugs": {
+      "message": "不具合が多い"
+   },
+   "options_account_cancel_reason_notUsing": {
+      "message": "あまり利用しなくなった"
+   },
+   "options_account_cancel_reason_other": {
+      "message": "その他"
+   },
+   "options_account_cancel_reason_switching": {
+      "message": "別のサービスへ乗り換える予定"
+   },
+   "options_account_cancel_reason_temporary": {
+      "message": "一時的に利用を停止したい"
+   },
+   "options_account_cancel_reason_tooExpensive": {
+      "message": "料金が高い"
+   },
+   "options_account_cancel_retentionAlreadyUsed": {
+      "message": "このメールアドレスでは割引を利用済みです。"
+   },
+   "options_account_cancel_retentionApply": {
+      "message": "次回の更新を50%オフで続ける"
+   },
+   "options_account_cancel_retentionApplying": {
+      "message": "割引を適用しています…"
+   },
+   "options_account_cancel_retentionBody": {
+      "message": "月額・年額どちらも、次回の更新1回だけ50%オフ。その後は通常料金に戻ります。メールアドレスにつき1回限りです。"
+   },
+   "options_account_cancel_retentionError": {
+      "message": "割引を適用できませんでした。もう一度お試しください。解約手続きも続けられます。"
+   },
+   "options_account_cancel_retentionNotEligible": {
+      "message": "現在の契約はこの割引の対象外です。"
+   },
+   "options_account_cancel_retentionProcessing": {
+      "message": "割引の適用を確認中です。少し待ってから、もう一度お試しください。"
+   },
+   "options_account_cancel_retentionSuccess": {
+      "message": "次回の請求は50%オフになります。その後は通常料金に戻ります。"
+   },
+   "options_account_cancel_retentionTitle": {
+      "message": "次回の更新を50%オフで続けませんか"
+   },
+   "options_account_cancel_submit": {
+      "message": "自動更新を停止する"
+   },
+   "options_account_cancel_submitting": {
+      "message": "キャンセルを処理しています…"
+   },
+   "options_account_cancel_successAlreadyScheduled": {
+      "message": "解約リクエストはすでに受け付け済みです。変更が必要な場合は自動更新を再開してください。"
+   },
+   "options_account_cancel_successRequested": {
+      "message": "解約リクエストを受け付けました。次回請求日まではPro機能をご利用いただけます。"
+   },
+   "options_account_cancel_title": {
+      "message": "自動更新を停止しますか？"
+   },
+   "options_account_cancel_toastAlreadyScheduled": {
+      "message": "解約リクエストはすでに登録済みです。"
+   },
+   "options_account_cancel_toastScheduled": {
+      "message": "解約を受け付けました。$1 までPro機能をご利用いただけます。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_header_description": {
+      "message": "アカウント情報の確認とPro認証を行います。"
+   },
+   "options_account_header_title": {
+      "message": "アカウント"
+   },
+   "options_account_plan_confirmResume": {
+      "message": "解約予約を取り消し、次回請求日から自動更新を再開します。続行しますか？"
+   },
+   "options_account_plan_loadingDetail": {
+      "message": "読み込み中です…"
+   },
+   "options_account_plan_loadingShort": {
+      "message": "取得中…"
+   },
+   "options_account_plan_manageButton": {
+      "message": "管理する"
+   },
+   "options_account_plan_menuResume": {
+      "message": "Proプランを再開する"
+   },
+   "options_account_plan_menuUpgrade": {
+      "message": "プランをアップグレードする"
+   },
+   "options_account_plan_metaEmailLabel": {
+      "message": "登録メール:"
+   },
+   "options_account_plan_metaNextPeriodLabel": {
+      "message": "次回更新予定:"
+   },
+   "options_account_plan_resumeAlreadyActive": {
+      "message": "自動更新はすでに有効になっています。"
+   },
+   "options_account_plan_resumeNote": {
+      "message": "自動更新を再開する場合は「Proプランを再開する」を選択してください。"
+   },
+   "options_account_plan_resumeSuccess": {
+      "message": "自動更新を再開しました。"
+   },
+   "options_account_plan_resume_error_authRequired": {
+      "message": "ログイン情報の確認に失敗しました。もう一度ログインしてから操作してください。"
+   },
+   "options_account_plan_resume_error_chromeUnavailable": {
+      "message": "ブラウザとの連携に失敗しました。Webブラウザ拡張機能を再読み込みしてからお試しください。"
+   },
+   "options_account_plan_resume_error_config": {
+      "message": "サーバー設定の問題により再開できませんでした。時間を置いて再度お試しください。"
+   },
+   "options_account_plan_resume_error_emailMismatch": {
+      "message": "ログイン中のアカウントと登録メールアドレスが一致しません。別のアカウントでログインしている可能性があります。"
+   },
+   "options_account_plan_resume_error_emailNotFound": {
+      "message": "ログイン情報からメールアドレスを確認できませんでした。再度ログインしてお試しください。"
+   },
+   "options_account_plan_resume_error_emailUnavailable": {
+      "message": "登録メールアドレスを取得できませんでした。もう一度ログインしてから操作してください。"
+   },
+   "options_account_plan_resume_error_generic": {
+      "message": "処理に失敗しました。しばらくしてから再度お試しください。"
+   },
+   "options_account_plan_resume_error_genericWithCode": {
+      "message": "処理に失敗しました（エラーコード: $1）。時間をおいて再度お試しください。"
+   },
+   "options_account_plan_resume_error_network": {
+      "message": "通信に失敗しました。ネットワーク環境を確認してからもう一度お試しください。"
+   },
+   "options_account_plan_resume_error_scheduledCancellationNotFound": {
+      "message": "解約予約が見つかりませんでした。状態を更新したので、最新の表示をご確認ください。"
+   },
+   "options_account_plan_resume_error_subscriptionAlreadyCanceled": {
+      "message": "すでに完全に解約済みのため自動更新を再開できません。必要な場合は再度ご購入ください。"
+   },
+   "options_account_plan_resume_error_subscriptionNotFound": {
+      "message": "サブスクリプション情報を確認できませんでした。サポートまでご連絡ください。"
+   },
+   "options_account_plan_sectionTitle": {
+      "message": "プラン管理"
+   },
+   "options_account_plan_statusActive": {
+      "message": "Proプランが有効です。"
+   },
+   "options_account_plan_statusCancelScheduled": {
+      "message": "解約手続き中です。請求期間の終了までは Pro の機能を引き続き利用できます。"
+   },
+   "options_account_plan_statusCancelScheduledWithDate": {
+      "message": "ご利用中のプランは$1 にキャンセルされます。"
+   },
+   "options_account_plan_statusExpired": {
+      "message": "Proプランの利用期間が終了しました。再度利用するには「プランをアップグレードする」を選択してください。"
+   },
+   "options_account_plan_statusFreeDescription": {
+      "message": "現在はFreeプランでご利用中です。Proコードを入力するとすぐに切り替わります。"
+   },
+   "options_account_plan_statusIncomplete": {
+      "message": "お支払いが完了していません。決済・本人認証の手続きを完了してください。"
+   },
+   "options_account_plan_statusIncompleteExpired": {
+      "message": "お支払い手続きの期限が切れました。もう一度お申し込みください。"
+   },
+   "options_account_plan_statusPastDue": {
+      "message": "お支払いに失敗しました。お支払い情報を更新して、引き続きご利用ください。"
+   },
+   "options_account_portal_errorWithCode": {
+      "message": "$1 (エラーコード: $2)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_portal_errors_authRecovering": {
+      "message": "認証状態を確認中です。しばらく待ってから自動的に再試行します。"
+   },
+   "options_account_portal_errors_chromeUnavailable": {
+      "message": "Webブラウザ拡張API が利用できません。拡張機能を再読み込みしてから再試行してください。"
+   },
+   "options_account_portal_errors_customerIdMissing": {
+      "message": "決済サービスの連携情報が見つかりません。購入直後の場合は数分お待ちいただいてから再試行してください。"
+   },
+   "options_account_portal_errors_customerNotFound": {
+      "message": "決済サービスの連携情報が見つかりません。サポートまでお問い合わせください。"
+   },
+   "options_account_portal_errors_networkError": {
+      "message": "ネットワークエラーが発生しました。通信環境を確認してから再試行してください。"
+   },
+   "options_account_portal_errors_networkTimeout": {
+      "message": "サーバーの応答がタイムアウトしました。しばらく待ってから再試行してください。"
+   },
+   "options_account_portal_errors_portalSessionFailed": {
+      "message": "お支払い管理ページへの接続に失敗しました。時間を置いて再試行するか、サポートにお問い合わせください。"
+   },
+   "options_account_portal_errors_rateLimited": {
+      "message": "短時間に多数のリクエストが行われました。数分後に再試行してください。"
+   },
+   "options_account_portal_errors_subscriptionInactive": {
+      "message": "現在アクティブなサブスクリプションが確認できません。再度ご購入いただくか、サポートまでご連絡ください。"
+   },
+   "options_account_portal_errors_tokenFailed": {
+      "message": "認証情報を取得できませんでした。認証コードを再入力してから再試行してください。"
+   },
+   "options_account_portal_errors_unauthorized": {
+      "message": "お支払い管理ページを利用するにはオプション画面で認証コードを入力し、Grabitにサインインしてください。"
+   },
+   "options_account_portal_loading": {
+      "message": "お支払い管理ページを準備しています…"
+   },
+   "options_account_portal_success": {
+      "message": "お支払い管理ページを新しいタブで開きました。"
+   },
+   "options_account_proGuide_sectionTitle": {
+      "message": "これから購入する方"
+   },
+   "options_account_reauthBanner": {
+      "message": "もう一度ログインしてください。"
+   },
+   "options_account_reauthBannerEmail": {
+      "message": "もう一度ログインしてください。前回のメールアドレスを入力しています。"
+   },
+   "options_account_security_notice": {
+      "message": "認証コードはProを有効化するための大切な情報です。他の人に共有しないでください。"
+   },
+   "options_account_signedIn_billingAction": {
+      "message": "請求情報を管理"
+   },
+   "options_account_signedIn_cancelScheduledDateLabel": {
+      "message": "解約予定日"
+   },
+   "options_account_signedIn_headerDescription": {
+      "message": "アカウント情報の確認とプラン・お支払いの管理を行います。"
+   },
+   "options_account_signedIn_loggedInText": {
+      "message": "としてログイン中です"
+   },
+   "options_account_signedIn_logout": {
+      "message": "ログアウト"
+   },
+   "options_account_signedIn_nextPeriodLabel": {
+      "message": "次回更新予定"
+   },
+   "options_account_signedIn_registeredEmailLabel": {
+      "message": "登録メール"
+   },
+   "options_account_signedIn_verifiedBadge": {
+      "message": "認証済み"
+   },
+   "options_account_status_cancelScheduled": {
+      "message": "解約予定"
+   },
+   "options_account_status_canceled": {
+      "message": "解約済み"
+   },
+   "options_account_status_expired": {
+      "message": "Proプラン期限切れ"
+   },
+   "options_account_status_free": {
+      "message": "Freeプラン"
+   },
+   "options_account_status_pastDue": {
+      "message": "支払い保留"
+   },
+   "options_account_status_pro": {
+      "message": "Proプラン"
+   },
+   "options_account_verification_authChecking": {
+      "message": "ログイン状態を確認中…"
+   },
+   "options_account_verification_authCheckingRetry": {
+      "message": "再読み込み"
+   },
+   "options_account_verification_authCheckingTimeout": {
+      "message": "ログイン状態の確認に時間がかかっています。再読み込みしてください。"
+   },
+   "options_account_verification_chromeWarning": {
+      "message": "Webブラウザ拡張機能のオプションページからアクセスしてください。通常のブラウザタブでは認証処理が実行できません。"
+   },
+   "options_account_verification_clearButton": {
+      "message": "クリア"
+   },
+   "options_account_verification_codeDescription": {
+      "message": "メールで受け取った認証コード"
+   },
+   "options_account_verification_codeLabel": {
+      "message": "認証コード"
+   },
+   "options_account_verification_codePlaceholder": {
+      "message": "Ab12Cd34Ef56"
+   },
+   "options_account_verification_completedDescription": {
+      "message": "ログイン中のアカウント情報を確認できます。"
+   },
+   "options_account_verification_completedTitle": {
+      "message": "認証済みです"
+   },
+   "options_account_verification_emailDescription": {
+      "message": "購入時に使用したメールアドレス"
+   },
+   "options_account_verification_emailLabel": {
+      "message": "メールアドレス"
+   },
+   "options_account_verification_emailPlaceholder": {
+      "message": "you@example.com"
+   },
+   "options_account_verification_errorCodeLabel": {
+      "message": "エラーコード:"
+   },
+   "options_account_verification_finalizing": {
+      "message": "ログインしました。契約情報を取得しています…"
+   },
+   "options_account_verification_loggedInSuffix": {
+      "message": "としてログイン中です。"
+   },
+   "options_account_verification_logout": {
+      "message": "ログアウトする"
+   },
+   "options_account_verification_logoutConfirmAction": {
+      "message": "ログアウトする"
+   },
+   "options_account_verification_logoutConfirmCancel": {
+      "message": "キャンセル"
+   },
+   "options_account_verification_logoutConfirmDescription": {
+      "message": "認証情報が削除され、Freeプランに戻ります。本当にログアウトしますか？"
+   },
+   "options_account_verification_logoutConfirmTitle": {
+      "message": "ログアウトの確認"
+   },
+   "options_account_verification_pricingCtaButton": {
+      "message": "料金プランを見る"
+   },
+   "options_account_verification_pricingCtaMessage": {
+      "message": "まだ Proプランの登録が完了していない方は、こちらから料金プランをご確認ください。"
+   },
+   "options_account_verification_registeredEmailLabel": {
+      "message": "登録メール:"
+   },
+   "options_account_verification_sectionTitle": {
+      "message": "購入済みの方：Proを有効化"
+   },
+   "options_account_verification_signingOut": {
+      "message": "ログアウト処理中…"
+   },
+   "options_account_verification_slowNotice": {
+      "message": "通信に時間がかかっています。このままお待ちください。"
+   },
+   "options_account_verification_suspended": {
+      "message": "契約状態を確認できないため、Pro機能を一時制限しています。ログイン状態は保持されています。確認に成功すると自動で解除されます。"
+   },
+   "options_account_verification_verifyButton": {
+      "message": "認証する"
+   },
+   "options_account_verification_verifying": {
+      "message": "認証中…"
+   },
+   "options_account_verify_errorWithCode": {
+      "message": "$1 (エラーコード: $2)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_verify_errors_authError": {
+      "message": "認証処理でエラーが発生しました。もう一度お試しください。"
+   },
+   "options_account_verify_errors_codeSuperseded": {
+      "message": "最新の認証コードが発行されています。メールで届いた最新のコードを入力してください。"
+   },
+   "options_account_verify_errors_configError": {
+      "message": "設定が不足しているため認証を完了できません。管理者にお問い合わせください。"
+   },
+   "options_account_verify_errors_customTokenFailed": {
+      "message": "認証トークンの生成に失敗しました。改善しない場合はサポートまでご連絡ください。"
+   },
+   "options_account_verify_errors_internalError": {
+      "message": "サーバー側でエラーが発生しました。時間を置いて再試行してください。"
+   },
+   "options_account_verify_errors_invalidInput": {
+      "message": "入力が不正です。メールアドレスと認証コード（英数字12桁）を確認してください。"
+   },
+   "options_account_verify_errors_networkError": {
+      "message": "ネットワークエラーが発生しました。通信環境を確認してから再試行してください。"
+   },
+   "options_account_verify_errors_networkTimeout": {
+      "message": "サーバーの応答がタイムアウトしました。しばらく待ってから再試行してください。"
+   },
+   "options_account_verify_errors_noResponse": {
+      "message": "バックグラウンドから応答がありません。拡張機能が有効か確認して再試行してください。"
+   },
+   "options_account_verify_errors_serverError": {
+      "message": "サーバー側で問題が発生しました。時間を置いて再試行してください。"
+   },
+   "options_account_verify_errors_unknownError": {
+      "message": "不明なエラーが発生しました。時間を置いて再試行してください。"
+   },
+   "options_account_verify_errors_verificationFailed": {
+      "message": "認証に失敗しました。入力内容をご確認ください。"
+   },
+   "options_account_verify_hints_codeLength": {
+      "message": "認証コードは英数字$1桁です（あと$2桁入力してください）。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_verify_hints_codePattern": {
+      "message": "認証コードには半角の英数字のみを入力してください。"
+   },
+   "options_account_verify_hints_emailFormat": {
+      "message": "メールアドレスの形式を確認してください。"
+   },
+   "options_account_verify_rateLimit_description": {
+      "message": "認証の試行回数が上限に達しました。時間を置いて、もう一度お試しください。"
+   },
+   "options_account_verify_rateLimit_elapsed": {
+      "message": "待機時間が経過しました。もう一度認証をお試しください。"
+   },
+   "options_account_verify_rateLimit_remaining": {
+      "message": "あと約$1分で再試行できます。"
+   },
+   "options_account_verify_rateLimit_title": {
+      "message": "認証を一時的に制限しています"
+   },
+   "options_account_verify_success_email": {
+      "message": "登録メール: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_verify_success_normal": {
+      "message": "認証に成功しました。ログインが完了しました。"
+   },
+   "options_account_verify_success_periodEnd": {
+      "message": "次回更新予定: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_d_addSite": {
+      "message": "サイトを追加"
+   },
+   "options_d_cardDesc_button": {
+      "message": "画像の左上に表示する保存ボタン"
+   },
+   "options_d_cardDesc_detect": {
+      "message": "ボタンと一括保存の対象にする画像"
+   },
+   "options_d_cardDesc_display": {
+      "message": "拡張機能の見た目と言語"
+   },
+   "options_d_cardDesc_download": {
+      "message": "保存する画像と速度"
+   },
+   "options_d_cardDesc_drag": {
+      "message": "画像をドラッグして保存"
+   },
+   "options_d_cardDesc_other": {
+      "message": "利用情報の送信"
+   },
+   "options_d_cardDesc_post": {
+      "message": "X・Instagram・pixivなどの投稿"
+   },
+   "options_d_cardDesc_section": {
+      "message": "一括保存とスクロール保存の対象範囲"
+   },
+   "options_d_cardDesc_storage": {
+      "message": "ダウンロードフォルダ内の保存場所と名前"
+   },
+   "options_d_card_display": {
+      "message": "表示"
+   },
+   "options_d_card_drag": {
+      "message": "ドラッグ＆ドロップ"
+   },
+   "options_d_card_storage": {
+      "message": "保存先とファイル名"
+   },
+   "options_d_commonHeaderDescription": {
+      "message": "すべてのサイトで使う基本の動作です。サイトごとの例外は[[サイト別設定]]で決めます。"
+   },
+   "options_d_commonOnly": {
+      "message": "全サイト共通"
+   },
+   "options_d_deleteSite": {
+      "message": "このサイトの設定を削除"
+   },
+   "options_d_downloadsPrefix": {
+      "message": "ダウンロード /"
+   },
+   "options_d_editorEmpty": {
+      "message": "左の一覧からサイトを選ぶと、ここで編集できます。"
+   },
+   "options_d_editorTabsLabel": {
+      "message": "設定の分類"
+   },
+   "options_d_hint_analytics": {
+      "message": "個人を特定する情報は送信しません"
+   },
+   "options_d_hint_autoInsert": {
+      "message": "オフでも、ポップアップから一時的に表示できます"
+   },
+   "options_d_hint_covered": {
+      "message": "ページの別の表示に隠れたボタンを出しません"
+   },
+   "options_d_hint_drag": {
+      "message": "標準でうまく動かないサイトだけ「拡張」を選んでください"
+   },
+   "options_d_hint_folderName": {
+      "message": "30文字以内"
+   },
+   "options_d_hint_format": {
+      "message": "JPGへの変換はProで利用できます"
+   },
+   "options_d_hint_legacy": {
+      "message": "誤検出の可能性があります"
+   },
+   "options_d_hint_minSize": {
+      "message": "これより小さい画像は対象外です（ドラッグ保存は除く）"
+   },
+   "options_d_hint_original": {
+      "message": "リンク先の高解像度の画像を保存します"
+   },
+   "options_d_hint_position": {
+      "message": "他の表示と重なる場合に調整します"
+   },
+   "options_d_hint_postEnabled": {
+      "message": "複数画像の投稿をまとめて保存するボタンを出します"
+   },
+   "options_d_hint_recommendedSection": {
+      "message": "サイトに合わせた範囲の候補を出します"
+   },
+   "options_d_hint_sectionEnabled": {
+      "message": "ボタン表示中に、範囲を指定して保存できます"
+   },
+   "options_d_hint_speed": {
+      "message": "失敗する場合は中速以下がおすすめです"
+   },
+   "options_d_legend": {
+      "message": "が付いた項目は、[[サイト別設定]]でサイトごとに変えられます。付いていない項目は、すべてのサイトで同じです。"
+   },
+   "options_d_noOverrides": {
+      "message": "なし（すべて共通設定）"
+   },
+   "options_d_notUsed": {
+      "message": "利用しない"
+   },
+   "options_d_noteAutoDelete": {
+      "message": "すべて共通設定です。保存すると、このサイトの登録は削除されます。"
+   },
+   "options_d_noteDisabled": {
+      "message": "上限を超えたため、この設定は無効です。保存しても反映されません。"
+   },
+   "options_d_noteSectionsKeep": {
+      "message": "保存済みセクションがあるため、このサイトの登録は残ります。"
+   },
+   "options_d_overLimitBanner": {
+      "message": "Freeの上限（$1件）を超えた$2件は無効になっています。ほかの登録を削除するか、Proにすると有効になります。"
+   },
+   "options_d_overrideSites": {
+      "message": "$1サイトで変更中"
+   },
+   "options_d_pageFolder_always": {
+      "message": "常に"
+   },
+   "options_d_pageFolder_bulkOnly": {
+      "message": "一括時のみ"
+   },
+   "options_d_resetDescription": {
+      "message": "共通設定と利用情報の送信設定を初期値に戻します。サイト別設定は変わりません。"
+   },
+   "options_d_rowOverrideCount": {
+      "message": "このサイトだけ $1項目"
+   },
+   "options_d_savedInstantly": {
+      "message": "変更はすぐに保存されます"
+   },
+   "options_d_savedSectionCount": {
+      "message": "保存済みセクション $1件"
+   },
+   "options_d_scopeLabel": {
+      "message": "適用URL"
+   },
+   "options_d_searchSites": {
+      "message": "サイトを検索"
+   },
+   "options_d_seePro": {
+      "message": "Proを見る"
+   },
+   "options_d_siteOnlySettings": {
+      "message": "このサイトだけの設定"
+   },
+   "options_d_siteOverridable": {
+      "message": "サイト別に変更可"
+   },
+   "options_d_sitesCount": {
+      "message": "登録 $1件 / 上限 $2件（セクションを含む）"
+   },
+   "options_d_sitesHeaderDescription": {
+      "message": "共通設定と違う動作にしたいサイトだけを登録します。変えた項目以外は共通設定に従います。"
+   },
+   "options_d_unsavedNote": {
+      "message": "保存するまで変更は反映されません"
+   },
+   "options_domains_add_button": {
+      "message": "追加"
+   },
+   "options_domains_additionalSectionMode_description": {
+      "message": "推奨セクションとは別に表示するセクションの指定方法を選択します。"
+   },
+   "options_domains_additionalSectionMode_label": {
+      "message": "追加のセクションの指定方法"
+   },
+   "options_domains_additionalSectionMode_option_automatic": {
+      "message": "自動（非推奨）"
+   },
+   "options_domains_additionalSectionMode_option_manual": {
+      "message": "手動"
+   },
+   "options_domains_additionalSectionMode_option_none": {
+      "message": "無し"
+   },
+   "options_domains_bulkIncludePostImages_description": {
+      "message": "セクション一括ダウンロード実行時などに、通常ダウンロードではなく投稿一括ダウンロードを優先して実行します。"
+   },
+   "options_domains_bulkIncludePostImages_label": {
+      "message": "他の一括DLに含まれる場合も​有効にする"
+   },
+   "options_domains_cancel_button": {
+      "message": "キャンセル"
+   },
+   "options_domains_customAnchor_delete": {
+      "message": "削除"
+   },
+   "options_domains_customAnchors_empty": {
+      "message": "このURL範囲には保存済みの指定がありません。"
+   },
+   "options_domains_customAnchors_title": {
+      "message": "保存済みのセクション指定"
+   },
+   "options_domains_delete_button": {
+      "message": "削除"
+   },
+   "options_domains_downloadButton_description": {
+      "message": "ページ読み込み時のダウンロードボタン自動表示を、このサイトだけ上書きします。"
+   },
+   "options_domains_downloadButton_label": {
+      "message": "表示"
+   },
+   "options_domains_downloadButton_option_common": {
+      "message": "共通設定"
+   },
+   "options_domains_downloadButton_option_hide": {
+      "message": "表示しない"
+   },
+   "options_domains_downloadButton_option_show": {
+      "message": "表示する"
+   },
+   "options_domains_downloadButton_position_description": {
+      "message": "他の表示と干渉する場合に調整してください。"
+   },
+   "options_domains_downloadButton_position_left": {
+      "message": "x"
+   },
+   "options_domains_downloadButton_position_title": {
+      "message": "表示位置"
+   },
+   "options_domains_downloadButton_position_top": {
+      "message": "y"
+   },
+   "options_domains_downloadButton_position_z": {
+      "message": "z"
+   },
+   "options_domains_dragDropMode_extended_note": {
+      "message": "画像のドラッグ検知を強化します。他のドラッグ操作と干渉する可能性があるため、標準でドラッグがうまく機能しないサイトのみご利用ください。"
+   },
+   "options_domains_dragDropMode_option_disabled": {
+      "message": "オフ"
+   },
+   "options_domains_dragDropMode_option_extended": {
+      "message": "拡張"
+   },
+   "options_domains_dragDropMode_option_normal": {
+      "message": "標準"
+   },
+   "options_domains_dragDropMode_tip_disabled": {
+      "message": "ドラッグ＆ドロップによるダウンロードをオフにします。"
+   },
+   "options_domains_dragDropMode_tip_normal": {
+      "message": "多くのサイトで他の操作と干渉しにくい、標準の検知モードです。"
+   },
+   "options_domains_dragDrop_description": {
+      "message": "画像のドラッグ操作の検知モードを設定します。特に問題がない場合は標準が推奨です。"
+   },
+   "options_domains_dragDrop_label": {
+      "message": "ドラッグ操作の検知"
+   },
+   "options_domains_edit_button": {
+      "message": "編集"
+   },
+   "options_domains_error_invalid_host": {
+      "message": "有効なドメインを入力してください"
+   },
+   "options_domains_feedback_limit": {
+      "message": "上限に達しました（$1件）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_feedback_save_failed": {
+      "message": "保存に失敗しました"
+   },
+   "options_domains_feedback_saved": {
+      "message": "保存しました"
+   },
+   "options_domains_formTitle_add": {
+      "message": "設定を追加"
+   },
+   "options_domains_formTitle_edit": {
+      "message": "設定を編集"
+   },
+   "options_domains_headerDescription": {
+      "message": "ドメインやパスごとに個別設定を行えます。"
+   },
+   "options_domains_headerTitle": {
+      "message": "サイト別設定"
+   },
+   "options_domains_host_label": {
+      "message": "ドメイン"
+   },
+   "options_domains_imageFormat_description": {
+      "message": "一部の形式（例: GIF, SVG）はPNG/JPGへ変換できません。HEIC/HEIFはJPGのみ対応します。"
+   },
+   "options_domains_imageFormat_label": {
+      "message": "保存形式"
+   },
+   "options_domains_imageFormat_option_jpg": {
+      "message": "JPGに変換"
+   },
+   "options_domains_imageFormat_option_original": {
+      "message": "オリジナル"
+   },
+   "options_domains_imageFormat_option_png": {
+      "message": "PNGに変換"
+   },
+   "options_domains_limit_dialog_close": {
+      "message": "閉じる"
+   },
+   "options_domains_limit_dialog_free_body": {
+      "message": "Proなら上限$1件まで登録できます。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_limit_dialog_free_title": {
+      "message": "Freeではこれ以上登録できません。"
+   },
+   "options_domains_limit_dialog_manage": {
+      "message": "サイト別設定を管理"
+   },
+   "options_domains_limit_dialog_pro_body": {
+      "message": "不要なサイト別設定を削除してください。"
+   },
+   "options_domains_limit_dialog_pro_title": {
+      "message": "上限$1件に達しました。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_limit_dialog_upgrade": {
+      "message": "Proにアップグレード"
+   },
+   "options_domains_list_count_meta": {
+      "message": "登録 $1 件",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_list_empty": {
+      "message": "まだ登録されていません。"
+   },
+   "options_domains_list_limit_meta": {
+      "message": "上限 $1 件",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_list_meta": {
+      "message": "上限 $1 件 / 登録 $2 件",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_domains_list_title": {
+      "message": "登録一覧"
+   },
+   "options_domains_loadError": {
+      "message": "設定を読み込めませんでした。再試行してください。"
+   },
+   "options_domains_loading": {
+      "message": "読み込み中…"
+   },
+   "options_domains_manualSectionSelectionButton_description": {
+      "message": "画像上のダウンロードボタン付近に、手動で範囲を指定するボタンを表示します。"
+   },
+   "options_domains_manualSectionSelectionButton_label": {
+      "message": "画像上にセクション指定ボタンを表示する"
+   },
+   "options_domains_minImageSize_common": {
+      "message": "共通設定"
+   },
+   "options_domains_minImageSize_description": {
+      "message": "この値より小さい画像は検出されないため、ボタンは表示されず、一括ダウンロード / 自動スクロール一括ダウンロードにも含まれません。"
+   },
+   "options_domains_minImageSize_label": {
+      "message": "検出最小サイズ"
+   },
+   "options_domains_path_label": {
+      "message": "パス"
+   },
+   "options_domains_postBulk_downloadButton_description": {
+      "message": "X / Instagram / pixiv など一部のサイトの投稿に対応。"
+   },
+   "options_domains_postBulk_downloadButton_label": {
+      "message": "有効にする"
+   },
+   "options_domains_postBulk_section_description": {
+      "message": "同じ投稿に画像が複数ある場合に、一括でダウンロードできるボタンを表示します。（通常のダウンロードボタンが表示されている場合のみ有効）"
+   },
+   "options_domains_postBulk_section_title": {
+      "message": "投稿一括ダウンロード"
+   },
+   "options_domains_preferOriginal_description": {
+      "message": "利用可能な場合、リンク先ページから最も高解像度の画像をダウンロードします。"
+   },
+   "options_domains_preferOriginal_label": {
+      "message": "原寸サイズを優先して保存"
+   },
+   "options_domains_recommendedSectionDisplay_description": {
+      "message": "サイトに用意された推奨セクションを表示します。利用者が指定したセクションには影響しません。"
+   },
+   "options_domains_recommendedSectionDisplay_label": {
+      "message": "推奨セクションを表示する"
+   },
+   "options_domains_row_disabled": {
+      "message": "無効（上限超過）"
+   },
+   "options_domains_row_minImageSize": {
+      "message": "検出最小サイズ: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_row_updatedAt": {
+      "message": "更新日: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_save_button": {
+      "message": "保存する"
+   },
+   "options_domains_scope_help": {
+      "message": "URLにこの文字列が含まれるページに適用します。"
+   },
+   "options_domains_scope_label": {
+      "message": "設定の対象URL"
+   },
+   "options_domains_sectionAutoDetection_description": {
+      "message": "従来の汎用的な自動検出を有効にします。誤検出の可能性があるため非推奨です。"
+   },
+   "options_domains_sectionAutoDetection_label": {
+      "message": "レガシーモードを有効にする（非推奨）"
+   },
+   "options_domains_sectionDownloadButtonInsertion_description": {
+      "message": "一括ダウンロードとスクロールダウンロードの対象範囲をセクションとして指定できます。ダウンロードボタンを表示しているときのみ表示されます。"
+   },
+   "options_domains_sectionDownloadButtonInsertion_label": {
+      "message": "有効にする"
+   },
+   "options_domains_sectionDownloadButtonInsertion_section_title": {
+      "message": "セクション"
+   },
+   "options_domains_sectionShiftUp_description": {
+      "message": "このサイトでのセクション操作ボタンの位置を選びます。"
+   },
+   "options_domains_sectionShiftUp_label": {
+      "message": "セクション操作ボタンの位置"
+   },
+   "options_domains_section_detection": {
+      "message": "画像検出"
+   },
+   "options_domains_section_detection_description": {
+      "message": "ダウンロードボタンと一括ダウンロードの対象画像の検出条件を設定します。（ドラッグ＆ドロップは対象外）"
+   },
+   "options_domains_section_download": {
+      "message": "ダウンロード"
+   },
+   "options_domains_section_download_button": {
+      "message": "ダウンロードボタン"
+   },
+   "options_domains_section_download_button_description": {
+      "message": "画像の左上にダウンロードボタンを表示します。"
+   },
+   "options_domains_section_other": {
+      "message": "ドラッグ＆ドロップダウンロード"
+   },
+   "options_domains_section_other_description": {
+      "message": "ドラッグ＆ドロップで画像をダウンロードできるようにします。"
+   },
+   "options_domains_section_scope": {
+      "message": "設定の対象URL"
+   },
+   "options_domains_section_speed": {
+      "message": "速度"
+   },
+   "options_domains_showPageSectionButton_description": {
+      "message": "ページ全体を対象にしたセクション操作ボタンを画面右上に表示します。"
+   },
+   "options_domains_showPageSectionButton_label": {
+      "message": "ページ全体のセクションを表示する"
+   },
+   "options_domains_speed_description": {
+      "message": "一括ダウンロード時は、ダウンロードの間隔が短くなります。ダウンロードが失敗する場合は「中速」以下を推奨します。"
+   },
+   "options_domains_speed_label": {
+      "message": "速度"
+   },
+   "options_domains_speed_option_high": {
+      "message": "高速"
+   },
+   "options_domains_speed_option_low": {
+      "message": "低速"
+   },
+   "options_domains_speed_option_medium": {
+      "message": "中速"
+   },
+   "options_domains_speed_option_ultra": {
+      "message": "超高速"
+   },
+   "options_domains_speed_useCommon": {
+      "message": "共通設定"
+   },
+   "options_domains_useCommon_label": {
+      "message": "共通設定"
+   },
+   "options_download_additionalSectionMode_description": {
+      "message": "推奨セクションとは別に表示するセクションの指定方法を選択します。"
+   },
+   "options_download_additionalSectionMode_option_automatic": {
+      "message": "自動（非推奨）"
+   },
+   "options_download_additionalSectionMode_option_manual": {
+      "message": "手動"
+   },
+   "options_download_additionalSectionMode_option_none": {
+      "message": "無し"
+   },
+   "options_download_additionalSectionMode_title": {
+      "message": "追加のセクションの指定方法"
+   },
+   "options_download_analyticsConsent_aria": {
+      "message": "利用情報の送信に同意する"
+   },
+   "options_download_analyticsConsent_description": {
+      "message": "使用統計データと障害レポートを自動送信して、Grabitの機能向上にご協力ください。"
+   },
+   "options_download_analyticsConsent_details": {
+      "message": "詳細"
+   },
+   "options_download_analyticsConsent_error": {
+      "message": "利用情報の送信設定を保存できませんでした。"
+   },
+   "options_download_analyticsConsent_label": {
+      "message": "同意して送信する"
+   },
+   "options_download_analyticsConsent_loadError": {
+      "message": "設定を読み込めませんでした。再試行してください。"
+   },
+   "options_download_analyticsConsent_loading": {
+      "message": "設定を読み込んでいます…"
+   },
+   "options_download_analyticsConsent_pending": {
+      "message": "利用情報の送信設定を保存しています…"
+   },
+   "options_download_analyticsConsent_success": {
+      "message": "利用情報の送信設定を保存しました。"
+   },
+   "options_download_analyticsConsent_title": {
+      "message": "使用統計データと障害レポートの送信"
+   },
+   "options_download_autoInsert_description": {
+      "message": "全ページでページ読み込み時にダウンロードボタンを自動で表示します。"
+   },
+   "options_download_autoInsert_title": {
+      "message": "表示"
+   },
+   "options_download_bulkIncludePostImages_description": {
+      "message": "セクション一括ダウンロード実行時などに、通常ダウンロードではなく投稿一括ダウンロードを優先して実行します。"
+   },
+   "options_download_bulkIncludePostImages_title": {
+      "message": "他の一括DLに含まれる場合も​有効にする"
+   },
+   "options_download_buttonSize_description": {
+      "message": "ダウンロードボタンの表示サイズを設定します。"
+   },
+   "options_download_buttonSize_error": {
+      "message": "ボタンサイズの保存に失敗しました。"
+   },
+   "options_download_buttonSize_option_large": {
+      "message": "大"
+   },
+   "options_download_buttonSize_option_medium": {
+      "message": "中"
+   },
+   "options_download_buttonSize_option_small": {
+      "message": "小"
+   },
+   "options_download_buttonSize_pending": {
+      "message": "ボタンサイズを保存しています…"
+   },
+   "options_download_buttonSize_success": {
+      "message": "ボタンサイズを$1に設定しました。"
+   },
+   "options_download_buttonSize_title": {
+      "message": "表示サイズ"
+   },
+   "options_download_commonDownloadButtonPosition_description": {
+      "message": "基本の位置です（サイト推奨がある場合はそちらが優先されます）。"
+   },
+   "options_download_commonDownloadButtonPosition_left": {
+      "message": "x"
+   },
+   "options_download_commonDownloadButtonPosition_title": {
+      "message": "表示位置"
+   },
+   "options_download_commonDownloadButtonPosition_top": {
+      "message": "y"
+   },
+   "options_download_commonDownloadButtonPosition_z": {
+      "message": "z"
+   },
+   "options_download_dateFolderFormat_error": {
+      "message": "日付フォルダ形式を保存できませんでした。"
+   },
+   "options_download_dateFolderFormat_pending": {
+      "message": "日付フォルダ形式を保存しています…"
+   },
+   "options_download_dateFolderFormat_success": {
+      "message": "日付フォルダ形式を保存しました。"
+   },
+   "options_download_dateFolder_description": {
+      "message": "ダウンロードした日付のフォルダを作成します。専用フォルダが有効な場合は、その中に作成します。"
+   },
+   "options_download_dateFolder_disabled": {
+      "message": "日付フォルダを無効にしました。"
+   },
+   "options_download_dateFolder_enabled": {
+      "message": "日付フォルダを有効にしました。"
+   },
+   "options_download_dateFolder_error": {
+      "message": "日付フォルダ設定を保存できませんでした。"
+   },
+   "options_download_dateFolder_format_title": {
+      "message": "フォルダ形式"
+   },
+   "options_download_dateFolder_format_yyyy_mm_dd": {
+      "message": "YYYY-MM-DD"
+   },
+   "options_download_dateFolder_format_yyyymmdd": {
+      "message": "YYYYMMDD"
+   },
+   "options_download_dateFolder_pending": {
+      "message": "日付フォルダ設定を保存しています…"
+   },
+   "options_download_dateFolder_title": {
+      "message": "日付フォルダへ保存する"
+   },
+   "options_download_dateFolder_toggleAria": {
+      "message": "日付フォルダへ保存する"
+   },
+   "options_download_datetimePrefix_aria": {
+      "message": "先頭に日時をつける"
+   },
+   "options_download_datetimePrefix_description": {
+      "message": "ファイル名の先頭に日時を付与します（一括ダウンロード / 自動スクロール一括ダウンロード時は開始時刻で統一）。"
+   },
+   "options_download_datetimePrefix_error": {
+      "message": "先頭に日時をつける設定を保存できませんでした。"
+   },
+   "options_download_datetimePrefix_option_date": {
+      "message": "YYYYMMDD"
+   },
+   "options_download_datetimePrefix_option_date_dash": {
+      "message": "YYYY-MM-DD"
+   },
+   "options_download_datetimePrefix_option_millis": {
+      "message": "YYYYMMDD_HHMMSS_SSS"
+   },
+   "options_download_datetimePrefix_option_none": {
+      "message": "付与しない"
+   },
+   "options_download_datetimePrefix_option_seconds": {
+      "message": "YYYYMMDD_HHMMSS"
+   },
+   "options_download_datetimePrefix_option_time_millis": {
+      "message": "HHMMSS_SSS"
+   },
+   "options_download_datetimePrefix_option_time_seconds": {
+      "message": "HHMMSS"
+   },
+   "options_download_datetimePrefix_pending": {
+      "message": "先頭に日時をつける設定を保存しています…"
+   },
+   "options_download_datetimePrefix_success": {
+      "message": "先頭に日時をつける設定を保存しました。"
+   },
+   "options_download_datetimePrefix_title": {
+      "message": "先頭に日時をつける"
+   },
+   "options_download_dedicatedFolder_checkboxAria": {
+      "message": "専用フォルダに保存する"
+   },
+   "options_download_dedicatedFolder_checkboxLabel": {
+      "message": "使用する"
+   },
+   "options_download_dedicatedFolder_description": {
+      "message": "ブラウザーで設定した保存先の中に、Grabit専用フォルダを作成します。"
+   },
+   "options_download_dedicatedFolder_disableLabel": {
+      "message": "無効"
+   },
+   "options_download_dedicatedFolder_disabled": {
+      "message": "専用フォルダを無効にしました。"
+   },
+   "options_download_dedicatedFolder_enabled": {
+      "message": "専用フォルダを有効にしました。"
+   },
+   "options_download_dedicatedFolder_error": {
+      "message": "専用フォルダ設定の保存に失敗しました。"
+   },
+   "options_download_dedicatedFolder_pending": {
+      "message": "専用フォルダ設定を保存しています…"
+   },
+   "options_download_dedicatedFolder_title": {
+      "message": "専用フォルダに保存する"
+   },
+   "options_download_destination_order_note": {
+      "message": "専用フォルダ / 日付フォルダ / ページ別フォルダの順で保存します。"
+   },
+   "options_download_destination_section_title": {
+      "message": "保存先"
+   },
+   "options_download_dragDropDisable_description": {
+      "message": "画像のドラッグ操作の検知モードを設定します。特に問題がない場合は標準が推奨です。"
+   },
+   "options_download_dragDropDisable_title": {
+      "message": "ドラッグ操作の検知"
+   },
+   "options_download_dragDropMode_extended_note": {
+      "message": "画像のドラッグ検知を強化します。他のドラッグ操作と干渉する可能性があるため、標準でドラッグがうまく機能しないサイトのみご利用ください。"
+   },
+   "options_download_dragDropMode_option_disabled": {
+      "message": "オフ"
+   },
+   "options_download_dragDropMode_option_extended": {
+      "message": "拡張"
+   },
+   "options_download_dragDropMode_option_normal": {
+      "message": "標準"
+   },
+   "options_download_dragDropMode_tip_disabled": {
+      "message": "ドラッグ＆ドロップによるダウンロードをオフにします。"
+   },
+   "options_download_dragDropMode_tip_normal": {
+      "message": "多くのサイトで他の操作と干渉しにくい、標準の検知モードです。"
+   },
+   "options_download_duplicate_description": {
+      "message": "同じ名前のファイルが存在する場合の処理。"
+   },
+   "options_download_duplicate_option_overwrite": {
+      "message": "上書き保存"
+   },
+   "options_download_duplicate_option_rename": {
+      "message": "番号を付けて保存"
+   },
+   "options_download_duplicate_option_skip": {
+      "message": "スキップ"
+   },
+   "options_download_duplicate_title": {
+      "message": "ファイル名が重複した場合の処理"
+   },
+   "options_download_feedback_closeAria": {
+      "message": "通知を閉じる"
+   },
+   "options_download_feedback_detail_chromeUnavailable": {
+      "message": "Webブラウザ拡張API が利用できないため、オプションタブを開き直して再試行してください。"
+   },
+   "options_download_feedback_detail_errorCode": {
+      "message": "エラーコード: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_download_feedback_detail_saveFailed": {
+      "message": "バックグラウンドで設定の保存に失敗しました。時間を置いて再試行してください。"
+   },
+   "options_download_feedback_detail_timeout": {
+      "message": "バックグラウンドから応答がありませんでした。拡張機能を再起動して再試行してください。"
+   },
+   "options_download_feedback_reload": {
+      "message": "再読み込み"
+   },
+   "options_download_feedback_status_error": {
+      "message": "設定の保存に失敗しました。"
+   },
+   "options_download_feedback_status_saving": {
+      "message": "設定を保存しています…"
+   },
+   "options_download_feedback_status_success": {
+      "message": "設定を保存しました。"
+   },
+   "options_download_filenamePreferDisplayImageName_aria": {
+      "message": "表示画像のファイル名を優先する"
+   },
+   "options_download_filenamePreferDisplayImageName_description": {
+      "message": "原寸画像をダウンロードする場合でも、原寸画像のファイル名ではなく、表示画像のファイル名を優先して保存します。表示画像の名前には「300x300」などのサイズ表記が含まれることがあります。ただし、複数の画像で共通の名前になっていて画像を区別できない場合は、原寸画像のファイル名を使います。"
+   },
+   "options_download_filenamePreferDisplayImageName_disabled": {
+      "message": "表示画像のファイル名を優先する設定を無効にしました。"
+   },
+   "options_download_filenamePreferDisplayImageName_enabled": {
+      "message": "表示画像のファイル名を優先する設定を有効にしました。"
+   },
+   "options_download_filenamePreferDisplayImageName_error": {
+      "message": "表示画像のファイル名を優先する設定を保存できませんでした。"
+   },
+   "options_download_filenamePreferDisplayImageName_pending": {
+      "message": "表示画像のファイル名を優先する設定を保存しています…"
+   },
+   "options_download_filenamePreferDisplayImageName_title": {
+      "message": "表示画像のファイル名を優先する"
+   },
+   "options_download_filenameUsePageName_aria": {
+      "message": "ページ名をファイル名とする"
+   },
+   "options_download_filenameUsePageName_description": {
+      "message": "画像をダウンロードしたページのタイトルをファイル名にします。"
+   },
+   "options_download_filenameUsePageName_disabled": {
+      "message": "ページ名をファイル名とする設定を無効にしました。"
+   },
+   "options_download_filenameUsePageName_enabled": {
+      "message": "ページ名をファイル名とする設定を有効にしました。"
+   },
+   "options_download_filenameUsePageName_error": {
+      "message": "ページ名をファイル名とする設定を保存できませんでした。"
+   },
+   "options_download_filenameUsePageName_pending": {
+      "message": "ページ名をファイル名とする設定を保存しています…"
+   },
+   "options_download_filenameUsePageName_title": {
+      "message": "ページ名をファイル名とする"
+   },
+   "options_download_filename_section_title": {
+      "message": "ファイル名"
+   },
+   "options_download_folderName_description": {
+      "message": "ブラウザーで設定した保存先の中に作成されるフォルダ名。"
+   },
+   "options_download_folderName_error": {
+      "message": "フォルダ名の保存に失敗しました。"
+   },
+   "options_download_folderName_pending": {
+      "message": "フォルダ名を保存しています…"
+   },
+   "options_download_folderName_success": {
+      "message": "フォルダ名を保存しました。"
+   },
+   "options_download_folderName_title": {
+      "message": "フォルダ名"
+   },
+   "options_download_folderName_validation_dotsOnly": {
+      "message": "フォルダ名に使用できない文字列です。"
+   },
+   "options_download_folderName_validation_invalidCharacters": {
+      "message": "使用できない文字が含まれています。"
+   },
+   "options_download_folderName_validation_invalidEdges": {
+      "message": "先頭または末尾に使用できない文字が含まれています。"
+   },
+   "options_download_folderName_validation_required": {
+      "message": "フォルダ名を入力してください。"
+   },
+   "options_download_folderName_validation_reserved": {
+      "message": "このフォルダ名は使用できません。"
+   },
+   "options_download_folderName_validation_tooLong": {
+      "message": "フォルダ名は30文字以内で入力してください。"
+   },
+   "options_download_headerDescription": {
+      "message": "ダウンロードボタンや保存方法など、共通の動作を設定します。"
+   },
+   "options_download_headerTitle": {
+      "message": "共通設定"
+   },
+   "options_download_hideButtonWhenCovered_description": {
+      "message": "画像にポップアップなどの前面要素が重なっている場合、ダウンロードボタンがその上に表示されないようにします。一部のページでは、透明なレイヤーなどの影響でボタンが表示されないことがあります。その場合はOFFにしてください。"
+   },
+   "options_download_hideButtonWhenCovered_title": {
+      "message": "前面要素があるとき非表示"
+   },
+   "options_download_imageFormat_description": {
+      "message": "一部の形式（例: GIF, SVG）はPNG/JPGへ変換できません。HEIC/HEIFはJPGのみ対応します。"
+   },
+   "options_download_imageFormat_error": {
+      "message": "保存形式の保存に失敗しました。"
+   },
+   "options_download_imageFormat_option_jpg": {
+      "message": "JPGに変換"
+   },
+   "options_download_imageFormat_option_original": {
+      "message": "オリジナル"
+   },
+   "options_download_imageFormat_option_png": {
+      "message": "PNGに変換"
+   },
+   "options_download_imageFormat_pending": {
+      "message": "保存形式を保存しています…"
+   },
+   "options_download_imageFormat_success": {
+      "message": "保存形式を$1に設定しました。"
+   },
+   "options_download_imageFormat_title": {
+      "message": "保存形式"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_centerSquare": {
+      "message": "中心正方形"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_description": {
+      "message": "平均色判定に使用する画像領域の扱いを選択します。"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_error": {
+      "message": "平均色判定方式の保存に失敗しました"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_fullImage": {
+      "message": "全体縮小 + 中央32×32"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_pending": {
+      "message": "平均色判定方式を保存中..."
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_success": {
+      "message": "平均色判定方式を保存しました: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_title": {
+      "message": "リンク先最大画像の平均色判定方式"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_description": {
+      "message": "このサイズを超える場合は検証をスキップしてダウンロードします。"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_error": {
+      "message": "リンク先最大画像の検証上限を保存できませんでした。"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_pending": {
+      "message": "リンク先最大画像の検証上限を保存しています…"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_success": {
+      "message": "リンク先最大画像の検証上限を保存しました。"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_title": {
+      "message": "リンク先最大画像の検証上限"
+   },
+   "options_download_log_saveFailed": {
+      "message": "設定の保存に失敗しました"
+   },
+   "options_download_manualSectionSelectionButton_description": {
+      "message": "画像上のダウンロードボタン付近に、手動で範囲を指定するボタンを表示します。"
+   },
+   "options_download_manualSectionSelectionButton_title": {
+      "message": "画像上にセクション指定ボタンを表示する"
+   },
+   "options_download_midStart_description": {
+      "message": "ページの途中で自動スクロール一括ダウンロードを開始し、上の画像が保存できないときの動作です。"
+   },
+   "options_download_midStart_option_ask": {
+      "message": "毎回確認する"
+   },
+   "options_download_midStart_option_here": {
+      "message": "ここから開始"
+   },
+   "options_download_midStart_option_top": {
+      "message": "先頭から開始"
+   },
+   "options_download_midStart_saveFailed": {
+      "message": "途中から開始したときの設定を保存できませんでした。"
+   },
+   "options_download_midStart_title": {
+      "message": "途中から開始したとき"
+   },
+   "options_download_minImageSize_description": {
+      "message": "この値より小さい画像は検出されないため、ボタンは表示されず、一括ダウンロード / 自動スクロール一括ダウンロードにも含まれません。"
+   },
+   "options_download_minImageSize_error": {
+      "message": "検出最小サイズを保存できませんでした。"
+   },
+   "options_download_minImageSize_pending": {
+      "message": "検出最小サイズを保存しています…"
+   },
+   "options_download_minImageSize_success": {
+      "message": "検出最小サイズを保存しました。"
+   },
+   "options_download_minImageSize_title": {
+      "message": "検出最小サイズ"
+   },
+   "options_download_pageFolder_bulkOnlyCheckbox": {
+      "message": "一括ダウンロード時のみ"
+   },
+   "options_download_pageFolder_checkboxAria": {
+      "message": "ページ別フォルダに保存する"
+   },
+   "options_download_pageFolder_description": {
+      "message": "ダウンロードしたページごとにフォルダを作成します。専用フォルダや日付フォルダが有効な場合は、その中に作成します。"
+   },
+   "options_download_pageFolder_error": {
+      "message": "ページフォルダの利用設定を保存できませんでした。"
+   },
+   "options_download_pageFolder_option_always": {
+      "message": "常に利用"
+   },
+   "options_download_pageFolder_option_bulkOnly": {
+      "message": "一括ダウンロード時のみ"
+   },
+   "options_download_pageFolder_option_never": {
+      "message": "利用しない"
+   },
+   "options_download_pageFolder_pending": {
+      "message": "ページフォルダの利用設定を保存しています…"
+   },
+   "options_download_pageFolder_success": {
+      "message": "ページフォルダの利用設定を保存しました。"
+   },
+   "options_download_pageFolder_title": {
+      "message": "ページ別フォルダに保存する"
+   },
+   "options_download_postBulk_downloadButton_description": {
+      "message": "X / Instagram / pixiv など一部のサイトの投稿に対応。"
+   },
+   "options_download_postBulk_downloadButton_title": {
+      "message": "有効にする"
+   },
+   "options_download_postBulk_section_description": {
+      "message": "同じ投稿に画像が複数ある場合に、一括でダウンロードできるボタンを表示します。（通常のダウンロードボタンが表示されている場合のみ有効）"
+   },
+   "options_download_postBulk_section_title": {
+      "message": "投稿一括ダウンロード"
+   },
+   "options_download_preferOriginalDisable_description": {
+      "message": "利用可能な場合、リンク先ページから最も高解像度の画像をダウンロードします。"
+   },
+   "options_download_preferOriginalDisable_title": {
+      "message": "原寸サイズを優先して保存"
+   },
+   "options_download_recommendedSectionDisplay_description": {
+      "message": "サイトに用意された推奨セクションを表示します。利用者が指定したセクションには影響しません。"
+   },
+   "options_download_recommendedSectionDisplay_title": {
+      "message": "推奨セクションを表示する"
+   },
+   "options_download_reset_button": {
+      "message": "デフォルト設定に戻す"
+   },
+   "options_download_reset_confirm_cancel": {
+      "message": "キャンセル"
+   },
+   "options_download_reset_confirm_description": {
+      "message": "表示言語を含む共通設定と利用情報の送信設定を既定値に戻します。サイト別設定は変更されません。"
+   },
+   "options_download_reset_confirm_ok": {
+      "message": "OK"
+   },
+   "options_download_reset_confirm_title": {
+      "message": "デフォルト設定に戻しますか？"
+   },
+   "options_download_reset_error": {
+      "message": "デフォルト設定へ戻せませんでした。"
+   },
+   "options_download_reset_pending": {
+      "message": "デフォルト設定へ戻しています…"
+   },
+   "options_download_reset_section_description": {
+      "message": "表示言語を含む共通設定を既定値に戻します。サイト別設定は変更されません。"
+   },
+   "options_download_reset_section_title": {
+      "message": "設定のリセット"
+   },
+   "options_download_reset_success": {
+      "message": "デフォルト設定へ戻しました。"
+   },
+   "options_download_sectionAutoDetection_description": {
+      "message": "従来の汎用的な自動検出を有効にします。誤検出の可能性があるため非推奨です。"
+   },
+   "options_download_sectionAutoDetection_title": {
+      "message": "レガシーモードを有効にする（非推奨）"
+   },
+   "options_download_sectionDownloadButtonInsertion_description": {
+      "message": "一括ダウンロードとスクロールダウンロードの対象範囲をセクションとして指定できます。ダウンロードボタンを表示しているときのみ表示されます。"
+   },
+   "options_download_sectionDownloadButtonInsertion_section_title": {
+      "message": "セクション"
+   },
+   "options_download_sectionDownloadButtonInsertion_title": {
+      "message": "有効にする"
+   },
+   "options_download_section_analytics": {
+      "message": "利用情報の送信"
+   },
+   "options_download_section_detection": {
+      "message": "画像検出"
+   },
+   "options_download_section_detection_description": {
+      "message": "ダウンロードボタンと一括ダウンロードの対象画像の検出条件を設定します。（ドラッグ＆ドロップは対象外）"
+   },
+   "options_download_section_download_button": {
+      "message": "ダウンロードボタン"
+   },
+   "options_download_section_download_button_description": {
+      "message": "画像の左上にダウンロードボタンを表示します。"
+   },
+   "options_download_section_image_download": {
+      "message": "ダウンロード"
+   },
+   "options_download_section_misc": {
+      "message": "その他"
+   },
+   "options_download_section_other": {
+      "message": "ドラッグ＆ドロップダウンロード"
+   },
+   "options_download_section_other_description": {
+      "message": "ドラッグ＆ドロップで画像をダウンロードできるようにします。"
+   },
+   "options_download_section_speed": {
+      "message": "速度"
+   },
+   "options_download_section_storage": {
+      "message": "保存設定"
+   },
+   "options_download_sequence_aria": {
+      "message": "一括ダウンロード時に連番を付ける"
+   },
+   "options_download_sequence_description": {
+      "message": "ページ上の表示順に合わせてファイル名の先頭へ連番を付けます。"
+   },
+   "options_download_sequence_error": {
+      "message": "一括ダウンロード時の連番設定を保存できませんでした。"
+   },
+   "options_download_sequence_pending": {
+      "message": "一括ダウンロード時の連番設定を保存しています…"
+   },
+   "options_download_sequence_success": {
+      "message": "一括ダウンロード時の連番設定を保存しました。"
+   },
+   "options_download_sequence_title": {
+      "message": "一括ダウンロード時に連番を付与する"
+   },
+   "options_download_showPageSectionButton_description": {
+      "message": "ページ全体を対象にしたセクション操作ボタンを画面右上に表示します。"
+   },
+   "options_download_showPageSectionButton_title": {
+      "message": "ページ全体のセクションを表示する"
+   },
+   "options_download_speed_description": {
+      "message": "一括ダウンロード時は、ダウンロードの間隔が短くなります。ダウンロードが失敗する場合は「中速」以下を推奨します。"
+   },
+   "options_download_speed_error": {
+      "message": "速度設定の保存に失敗しました。"
+   },
+   "options_download_speed_limit_remaining_label": {
+      "message": "通常速度で使える残り回数（24時間）"
+   },
+   "options_download_speed_limit_remaining_unlimited": {
+      "message": "制限なし"
+   },
+   "options_download_speed_option_high": {
+      "message": "高速"
+   },
+   "options_download_speed_option_low": {
+      "message": "低速"
+   },
+   "options_download_speed_option_medium": {
+      "message": "中速"
+   },
+   "options_download_speed_option_ultra": {
+      "message": "超高速"
+   },
+   "options_download_speed_pending": {
+      "message": "速度設定を保存しています…"
+   },
+   "options_download_speed_success": {
+      "message": "速度を$1に設定しました。"
+   },
+   "options_download_speed_title": {
+      "message": "速度"
+   },
+   "options_download_uiLanguage_description": {
+      "message": "拡張機能内の表示言語を選択します。"
+   },
+   "options_download_uiLanguage_option_de": {
+      "message": "Deutsch"
+   },
+   "options_download_uiLanguage_option_en": {
+      "message": "English"
+   },
+   "options_download_uiLanguage_option_ja": {
+      "message": "日本語"
+   },
+   "options_download_uiLanguage_option_pl": {
+      "message": "Polski"
+   },
+   "options_download_uiLanguage_option_system": {
+      "message": "ブラウザ言語に従う"
+   },
+   "options_download_uiLanguage_option_zh_CN": {
+      "message": "简体中文"
+   },
+   "options_download_uiLanguage_option_zh_TW": {
+      "message": "繁體中文"
+   },
+   "options_download_uiLanguage_title": {
+      "message": "表示言語"
+   },
+   "options_download_usage_count_label": {
+      "message": "一括保存の残り回数（7日間）"
+   },
+   "options_download_usage_domain_label": {
+      "message": "追加できるサイト設定"
+   },
+   "options_download_usage_remaining_suffix": {
+      "message": "残り"
+   },
+   "options_download_usage_reset_action": {
+      "message": "開発者用: 利用回数リセット"
+   },
+   "options_download_usage_reset_label": {
+      "message": "リセット"
+   },
+   "options_download_usage_section_title": {
+      "message": "無料で使える残り枠"
+   },
+   "options_download_useRecommendedButtonPosition_description": {
+      "message": "ボタンの表示位置など、サイト別の推奨設定が利用できる場合は自動的に適用します。"
+   },
+   "options_download_useRecommendedButtonPosition_title": {
+      "message": "表示位置にサイト別の推奨設定を使う"
+   },
+   "options_help_docs_action": {
+      "message": "開く"
+   },
+   "options_help_docs_description": {
+      "message": "使用方法とFAQ。"
+   },
+   "options_help_docs_title": {
+      "message": "ドキュメント"
+   },
+   "options_help_headerDescription": {
+      "message": "ドキュメントの確認やお問い合わせが行えます。"
+   },
+   "options_help_headerTitle": {
+      "message": "お問い合わせ・資料"
+   },
+   "options_help_privacy_action": {
+      "message": "ポリシーを確認"
+   },
+   "options_help_privacy_description": {
+      "message": "個人情報の取り扱いについて。"
+   },
+   "options_help_privacy_title": {
+      "message": "プライバシーポリシー"
+   },
+   "options_help_request_description": {
+      "message": "不具合報告や改善要望を送信できます。"
+   },
+   "options_help_request_details_label": {
+      "message": "詳細"
+   },
+   "options_help_request_details_placeholder": {
+      "message": "再現手順やURLなどを具体的に記載してください（10〜1000文字）"
+   },
+   "options_help_request_error_config": {
+      "message": "設定が不足しているため送信できませんでした。"
+   },
+   "options_help_request_error_invalid": {
+      "message": "詳細は10〜1000文字で入力してください。"
+   },
+   "options_help_request_error_invalid_email": {
+      "message": "メールアドレスの形式を確認してください。"
+   },
+   "options_help_request_error_network": {
+      "message": "ネットワークエラーが発生しました。通信環境を確認してください。"
+   },
+   "options_help_request_error_rateLimited": {
+      "message": "送信回数が多すぎます。$1秒後に再試行してください。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_help_request_error_server": {
+      "message": "送信に失敗しました。時間を置いて再試行してください。"
+   },
+   "options_help_request_hint": {
+      "message": "※ 返信にはお時間をいただく場合があります。内容によっては返信できないことがあります。"
+   },
+   "options_help_request_note_link": {
+      "message": "こちら"
+   },
+   "options_help_request_note_prefix": {
+      "message": "問い合わせなどは"
+   },
+   "options_help_request_note_suffix": {
+      "message": "こちらからお願いします。"
+   },
+   "options_help_request_reinstall_hint": {
+      "message": "※ 拡張が正常に機能しない場合は、再インストールで改善することがあります。"
+   },
+   "options_help_request_reply_email_badge": {
+      "message": "推奨"
+   },
+   "options_help_request_reply_email_help": {
+      "message": "詳しい状況を確認するため、こちらからご連絡することがあります。入力いただくと解決できる可能性が高まります（このお問い合わせの対応以外には使いません）。"
+   },
+   "options_help_request_reply_email_label": {
+      "message": "メールアドレス"
+   },
+   "options_help_request_reply_email_placeholder": {
+      "message": "example@gmail.com"
+   },
+   "options_help_request_submit": {
+      "message": "送信する"
+   },
+   "options_help_request_submitting": {
+      "message": "送信中…"
+   },
+   "options_help_request_success": {
+      "message": "送信しました。ご意見ありがとうございます。"
+   },
+   "options_help_request_title": {
+      "message": "ご意見・要望"
+   },
+   "options_help_request_type_label": {
+      "message": "種別"
+   },
+   "options_help_request_type_option_bug_report": {
+      "message": "不具合報告"
+   },
+   "options_help_request_type_option_feature_request": {
+      "message": "機能追加要望"
+   },
+   "options_help_request_type_option_other": {
+      "message": "他"
+   },
+   "options_help_request_type_option_site_support": {
+      "message": "サイト対応リクエスト"
+   },
+   "options_help_resources_title": {
+      "message": "ドキュメント・規約"
+   },
+   "options_help_terms_action": {
+      "message": "規約を確認"
+   },
+   "options_help_terms_description": {
+      "message": "サービス利用規約。"
+   },
+   "options_help_terms_title": {
+      "message": "利用規約"
+   },
+   "options_nav_account": {
+      "message": "アカウント"
+   },
+   "options_nav_domains": {
+      "message": "サイト別設定"
+   },
+   "options_nav_download": {
+      "message": "共通設定"
+   },
+   "options_nav_help": {
+      "message": "お問い合わせ・資料"
+   },
+   "options_sp_block_moveLeft": {
+      "message": "$1を前へ",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_block_original": {
+      "message": "元のファイル名"
+   },
+   "options_sp_block_remove": {
+      "message": "$1を外す",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_block_saveDate": {
+      "message": "保存日時"
+   },
+   "options_sp_block_saveDateFolder": {
+      "message": "保存日"
+   },
+   "options_sp_block_seq": {
+      "message": "連番"
+   },
+   "options_sp_block_site": {
+      "message": "サイト"
+   },
+   "options_sp_block_text": {
+      "message": "任意の文字"
+   },
+   "options_sp_block_textPlaceholder": {
+      "message": "文字を入力"
+   },
+   "options_sp_block_title": {
+      "message": "ページ名"
+   },
+   "options_sp_blocks_add": {
+      "message": "項目を追加"
+   },
+   "options_sp_blocks_toCustom": {
+      "message": "この形から自分で組む"
+   },
+   "options_sp_dateFolderFormat": {
+      "message": "フォルダの日付の形"
+   },
+   "options_sp_datetimeFormat": {
+      "message": "ファイル名の日時の形"
+   },
+   "options_sp_digits": {
+      "message": "連番の桁数"
+   },
+   "options_sp_digits_hint": {
+      "message": "一括保存のときの通し番号。Instagramの投稿内の画像も含めた自動スクロールでは、桁数によらず「投稿番号-投稿内番号」（例：0001-02）になります"
+   },
+   "options_sp_filename_empty": {
+      "message": "元のファイル名で保存します"
+   },
+   "options_sp_filename_title": {
+      "message": "ファイル名の付け方"
+   },
+   "options_sp_folder_add": {
+      "message": "階層を追加"
+   },
+   "options_sp_folder_bulkOnly": {
+      "message": "一括時のみ"
+   },
+   "options_sp_folder_empty": {
+      "message": "ダウンロードフォルダの直下に保存します"
+   },
+   "options_sp_folder_hint": {
+      "message": "ブロック1つが1階層です"
+   },
+   "options_sp_folder_title": {
+      "message": "保存するフォルダ"
+   },
+   "options_sp_originalSource": {
+      "message": "「元のファイル名」に使う名前"
+   },
+   "options_sp_originalSource_display": {
+      "message": "表示中の画像"
+   },
+   "options_sp_originalSource_origin": {
+      "message": "原寸画像"
+   },
+   "options_sp_preset_current": {
+      "message": "日時＋元の名前"
+   },
+   "options_sp_preset_currentDesc": {
+      "message": "既定。日時・連番・元の名前の順に並べます"
+   },
+   "options_sp_preset_custom": {
+      "message": "自分で組む"
+   },
+   "options_sp_preset_customDesc": {
+      "message": "項目と文字を自由に並べます"
+   },
+   "options_sp_preset_original": {
+      "message": "元の名前のまま"
+   },
+   "options_sp_preset_originalDesc": {
+      "message": "画像URLの名前だけで保存します"
+   },
+   "options_sp_preset_page": {
+      "message": "ページ名＋番号"
+   },
+   "options_sp_preset_pageDesc": {
+      "message": "どのページの画像か分かる名前にします"
+   },
+   "options_sp_preview_bulk": {
+      "message": "一括保存"
+   },
+   "options_sp_preview_bulkOnlyLegend": {
+      "message": "一括保存のときだけ付く部分"
+   },
+   "options_sp_preview_same": {
+      "message": "一括保存でも1枚ずつ保存でも同じです"
+   },
+   "options_sp_preview_sameName": {
+      "message": "同じ名前の画像には保存時に番号が付きます"
+   },
+   "options_sp_preview_sample": {
+      "message": "例のページ：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_preview_single": {
+      "message": "1枚ずつ保存"
+   },
+   "options_sp_preview_title": {
+      "message": "保存される場所と名前の例"
+   },
+   "options_sp_reset": {
+      "message": "既定に戻す"
+   },
+   "options_sp_resetAria": {
+      "message": "保存先とファイル名を既定に戻す"
+   },
+   "options_sp_resetDescription": {
+      "message": "このカードの設定だけを既定に戻します。ほかの設定は変わりません。"
+   },
+   "options_sp_resetExample": {
+      "message": "戻した後の例"
+   },
+   "options_sp_resetTitle": {
+      "message": "保存先とファイル名を既定に戻しますか？"
+   },
+   "options_sp_separator": {
+      "message": "ファイル名の区切り文字"
+   },
+   "options_sp_separator_space": {
+      "message": "空白"
+   },
+   "options_sp_seq_bulkOnlyHint": {
+      "message": "連番は一括保存のときだけ付きます"
+   },
+   "page_contentScriptRecovery_description": {
+      "message": "ブラウザのツールバーからGrabitのポップアップを開き、接続を確認してください。復旧できない場合は、ポップアップの案内に従ってください。"
+   },
+   "page_contentScriptRecovery_title": {
+      "message": "Grabitとの接続が切れています"
+   },
+   "page_saveLocationPrompt_edgeMessage": {
+      "message": "保存先の選択や保存・開くの確認が表示される場合は、$1 を開き、Edgeのダウンロードごとに操作を確認する設定をOFFにしてください。"
+   },
+   "page_saveLocationPrompt_message": {
+      "message": "保存先の選択ダイアログが表示される場合は、$1 を開き、「ダウンロード前に各ファイルの保存場所を確認する」をOFFにしてください。"
+   },
+   "popup_allTabs_busy": {
+      "message": "ダウンロード中のため実行しませんでした。保存が終わってから再度お試しください。"
+   },
+   "popup_allTabs_confirmed": {
+      "message": "接続確認済み"
+   },
+   "popup_allTabs_error": {
+      "message": "処理を完了できませんでした。再実行する場合はボタンを押してください。"
+   },
+   "popup_allTabs_failed": {
+      "message": "失敗"
+   },
+   "popup_allTabs_progress": {
+      "message": "処理済み"
+   },
+   "popup_allTabs_reload": {
+      "message": "全タブを再読み込み"
+   },
+   "popup_allTabs_reloaded": {
+      "message": "再読み込み"
+   },
+   "popup_allTabs_result": {
+      "message": "処理結果"
+   },
+   "popup_allTabs_running": {
+      "message": "全タブを再読み込みして確認しています…"
+   },
+   "popup_allTabs_skipped": {
+      "message": "スキップ"
+   },
+   "popup_allTabs_unconfirmed": {
+      "message": "接続未確認"
+   },
+   "popup_allTabs_warning": {
+      "message": "すべてのウィンドウのタブが対象です。各ページの入力内容や表示位置が失われる場合があります。保存中・読み込み中のタブと対象外ページは除きます。"
+   },
+   "popup_autoInsert_checking": {
+      "message": "状態を確認しています…"
+   },
+   "popup_autoInsert_close": {
+      "message": "閉じる"
+   },
+   "popup_autoInsert_label": {
+      "message": "このサイトで自動表示"
+   },
+   "popup_autoInsert_limitFree_body": {
+      "message": "Proで上限1000件まで登録できます。"
+   },
+   "popup_autoInsert_limitFree_title": {
+      "message": "Freeではこれ以上登録することはできません。"
+   },
+   "popup_autoInsert_limitPro_toast": {
+      "message": "上限に達しました（1000件）"
+   },
+   "popup_autoInsert_option_common": {
+      "message": "共通設定"
+   },
+   "popup_autoInsert_option_hide": {
+      "message": "表示しない"
+   },
+   "popup_autoInsert_option_show": {
+      "message": "表示する"
+   },
+   "popup_autoInsert_remaining": {
+      "message": "登録数 $1 / $2 件",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "popup_autoInsert_saveFailed": {
+      "message": "保存に失敗しました。時間を置いて再試行してください"
+   },
+   "popup_autoInsert_tooltip": {
+      "message": "このサイトだけ自動表示の挙動を上書きします。"
+   },
+   "popup_autoInsert_unavailable": {
+      "message": "このページでは利用できません"
+   },
+   "popup_autoInsert_unknown": {
+      "message": "状態取得不可"
+   },
+   "popup_autoInsert_upgrade": {
+      "message": "Proにアップグレード"
+   },
+   "popup_autoScrollDownload_tooltip": {
+      "message": "ページを自動スクロールしながら画像を一括ダウンロードします。"
+   },
+   "popup_autoScrollIconAria": {
+      "message": "自動スクロール一括ダウンロードアイコン"
+   },
+   "popup_basicFeatures": {
+      "message": "基本機能"
+   },
+   "popup_bulkDownload_tooltip": {
+      "message": "ページに読み込まれている画像を一括でダウンロードします。"
+   },
+   "popup_bulkIconAria": {
+      "message": "一括ダウンロードアイコン"
+   },
+   "popup_commonSettingsLoading": {
+      "message": "共通設定を読み込んでいます…"
+   },
+   "popup_connection_checking": {
+      "message": "接続を確認しています…"
+   },
+   "popup_connection_help": {
+      "message": "再読み込みについて"
+   },
+   "popup_connection_reloadOptional": {
+      "message": "再読み込み"
+   },
+   "popup_connection_repairing": {
+      "message": "ページとの接続を復旧しています…"
+   },
+   "popup_connection_slow": {
+      "message": "接続を確認中"
+   },
+   "popup_contentScriptRecovery_description": {
+      "message": "接続の確認を続けています。"
+   },
+   "popup_contentScriptRecovery_disabled": {
+      "message": "ページへの接続が確認できるまで操作できません。"
+   },
+   "popup_contentScriptRecovery_failed": {
+      "message": "自動で再読み込みできませんでした。ブラウザの再読み込みを試してください。"
+   },
+   "popup_contentScriptRecovery_reload": {
+      "message": "ページを再読み込みして確認"
+   },
+   "popup_contentScriptRecovery_reloading": {
+      "message": "ページを再読み込みしています…"
+   },
+   "popup_contentScriptRecovery_title": {
+      "message": "ページへの接続を確認できません"
+   },
+   "popup_contentScriptRecovery_waiting": {
+      "message": "ページの読み込み完了を待っています…"
+   },
+   "popup_contentScriptRecovery_warning": {
+      "message": "ページの入力内容や表示位置が失われる場合があります。"
+   },
+   "popup_contractStatusLoadError": {
+      "message": "契約状態を確認できませんでした。"
+   },
+   "popup_d_allSites": {
+      "message": "すべてのサイト"
+   },
+   "popup_d_bulkDescription": {
+      "message": "表示中の画像を保存"
+   },
+   "popup_d_buttonCardTitle": {
+      "message": "画像にボタンを表示"
+   },
+   "popup_d_detailEntry": {
+      "message": "このサイトの詳細設定"
+   },
+   "popup_d_followsAllSites": {
+      "message": "すべてのサイトの設定に従っています"
+   },
+   "popup_d_hasOverrides": {
+      "message": "このサイトだけの設定あり"
+   },
+   "popup_d_hideOnPageTooltip": {
+      "message": "ダウンロードボタンを、このページだけ一時的に隠します。再読み込みや別のページへの移動で元に戻ります。"
+   },
+   "popup_d_hideTemporaryTooltip": {
+      "message": "一時的に表示したダウンロードボタンを、このページから隠します。"
+   },
+   "popup_d_limitReleased": {
+      "message": "無料枠の制限が解除されました。"
+   },
+   "popup_d_noOverride": {
+      "message": "すべて共通設定（登録枠を使っていません）"
+   },
+   "popup_d_noOverrideRegistered": {
+      "message": "すべて共通設定（登録あり）"
+   },
+   "popup_d_onlyHereHidden": {
+      "message": "このサイトだけ非表示"
+   },
+   "popup_d_onlyHereShown": {
+      "message": "このサイトだけ表示"
+   },
+   "popup_d_overrideCount": {
+      "message": "このサイトだけの設定：$1件"
+   },
+   "popup_d_resetAll": {
+      "message": "すべて共通に戻す"
+   },
+   "popup_d_reshowTooltip": {
+      "message": "一時的に隠したダウンロードボタンを、このページに再表示します。"
+   },
+   "popup_d_retry": {
+      "message": "再試行"
+   },
+   "popup_d_saveFailed": {
+      "message": "保存に失敗"
+   },
+   "popup_d_saved": {
+      "message": "保存済み"
+   },
+   "popup_d_saving": {
+      "message": "保存中…"
+   },
+   "popup_d_scrollDescription": {
+      "message": "読み込みながら保存"
+   },
+   "popup_d_status_checking": {
+      "message": "確認中"
+   },
+   "popup_d_status_hidden": {
+      "message": "ボタン非表示"
+   },
+   "popup_d_status_shown": {
+      "message": "ボタン表示中"
+   },
+   "popup_d_status_temporary": {
+      "message": "一時表示中"
+   },
+   "popup_d_status_temporaryHidden": {
+      "message": "一時非表示中"
+   },
+   "popup_d_status_unavailable": {
+      "message": "利用できません"
+   },
+   "popup_d_tab_button": {
+      "message": "ボタン"
+   },
+   "popup_d_tab_detect": {
+      "message": "検出"
+   },
+   "popup_d_tab_download": {
+      "message": "保存"
+   },
+   "popup_d_tab_drag": {
+      "message": "ドラッグ"
+   },
+   "popup_d_tab_post": {
+      "message": "投稿"
+   },
+   "popup_d_tab_section": {
+      "message": "セクション"
+   },
+   "popup_d_tablistLabel": {
+      "message": "設定の分類"
+   },
+   "popup_d_thisSite": {
+      "message": "このサイト"
+   },
+   "popup_domainDisable_active": {
+      "message": "除外中"
+   },
+   "popup_domainDisable_checking": {
+      "message": "状態を確認しています…"
+   },
+   "popup_domainDisable_inactive": {
+      "message": "通常"
+   },
+   "popup_domainDisable_label": {
+      "message": "このドメインで無効にする"
+   },
+   "popup_domainDisable_limitToast": {
+      "message": "上限に達しました（1000件）"
+   },
+   "popup_domainDisable_saveFailed": {
+      "message": "保存に失敗しました。時間を置いて再試行してください"
+   },
+   "popup_domainDisable_unavailable": {
+      "message": "このページでは除外を設定できません"
+   },
+   "popup_domainSetting_additionalSectionMode": {
+      "message": "追加のセクションの指定方法"
+   },
+   "popup_domainSetting_additionalSectionMode_automatic": {
+      "message": "自動（非推奨）"
+   },
+   "popup_domainSetting_additionalSectionMode_description": {
+      "message": "推奨セクションとは別に表示するセクションの指定方法を選択します。"
+   },
+   "popup_domainSetting_additionalSectionMode_manual": {
+      "message": "手動"
+   },
+   "popup_domainSetting_additionalSectionMode_none": {
+      "message": "無し"
+   },
+   "popup_domainSetting_appliesHere": {
+      "message": "このサイトに適用"
+   },
+   "popup_domainSetting_back": {
+      "message": "戻る"
+   },
+   "popup_domainSetting_bulkIncludePostImages": {
+      "message": "他の一括DLに含まれる場合も​有効にする"
+   },
+   "popup_domainSetting_bulkIncludePostImages_description": {
+      "message": "セクション一括ダウンロード実行時などに、通常ダウンロードではなく投稿一括ダウンロードを優先して実行します。"
+   },
+   "popup_domainSetting_cancel": {
+      "message": "キャンセル"
+   },
+   "popup_domainSetting_checking": {
+      "message": "状態を確認しています…"
+   },
+   "popup_domainSetting_commonSettingLoadError": {
+      "message": "共通設定を読み込めませんでした。再試行してください。"
+   },
+   "popup_domainSetting_commonSettingRetry": {
+      "message": "再試行"
+   },
+   "popup_domainSetting_count": {
+      "message": "登録数 $1 / $2 件",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "popup_domainSetting_disabled": {
+      "message": "無効"
+   },
+   "popup_domainSetting_discardConfirm": {
+      "message": "変更を破棄して戻りますか？"
+   },
+   "popup_domainSetting_downloadButton": {
+      "message": "表示"
+   },
+   "popup_domainSetting_downloadButton_description": {
+      "message": "ページ読み込み時のダウンロードボタン自動表示を、このサイトだけ上書きします。"
+   },
+   "popup_domainSetting_downloadButton_option_common": {
+      "message": "共通設定"
+   },
+   "popup_domainSetting_downloadButton_option_hide": {
+      "message": "表示しない"
+   },
+   "popup_domainSetting_downloadButton_option_show": {
+      "message": "表示する"
+   },
+   "popup_domainSetting_downloadButton_position_description": {
+      "message": "他の表示と干渉する場合に調整してください。"
+   },
+   "popup_domainSetting_downloadButton_position_left": {
+      "message": "x"
+   },
+   "popup_domainSetting_downloadButton_position_title": {
+      "message": "表示位置"
+   },
+   "popup_domainSetting_downloadButton_position_top": {
+      "message": "y"
+   },
+   "popup_domainSetting_downloadButton_position_z": {
+      "message": "z"
+   },
+   "popup_domainSetting_dragDrop": {
+      "message": "ドラッグ操作の検知"
+   },
+   "popup_domainSetting_dragDropMode_extended_note": {
+      "message": "画像のドラッグ検知を強化します。他のドラッグ操作と干渉する可能性があるため、標準でドラッグがうまく機能しないサイトのみご利用ください。"
+   },
+   "popup_domainSetting_dragDropMode_option_disabled": {
+      "message": "オフ"
+   },
+   "popup_domainSetting_dragDropMode_option_extended": {
+      "message": "拡張"
+   },
+   "popup_domainSetting_dragDropMode_option_normal": {
+      "message": "標準"
+   },
+   "popup_domainSetting_dragDropMode_tip_disabled": {
+      "message": "ドラッグ＆ドロップによるダウンロードをオフにします。"
+   },
+   "popup_domainSetting_dragDropMode_tip_normal": {
+      "message": "多くのサイトで他の操作と干渉しにくい、標準の検知モードです。"
+   },
+   "popup_domainSetting_dragDrop_description": {
+      "message": "画像のドラッグ操作の検知モードを設定します。特に問題がない場合は標準が推奨です。"
+   },
+   "popup_domainSetting_editScope": {
+      "message": "適用範囲を変更"
+   },
+   "popup_domainSetting_editTitle": {
+      "message": "サイト別設定"
+   },
+   "popup_domainSetting_enabled": {
+      "message": "有効"
+   },
+   "popup_domainSetting_hostError": {
+      "message": "現在のドメインまたは親ドメインのみ指定できます"
+   },
+   "popup_domainSetting_hostLabel": {
+      "message": "ドメイン"
+   },
+   "popup_domainSetting_imageFormat": {
+      "message": "保存形式"
+   },
+   "popup_domainSetting_imageFormat_description": {
+      "message": "一部の形式（例: GIF, SVG）はPNG/JPGへ変換できません。HEIC/HEIFはJPGのみ対応します。"
+   },
+   "popup_domainSetting_imageFormat_jpg": {
+      "message": "JPGに変換"
+   },
+   "popup_domainSetting_imageFormat_original": {
+      "message": "オリジナル"
+   },
+   "popup_domainSetting_imageFormat_png": {
+      "message": "PNGに変換"
+   },
+   "popup_domainSetting_label": {
+      "message": "サイト別設定"
+   },
+   "popup_domainSetting_limitFree_body": {
+      "message": "Proなら上限$1件まで登録できます。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_limitFree_title": {
+      "message": "Freeではこれ以上登録できません。"
+   },
+   "popup_domainSetting_limitPro_body": {
+      "message": "不要なサイト別設定を削除してください。"
+   },
+   "popup_domainSetting_limitPro_title": {
+      "message": "上限$1件に達しました。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_limitToast": {
+      "message": "上限に達しました（$1件）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_manage": {
+      "message": "サイト別設定を管理"
+   },
+   "popup_domainSetting_manualSectionSelectionButton": {
+      "message": "画像上にセクション指定ボタンを表示する"
+   },
+   "popup_domainSetting_manualSectionSelectionButton_description": {
+      "message": "画像上のダウンロードボタン付近に、手動で範囲を指定するボタンを表示します。"
+   },
+   "popup_domainSetting_minImageSize": {
+      "message": "検出最小サイズ"
+   },
+   "popup_domainSetting_minImageSize_description": {
+      "message": "この値より小さい画像は検出されないため、ボタンは表示されず、一括ダウンロード / 自動スクロール一括ダウンロードにも含まれません。"
+   },
+   "popup_domainSetting_pathError": {
+      "message": "現在のページのパスの先頭一致のみ設定できます"
+   },
+   "popup_domainSetting_pathLabel": {
+      "message": "パス"
+   },
+   "popup_domainSetting_pathWarn": {
+      "message": "現在のページと異なるパスです"
+   },
+   "popup_domainSetting_postBulk_downloadButton": {
+      "message": "有効にする"
+   },
+   "popup_domainSetting_postBulk_downloadButton_description": {
+      "message": "X / Instagram / pixiv など一部のサイトの投稿に対応。"
+   },
+   "popup_domainSetting_postBulk_section_description": {
+      "message": "同じ投稿に画像が複数ある場合に、一括でダウンロードできるボタンを表示します。（通常のダウンロードボタンが表示されている場合のみ有効）"
+   },
+   "popup_domainSetting_preferOriginal": {
+      "message": "原寸サイズを優先して保存"
+   },
+   "popup_domainSetting_preferOriginal_description": {
+      "message": "利用可能な場合、リンク先ページから最も高解像度の画像をダウンロードします。"
+   },
+   "popup_domainSetting_recommendedBadge": {
+      "message": "推奨設定を適用中"
+   },
+   "popup_domainSetting_recommendedSectionDisplay": {
+      "message": "推奨セクションを表示する"
+   },
+   "popup_domainSetting_recommendedSectionDisplay_description": {
+      "message": "サイトが推奨するセクション候補を表示します。"
+   },
+   "popup_domainSetting_reset": {
+      "message": "リセット"
+   },
+   "popup_domainSetting_resetSite": {
+      "message": "このサイトの設定を戻す"
+   },
+   "popup_domainSetting_save": {
+      "message": "保存する"
+   },
+   "popup_domainSetting_saveFailed": {
+      "message": "保存に失敗しました。時間を置いて再試行してください"
+   },
+   "popup_domainSetting_scopeHelp": {
+      "message": "URLにこの文字列が含まれるページに適用します。"
+   },
+   "popup_domainSetting_scopeLabel": {
+      "message": "設定の対象URL"
+   },
+   "popup_domainSetting_sectionAutoDetection": {
+      "message": "レガシーモードを有効にする（非推奨）"
+   },
+   "popup_domainSetting_sectionAutoDetection_description": {
+      "message": "従来の汎用的な自動検出を有効にします。誤検出の可能性があるため非推奨です。"
+   },
+   "popup_domainSetting_sectionDownloadButtonInsertion": {
+      "message": "有効にする"
+   },
+   "popup_domainSetting_sectionDownloadButtonInsertion_description": {
+      "message": "一括ダウンロードとスクロールダウンロードの対象範囲をセクションとして指定できます。ダウンロードボタンを表示しているときのみ表示されます。"
+   },
+   "popup_domainSetting_sectionSettingLoadError": {
+      "message": "セクション設定を読み込めませんでした。"
+   },
+   "popup_domainSetting_sectionSettingLoading": {
+      "message": "セクション設定を読み込んでいます…"
+   },
+   "popup_domainSetting_sectionShiftUp": {
+      "message": "セクション操作ボタンの位置"
+   },
+   "popup_domainSetting_sectionShiftUp_description": {
+      "message": "このサイトでのセクション操作ボタンの位置を選びます。"
+   },
+   "popup_domainSetting_section_detection": {
+      "message": "画像検出"
+   },
+   "popup_domainSetting_section_detection_description": {
+      "message": "ダウンロードボタンと一括ダウンロードの対象画像の検出条件を設定します。（ドラッグ＆ドロップは対象外）"
+   },
+   "popup_domainSetting_section_download": {
+      "message": "ダウンロード"
+   },
+   "popup_domainSetting_section_download_button": {
+      "message": "ダウンロードボタン"
+   },
+   "popup_domainSetting_section_download_button_description": {
+      "message": "画像の左上にダウンロードボタンを表示します。"
+   },
+   "popup_domainSetting_section_other": {
+      "message": "ドラッグ＆ドロップダウンロード"
+   },
+   "popup_domainSetting_section_other_description": {
+      "message": "ドラッグ＆ドロップで画像をダウンロードできるようにします。"
+   },
+   "popup_domainSetting_section_postBulk": {
+      "message": "投稿一括ダウンロード"
+   },
+   "popup_domainSetting_section_scope": {
+      "message": "設定の対象URL"
+   },
+   "popup_domainSetting_section_sectionDownloadButtonInsertion": {
+      "message": "セクション"
+   },
+   "popup_domainSetting_section_speed": {
+      "message": "速度"
+   },
+   "popup_domainSetting_showPageSectionButton": {
+      "message": "ページ全体のセクションを表示する"
+   },
+   "popup_domainSetting_showPageSectionButton_description": {
+      "message": "ページ全体を対象にしたセクション操作ボタンを画面右上に表示します。"
+   },
+   "popup_domainSetting_speedLabel": {
+      "message": "速度"
+   },
+   "popup_domainSetting_speedUseCommon": {
+      "message": "共通設定"
+   },
+   "popup_domainSetting_speed_description": {
+      "message": "一括ダウンロード時は、ダウンロードの間隔が短くなります。ダウンロードが失敗する場合は「中速」以下を推奨します。"
+   },
+   "popup_domainSetting_statusDirty": {
+      "message": "未保存の変更があります"
+   },
+   "popup_domainSetting_statusError": {
+      "message": "保存できませんでした"
+   },
+   "popup_domainSetting_statusSaved": {
+      "message": "自動保存済み"
+   },
+   "popup_domainSetting_statusSaving": {
+      "message": "保存中…"
+   },
+   "popup_domainSetting_titleSuffix": {
+      "message": "の設定"
+   },
+   "popup_domainSetting_toggleClose": {
+      "message": "サイト別設定を閉じる"
+   },
+   "popup_domainSetting_toggleOpen": {
+      "message": "サイト別設定を開く"
+   },
+   "popup_domainSetting_unavailable": {
+      "message": "このページでは設定できません"
+   },
+   "popup_domainSetting_useCommon": {
+      "message": "共通設定"
+   },
+   "popup_domainSetting_useCommonFull": {
+      "message": "共通設定を利用"
+   },
+   "popup_dragHint": {
+      "message": "画像をドラッグしても保存できます"
+   },
+   "popup_extension_busy": {
+      "message": "ダウンロード処理の終了後に再起動してください。"
+   },
+   "popup_extension_manualRecovery": {
+      "message": "安全に再起動できる状態を確認できませんでした。ダウンロードの終了後、拡張機能の管理画面でGrabitを再読み込みするか、無効にしてから有効にしてください。"
+   },
+   "popup_extension_openManager": {
+      "message": "拡張機能の管理画面を開く"
+   },
+   "popup_extension_restart": {
+      "message": "Grabitを再起動"
+   },
+   "popup_extension_restartDescription": {
+      "message": "Grabitを再起動して更新を反映します。ダウンロードが終わってから操作してください。"
+   },
+   "popup_extension_restartHelp": {
+      "message": "再起動について"
+   },
+   "popup_extension_restartRequired": {
+      "message": "更新の反映が必要です"
+   },
+   "popup_extension_restartUnconfirmed": {
+      "message": "再起動を確認できませんでした"
+   },
+   "popup_extension_restarting": {
+      "message": "再起動を確認しています…"
+   },
+   "popup_extension_unavailable": {
+      "message": "Grabitへの接続を確認しています…"
+   },
+   "popup_hintIconAria": {
+      "message": "ヒント"
+   },
+   "popup_insertButtons_tooltip": {
+      "message": "現在のページに一時的にダウンロードボタンを表示します。"
+   },
+   "popup_insertIconAria": {
+      "message": "ダウンロードボタン挿入アイコン"
+   },
+   "popup_limitWarningAria": {
+      "message": "制限到達警告"
+   },
+   "popup_manualInsertCancel": {
+      "message": "挿入を停止"
+   },
+   "popup_manualSettingReadError": {
+      "message": "設定を確認できません。再確認してください。"
+   },
+   "popup_pageBuild_changed": {
+      "message": "Grabitの更新をこのページに反映する必要があります。"
+   },
+   "popup_pageConnection_checking": {
+      "message": "ページへの接続を確認しています…"
+   },
+   "popup_pageState_check": {
+      "message": "ページの状態を確認できません。自動で接続を確認しています。"
+   },
+   "popup_pageState_retry": {
+      "message": "ページの状態を再確認"
+   },
+   "popup_pageState_retryUnchanged": {
+      "message": "再確認しましたが、接続できませんでした。再確認ではページの再読み込みは行いません。"
+   },
+   "popup_proFeatures": {
+      "message": "まとめて保存"
+   },
+   "popup_scrollDownload": {
+      "message": "スクロール保存"
+   },
+   "popup_siteRequest_description": {
+      "message": "保存できない・使いにくい点を開発チームに送ります。対応するサイトを決める参考にします。"
+   },
+   "popup_siteRequest_detailsLabel": {
+      "message": "詳しい状況"
+   },
+   "popup_siteRequest_detailsPlaceholder": {
+      "message": "例：商品ページの拡大画像が小さいサイズで保存されます"
+   },
+   "popup_siteRequest_doneBody": {
+      "message": "$1 への要望を受け付けました。"
+   },
+   "popup_siteRequest_doneBodyNote": {
+      "message": "対応するサイトを決める参考にします。"
+   },
+   "popup_siteRequest_doneNote": {
+      "message": "個別の返信はしていません。返信が必要な場合は[[設定画面のフォーム]]から送ってください"
+   },
+   "popup_siteRequest_doneTitle": {
+      "message": "要望を送りました"
+   },
+   "popup_siteRequest_emailHelp": {
+      "message": "返信は原則していませんが、確認のため連絡することがあります。解決を強く希望する場合は入力してください"
+   },
+   "popup_siteRequest_emailLabel": {
+      "message": "メールアドレス"
+   },
+   "popup_siteRequest_includeUrl": {
+      "message": "開いているページのURLも送る"
+   },
+   "popup_siteRequest_issue_bulk": {
+      "message": "一括保存できない"
+   },
+   "popup_siteRequest_issue_button": {
+      "message": "ボタンが出ない・邪魔"
+   },
+   "popup_siteRequest_issue_cannotSave": {
+      "message": "画像が保存できない"
+   },
+   "popup_siteRequest_issue_other": {
+      "message": "その他"
+   },
+   "popup_siteRequest_issue_smallImage": {
+      "message": "小さい画像になる"
+   },
+   "popup_siteRequest_issue_wrongImage": {
+      "message": "違う画像が保存される"
+   },
+   "popup_siteRequest_issuesHint": {
+      "message": "複数選べます"
+   },
+   "popup_siteRequest_issuesLabel": {
+      "message": "困っていること"
+   },
+   "popup_siteRequest_optional": {
+      "message": "任意"
+   },
+   "popup_siteRequest_sent": {
+      "message": "このサイトの要望は送信済みです"
+   },
+   "popup_siteRequest_submit": {
+      "message": "要望を送る"
+   },
+   "popup_siteRequest_title": {
+      "message": "このサイトの対応を要望"
+   },
+   "popup_speedLimited": {
+      "message": "速度制限中"
+   },
+   "popup_usageMayBeCounted": {
+      "message": "ダウンロードの開始を確認できませんでした。利用回数が反映されている可能性があります。"
+   },
+   "popup_visibility_always": {
+      "message": "常に表示"
+   },
+   "popup_visibility_alwaysAria": {
+      "message": "ダウンロードボタンを常に表示（全サイトの共通設定）"
+   },
+   "popup_visibility_commonScope": {
+      "message": "全サイトの共通設定"
+   },
+   "popup_visibility_hideOnPage": {
+      "message": "このページだけ一時的に非表示にする"
+   },
+   "popup_visibility_hideTemporary": {
+      "message": "非表示にする"
+   },
+   "popup_visibility_reshow": {
+      "message": "再表示する"
+   },
+   "popup_visibility_siteLabel": {
+      "message": "$1で表示"
+   },
+   "popup_visibility_siteOverrideHint": {
+      "message": "このサイトでも常に表示するには「$1」を選択"
+   },
+   "popup_visibility_temporary": {
+      "message": "このページだけ一時的に表示する"
+   },
+   "popup_weeklyUsageLimitReached": {
+      "message": "週間利用制限に到達"
+   },
+   "proOnlyBadge_tooltip": {
+      "message": "Proプランで使えます"
+   },
+   "progress_close": {
+      "message": "閉じる"
+   },
+   "progress_failure_access_denied": {
+      "message": "サイトに拒否された（ログインが必要な場合あり）"
+   },
+   "progress_failure_network": {
+      "message": "通信エラー・時間切れ"
+   },
+   "progress_failure_not_found": {
+      "message": "画像が見つからない（削除・URL変更）"
+   },
+   "progress_failure_other": {
+      "message": "その他のエラー"
+   },
+   "progress_failure_retry_blocked": {
+      "message": "ほかの一括保存が終わってから再試行できます。"
+   },
+   "progress_failure_title": {
+      "message": "失敗の内訳"
+   },
+   "progress_failure_unavailable": {
+      "message": "$1 件は画面上に見つからないため再試行できません。ページを再読み込みしてから保存し直してください。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_retry_failed": {
+      "message": "失敗した $1 件を再試行",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_speed_label": {
+      "message": "速度: $1"
+   },
+   "progress_speed_limit_body": {
+      "message": "Proにして速度制限なしで使おう"
+   },
+   "progress_status_completed_with_failures": {
+      "message": "完了（失敗あり）"
+   },
+   "progress_status_retrying": {
+      "message": "再試行待ち"
+   },
+   "progress_total_count": {
+      "message": "/ $1 件",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_upgrade_to_pro": {
+      "message": "Proにアップグレード"
+   },
+   "removeDownloadButtons": {
+      "message": "ダウンロードボタンを削除"
+   },
+   "review_prompt_body": {
+      "message": "ここまで使ってみた感想を、1つだけ教えてください。"
+   },
+   "review_prompt_close": {
+      "message": "閉じる"
+   },
+   "review_prompt_concern": {
+      "message": "気になる点がある"
+   },
+   "review_prompt_feedback_back": {
+      "message": "戻る"
+   },
+   "review_prompt_feedback_cancel": {
+      "message": "キャンセル"
+   },
+   "review_prompt_feedback_error": {
+      "message": "送信に失敗しました。時間をおいて再度お試しください。"
+   },
+   "review_prompt_feedback_follow_up_browser_freeze_or_crash": {
+      "message": "ブラウザが固まった、または落ちた"
+   },
+   "review_prompt_feedback_follow_up_bulk_download_failed": {
+      "message": "一括ダウンロードできなかった"
+   },
+   "review_prompt_feedback_follow_up_bulk_download_progress_slow": {
+      "message": "一括・スクロールダウンロード中に重くなった"
+   },
+   "review_prompt_feedback_follow_up_bulk_partial_saved": {
+      "message": "画像の一部しか保存されなかった"
+   },
+   "review_prompt_feedback_follow_up_bulk_too_slow": {
+      "message": "保存に時間がかかりすぎた"
+   },
+   "review_prompt_feedback_follow_up_button_always_visible": {
+      "message": "使わない時もボタンが表示されて邪魔だった"
+   },
+   "review_prompt_feedback_follow_up_button_not_shown": {
+      "message": "ダウンロードボタンが表示されなかった"
+   },
+   "review_prompt_feedback_follow_up_conversion_feature_limit": {
+      "message": "JPEG/PNG変換などのPro機能制限が合わなかった"
+   },
+   "review_prompt_feedback_follow_up_download_flow_confusing": {
+      "message": "ダウンロードまでの流れが分かりにくかった"
+   },
+   "review_prompt_feedback_follow_up_download_never_started": {
+      "message": "保存が開始されなかった"
+   },
+   "review_prompt_feedback_follow_up_download_started_but_failed": {
+      "message": "保存は始まったが途中で失敗した"
+   },
+   "review_prompt_feedback_follow_up_dynamic_image_miss": {
+      "message": "スクロール後や追加読み込み画像にボタンが出なかった"
+   },
+   "review_prompt_feedback_follow_up_filename_not_preserved": {
+      "message": "ファイル名が期待と違った"
+   },
+   "review_prompt_feedback_follow_up_free_weekly_quota_limit": {
+      "message": "Free版の週間利用回数制限が合わなかった"
+   },
+   "review_prompt_feedback_follow_up_image_miss": {
+      "message": "保存したい画像にボタンが出なかった"
+   },
+   "review_prompt_feedback_follow_up_login_required_site_issue": {
+      "message": "ログインが必要なサイトで動かなかった"
+   },
+   "review_prompt_feedback_follow_up_original_image_not_saved": {
+      "message": "原寸画像を保存できなかった"
+   },
+   "review_prompt_feedback_follow_up_other": {
+      "message": "その他"
+   },
+   "review_prompt_feedback_follow_up_page_open_or_button_slow": {
+      "message": "ページを開いた後、ボタンが出るまで遅かった"
+   },
+   "review_prompt_feedback_follow_up_popup_hard_to_use": {
+      "message": "ポップアップ画面が使いにくかった"
+   },
+   "review_prompt_feedback_follow_up_pricing_unclear": {
+      "message": "料金やPro機能の説明が分かりにくかった"
+   },
+   "review_prompt_feedback_follow_up_pro_daily_speed_limit": {
+      "message": "毎日の速度制限が合わなかった"
+   },
+   "review_prompt_feedback_follow_up_pro_feature_pricing_unclear": {
+      "message": "どの機能がPro対象か分かりにくかった"
+   },
+   "review_prompt_feedback_follow_up_pro_limit_too_strict": {
+      "message": "無料プランの制限が厳しかった"
+   },
+   "review_prompt_feedback_follow_up_pro_speed_limit": {
+      "message": "一括・スクロールダウンロードの速度制限が合わなかった"
+   },
+   "review_prompt_feedback_follow_up_saved_image_low_quality": {
+      "message": "画質が粗い画像が保存された"
+   },
+   "review_prompt_feedback_follow_up_saved_image_too_small": {
+      "message": "小さい画像が保存された"
+   },
+   "review_prompt_feedback_follow_up_scroll_became_heavy": {
+      "message": "スクロール中に重くなった"
+   },
+   "review_prompt_feedback_follow_up_scroll_download_failed": {
+      "message": "スクロールダウンロードできなかった"
+   },
+   "review_prompt_feedback_follow_up_section_bulk_failed": {
+      "message": "選んだ範囲の一括ダウンロードができなかった"
+   },
+   "review_prompt_feedback_follow_up_section_button_intrusive": {
+      "message": "セクション操作ボタンが邪魔だった"
+   },
+   "review_prompt_feedback_follow_up_section_button_not_shown": {
+      "message": "セクション操作ボタンが表示されなかった"
+   },
+   "review_prompt_feedback_follow_up_section_button_wrong_area": {
+      "message": "選びたい範囲と違う場所にボタンが出た"
+   },
+   "review_prompt_feedback_follow_up_section_scroll_failed": {
+      "message": "選んだ範囲のスクロールダウンロードができなかった"
+   },
+   "review_prompt_feedback_follow_up_settings_hard_to_understand": {
+      "message": "設定画面が分かりにくかった"
+   },
+   "review_prompt_feedback_follow_up_single_download_failed": {
+      "message": "1枚の画像保存で失敗した"
+   },
+   "review_prompt_feedback_follow_up_site_settings_limit": {
+      "message": "サイト別設定の登録上限が合わなかった"
+   },
+   "review_prompt_feedback_follow_up_site_specific_broken": {
+      "message": "以前使えたサイトで動かなくなった"
+   },
+   "review_prompt_feedback_follow_up_target_button_slow": {
+      "message": "ボタンが出るまで遅かった"
+   },
+   "review_prompt_feedback_follow_up_temporary_uninstall": {
+      "message": "今は使わない、または一時的に削除した"
+   },
+   "review_prompt_feedback_follow_up_thumbnail_saved_instead": {
+      "message": "サムネイル画像が保存された"
+   },
+   "review_prompt_feedback_follow_up_title": {
+      "message": "もう少し詳しく教えてください"
+   },
+   "review_prompt_feedback_follow_up_too_many_clicks": {
+      "message": "操作に必要なクリックが多かった"
+   },
+   "review_prompt_feedback_follow_up_unsupported_site": {
+      "message": "使いたいサイトに対応していなかった"
+   },
+   "review_prompt_feedback_follow_up_wrong_image_detected": {
+      "message": "関係ない画像にボタンが出た"
+   },
+   "review_prompt_feedback_follow_up_wrong_image_saved": {
+      "message": "違う画像が保存された"
+   },
+   "review_prompt_feedback_free_text_hint": {
+      "message": "詳細を書いていただけると、最短で1週間で対応できることがあります。"
+   },
+   "review_prompt_feedback_next": {
+      "message": "次へ"
+   },
+   "review_prompt_feedback_placeholder": {
+      "message": "困ったページや、こうしてほしい点があれば教えてください"
+   },
+   "review_prompt_feedback_problem_site_label": {
+      "message": "問題が起きたサイト"
+   },
+   "review_prompt_feedback_problem_site_placeholder": {
+      "message": "例: example.com"
+   },
+   "review_prompt_feedback_question": {
+      "message": "どこが気になりましたか？\u003Cbr/>一番近いものを選んでください。"
+   },
+   "review_prompt_feedback_rate_limited": {
+      "message": "短時間に送信が集中しています。少し待ってから再度お試しください。"
+   },
+   "review_prompt_feedback_reason_bulk_or_scroll_failed": {
+      "message": "一括・スクロールダウンロードがうまく動かなかった"
+   },
+   "review_prompt_feedback_reason_download_failed": {
+      "message": "画像を保存できなかった"
+   },
+   "review_prompt_feedback_reason_not_needed_or_limit_other": {
+      "message": "今は不要、無料制限、その他"
+   },
+   "review_prompt_feedback_reason_not_needed_or_other": {
+      "message": "その他"
+   },
+   "review_prompt_feedback_reason_other": {
+      "message": "その他"
+   },
+   "review_prompt_feedback_reason_pro_limit": {
+      "message": "Pro機能の使用制限があるため"
+   },
+   "review_prompt_feedback_reason_pro_limit_issue": {
+      "message": "Pro機能の制限が合わなかった"
+   },
+   "review_prompt_feedback_reason_saved_result_bad": {
+      "message": "保存した画像が小さい、粗い、名前が違った"
+   },
+   "review_prompt_feedback_reason_section_feature_issue": {
+      "message": "セクション操作ボタン・範囲指定がうまく動かなかった"
+   },
+   "review_prompt_feedback_reason_single_download_failed": {
+      "message": "画像を保存できなかった"
+   },
+   "review_prompt_feedback_reason_site_not_working": {
+      "message": "使いたいサイトで動かなかった"
+   },
+   "review_prompt_feedback_reason_slow": {
+      "message": "動作が遅い / 重い"
+   },
+   "review_prompt_feedback_reason_slow_or_heavy": {
+      "message": "表示やダウンロードが遅い、ページが重かった"
+   },
+   "review_prompt_feedback_reason_target_image_button_missing": {
+      "message": "保存したい画像にボタンが出なかった"
+   },
+   "review_prompt_feedback_reason_ui_hard_to_use": {
+      "message": "ボタンや操作が分かりにくい、邪魔だった"
+   },
+   "review_prompt_feedback_reason_unsupported_site": {
+      "message": "ダウンロードしたいサイトに対応していない"
+   },
+   "review_prompt_feedback_reason_usability": {
+      "message": "使いにくい"
+   },
+   "review_prompt_feedback_send_note": {
+      "message": "回答・入力したサイト情報に加え、利用回数・プラン・バージョンなどを送信します。ドメイン・診断履歴の自動添付は、使用統計データと障害レポートの送信がONの場合だけ行います。"
+   },
+   "review_prompt_feedback_sent": {
+      "message": "送信ありがとうございました"
+   },
+   "review_prompt_feedback_submit": {
+      "message": "送信する"
+   },
+   "review_prompt_feedback_title": {
+      "message": "改善したいので、ぜひ教えてください"
+   },
+   "review_prompt_later": {
+      "message": "あとで"
+   },
+   "review_prompt_like": {
+      "message": "気に入っている"
+   },
+   "review_prompt_review_button": {
+      "message": "Web Store でレビュー"
+   },
+   "review_prompt_thanks_body": {
+      "message": "Grabit が役に立っているなら、Chrome Web Store でレビューしてもらえるとうれしいです。\u003Cbr/>\u003Cbr/>いただいた声は、今後の改善や開発の励みになります。"
+   },
+   "review_prompt_thanks_title": {
+      "message": "ありがとうございます！"
+   },
+   "review_prompt_title": {
+      "message": "Grabit、役に立っていますか？"
+   },
+   "runningBadge": {
+      "message": "実行中"
+   },
+   "sectionAutomaticDisableFailedNotice": {
+      "message": "セクションの自動検出をOFFにできませんでした"
+   },
+   "sectionAutomaticDisabledNotice": {
+      "message": "セクションの自動検出をOFFにしました"
+   },
+   "sectionBulkBusyNotice": {
+      "message": "別のダウンロードを準備または実行しています。完了してからお試しください"
+   },
+   "sectionBulkCancelledNotice": {
+      "message": "一括ダウンロードの準備を取り消しました"
+   },
+   "sectionBulkDownloadTitle": {
+      "message": "一括ダウンロード"
+   },
+   "sectionBulkDownloadTitleWithCount": {
+      "message": "一括ダウンロード（$1件）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionBulkDownloadTitleWithName": {
+      "message": "一括ダウンロード: $1（$2件）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "sectionBulkPreparingNotice": {
+      "message": "一括ダウンロードを準備しています"
+   },
+   "sectionBulkStartFailedNotice": {
+      "message": "一括ダウンロードを開始できませんでした。もう一度お試しください"
+   },
+   "sectionBulkStartTimeoutNotice": {
+      "message": "一括ダウンロードの準備がタイムアウトしました。もう一度お試しください"
+   },
+   "sectionBulkTargetChangedNotice": {
+      "message": "対象のセクションが変わりました。対象を選び直してください"
+   },
+   "sectionBulkUnavailableNotice": {
+      "message": "保存できる画像が足りません。対象を選び直してください"
+   },
+   "sectionButtonPositionDown": {
+      "message": "下にずらす"
+   },
+   "sectionButtonPositionLabel": {
+      "message": "ボタンの位置（このサイトのみ）"
+   },
+   "sectionButtonPositionNormal": {
+      "message": "通常"
+   },
+   "sectionButtonPositionUp": {
+      "message": "上にずらす"
+   },
+   "sectionCopyUrls": {
+      "message": "画像URLをコピー"
+   },
+   "sectionCopyUrlsEmpty": {
+      "message": "コピーできる画像URLがありません"
+   },
+   "sectionCopyUrlsFailed": {
+      "message": "画像URLをコピーできませんでした。もう一度お試しください"
+   },
+   "sectionCopyUrlsPartial": {
+      "message": "画像URLを$1件コピーしました（取得できなかった画像: $2件）"
+   },
+   "sectionCopyUrlsPreparing": {
+      "message": "画像URLを取得中…"
+   },
+   "sectionCopyUrlsSuccess": {
+      "message": "画像URLを$1件コピーしました"
+   },
+   "sectionCopyUrlsUsage": {
+      "message": "一括ダウンロード1回分を使用"
+   },
+   "sectionDeleteSavedAction": {
+      "message": "セクションを削除する"
+   },
+   "sectionDeleteSavedFailedNotice": {
+      "message": "セクションを削除できませんでした"
+   },
+   "sectionDeleteSavedNotice": {
+      "message": "セクションを削除しました"
+   },
+   "sectionDisableAutomaticAction": {
+      "message": "セクションの自動検出をOFFにする"
+   },
+   "sectionDisablePageAction": {
+      "message": "ページ全体のセクションをOFFにする"
+   },
+   "sectionDisableRecommendedAction": {
+      "message": "推奨セクションをOFFにする"
+   },
+   "sectionMenuGeneric": {
+      "message": "セクション · $1件"
+   },
+   "sectionMenuManual": {
+      "message": "指定したセクション · $1件"
+   },
+   "sectionMenuPage": {
+      "message": "ページ全体 · $1件"
+   },
+   "sectionMenuRecommended": {
+      "message": "おすすめのセクション · $1件"
+   },
+   "sectionMenuRemember": {
+      "message": "このセクションを記憶"
+   },
+   "sectionMenuRememberRepeated": {
+      "message": "同じ形式もまとめて記憶"
+   },
+   "sectionMenuSaved": {
+      "message": "記憶したセクション · $1件"
+   },
+   "sectionMenuScroll": {
+      "message": "スクロールダウンロード"
+   },
+   "sectionOutlineToggle": {
+      "message": "セクション操作（枠を固定）"
+   },
+   "sectionPageDisableFailedNotice": {
+      "message": "ページ全体のセクションをOFFにできませんでした"
+   },
+   "sectionPageDisabledNotice": {
+      "message": "ページ全体のセクションをOFFにしました"
+   },
+   "sectionRecommendedDisableFailedNotice": {
+      "message": "推奨セクションをOFFにできませんでした"
+   },
+   "sectionRecommendedDisabledNotice": {
+      "message": "推奨セクションをOFFにしました"
+   },
+   "sectionSavedDetailsHide": {
+      "message": "詳細を閉じる"
+   },
+   "sectionSavedDetailsShow": {
+      "message": "詳細を表示"
+   },
+   "sectionSavedDetailsTitle": {
+      "message": "保存時の情報"
+   },
+   "sectionSavedPageYLabel": {
+      "message": "ページ上の位置"
+   },
+   "sectionSavedPathLabel": {
+      "message": "保存したパス"
+   },
+   "sectionSavedPathUnavailable": {
+      "message": "保存時のパスは記録されていません。"
+   },
+   "sectionSavedPositionUnavailable": {
+      "message": "保存時の位置とサイズは記録されていません。"
+   },
+   "sectionSavedRepeatModeLabel": {
+      "message": "同じ形式のセクション"
+   },
+   "sectionSavedSectionsEmpty": {
+      "message": "保存済みセクションはありません。"
+   },
+   "sectionSavedSectionsTitle": {
+      "message": "保存済みセクション"
+   },
+   "sectionSavedSingleModeLabel": {
+      "message": "選択したセクション"
+   },
+   "sectionSavedSiteRootPath": {
+      "message": "サイト全体"
+   },
+   "sectionSavedSizeLabel": {
+      "message": "サイズ"
+   },
+   "sectionScrollDownloadTitleWithCount": {
+      "message": "自動スクロール一括ダウンロード（$1件）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionScrollDownloadTitleWithCountNoBeta": {
+      "message": "自動スクロール一括ダウンロード（$1件）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionShiftUpDisable": {
+      "message": "通常表示に戻す"
+   },
+   "sectionShiftUpEnable": {
+      "message": "上にずらす（このサイトのみ）"
+   },
+   "sectionTemporarilyHide": {
+      "message": "10秒間非表示にする"
+   },
+   "settingOperationAcceptCurrent": {
+      "message": "現在の設定を確認して続ける"
+   },
+   "settingOperationCapacityError": {
+      "message": "設定の保存準備ができません。ブラウザーを再起動してから、設定画面を開き直してください。"
+   },
+   "settingOperationCheckCurrent": {
+      "message": "現在の設定を確認"
+   },
+   "settingOperationCurrentRead": {
+      "message": "最新の設定を取得しました。登録一覧を確認して続けてください。"
+   },
+   "settingOperationDurability": {
+      "message": "設定を保存しました。保存結果の記録を確認できません。"
+   },
+   "settingOperationInherited": {
+      "message": "継承（親または共通設定）"
+   },
+   "settingOperationLegacy": {
+      "message": "保存結果の確認には拡張機能の更新が必要です。"
+   },
+   "settingOperationNoEntries": {
+      "message": "サイト別の登録はありません。"
+   },
+   "settingOperationOff": {
+      "message": "OFF"
+   },
+   "settingOperationOn": {
+      "message": "ON"
+   },
+   "settingOperationPartial": {
+      "message": "一部の設定だけ反映されています。"
+   },
+   "settingOperationPending": {
+      "message": "設定を保存しています。"
+   },
+   "settingOperationPrepareError": {
+      "message": "設定の保存準備ができません。再試行してください。"
+   },
+   "settingOperationPreparing": {
+      "message": "保存の準備中…"
+   },
+   "settingOperationReadError": {
+      "message": "最新の設定を確認できません。再試行してください。"
+   },
+   "settingOperationReload": {
+      "message": "設定画面を読み直す"
+   },
+   "settingOperationReloadDiscard": {
+      "message": "読み直すと未保存の編集は消えます。"
+   },
+   "settingOperationRetry": {
+      "message": "再試行"
+   },
+   "settingOperationUnknown": {
+      "message": "保存結果を確認できません。"
+   },
+   "settingOperationVideoButton": {
+      "message": "動画のダウンロードボタン"
+   },
+   "siteOverride_followsCommon": {
+      "message": "共通設定に従う"
+   },
+   "siteOverride_followsParent": {
+      "message": "親の設定に従う（$1）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "siteOverride_onlyThisSite": {
+      "message": "このサイトだけ"
+   },
+   "siteOverride_resetToCommon": {
+      "message": "共通に戻す"
+   },
+   "siteOverride_resetToInherited": {
+      "message": "継承に戻す"
+   },
+   "siteSettingStartOpenSettings": {
+      "message": "設定を開く"
+   },
+   "siteSettingStartPending": {
+      "message": "設定を保存中です。完了後に再確認してください。"
+   },
+   "siteSettingStartReadError": {
+      "message": "設定を読み込めません。状態を再確認してください。"
+   },
+   "siteSettingStartRecheck": {
+      "message": "状態を再確認"
+   },
+   "siteSettingStartTitle": {
+      "message": "設定を確認してください"
+   },
+   "siteSettingStartUnknown": {
+      "message": "設定の保存結果を確認できません。設定画面で現在の状態を確認してください。"
+   },
+   "small": {
+      "message": "小"
+   },
+   "stopAutoScrollDownload": {
+      "message": "停止"
+   },
+   "stopBulkDownload": {
+      "message": "停止"
+   },
+   "title": {
+      "message": "ワンクリック画像ダウンローダー - Grabit"
+   },
+   "tryTomorrow": {
+      "message": "無料で1枚ずつ保存を続ける"
+   },
+   "uiThemeDark": {
+      "message": "ダーク"
+   },
+   "uiThemeLabel": {
+      "message": "表示テーマ"
+   },
+   "uiThemeLight": {
+      "message": "ライト"
+   },
+   "uiThemeLoadError": {
+      "message": "テーマを読み込めませんでした。"
+   },
+   "uiThemeLoading": {
+      "message": "テーマを読み込んでいます…"
+   },
+   "uiThemeRetry": {
+      "message": "再試行"
+   },
+   "uiThemeSaveError": {
+      "message": "保存できませんでした。もう一度選択してください。"
+   },
+   "uiThemeTitle": {
+      "message": "テーマ"
+   },
+   "ui_pin_step1": {
+      "message": "ブラウザ右上の拡張機能メニューを開く"
+   },
+   "ui_pin_step2": {
+      "message": "Grabit の横にあるピンをクリックする"
+   },
+   "unlimitedNow": {
+      "message": "無制限利用中 (Proプラン)"
+   },
+   "upgradeNow": {
+      "message": "料金プランを見る"
+   },
+   "usageLabel": {
+      "message": "一括ダウンロードの使用状況"
+   }
+}

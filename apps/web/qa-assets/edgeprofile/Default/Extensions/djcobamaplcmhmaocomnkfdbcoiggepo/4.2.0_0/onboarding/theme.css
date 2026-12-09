@@ -1,0 +1,84 @@
+/*
+ * 初回の準備ガイド（setup.html）と利用情報の送信について（usage-data.html）の共通スタイル（案D）
+ * - public/ 配下には theme.ts の CSS 変数が届かないため、使用する --grabit-d-* と --grabit-font を
+ *   extension/src/react_components/shared/ui/theme.ts（UI_THEME_LIGHT_VARIABLES / UI_THEME_DARK_VARIABLES）から複製する。
+ *   theme.ts の値を変えた場合はここも合わせて更新する。
+ * - ダークは theme.js が <html data-grabit-theme="dark"> を付けて切り替える。
+ * - ページ背景・パネル・見出しは Options案D（OptionsV4Styles / OptionsDPageStyles）に揃える。
+ */
+:root{color-scheme:light;
+  --grabit-font:'Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI','Meiryo',system-ui,sans-serif;
+  --grabit-d-bg:#f6f7fa;--grabit-d-surface:#fff;--grabit-d-text:#09111e;--grabit-d-text2:#4a5468;--grabit-d-faint:#9aa2b1;
+  --grabit-d-border:#e9ebf0;--grabit-d-border-strong:#e1e4ea;--grabit-d-divider:#f0f1f4;--grabit-d-fill:#f1f2f6;
+  --grabit-d-danger:#b3253f;--grabit-d-accent:#d82145;--grabit-d-accent-text:#b8321a;--grabit-d-wash:#fff1ea;--grabit-d-wash-soft:#fff6f2;
+  --grabit-d-primary:linear-gradient(90deg,#d82145,#cc4812)}
+:root[data-grabit-theme=dark]{color-scheme:dark;
+  --grabit-d-bg:#0f131a;--grabit-d-surface:#1a202b;--grabit-d-text:#e8ecf2;--grabit-d-text2:#b4bcc8;--grabit-d-faint:#6f7887;
+  --grabit-d-border:#2a3240;--grabit-d-border-strong:#323b4a;--grabit-d-divider:#242b37;--grabit-d-fill:#242b37;
+  --grabit-d-danger:#ff8a9b;--grabit-d-accent:#e0365a;--grabit-d-accent-text:#ff9c80;--grabit-d-wash:#3a2620;--grabit-d-wash-soft:#2e211d}
+
+*{box-sizing:border-box}
+html{overflow-x:clip}
+/* ページ：Options案Dと同じ --grabit-d-bg の面のみ（装飾円・グラデーションは使わない） */
+body{margin:0;min-height:100vh;padding:40px 24px;display:flex;align-items:center;justify-content:center;
+  background:var(--grabit-d-bg);color:var(--grabit-d-text);font-family:var(--grabit-font)}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 本文パネル：Options案Dのカードと同じ面・境界・角丸16px、影なし */
+.panel{width:100%;max-width:720px;padding:28px;background:var(--grabit-d-surface);border:1px solid var(--grabit-d-border);
+  border-radius:16px;display:flex;flex-direction:column;gap:20px}
+.panel.wide{max-width:880px}
+.header{display:flex;align-items:center;gap:14px}
+.header.center{flex-direction:column;text-align:center;gap:12px}
+/* ロゴ：Options サイドバー・ポップアップヘッダーと同じマスターSVG。影は角丸の形に沿わせる */
+.logo{width:40px;height:40px;display:block;flex:none;filter:drop-shadow(0 4px 10px rgb(249 70 60 / 28%))}
+.logo.lg{width:52px;height:52px}
+h1{margin:0;font-size:24px;font-weight:700;line-height:1.35;color:var(--grabit-d-text)}
+.sub{margin:6px 0 0;font-size:14px;line-height:1.7;color:var(--grabit-d-text2)}
+
+/* ピン留め手順のGIF：角丸12・境界のみ、影なし */
+.figure{margin:0;align-self:center;width:min(520px,100%)}
+.shot{border-radius:12px;border:1px solid var(--grabit-d-border);overflow:hidden;background:var(--grabit-d-surface)}
+.shot img{display:block;width:100%;height:auto}
+
+/* 補助面のブロック（E01 の送信同意、E03 の4区分） */
+.block{padding:16px 18px;border-radius:12px;background:var(--grabit-d-bg);border:1px solid var(--grabit-d-border);
+  display:flex;flex-direction:column;gap:12px}
+.block-head{display:flex;align-items:center;gap:10px}
+.block-icon{width:30px;height:30px;border-radius:9px;background:var(--grabit-d-wash);color:var(--grabit-d-accent);
+  display:grid;place-items:center;flex:none}
+.block-icon.neutral{background:var(--grabit-d-fill);color:var(--grabit-d-text2)}
+.block-icon svg{width:18px;height:18px}
+.block-title{flex:1;min-width:0;margin:0;font-size:14px;font-weight:700;line-height:1.4;color:var(--grabit-d-text)}
+.text{margin:0;font-size:13px;line-height:1.6;color:var(--grabit-d-text2)}
+/* 文中リンク：共通設定のリンクと同じ色文字＋下線 */
+.inline-link{font-weight:700;color:var(--grabit-d-accent-text);text-decoration:underline;text-underline-offset:2px}
+/* 箇条書き：行頭は小さな点（--grabit-d-faint） */
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.list li{position:relative;padding-left:14px;font-size:13px;line-height:1.65;color:var(--grabit-d-text2)}
+.list li::before{content:'';position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--grabit-d-faint)}
+.grid{display:grid;gap:12px}
+@media (min-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ボタン：主＝案Dグラデーション、副＝面＋境界。いずれも高さ44px */
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.footer{display:flex;justify-content:flex-end;padding-top:16px;border-top:1px solid var(--grabit-d-divider)}
+.btn{min-height:44px;padding:0 16px;border-radius:9px;border:1px solid var(--grabit-d-border-strong);background:var(--grabit-d-surface);
+  color:var(--grabit-d-text2);font:700 13px var(--grabit-font);display:inline-flex;align-items:center;justify-content:center;
+  gap:6px;cursor:pointer}
+.btn:hover{background:var(--grabit-d-wash-soft);color:var(--grabit-d-text)}
+.btn:focus-visible{outline:2px solid var(--grabit-d-accent);outline-offset:2px}
+.btn.primary{border:0;background:var(--grabit-d-primary);color:#fff;box-shadow:0 4px 12px rgb(216 33 69 / 22%)}
+.btn.primary:hover{filter:brightness(.94);color:#fff}
+.footer .btn{min-width:140px}
+
+/* 狭い幅：余白を詰め、ボタンは折り返して全幅にする */
+@media (max-width:560px){
+  body{padding:16px}
+  .panel{padding:20px}
+  .btn{width:100%;padding:10px 16px}
+}
+
+/* 同意保存に失敗した場合は案内内で再試行できる。 */
+#consent-error { color: var(--grabit-d-danger); }
+.btn:disabled { opacity: .6; cursor: default; }

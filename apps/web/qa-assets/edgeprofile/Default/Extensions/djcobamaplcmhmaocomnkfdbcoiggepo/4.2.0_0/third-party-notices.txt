@@ -1,0 +1,22 @@
+Grabit third-party software notices
+
+HEIC/HEIF conversion uses heic-to 1.6.7 by Hopper Gee.
+Project: https://github.com/hoppergee/heic-to
+The library is distributed under GNU LGPL version 3 or any later version,
+as stated in its accompanying license. It is provided without warranty.
+
+License texts:
+  licenses/heic-to.LICENSE.txt
+  licenses/COPYING-GPL-3.0.txt
+
+The Grabit wordmark uses a subset of the Lato Black font by Lukasz Dziedzic,
+renamed "Grabit Wordmark" as required for modified versions. Lato is licensed
+under the SIL Open Font License, Version 1.1.
+Project: https://www.latofonts.com/
+
+License text:
+  fonts/OFL-Lato.txt
+
+Additional notices extracted from the bundled dependencies are preserved in
+the accompanying *.js.LICENSE.txt files. This notice does not change those
+licenses or claim ownership of third-party software.

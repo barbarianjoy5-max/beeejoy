@@ -1,0 +1,76 @@
+body {
+  color: #242729;
+  margin: 0;
+  font-size: 13px;
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+}
+h1 {
+  color: #534545;
+  background-color: #eee;
+  padding-block: 10px;
+  margin: 0;
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: normal;
+  text-align: center;
+}
+p {
+  padding: 10px;
+  margin: 0 0 10px 0;
+}
+input {
+  padding: 20px;
+  color: #534545;
+  background-color: #eee;
+  border: none;
+  font-size: 120%;
+  outline: none;
+  cursor: pointer;
+}
+input:active {
+  opacity: 0.5;
+}
+.note {
+  color: #534545;
+  background-color: #eee;
+}
+.flex {
+  display: flex;
+  height: 100px;
+  align-items: center;
+  justify-content: center;
+}
+body[data-os=windows] .linux {
+  display: none;
+}
+body[data-os=linux] .windows {
+  display: none;
+}
+body[data-step="1"] .step1 {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+a,
+a:visited {
+  color: #06c;
+  text-decoration: none;
+}
+.guide {
+  padding-left: 20px;
+}
+.guide ul {
+  margin: 5px;
+}
+#followup {
+  background-color: #ffffb7;
+  border: solid 1px #e6d700;
+  width: 600px;
+  max-width: 80vw;
+  padding: 10px;
+  margin: auto;
+  margin-bottom: 20px;
+}
+#followup[data-hidden=true] {
+  display: none;
+}

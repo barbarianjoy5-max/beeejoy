@@ -1,0 +1,13 @@
+2026/11/21-01:09:47.940 34a0 Reusing MANIFEST D:\beeejoy.com\apps\web\qa-assets\edgeprofile\Default\IndexedDB\chrome-extension_djcobamaplcmhmaocomnkfdbcoiggepo_0.indexeddb.leveldb/MANIFEST-000001
+2026/11/21-01:09:47.941 34a0 Recovering log #137
+2026/11/21-01:09:47.941 34a0 Reusing old log D:\beeejoy.com\apps\web\qa-assets\edgeprofile\Default\IndexedDB\chrome-extension_djcobamaplcmhmaocomnkfdbcoiggepo_0.indexeddb.leveldb/000137.log 
+2026/11/21-01:09:48.343 444c Level-0 table #142: started
+2026/11/21-01:09:48.672 444c Level-0 table #142: 1234 bytes OK
+2026/11/21-01:09:48.819 444c Delete type=0 #137
+2026/11/21-01:09:48.819 3448 Manual compaction at level-0 from '\x00-\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00.\x00\x00\x00' @ 0 : 0; will stop at '\x00-\x00\x00\x05' @ 1539 : 1
+2026/11/21-01:09:48.819 3448 Compacting 1@0 + 1@1 files
+2026/11/21-01:09:48.982 3448 Generated table #143@0: 15 keys, 717 bytes
+2026/11/21-01:09:48.982 3448 Compacted 1@0 + 1@1 files => 717 bytes
+2026/11/21-01:09:49.061 3448 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/21-01:09:49.062 3448 Delete type=2 #142
+2026/11/21-01:09:49.062 3448 Manual compaction at level-0 from '\x00-\x00\x00\x05' @ 1539 : 1 .. '\x00.\x00\x00\x00' @ 0 : 0; will stop at (end)

@@ -1,0 +1,4391 @@
+{
+   "actionTitle": {
+      "message": "一鍵圖片下載器 - Grabit"
+   },
+   "authCodeRecovery_hint": {
+      "message": "找不到驗證碼？請確認購買時使用的信箱及垃圾郵件資料夾。"
+   },
+   "authCodeRecovery_reissue": {
+      "message": "驗證碼未送達或遺失？"
+   },
+   "authCodeRecovery_support": {
+      "message": "未收到或遺失驗證碼？請聯絡支援"
+   },
+   "autoProgress_count": {
+      "message": "已完成 $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "autoProgress_detail": {
+      "message": "成功 $1 · 失敗 $2 · 剩餘 $3 · 下載中 $4",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         }
+      }
+   },
+   "autoProgress_status_completed": {
+      "message": "已完成"
+   },
+   "autoProgress_status_downloading": {
+      "message": "正在下載"
+   },
+   "autoProgress_status_empty": {
+      "message": "沒有可下載的圖片"
+   },
+   "autoProgress_status_idle": {
+      "message": "待命"
+   },
+   "autoProgress_status_preparing": {
+      "message": "準備中…"
+   },
+   "autoProgress_status_resolving": {
+      "message": "正在解析貼文"
+   },
+   "autoProgress_status_retry_wait": {
+      "message": "等待重新解析"
+   },
+   "autoProgress_status_stopped": {
+      "message": "已停止"
+   },
+   "autoProgress_title": {
+      "message": "自動捲動批次下載"
+   },
+   "autoProgress_x_rate_limit": {
+      "description": "Xの読み込み制限によるスクロールDLの途中停止",
+      "message": "因 X 的載入限制而中途停止。"
+   },
+   "autoProgress_x_rate_limit_until": {
+      "description": "Xの読み込み制限による途中停止と再開可能時刻（$1: 現地時刻HH:MM）",
+      "message": "因 X 的載入限制而中途停止。可在 $1 之後繼續。"
+   },
+   "autoScrollDownload": {
+      "message": "自動捲動批次下載"
+   },
+   "autoScrollStartChoice_body": {
+      "message": "如果從這裡開始，上方的圖片將不會被儲存。"
+   },
+   "autoScrollStartChoice_changeSetting": {
+      "message": "變更設定"
+   },
+   "autoScrollStartChoice_close": {
+      "message": "關閉（不開始）"
+   },
+   "autoScrollStartChoice_here": {
+      "message": "從這裡開始"
+   },
+   "autoScrollStartChoice_moving": {
+      "message": "正在移到頂端"
+   },
+   "autoScrollStartChoice_movingBody": {
+      "message": "將先移到頁面頂端，然後開始。"
+   },
+   "autoScrollStartChoice_remember": {
+      "message": "下次不再詢問"
+   },
+   "autoScrollStartChoice_remembered": {
+      "message": "已設定為每次都從頂端開始。"
+   },
+   "autoScrollStartChoice_top": {
+      "message": "從頂端開始"
+   },
+   "bulkDownload": {
+      "message": "批次下載"
+   },
+   "bulkProgress_count": {
+      "message": "完成 $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "bulkProgress_count_with_skip": {
+      "message": "完成 $1 / $2（跳過 $3）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         }
+      }
+   },
+   "bulkProgress_detail": {
+      "message": "成功 $1 · 失敗 $2 · 剩餘 $3 · 下載 $4",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         }
+      }
+   },
+   "bulkProgress_metric_completed": {
+      "message": "完成"
+   },
+   "bulkProgress_metric_downloading": {
+      "message": "下載中"
+   },
+   "bulkProgress_metric_failed": {
+      "message": "失敗"
+   },
+   "bulkProgress_metric_pending": {
+      "message": "剩餘"
+   },
+   "bulkProgress_metric_success": {
+      "message": "成功"
+   },
+   "bulkProgress_status_completed": {
+      "message": "已完成"
+   },
+   "bulkProgress_status_downloading": {
+      "message": "正在下載"
+   },
+   "bulkProgress_status_empty": {
+      "message": "沒有符合條件的圖片"
+   },
+   "bulkProgress_status_idle": {
+      "message": "待命"
+   },
+   "bulkProgress_status_stopped": {
+      "message": "已停止"
+   },
+   "bulkProgress_title_failed_retry": {
+      "message": "重試失敗的下載"
+   },
+   "buttonSize": {
+      "message": "按鈕大小"
+   },
+   "commandBulkDownload": {
+      "message": "批次下載此分頁的圖片（執行中則停止）"
+   },
+   "commandToggleDownloadButtons": {
+      "message": "顯示或隱藏下載按鈕"
+   },
+   "content_download_bulk_post_aria": {
+      "message": "下載貼文內的所有圖片"
+   },
+   "content_download_bulk_post_downloaded_aria": {
+      "message": "貼文圖片已儲存（含顯示尺寸圖片）"
+   },
+   "content_download_bulk_post_downloaded_original_aria": {
+      "message": "貼文內的圖片已按原始尺寸下載"
+   },
+   "content_download_bulk_post_downloaded_original_tooltip": {
+      "message": "貼文內的圖片已按原始尺寸下載。"
+   },
+   "content_download_bulk_post_downloaded_tooltip": {
+      "message": "貼文中的圖片已儲存，其中部分以顯示尺寸儲存。"
+   },
+   "content_download_bulk_post_downloading_aria": {
+      "message": "正在下載貼文內的圖片"
+   },
+   "content_download_bulk_post_downloading_tooltip": {
+      "message": "正在下載貼文內的圖片。"
+   },
+   "content_download_bulk_post_failed_aria": {
+      "message": "貼文內的部分圖片下載失敗"
+   },
+   "content_download_bulk_post_failed_tooltip": {
+      "message": "貼文內的部分圖片下載失敗。點擊重試。"
+   },
+   "content_download_bulk_post_partial_aria": {
+      "message": "貼文圖片部分已儲存、部分失敗。點擊重試"
+   },
+   "content_download_bulk_post_partial_tooltip": {
+      "message": "貼文中的部分圖片已儲存，部分儲存失敗。點擊重試。"
+   },
+   "content_download_bulk_post_queued_aria": {
+      "message": "等待開始下載貼文圖片"
+   },
+   "content_download_bulk_post_queued_tooltip": {
+      "message": "正在等待開始下載貼文中的圖片。"
+   },
+   "content_download_bulk_post_retry_wait_aria": {
+      "message": "等待自動重試貼文圖片下載"
+   },
+   "content_download_bulk_post_retry_wait_tooltip": {
+      "message": "貼文圖片下載失敗，正在等待自動重試。"
+   },
+   "content_download_bulk_post_retrying_after_failure_aria": {
+      "message": "首次失敗後仍在處理貼文內圖片下載"
+   },
+   "content_download_bulk_post_retrying_after_failure_tooltip": {
+      "message": "首次嘗試失敗，貼文內圖片的下載處理仍在繼續。"
+   },
+   "content_download_bulk_post_tooltip": {
+      "message": "點擊即可下載貼文內的所有圖片。（Pro 功能）"
+   },
+   "content_download_single_aria": {
+      "message": "下載圖片"
+   },
+   "content_download_single_downloaded_aria": {
+      "message": "已儲存顯示中的圖片"
+   },
+   "content_download_single_downloaded_original_aria": {
+      "message": "圖片已按原始尺寸下載"
+   },
+   "content_download_single_downloaded_original_tooltip": {
+      "message": "圖片已按原始尺寸下載。"
+   },
+   "content_download_single_downloaded_tooltip": {
+      "message": "目前顯示的圖片已儲存。"
+   },
+   "content_download_single_downloading_aria": {
+      "message": "正在下載圖片"
+   },
+   "content_download_single_downloading_tooltip": {
+      "message": "正在下載圖片。"
+   },
+   "content_download_single_failed_aria": {
+      "message": "圖片下載失敗"
+   },
+   "content_download_single_failed_tooltip": {
+      "message": "圖片下載失敗。點擊重試。"
+   },
+   "content_download_single_queued_aria": {
+      "message": "等待開始下載圖片"
+   },
+   "content_download_single_queued_tooltip": {
+      "message": "正在等待開始下載圖片。"
+   },
+   "content_download_single_retry_wait_aria": {
+      "message": "等待自動重試圖片下載"
+   },
+   "content_download_single_retry_wait_tooltip": {
+      "message": "圖片下載失敗，正在等待自動重試。"
+   },
+   "content_download_single_retrying_after_failure_aria": {
+      "message": "首次失敗後仍在處理圖片下載"
+   },
+   "content_download_single_retrying_after_failure_tooltip": {
+      "message": "首次嘗試失敗，圖片下載處理仍在繼續。"
+   },
+   "content_download_single_tooltip": {
+      "message": "點擊即可下載圖片。"
+   },
+   "contextMenuSaveImage": {
+      "message": "用 Grabit 儲存原始尺寸"
+   },
+   "contractVerification_authRecovery": {
+      "message": "無法確認您的登入狀態。"
+   },
+   "contractVerification_automatic": {
+      "message": "系統會自動重新驗證，無需操作。"
+   },
+   "contractVerification_checking": {
+      "message": "正在驗證…"
+   },
+   "contractVerification_compactTitle": {
+      "message": "無法確認訂閱（Pro 仍可使用）"
+   },
+   "contractVerification_failed": {
+      "message": "無法更新訂閱資訊。"
+   },
+   "contractVerification_failedPro": {
+      "message": "無法更新訂閱資訊。您仍可使用 Pro 功能。"
+   },
+   "contractVerification_lastKnown": {
+      "message": "上次驗證的訂閱資訊"
+   },
+   "contractVerification_lastShort": {
+      "message": "上次確認 $1"
+   },
+   "contractVerification_loginRequired": {
+      "message": "無法還原登入資訊，請重新登入。"
+   },
+   "contractVerification_loginRequiredShort": {
+      "message": "登入已失效，請重新登入。"
+   },
+   "contractVerification_payment": {
+      "message": "請檢查您的付款狀態。"
+   },
+   "contractVerification_pending": {
+      "message": "Pro（待驗證）"
+   },
+   "contractVerification_retry": {
+      "message": "重新確認"
+   },
+   "contractVerification_retryFailed": {
+      "message": "確認失敗，請檢查網路連線。"
+   },
+   "contractVerification_signInAgain": {
+      "message": "重新登入"
+   },
+   "contractVerification_signInAgainConfirm": {
+      "message": "將登出並開啟登入頁面。重新登入前無法使用 Pro 功能。"
+   },
+   "contractVerification_signInAgainProceed": {
+      "message": "登出並開啟"
+   },
+   "contractVerification_supportHint": {
+      "message": "將隨意見回饋傳送登入、訂閱驗證及暫時限制狀態，以協助排查問題。不包含驗證碼或權杖。"
+   },
+   "contractVerification_suspended": {
+      "message": "由於無法驗證訂閱，部分功能暫時受限。驗證成功後將自動恢復。"
+   },
+   "contractVerification_useFree": {
+      "message": "使用 Free"
+   },
+   "contractVerification_useFreeConfirmFree": {
+      "message": "將登出。使用次數和設定維持不變。"
+   },
+   "contractVerification_useFreeConfirmPro": {
+      "message": "將登出並使用 Free。要使用 Pro，請重新登入。"
+   },
+   "contractVerification_useFreeProceed": {
+      "message": "登出"
+   },
+   "downloadFeedback_canceled": {
+      "message": "已取消儲存"
+   },
+   "downloadFeedback_downloading": {
+      "message": "正在下載…"
+   },
+   "downloadFeedback_failed": {
+      "message": "下載失敗"
+   },
+   "downloadFeedback_imageNotFound": {
+      "message": "找不到可儲存的圖片"
+   },
+   "downloadFeedback_saved": {
+      "message": "已儲存"
+   },
+   "downloadFeedback_savedDisplay": {
+      "message": "已儲存顯示中的圖片"
+   },
+   "downloadFeedback_savedOriginal": {
+      "message": "已儲存原始尺寸"
+   },
+   "downloadRecoveryChecking": {
+      "message": "正在檢查…"
+   },
+   "downloadRecoveryClose": {
+      "message": "關閉"
+   },
+   "downloadRecoveryLedgerWriteFailed": {
+      "message": "無法更新下載紀錄。請檢查下載歷程紀錄。"
+   },
+   "downloadRecoveryOpenHistory": {
+      "message": "查看下載紀錄"
+   },
+   "downloadRecoveryRecheck": {
+      "message": "重新檢查狀態"
+   },
+   "downloadRecoveryRestoreFailed": {
+      "message": "無法讀取下載狀態。請重新檢查。"
+   },
+   "downloadRecoveryStartUnknown": {
+      "message": "無法確認下載是否已開始。請檢查下載紀錄。"
+   },
+   "downloadRecoveryTitle": {
+      "message": "請檢查下載狀態"
+   },
+   "downloadSpeed_high": {
+      "message": "高"
+   },
+   "downloadSpeed_low": {
+      "message": "低"
+   },
+   "downloadSpeed_medium": {
+      "message": "中"
+   },
+   "downloadSpeed_proOnlySuffix": {
+      "message": "Pro"
+   },
+   "downloadSpeed_ultra": {
+      "message": "極高"
+   },
+   "downloadSpeed_ultra_warning": {
+      "message": "較快的速度可能會增加伺服器負載。請體諒目標網站。"
+   },
+   "dropHere": {
+      "message": "拖到這裡"
+   },
+   "dropHereToSave": {
+      "message": "拖放至此處儲存"
+   },
+   "dropReleaseToSave": {
+      "message": "放開即可儲存"
+   },
+   "dropSaveHint": {
+      "message": "儲存至設定的儲存位置"
+   },
+   "dropZone": {
+      "message": "下載圖片"
+   },
+   "dropbox_downloadIconAria": {
+      "message": "下載圖示"
+   },
+   "extDescription": {
+      "message": "一鍵儲存原始尺寸圖片。功能強大的下載器，支援批次下載與自動捲動擷取。"
+   },
+   "extName": {
+      "message": "一鍵圖片下載器 - Grabit"
+   },
+   "extraLarge": {
+      "message": "特大"
+   },
+   "freeUsage_badge": {
+      "message": "每週免費50次"
+   },
+   "freeUsage_limitBadge": {
+      "message": "免費次數已用完"
+   },
+   "freeUsage_lowSpeedNotice": {
+      "message": "正常速度的免費次數已用完，將繼續以低速儲存。"
+   },
+   "freeUsage_remaining": {
+      "message": "免費剩餘$1次",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "freeUsage_resetsAt": {
+      "message": "免費次數恢復時間：$1",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "freeUsage_rules": {
+      "message": "批次、自動捲動及貼文下載每7天共可免費使用50次。每次開始批次儲存計為1次，並非按圖片張數計算。每24小時可按正常速度使用10次，之後仍可低速下載。"
+   },
+   "freeUsage_singleStillAvailable": {
+      "message": "逐張儲存仍然免費，且不限次數。"
+   },
+   "header_openSettings": {
+      "message": "開啟設定"
+   },
+   "header_proBadgeAria": {
+      "message": "Pro 標章"
+   },
+   "hidden": {
+      "message": "隱藏"
+   },
+   "hoverButton_always": {
+      "message": "一律"
+   },
+   "hoverButton_description": {
+      "message": "滑鼠懸停在圖片上時顯示儲存按鈕。此設定也適用於區段操作按鈕：滑鼠懸停在區段上時顯示。觸控螢幕上一律顯示按鈕。"
+   },
+   "hoverButton_homeDescription": {
+      "message": "僅在滑鼠懸停時顯示圖片儲存按鈕和區段操作按鈕（所有網站）"
+   },
+   "hoverButton_hover": {
+      "message": "懸停"
+   },
+   "hoverButton_open": {
+      "message": "開啟"
+   },
+   "hoverButton_sectionNotice": {
+      "message": "按鈕顯示方式遵循「下載按鈕」設定（目前：僅滑鼠懸停時顯示）"
+   },
+   "hoverButton_sectionNoticeCompact": {
+      "message": "顯示方式遵循「按鈕」分頁（僅滑鼠懸停時顯示）"
+   },
+   "hoverButton_siteAlways": {
+      "message": "此網站一律顯示"
+   },
+   "hoverButton_siteHover": {
+      "message": "此網站僅懸停時顯示"
+   },
+   "hoverButton_title": {
+      "message": "僅在滑鼠懸停時顯示"
+   },
+   "insertDownloadButtons": {
+      "message": "在此頁面顯示按鈕"
+   },
+   "keepDownloadedButtons_description": {
+      "message": "即使未顯示按鈕，已儲存圖片（完成或失敗）的按鈕也會保留在頁面上。"
+   },
+   "keepDownloadedButtons_title": {
+      "message": "隱藏時仍保留已儲存圖片的按鈕"
+   },
+   "large": {
+      "message": "大"
+   },
+   "legacySectionNotice_body": {
+      "message": "此功能已棄用。要在共用設定和網站專屬設定中關閉自動偵測嗎？"
+   },
+   "legacySectionNotice_disable": {
+      "message": "關閉"
+   },
+   "legacySectionNotice_error": {
+      "message": "部分設定未能變更，請重試。"
+   },
+   "legacySectionNotice_keep": {
+      "message": "保留設定"
+   },
+   "legacySectionNotice_title": {
+      "message": "關於自動偵測區段"
+   },
+   "limitReachedBanner": {
+      "message": "已達每週上限"
+   },
+   "limitReachedBody": {
+      "message": "批次、自動捲動及貼文下載共用的免費次數已用完。升級Pro後可不限次數繼續使用。"
+   },
+   "limitReachedTitle": {
+      "message": "免費批次下載已達上限"
+   },
+   "manualSectionAlreadySavedNotice": {
+      "message": "此區段已儲存"
+   },
+   "manualSectionForgetFailedNotice": {
+      "message": "無法取消記住此區段"
+   },
+   "manualSectionForgottenNotice": {
+      "message": "已取消記住此區段"
+   },
+   "manualSectionRememberAction": {
+      "message": "記住此區段（僅選取的區段）"
+   },
+   "manualSectionRememberFailedNotice": {
+      "message": "無法記住此區段"
+   },
+   "manualSectionRememberRepeatedAction": {
+      "message": "記住此區段（包含相同格式的區段）"
+   },
+   "manualSectionRememberedNotice": {
+      "message": "已記住此區段"
+   },
+   "manualSectionRepeatUnavailableNotice": {
+      "message": "找不到至少兩個相同格式的區段"
+   },
+   "manualSectionRepeatedCandidateLabel": {
+      "message": "相同格式"
+   },
+   "manualSectionSaveSiteFailedNotice": {
+      "message": "無法儲存網站區段"
+   },
+   "manualSectionSavedSiteNotice": {
+      "message": "區段已儲存至網站設定"
+   },
+   "manualSectionSelectionAnyElement": {
+      "message": "也可選取內文或空白處"
+   },
+   "manualSectionSelectionButton": {
+      "message": "指定區段"
+   },
+   "manualSectionSelectionCancel": {
+      "message": "取消"
+   },
+   "manualSectionSelectionCancelButton": {
+      "message": "取消區段指定"
+   },
+   "manualSectionSelectionCount": {
+      "message": "$1 項"
+   },
+   "manualSectionSelectionInstruction": {
+      "message": "請選擇要批次下載的區段 · 點擊另一個點 · 按Esc取消"
+   },
+   "manualSectionSelectionNextPoint": {
+      "message": "點擊另一點以指定範圍"
+   },
+   "manualSectionSelectionOriginLabel": {
+      "message": "第一個點"
+   },
+   "manualSectionSelectionStatus": {
+      "message": "批次下載目標：$1項 · $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "manualSectionSelectionTitle": {
+      "message": "選取區段"
+   },
+   "medium": {
+      "message": "中"
+   },
+   "minimumImageSize": {
+      "message": "最小偵測尺寸"
+   },
+   "onboarding_setup_agree": {
+      "message": "同意傳送並開始使用"
+   },
+   "onboarding_setup_image_alt": {
+      "message": "開啟擴充功能選單，點選 Grabit 旁的圖釘，將其釘選至工具列的步驟。"
+   },
+   "onboarding_setup_later": {
+      "message": "不傳送選用統計與當機回報並開始使用"
+   },
+   "onboarding_setup_page_title": {
+      "message": "開始設定 Grabit！"
+   },
+   "onboarding_setup_save_error": {
+      "message": "無法儲存您的選擇，請再試一次。"
+   },
+   "onboarding_setup_step1_desc": {
+      "message": "點擊右上角的擴充功能圖示。"
+   },
+   "onboarding_setup_step1_title": {
+      "message": "開啟擴充功能選單"
+   },
+   "onboarding_setup_step2_desc": {
+      "message": "按一下清單中的圖釘以將其顯示在工具列上。"
+   },
+   "onboarding_setup_step2_title": {
+      "message": "釘選 Grabit"
+   },
+   "onboarding_setup_steps_aria": {
+      "message": "釘選步驟"
+   },
+   "onboarding_setup_steps_title": {
+      "message": "釘選步驟"
+   },
+   "onboarding_setup_subtitle": {
+      "message": "釘選至工具列為選用操作，方便隨時開啟Grabit。"
+   },
+   "onboarding_setup_title": {
+      "message": "開始設定 Grabit！"
+   },
+   "onboarding_setup_usage_aria": {
+      "message": "傳送使用統計與當機回報"
+   },
+   "onboarding_setup_usage_link": {
+      "message": "詳細資訊"
+   },
+   "onboarding_setup_usage_text": {
+      "message": "自動傳送使用統計與當機回報，協助改進 Grabit。"
+   },
+   "onboarding_setup_usage_title": {
+      "message": "傳送使用統計與當機回報"
+   },
+   "onboarding_usage_close": {
+      "message": "關閉"
+   },
+   "onboarding_usage_control_text": {
+      "message": "可在設定中的「傳送使用統計與當機回報」關閉選用傳送。使用額度管理、身分驗證、圖片取得等服務功能的通訊仍會繼續。"
+   },
+   "onboarding_usage_control_title": {
+      "message": "如何停止"
+   },
+   "onboarding_usage_intro": {
+      "message": "在您同意後，Grabit 會傳送選用的使用統計與自動當機回報，以改善功能並修復問題。關閉此設定不會停止使用額度管理、身分驗證等服務功能所需的通訊。"
+   },
+   "onboarding_usage_no_send_item1": {
+      "message": "頁面的 URL 路徑或查詢字串"
+   },
+   "onboarding_usage_no_send_item2": {
+      "message": "圖片網址或已儲存的檔名"
+   },
+   "onboarding_usage_no_send_item3": {
+      "message": "姓名、電子郵件地址或付款詳細資訊"
+   },
+   "onboarding_usage_no_send_title": {
+      "message": "選用統計與自動當機回報中不包含的資訊"
+   },
+   "onboarding_usage_page_title": {
+      "message": "關於使用統計與當機回報"
+   },
+   "onboarding_usage_purpose_item1": {
+      "message": "改進功能和可用性"
+   },
+   "onboarding_usage_purpose_item2": {
+      "message": "更快地偵測和解決問題"
+   },
+   "onboarding_usage_purpose_title": {
+      "message": "收集目的"
+   },
+   "onboarding_usage_send_item1": {
+      "message": "擴充功能內的事件和操作次數"
+   },
+   "onboarding_usage_send_item2": {
+      "message": "與功能使用、設定操作和錯誤有關的資訊（例如錯誤類型）"
+   },
+   "onboarding_usage_send_item3": {
+      "message": "失敗或錯誤的類型和發生情況、頁面無回應、最後的處理階段與擴充功能版本（不包含姓名、電子郵件地址和付款資訊）"
+   },
+   "onboarding_usage_send_item4": {
+      "message": "與 Grabit 功能使用、設定操作或錯誤相關的網站或圖片伺服器主機名稱，包含子網域（不包含 URL 路徑、查詢參數或圖片 URL）"
+   },
+   "onboarding_usage_send_title": {
+      "message": "我們傳送的資訊"
+   },
+   "onboarding_usage_title": {
+      "message": "關於使用統計與當機回報"
+   },
+   "openDownloadFolder": {
+      "message": "開啟下載資料夾"
+   },
+   "option": {
+      "message": "選項"
+   },
+   "options_account_billing_action": {
+      "message": "管理帳單資訊"
+   },
+   "options_account_billing_cardDescription": {
+      "message": "在專用管理頁面上更新信用卡資訊或查看發票。"
+   },
+   "options_account_billing_cardTitle": {
+      "message": "管理帳單資訊"
+   },
+   "options_account_billing_loading": {
+      "message": "正在準備…"
+   },
+   "options_account_billing_paymentFailedAt": {
+      "message": "最後一次失敗：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_billing_paymentFailedBody": {
+      "message": "請透過「管理帳單資訊」更新您的付款方式。"
+   },
+   "options_account_billing_paymentFailedTitle": {
+      "message": "付款失敗"
+   },
+   "options_account_billing_sectionTitle": {
+      "message": "付款管理"
+   },
+   "options_account_cancel_back": {
+      "message": "返回"
+   },
+   "options_account_cancel_confirmBody": {
+      "message": "Pro 將於 $1 結束，之後不會再扣款。在此之前可隨時恢復。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_cancel_continueCancel": {
+      "message": "繼續取消"
+   },
+   "options_account_cancel_description": {
+      "message": "取消後，自動續訂將於目前計費週期結束時停止。在此日期之前，您可以繼續使用 Pro 功能。"
+   },
+   "options_account_cancel_detailsLabel": {
+      "message": "意見（選填）"
+   },
+   "options_account_cancel_detailsPlaceholder": {
+      "message": "歡迎留下意見，協助我們改進"
+   },
+   "options_account_cancel_entryLink": {
+      "message": "停止自動續訂（取消）"
+   },
+   "options_account_cancel_error_alreadyScheduled": {
+      "message": "已經安排取消。"
+   },
+   "options_account_cancel_error_authRequired": {
+      "message": "請重新登入，並重新輸入驗證碼後再試一次。"
+   },
+   "options_account_cancel_error_authUnavailable": {
+      "message": "無法取得您的登入資訊。請稍後再試。"
+   },
+   "options_account_cancel_error_config": {
+      "message": "服務設定不完整。請聯絡支援人員。"
+   },
+   "options_account_cancel_error_generic": {
+      "message": "出了點問題。請稍後重試。"
+   },
+   "options_account_cancel_error_invalidResponse": {
+      "message": "收到來自伺服器的意外回應。請稍後重試。"
+   },
+   "options_account_cancel_error_network": {
+      "message": "發生網路錯誤。請檢查網路連線後再試一次。"
+   },
+   "options_account_cancel_error_stripe": {
+      "message": "Stripe 報告錯誤。請稍後重試或聯絡支援人員。"
+   },
+   "options_account_cancel_error_subscriptionNotFound": {
+      "message": "我們找不到有效的訂閱。請聯絡支援人員。"
+   },
+   "options_account_cancel_error_timeout": {
+      "message": "伺服器回應時間太長。請稍後重試。"
+   },
+   "options_account_cancel_keepPro": {
+      "message": "繼續使用 Pro"
+   },
+   "options_account_cancel_keepUntil": {
+      "message": "在 $1 之前仍可繼續使用 Pro",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_cancel_lossJpg": {
+      "message": "轉換為 JPG"
+   },
+   "options_account_cancel_lossSiteSettings": {
+      "message": "網站設定最多 1,000 筆（Free 為 10 筆）"
+   },
+   "options_account_cancel_lossSupport": {
+      "message": "優先支援"
+   },
+   "options_account_cancel_lossTitle": {
+      "message": "取消後，以下功能將無法使用"
+   },
+   "options_account_cancel_lossUltraSpeed": {
+      "message": "超高速下載"
+   },
+   "options_account_cancel_lossUnlimited": {
+      "message": "批次、自動捲動與貼文下載不限次數（Free 每週 50 次）"
+   },
+   "options_account_cancel_next": {
+      "message": "下一步"
+   },
+   "options_account_cancel_offerBugAction": {
+      "message": "回報問題"
+   },
+   "options_account_cancel_offerBugBody": {
+      "message": "請告訴我們網站名稱與網址，我們會優先調查。"
+   },
+   "options_account_cancel_offerBugTitle": {
+      "message": "遇到問題了嗎？"
+   },
+   "options_account_cancel_offerFeedbackAction": {
+      "message": "傳送需求"
+   },
+   "options_account_cancel_offerFeedbackBody": {
+      "message": "如果缺少需要的功能，請告訴我們。我們會參考您的意見改進。"
+   },
+   "options_account_cancel_offerFeedbackTitle": {
+      "message": "告訴我們您的需求"
+   },
+   "options_account_cancel_offerGuideAction": {
+      "message": "開啟使用指南"
+   },
+   "options_account_cancel_offerGuideBody": {
+      "message": "使用批次下載或自動捲動下載，可一次儲存頁面中的所有圖片。"
+   },
+   "options_account_cancel_offerGuideTitle": {
+      "message": "試試這些實用功能"
+   },
+   "options_account_cancel_offerKeepBody": {
+      "message": "即使取消，在目前計費週期結束前仍可使用 Pro，期間也可隨時恢復。"
+   },
+   "options_account_cancel_offerKeepTitle": {
+      "message": "到期前仍可使用 Pro"
+   },
+   "options_account_cancel_offerTitle": {
+      "message": "取消之前，也請考慮以下內容"
+   },
+   "options_account_cancel_reasonLabel": {
+      "message": "如果方便，請告訴我們取消的原因"
+   },
+   "options_account_cancel_reason_bugs": {
+      "message": "我遇到了太多錯誤"
+   },
+   "options_account_cancel_reason_notUsing": {
+      "message": "我不再經常使用 Grabit"
+   },
+   "options_account_cancel_reason_other": {
+      "message": "其他"
+   },
+   "options_account_cancel_reason_switching": {
+      "message": "我正在切換到另一個工具"
+   },
+   "options_account_cancel_reason_temporary": {
+      "message": "想暫時停止使用"
+   },
+   "options_account_cancel_reason_tooExpensive": {
+      "message": "價格太高"
+   },
+   "options_account_cancel_retentionAlreadyUsed": {
+      "message": "此電子郵件地址已使用過該優惠。"
+   },
+   "options_account_cancel_retentionApply": {
+      "message": "下次續訂五折，繼續使用"
+   },
+   "options_account_cancel_retentionApplying": {
+      "message": "正在套用優惠…"
+   },
+   "options_account_cancel_retentionBody": {
+      "message": "月繳或年繳均可，下次續訂僅一次享五折，之後恢復原價。每個電子郵件地址限用一次。"
+   },
+   "options_account_cancel_retentionError": {
+      "message": "無法套用優惠，請重試。您也可以繼續取消訂閱。"
+   },
+   "options_account_cancel_retentionNotEligible": {
+      "message": "您目前的訂閱不符合此優惠條件。"
+   },
+   "options_account_cancel_retentionProcessing": {
+      "message": "正在確認優惠，請稍後重試。"
+   },
+   "options_account_cancel_retentionSuccess": {
+      "message": "下次帳單享五折，之後恢復原價。"
+   },
+   "options_account_cancel_retentionTitle": {
+      "message": "下次續訂享五折，繼續使用"
+   },
+   "options_account_cancel_submit": {
+      "message": "停止自動續訂"
+   },
+   "options_account_cancel_submitting": {
+      "message": "正在處理取消…"
+   },
+   "options_account_cancel_successAlreadyScheduled": {
+      "message": "已收到取消申請。若想繼續使用 Pro，請恢復自動續訂。"
+   },
+   "options_account_cancel_successRequested": {
+      "message": "已收到您的取消申請。在目前計費週期結束前，仍可使用 Pro 功能。"
+   },
+   "options_account_cancel_title": {
+      "message": "要停止自動續訂嗎？"
+   },
+   "options_account_cancel_toastAlreadyScheduled": {
+      "message": "取消請求已安排。"
+   },
+   "options_account_cancel_toastScheduled": {
+      "message": "已受理取消。$1 前仍可使用 Pro 功能。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_header_description": {
+      "message": "確認帳戶資訊並完成 Pro 認證。"
+   },
+   "options_account_header_title": {
+      "message": "帳戶"
+   },
+   "options_account_plan_confirmResume": {
+      "message": "將撤銷預定的取消，並於下次計費日恢復自動續訂。要繼續嗎？"
+   },
+   "options_account_plan_loadingDetail": {
+      "message": "正在載入狀態…"
+   },
+   "options_account_plan_loadingShort": {
+      "message": "載入中…"
+   },
+   "options_account_plan_manageButton": {
+      "message": "管理"
+   },
+   "options_account_plan_menuResume": {
+      "message": "恢復 Pro 方案"
+   },
+   "options_account_plan_menuUpgrade": {
+      "message": "升級方案"
+   },
+   "options_account_plan_metaEmailLabel": {
+      "message": "註冊電子郵件："
+   },
+   "options_account_plan_metaNextPeriodLabel": {
+      "message": "下次續訂："
+   },
+   "options_account_plan_resumeAlreadyActive": {
+      "message": "自動續訂已啟用。"
+   },
+   "options_account_plan_resumeNote": {
+      "message": "若要恢復自動續訂，請選擇「恢復 Pro 方案」。"
+   },
+   "options_account_plan_resumeSuccess": {
+      "message": "自動續訂已恢復。"
+   },
+   "options_account_plan_resume_error_authRequired": {
+      "message": "我們無法驗證您的登入工作階段。請重新登入並重試。"
+   },
+   "options_account_plan_resume_error_chromeUnavailable": {
+      "message": "無法與瀏覽器通訊。請重新載入擴充功能後再試。"
+   },
+   "options_account_plan_resume_error_config": {
+      "message": "由於伺服器設定問題，請求無法完成。請稍後再試。"
+   },
+   "options_account_plan_resume_error_emailMismatch": {
+      "message": "登入的帳戶與註冊的電子郵件地址不符。您可能使用不同的帳號登入。"
+   },
+   "options_account_plan_resume_error_emailNotFound": {
+      "message": "無法從目前的工作階段確認您的電子郵件。請重新登入後再試。"
+   },
+   "options_account_plan_resume_error_emailUnavailable": {
+      "message": "無法取得已註冊的電子郵件地址。請重新登入後再試一次。"
+   },
+   "options_account_plan_resume_error_generic": {
+      "message": "請求失敗。請稍後重試。"
+   },
+   "options_account_plan_resume_error_genericWithCode": {
+      "message": "請求失敗（錯誤代碼：$1）。請稍後重試。"
+   },
+   "options_account_plan_resume_error_network": {
+      "message": "由於網路問題，請求失敗。檢查您的連線並重試。"
+   },
+   "options_account_plan_resume_error_scheduledCancellationNotFound": {
+      "message": "我們找不到預定的取消。我們已重新整理您的狀態，請檢查最新的方案狀態。"
+   },
+   "options_account_plan_resume_error_subscriptionAlreadyCanceled": {
+      "message": "訂閱已完全取消，無法恢復。如有需要，請重新購買。"
+   },
+   "options_account_plan_resume_error_subscriptionNotFound": {
+      "message": "我們無法找到訂閱資訊。請聯絡支援人員。"
+   },
+   "options_account_plan_sectionTitle": {
+      "message": "管理方案"
+   },
+   "options_account_plan_statusActive": {
+      "message": "Pro 方案已啟用。"
+   },
+   "options_account_plan_statusCancelScheduled": {
+      "message": "已安排取消。在目前計費週期結束前，您仍可繼續使用 Pro。"
+   },
+   "options_account_plan_statusCancelScheduledWithDate": {
+      "message": "您的方案將於 $1 取消。"
+   },
+   "options_account_plan_statusExpired": {
+      "message": "您的 Pro 方案使用期限已結束。若要再次使用 Pro，請選擇「升級方案」。"
+   },
+   "options_account_plan_statusFreeDescription": {
+      "message": "您目前使用 Free 方案。輸入 Pro 驗證碼即可立即切換。"
+   },
+   "options_account_plan_statusIncomplete": {
+      "message": "付款尚未完成。請完成付款及所需的身分驗證。"
+   },
+   "options_account_plan_statusIncompleteExpired": {
+      "message": "付款程序已逾期。請重新訂閱。"
+   },
+   "options_account_plan_statusPastDue": {
+      "message": "付款失敗。請更新付款資訊以繼續訂閱。"
+   },
+   "options_account_portal_errorWithCode": {
+      "message": "$1（錯誤代碼：$2）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_portal_errors_authRecovering": {
+      "message": "檢查您的登入狀態。我們稍後會自動重試。"
+   },
+   "options_account_portal_errors_chromeUnavailable": {
+      "message": "瀏覽器擴充功能 API 無法使用。請重新載入擴充功能後再試。"
+   },
+   "options_account_portal_errors_customerIdMissing": {
+      "message": "找不到付款服務的關聯資訊。如果剛完成購買，請等待幾分鐘後再試。"
+   },
+   "options_account_portal_errors_customerNotFound": {
+      "message": "找不到付款服務的關聯資訊。請聯絡支援團隊。"
+   },
+   "options_account_portal_errors_networkError": {
+      "message": "發生網路錯誤。請檢查網路連線後再試一次。"
+   },
+   "options_account_portal_errors_networkTimeout": {
+      "message": "伺服器回應逾時。請稍後再試。"
+   },
+   "options_account_portal_errors_portalSessionFailed": {
+      "message": "無法連線至帳單管理頁面。請稍後再試或聯絡支援團隊。"
+   },
+   "options_account_portal_errors_rateLimited": {
+      "message": "短時間內要求過多。請幾分鐘後再試。"
+   },
+   "options_account_portal_errors_subscriptionInactive": {
+      "message": "找不到有效的訂閱。請重新購買或聯絡支援團隊。"
+   },
+   "options_account_portal_errors_tokenFailed": {
+      "message": "無法取得身分驗證資訊。請重新輸入驗證碼後再試。"
+   },
+   "options_account_portal_errors_unauthorized": {
+      "message": "請在設定頁面輸入驗證碼並登入 Grabit，然後開啟帳單管理頁面。"
+   },
+   "options_account_portal_loading": {
+      "message": "正在準備帳單管理頁面…"
+   },
+   "options_account_portal_success": {
+      "message": "已在新分頁開啟帳單管理頁面。"
+   },
+   "options_account_proGuide_sectionTitle": {
+      "message": "準備購買"
+   },
+   "options_account_reauthBanner": {
+      "message": "請重新登入。"
+   },
+   "options_account_reauthBannerEmail": {
+      "message": "請重新登入。已填入上次使用的電子郵件地址。"
+   },
+   "options_account_security_notice": {
+      "message": "驗證碼用於啟用 Pro，請妥善保管，不要分享給他人。"
+   },
+   "options_account_signedIn_billingAction": {
+      "message": "管理帳單資訊"
+   },
+   "options_account_signedIn_cancelScheduledDateLabel": {
+      "message": "預定取消日期"
+   },
+   "options_account_signedIn_headerDescription": {
+      "message": "確認帳戶資訊並管理方案和帳單。"
+   },
+   "options_account_signedIn_loggedInText": {
+      "message": "已登入"
+   },
+   "options_account_signedIn_logout": {
+      "message": "登出"
+   },
+   "options_account_signedIn_nextPeriodLabel": {
+      "message": "下次續訂時間"
+   },
+   "options_account_signedIn_registeredEmailLabel": {
+      "message": "註冊的電子郵件"
+   },
+   "options_account_signedIn_verifiedBadge": {
+      "message": "已認證"
+   },
+   "options_account_status_cancelScheduled": {
+      "message": "已安排取消"
+   },
+   "options_account_status_canceled": {
+      "message": "已取消"
+   },
+   "options_account_status_expired": {
+      "message": "Pro 方案已過期"
+   },
+   "options_account_status_free": {
+      "message": "Free 方案"
+   },
+   "options_account_status_pastDue": {
+      "message": "待付款"
+   },
+   "options_account_status_pro": {
+      "message": "Pro 方案"
+   },
+   "options_account_verification_authChecking": {
+      "message": "正在檢查登入狀態…"
+   },
+   "options_account_verification_authCheckingRetry": {
+      "message": "重新載入"
+   },
+   "options_account_verification_authCheckingTimeout": {
+      "message": "檢查登入狀態所花費的時間比預期要長。請重新載入。"
+   },
+   "options_account_verification_chromeWarning": {
+      "message": "請從瀏覽器擴充功能的設定頁面存取。一般瀏覽器分頁無法執行驗證。"
+   },
+   "options_account_verification_clearButton": {
+      "message": "清除"
+   },
+   "options_account_verification_codeDescription": {
+      "message": "透過電子郵件收到驗證碼"
+   },
+   "options_account_verification_codeLabel": {
+      "message": "驗證碼"
+   },
+   "options_account_verification_codePlaceholder": {
+      "message": "Ab12Cd34Ef56"
+   },
+   "options_account_verification_completedDescription": {
+      "message": "您可以確認目前登入的帳戶資訊。"
+   },
+   "options_account_verification_completedTitle": {
+      "message": "已認證"
+   },
+   "options_account_verification_emailDescription": {
+      "message": "用於購買的電子郵件"
+   },
+   "options_account_verification_emailLabel": {
+      "message": "電子郵件"
+   },
+   "options_account_verification_emailPlaceholder": {
+      "message": "you@example.com"
+   },
+   "options_account_verification_errorCodeLabel": {
+      "message": "錯誤代碼："
+   },
+   "options_account_verification_finalizing": {
+      "message": "已登入。正在取得方案資訊…"
+   },
+   "options_account_verification_loggedInSuffix": {
+      "message": "目前已登入。"
+   },
+   "options_account_verification_logout": {
+      "message": "登出"
+   },
+   "options_account_verification_logoutConfirmAction": {
+      "message": "登出"
+   },
+   "options_account_verification_logoutConfirmCancel": {
+      "message": "取消"
+   },
+   "options_account_verification_logoutConfirmDescription": {
+      "message": "您的驗證將被清除，您將回到 Free 方案。您確定要繼續嗎？"
+   },
+   "options_account_verification_logoutConfirmTitle": {
+      "message": "要登出嗎？"
+   },
+   "options_account_verification_pricingCtaButton": {
+      "message": "開啟定價頁面"
+   },
+   "options_account_verification_pricingCtaMessage": {
+      "message": "還沒使用 Pro？可從這裡查看價格方案。"
+   },
+   "options_account_verification_registeredEmailLabel": {
+      "message": "註冊的電子郵件："
+   },
+   "options_account_verification_sectionTitle": {
+      "message": "已購買：啟用Pro"
+   },
+   "options_account_verification_signingOut": {
+      "message": "正在登出…"
+   },
+   "options_account_verification_slowNotice": {
+      "message": "所花費的時間比預期要長。請稍候。"
+   },
+   "options_account_verification_suspended": {
+      "message": "由於無法確認訂閱狀態，Pro 功能暫時受限。您仍保持登入狀態。驗證成功後，功能將自動恢復。"
+   },
+   "options_account_verification_verifyButton": {
+      "message": "驗證"
+   },
+   "options_account_verification_verifying": {
+      "message": "正在驗證…"
+   },
+   "options_account_verify_errorWithCode": {
+      "message": "$1（錯誤代碼：$2）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_verify_errors_authError": {
+      "message": "身分驗證過程中發生錯誤。請再試一次。"
+   },
+   "options_account_verify_errors_codeSuperseded": {
+      "message": "已核發新的驗證碼。請輸入電子郵件中最新的驗證碼。"
+   },
+   "options_account_verify_errors_configError": {
+      "message": "由於缺少設定，無法完成驗證。請聯絡管理員。"
+   },
+   "options_account_verify_errors_customTokenFailed": {
+      "message": "無法產生身分驗證權杖。如果問題持續存在，請聯絡支援團隊。"
+   },
+   "options_account_verify_errors_internalError": {
+      "message": "伺服器發生錯誤。請稍後再試。"
+   },
+   "options_account_verify_errors_invalidInput": {
+      "message": "輸入無效。請檢查電子郵件地址和由12位英文字母或數字組成的驗證碼。"
+   },
+   "options_account_verify_errors_networkError": {
+      "message": "發生網路錯誤。請檢查網路連線後再試。"
+   },
+   "options_account_verify_errors_networkTimeout": {
+      "message": "伺服器回應逾時。請稍後再試。"
+   },
+   "options_account_verify_errors_noResponse": {
+      "message": "背景程序未回應。請確認擴充功能已啟用後再試。"
+   },
+   "options_account_verify_errors_serverError": {
+      "message": "伺服器發生問題。請稍後再試。"
+   },
+   "options_account_verify_errors_unknownError": {
+      "message": "發生未知錯誤。請稍後再試。"
+   },
+   "options_account_verify_errors_verificationFailed": {
+      "message": "驗證失敗。請檢查輸入內容。"
+   },
+   "options_account_verify_hints_codeLength": {
+      "message": "驗證碼為 $1 個英數字元（還需輸入 $2 個）。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_verify_hints_codePattern": {
+      "message": "驗證碼僅使用字母數字字元。"
+   },
+   "options_account_verify_hints_emailFormat": {
+      "message": "檢查電子郵件地址格式。"
+   },
+   "options_account_verify_rateLimit_description": {
+      "message": "驗證嘗試次數已達上限，請稍後再試。"
+   },
+   "options_account_verify_rateLimit_elapsed": {
+      "message": "等待時間已結束，請重新嘗試驗證。"
+   },
+   "options_account_verify_rateLimit_remaining": {
+      "message": "約 $1 分鐘後可重試。"
+   },
+   "options_account_verify_rateLimit_title": {
+      "message": "驗證暫時受限"
+   },
+   "options_account_verify_success_email": {
+      "message": "註冊的電子郵件：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_verify_success_normal": {
+      "message": "認證成功。您現在已登入。"
+   },
+   "options_account_verify_success_periodEnd": {
+      "message": "下次更新：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_d_addSite": {
+      "message": "新增網站"
+   },
+   "options_d_cardDesc_button": {
+      "message": "顯示在圖片左上角的儲存按鈕"
+   },
+   "options_d_cardDesc_detect": {
+      "message": "顯示按鈕與批次儲存的目標圖片"
+   },
+   "options_d_cardDesc_display": {
+      "message": "擴充功能的外觀與語言"
+   },
+   "options_d_cardDesc_download": {
+      "message": "儲存的圖片與速度"
+   },
+   "options_d_cardDesc_drag": {
+      "message": "拖曳圖片即可儲存"
+   },
+   "options_d_cardDesc_other": {
+      "message": "使用資料傳送"
+   },
+   "options_d_cardDesc_post": {
+      "message": "X、Instagram、pixiv 等的貼文"
+   },
+   "options_d_cardDesc_section": {
+      "message": "批次儲存與捲動儲存的範圍"
+   },
+   "options_d_cardDesc_storage": {
+      "message": "下載資料夾中的儲存位置與名稱"
+   },
+   "options_d_card_display": {
+      "message": "顯示"
+   },
+   "options_d_card_drag": {
+      "message": "拖放"
+   },
+   "options_d_card_storage": {
+      "message": "儲存位置與檔名"
+   },
+   "options_d_commonHeaderDescription": {
+      "message": "所有網站共用的基本行為。個別網站的例外請在[[網站設定]]中設定。"
+   },
+   "options_d_commonOnly": {
+      "message": "所有網站共用"
+   },
+   "options_d_deleteSite": {
+      "message": "刪除此網站的設定"
+   },
+   "options_d_downloadsPrefix": {
+      "message": "下載 /"
+   },
+   "options_d_editorEmpty": {
+      "message": "在左側清單中選擇網站後，即可在此編輯。"
+   },
+   "options_d_editorTabsLabel": {
+      "message": "設定分類"
+   },
+   "options_d_hint_analytics": {
+      "message": "不會傳送可識別個人身分的資訊"
+   },
+   "options_d_hint_autoInsert": {
+      "message": "關閉時也可從彈出視窗暫時顯示"
+   },
+   "options_d_hint_covered": {
+      "message": "不顯示被頁面其他元素遮住的按鈕"
+   },
+   "options_d_hint_drag": {
+      "message": "僅在標準模式無法正常運作的網站選擇「加強」"
+   },
+   "options_d_hint_folderName": {
+      "message": "最多 30 個字元"
+   },
+   "options_d_hint_format": {
+      "message": "轉換為 JPG 需要 Pro"
+   },
+   "options_d_hint_legacy": {
+      "message": "可能會誤偵測"
+   },
+   "options_d_hint_minSize": {
+      "message": "小於此尺寸的圖片不處理（拖曳儲存除外）"
+   },
+   "options_d_hint_original": {
+      "message": "儲存連結指向的高解析度圖片"
+   },
+   "options_d_hint_position": {
+      "message": "與其他內容重疊時調整"
+   },
+   "options_d_hint_postEnabled": {
+      "message": "顯示一次儲存貼文中所有圖片的按鈕"
+   },
+   "options_d_hint_recommendedSection": {
+      "message": "提供適合該網站的範圍候選"
+   },
+   "options_d_hint_sectionEnabled": {
+      "message": "顯示按鈕時可指定範圍儲存"
+   },
+   "options_d_hint_speed": {
+      "message": "失敗時建議使用中速以下"
+   },
+   "options_d_legend": {
+      "message": "標示的項目可在[[網站設定]]中依網站變更，其他項目對所有網站相同。"
+   },
+   "options_d_noOverrides": {
+      "message": "無（全部為共用設定）"
+   },
+   "options_d_notUsed": {
+      "message": "不使用"
+   },
+   "options_d_noteAutoDelete": {
+      "message": "全部為共用設定。儲存後將刪除此網站的登記。"
+   },
+   "options_d_noteDisabled": {
+      "message": "由於超出上限，此設定已停用。儲存後也不會生效。"
+   },
+   "options_d_noteSectionsKeep": {
+      "message": "由於有已儲存的區段，此網站的登記會保留。"
+   },
+   "options_d_overLimitBanner": {
+      "message": "超出 Free 上限（$1 個）的 $2 個登記已停用。刪除其他登記或升級到 Pro 即可啟用。"
+   },
+   "options_d_overrideSites": {
+      "message": "已在 $1 個網站變更"
+   },
+   "options_d_pageFolder_always": {
+      "message": "一律"
+   },
+   "options_d_pageFolder_bulkOnly": {
+      "message": "僅批次時"
+   },
+   "options_d_resetDescription": {
+      "message": "將共用設定與使用資料傳送設定恢復為預設值。網站設定不會變更。"
+   },
+   "options_d_rowOverrideCount": {
+      "message": "此網站專屬 $1 項"
+   },
+   "options_d_savedInstantly": {
+      "message": "變更會立即儲存"
+   },
+   "options_d_savedSectionCount": {
+      "message": "已儲存區段 $1 個"
+   },
+   "options_d_scopeLabel": {
+      "message": "適用網址"
+   },
+   "options_d_searchSites": {
+      "message": "搜尋網站"
+   },
+   "options_d_seePro": {
+      "message": "查看 Pro"
+   },
+   "options_d_siteOnlySettings": {
+      "message": "僅此網站的設定"
+   },
+   "options_d_siteOverridable": {
+      "message": "可依網站變更"
+   },
+   "options_d_sitesCount": {
+      "message": "已登記 $1 個 / 上限 $2 個（含區段）"
+   },
+   "options_d_sitesHeaderDescription": {
+      "message": "只登記需要與共用設定不同的網站。未變更的項目沿用共用設定。"
+   },
+   "options_d_unsavedNote": {
+      "message": "儲存後變更才會生效"
+   },
+   "options_domains_add_button": {
+      "message": "新增"
+   },
+   "options_domains_additionalSectionMode_description": {
+      "message": "選擇與推薦區段分開顯示的其他區段指定方式。"
+   },
+   "options_domains_additionalSectionMode_label": {
+      "message": "其他區段的指定方式"
+   },
+   "options_domains_additionalSectionMode_option_automatic": {
+      "message": "自動（不建議）"
+   },
+   "options_domains_additionalSectionMode_option_manual": {
+      "message": "手動"
+   },
+   "options_domains_additionalSectionMode_option_none": {
+      "message": "無"
+   },
+   "options_domains_bulkIncludePostImages_description": {
+      "message": "執行區段批次下載等流程時，會優先使用貼文批次下載，而不是一般下載。"
+   },
+   "options_domains_bulkIncludePostImages_label": {
+      "message": "包含在其他批次下載中時也啟用"
+   },
+   "options_domains_cancel_button": {
+      "message": "取消"
+   },
+   "options_domains_customAnchor_delete": {
+      "message": "刪除"
+   },
+   "options_domains_customAnchors_empty": {
+      "message": "此 URL 範圍沒有已儲存的指定。"
+   },
+   "options_domains_customAnchors_title": {
+      "message": "已儲存的區段指定"
+   },
+   "options_domains_delete_button": {
+      "message": "刪除"
+   },
+   "options_domains_downloadButton_description": {
+      "message": "只針對此網站覆寫自動顯示下載按鈕的設定。"
+   },
+   "options_domains_downloadButton_label": {
+      "message": "顯示"
+   },
+   "options_domains_downloadButton_option_common": {
+      "message": "共用設定"
+   },
+   "options_domains_downloadButton_option_hide": {
+      "message": "隱藏"
+   },
+   "options_domains_downloadButton_option_show": {
+      "message": "顯示"
+   },
+   "options_domains_downloadButton_position_description": {
+      "message": "若與其他元素衝突，請調整此設定。"
+   },
+   "options_domains_downloadButton_position_left": {
+      "message": "x"
+   },
+   "options_domains_downloadButton_position_title": {
+      "message": "位置"
+   },
+   "options_domains_downloadButton_position_top": {
+      "message": "y"
+   },
+   "options_domains_downloadButton_position_z": {
+      "message": "z"
+   },
+   "options_domains_dragDropMode_extended_note": {
+      "message": "更強的圖片拖曳偵測。僅在標準模式無法運作的網站上使用，因為它可能會干擾其他拖曳互動。"
+   },
+   "options_domains_dragDropMode_option_disabled": {
+      "message": "關閉"
+   },
+   "options_domains_dragDropMode_option_extended": {
+      "message": "加強"
+   },
+   "options_domains_dragDropMode_option_normal": {
+      "message": "標準"
+   },
+   "options_domains_dragDropMode_tip_disabled": {
+      "message": "停用拖放下載。"
+   },
+   "options_domains_dragDropMode_tip_normal": {
+      "message": "標準偵測模式可在大多數網站上運作，且不易干擾其他互動。"
+   },
+   "options_domains_dragDrop_description": {
+      "message": "選擇拖曳圖片時的偵測模式。若沒有問題，建議使用標準模式。"
+   },
+   "options_domains_dragDrop_label": {
+      "message": "拖曳偵測"
+   },
+   "options_domains_edit_button": {
+      "message": "編輯"
+   },
+   "options_domains_error_invalid_host": {
+      "message": "請輸入有效的網域。"
+   },
+   "options_domains_feedback_limit": {
+      "message": "已達上限（$1）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_feedback_save_failed": {
+      "message": "儲存失敗。"
+   },
+   "options_domains_feedback_saved": {
+      "message": "已儲存。"
+   },
+   "options_domains_formTitle_add": {
+      "message": "新增設定"
+   },
+   "options_domains_formTitle_edit": {
+      "message": "編輯設定"
+   },
+   "options_domains_headerDescription": {
+      "message": "設定每個網域或路徑的選項。"
+   },
+   "options_domains_headerTitle": {
+      "message": "網站設定"
+   },
+   "options_domains_host_label": {
+      "message": "網域"
+   },
+   "options_domains_imageFormat_description": {
+      "message": "某些格式（如 GIF、SVG）無法轉換為 PNG 或 JPG。HEIC/HEIF 僅支援轉換為 JPG。"
+   },
+   "options_domains_imageFormat_label": {
+      "message": "儲存格式"
+   },
+   "options_domains_imageFormat_option_jpg": {
+      "message": "轉換為 JPG"
+   },
+   "options_domains_imageFormat_option_original": {
+      "message": "原始格式"
+   },
+   "options_domains_imageFormat_option_png": {
+      "message": "轉換為 PNG"
+   },
+   "options_domains_limit_dialog_close": {
+      "message": "關閉"
+   },
+   "options_domains_limit_dialog_free_body": {
+      "message": "升級到 Pro 後，最多可新增 $1 筆網站設定。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_limit_dialog_free_title": {
+      "message": "Free 方案無法再新增更多網站設定。"
+   },
+   "options_domains_limit_dialog_manage": {
+      "message": "管理網站設定"
+   },
+   "options_domains_limit_dialog_pro_body": {
+      "message": "請刪除未使用的網站設定。"
+   },
+   "options_domains_limit_dialog_pro_title": {
+      "message": "您已達到 $1 筆網站設定的上限。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_limit_dialog_upgrade": {
+      "message": "升級到 Pro"
+   },
+   "options_domains_list_count_meta": {
+      "message": "已登記：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_list_empty": {
+      "message": "尚無項目。"
+   },
+   "options_domains_list_limit_meta": {
+      "message": "上限：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_list_meta": {
+      "message": "上限：$1 / 已登記：$2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_domains_list_title": {
+      "message": "已登記項目"
+   },
+   "options_domains_loadError": {
+      "message": "無法載入設定。請重試。"
+   },
+   "options_domains_loading": {
+      "message": "載入中…"
+   },
+   "options_domains_manualSectionSelectionButton_description": {
+      "message": "在圖片下載按鈕附近顯示用於手動指定範圍的按鈕。"
+   },
+   "options_domains_manualSectionSelectionButton_label": {
+      "message": "在圖片上顯示區段指定按鈕"
+   },
+   "options_domains_minImageSize_common": {
+      "message": "共用設定"
+   },
+   "options_domains_minImageSize_description": {
+      "message": "小於此尺寸的圖片不會被偵測，因此不會顯示按鈕，也不會包含在批次下載或自動捲動批次下載中。"
+   },
+   "options_domains_minImageSize_label": {
+      "message": "最小偵測尺寸"
+   },
+   "options_domains_path_label": {
+      "message": "路徑"
+   },
+   "options_domains_postBulk_downloadButton_description": {
+      "message": "支援部分網站的貼文，包括 X、Instagram 與 pixiv。"
+   },
+   "options_domains_postBulk_downloadButton_label": {
+      "message": "啟用"
+   },
+   "options_domains_postBulk_section_description": {
+      "message": "對於含有多張圖片的貼文，會顯示按鈕以批次下載。僅在顯示一般下載按鈕時可用。"
+   },
+   "options_domains_postBulk_section_title": {
+      "message": "貼文批次下載"
+   },
+   "options_domains_preferOriginal_description": {
+      "message": "可用時，會從連結頁面下載最高解析度版本。"
+   },
+   "options_domains_preferOriginal_label": {
+      "message": "優先原始尺寸"
+   },
+   "options_domains_recommendedSectionDisplay_description": {
+      "message": "顯示網站提供的推薦區段。不會影響使用者指定的區段。"
+   },
+   "options_domains_recommendedSectionDisplay_label": {
+      "message": "顯示推薦區段"
+   },
+   "options_domains_row_disabled": {
+      "message": "已停用（達到上限）"
+   },
+   "options_domains_row_minImageSize": {
+      "message": "最小偵測尺寸：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_row_updatedAt": {
+      "message": "更新於：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_save_button": {
+      "message": "儲存"
+   },
+   "options_domains_scope_help": {
+      "message": "適用於網址中包含此文字的頁面。"
+   },
+   "options_domains_scope_label": {
+      "message": "目標 URL（模式）"
+   },
+   "options_domains_sectionAutoDetection_description": {
+      "message": "啟用舊版通用自動偵測。可能會錯誤偵測區段，因此不建議使用。"
+   },
+   "options_domains_sectionAutoDetection_label": {
+      "message": "啟用舊版模式（不建議）"
+   },
+   "options_domains_sectionDownloadButtonInsertion_description": {
+      "message": "可指定批次下載和捲動下載的區段範圍。僅在顯示下載按鈕時顯示。"
+   },
+   "options_domains_sectionDownloadButtonInsertion_label": {
+      "message": "啟用"
+   },
+   "options_domains_sectionDownloadButtonInsertion_section_title": {
+      "message": "區段"
+   },
+   "options_domains_sectionShiftUp_description": {
+      "message": "選擇此網站的區段操作按鈕位置。"
+   },
+   "options_domains_sectionShiftUp_label": {
+      "message": "區段操作按鈕位置"
+   },
+   "options_domains_section_detection": {
+      "message": "圖片偵測"
+   },
+   "options_domains_section_detection_description": {
+      "message": "設定如何偵測圖片，以用於下載按鈕與批次下載目標。不影響拖放下載。"
+   },
+   "options_domains_section_download": {
+      "message": "下載"
+   },
+   "options_domains_section_download_button": {
+      "message": "下載按鈕"
+   },
+   "options_domains_section_download_button_description": {
+      "message": "在圖片左上角顯示下載按鈕。"
+   },
+   "options_domains_section_other": {
+      "message": "拖放下載"
+   },
+   "options_domains_section_other_description": {
+      "message": "允許以拖放方式下載圖片。"
+   },
+   "options_domains_section_scope": {
+      "message": "目標 URL（模式）"
+   },
+   "options_domains_section_speed": {
+      "message": "速度"
+   },
+   "options_domains_showPageSectionButton_description": {
+      "message": "在畫面右上角顯示以整個頁面為對象的區段操作按鈕。"
+   },
+   "options_domains_showPageSectionButton_label": {
+      "message": "顯示整頁區段"
+   },
+   "options_domains_speed_description": {
+      "message": "批次下載時，較快的速度會縮短下載間隔。若下載失敗，建議改用中等或更慢的速度。"
+   },
+   "options_domains_speed_label": {
+      "message": "速度"
+   },
+   "options_domains_speed_option_high": {
+      "message": "高"
+   },
+   "options_domains_speed_option_low": {
+      "message": "低"
+   },
+   "options_domains_speed_option_medium": {
+      "message": "中"
+   },
+   "options_domains_speed_option_ultra": {
+      "message": "極高"
+   },
+   "options_domains_speed_useCommon": {
+      "message": "共用設定"
+   },
+   "options_domains_useCommon_label": {
+      "message": "共用設定"
+   },
+   "options_download_additionalSectionMode_description": {
+      "message": "選擇與推薦區段分開顯示的其他區段指定方式。"
+   },
+   "options_download_additionalSectionMode_option_automatic": {
+      "message": "自動（不建議）"
+   },
+   "options_download_additionalSectionMode_option_manual": {
+      "message": "手動"
+   },
+   "options_download_additionalSectionMode_option_none": {
+      "message": "無"
+   },
+   "options_download_additionalSectionMode_title": {
+      "message": "其他區段的指定方式"
+   },
+   "options_download_analyticsConsent_aria": {
+      "message": "允許分享使用資料"
+   },
+   "options_download_analyticsConsent_description": {
+      "message": "自動傳送使用統計與當機回報，以協助改進 Grabit。"
+   },
+   "options_download_analyticsConsent_details": {
+      "message": "詳細資訊"
+   },
+   "options_download_analyticsConsent_error": {
+      "message": "無法儲存使用資料分享設定。"
+   },
+   "options_download_analyticsConsent_label": {
+      "message": "我同意分享"
+   },
+   "options_download_analyticsConsent_loadError": {
+      "message": "無法載入設定。請重試。"
+   },
+   "options_download_analyticsConsent_loading": {
+      "message": "正在載入設定…"
+   },
+   "options_download_analyticsConsent_pending": {
+      "message": "正在儲存使用資料分享設定…"
+   },
+   "options_download_analyticsConsent_success": {
+      "message": "已儲存使用資料分享設定。"
+   },
+   "options_download_analyticsConsent_title": {
+      "message": "傳送使用統計與當機回報"
+   },
+   "options_download_autoInsert_description": {
+      "message": "在所有頁面載入時自動顯示下載按鈕。"
+   },
+   "options_download_autoInsert_title": {
+      "message": "顯示"
+   },
+   "options_download_bulkIncludePostImages_description": {
+      "message": "執行區段批次下載等流程時，會優先使用貼文批次下載，而不是一般下載。"
+   },
+   "options_download_bulkIncludePostImages_title": {
+      "message": "包含在其他批次下載中時也啟用"
+   },
+   "options_download_buttonSize_description": {
+      "message": "設定下載按鈕的顯示大小。"
+   },
+   "options_download_buttonSize_error": {
+      "message": "無法儲存按鈕大小。"
+   },
+   "options_download_buttonSize_option_large": {
+      "message": "大"
+   },
+   "options_download_buttonSize_option_medium": {
+      "message": "中"
+   },
+   "options_download_buttonSize_option_small": {
+      "message": "小"
+   },
+   "options_download_buttonSize_pending": {
+      "message": "正在儲存按鈕大小…"
+   },
+   "options_download_buttonSize_success": {
+      "message": "按鈕大小已設為 $1。"
+   },
+   "options_download_buttonSize_title": {
+      "message": "顯示大小"
+   },
+   "options_download_commonDownloadButtonPosition_description": {
+      "message": "預設位置（若有網站建議設定，則以其為優先）。"
+   },
+   "options_download_commonDownloadButtonPosition_left": {
+      "message": "x"
+   },
+   "options_download_commonDownloadButtonPosition_title": {
+      "message": "按鈕位置"
+   },
+   "options_download_commonDownloadButtonPosition_top": {
+      "message": "y"
+   },
+   "options_download_commonDownloadButtonPosition_z": {
+      "message": "z"
+   },
+   "options_download_dateFolderFormat_error": {
+      "message": "無法儲存日期資料夾格式。"
+   },
+   "options_download_dateFolderFormat_pending": {
+      "message": "正在儲存日期資料夾格式…"
+   },
+   "options_download_dateFolderFormat_success": {
+      "message": "已儲存日期資料夾格式。"
+   },
+   "options_download_dateFolder_description": {
+      "message": "建立下載日期的資料夾。若已啟用專用資料夾，日期資料夾會建立在其中。"
+   },
+   "options_download_dateFolder_disabled": {
+      "message": "已停用日期資料夾。"
+   },
+   "options_download_dateFolder_enabled": {
+      "message": "已啟用日期資料夾。"
+   },
+   "options_download_dateFolder_error": {
+      "message": "無法儲存日期資料夾設定。"
+   },
+   "options_download_dateFolder_format_title": {
+      "message": "資料夾格式"
+   },
+   "options_download_dateFolder_format_yyyy_mm_dd": {
+      "message": "YYYY-MM-DD"
+   },
+   "options_download_dateFolder_format_yyyymmdd": {
+      "message": "YYYYMMDD"
+   },
+   "options_download_dateFolder_pending": {
+      "message": "正在儲存日期資料夾設定…"
+   },
+   "options_download_dateFolder_title": {
+      "message": "儲存到日期資料夾"
+   },
+   "options_download_dateFolder_toggleAria": {
+      "message": "儲存到日期資料夾"
+   },
+   "options_download_datetimePrefix_aria": {
+      "message": "在開頭加入日期時間"
+   },
+   "options_download_datetimePrefix_description": {
+      "message": "在檔名前加上日期與時間前綴（批次下載 / 自動捲動批次下載會使用批次開始時間）。"
+   },
+   "options_download_datetimePrefix_error": {
+      "message": "無法儲存檔名前置時間設定。"
+   },
+   "options_download_datetimePrefix_option_date": {
+      "message": "YYYYMMDD"
+   },
+   "options_download_datetimePrefix_option_date_dash": {
+      "message": "YYYY-MM-DD"
+   },
+   "options_download_datetimePrefix_option_millis": {
+      "message": "YYYYMMDD_HHMMSS_SSS"
+   },
+   "options_download_datetimePrefix_option_none": {
+      "message": "不新增"
+   },
+   "options_download_datetimePrefix_option_seconds": {
+      "message": "YYYYMMDD_HHMMSS"
+   },
+   "options_download_datetimePrefix_option_time_millis": {
+      "message": "HHMMSS_SSS"
+   },
+   "options_download_datetimePrefix_option_time_seconds": {
+      "message": "HHMMSS"
+   },
+   "options_download_datetimePrefix_pending": {
+      "message": "正在儲存檔名前置時間設定…"
+   },
+   "options_download_datetimePrefix_success": {
+      "message": "已儲存檔名前置時間設定。"
+   },
+   "options_download_datetimePrefix_title": {
+      "message": "在開頭加入日期時間"
+   },
+   "options_download_dedicatedFolder_checkboxAria": {
+      "message": "儲存到專用資料夾"
+   },
+   "options_download_dedicatedFolder_checkboxLabel": {
+      "message": "啟用"
+   },
+   "options_download_dedicatedFolder_description": {
+      "message": "在瀏覽器設定的儲存位置中建立 Grabit 專用資料夾。"
+   },
+   "options_download_dedicatedFolder_disableLabel": {
+      "message": "停用"
+   },
+   "options_download_dedicatedFolder_disabled": {
+      "message": "已停用專用資料夾。"
+   },
+   "options_download_dedicatedFolder_enabled": {
+      "message": "已啟用專用資料夾。"
+   },
+   "options_download_dedicatedFolder_error": {
+      "message": "無法儲存專用資料夾設定。"
+   },
+   "options_download_dedicatedFolder_pending": {
+      "message": "正在儲存專用資料夾設定…"
+   },
+   "options_download_dedicatedFolder_title": {
+      "message": "儲存到專用資料夾"
+   },
+   "options_download_destination_order_note": {
+      "message": "依以下順序儲存：專用資料夾 / 日期資料夾 / 頁面資料夾。"
+   },
+   "options_download_destination_section_title": {
+      "message": "儲存位置"
+   },
+   "options_download_dragDropDisable_description": {
+      "message": "選擇拖曳圖片時的偵測模式。若沒有問題，建議使用標準模式。"
+   },
+   "options_download_dragDropDisable_title": {
+      "message": "拖曳偵測"
+   },
+   "options_download_dragDropMode_extended_note": {
+      "message": "更強的圖片拖曳偵測。僅在標準模式無法運作的網站上使用，因為它可能會干擾其他拖曳互動。"
+   },
+   "options_download_dragDropMode_option_disabled": {
+      "message": "關閉"
+   },
+   "options_download_dragDropMode_option_extended": {
+      "message": "加強"
+   },
+   "options_download_dragDropMode_option_normal": {
+      "message": "標準"
+   },
+   "options_download_dragDropMode_tip_disabled": {
+      "message": "停用拖放下載。"
+   },
+   "options_download_dragDropMode_tip_normal": {
+      "message": "標準偵測模式可在大多數網站上運作，且不易干擾其他互動。"
+   },
+   "options_download_duplicate_description": {
+      "message": "設定如何處理同名檔案。"
+   },
+   "options_download_duplicate_option_overwrite": {
+      "message": "覆寫"
+   },
+   "options_download_duplicate_option_rename": {
+      "message": "加上編號後儲存"
+   },
+   "options_download_duplicate_option_skip": {
+      "message": "跳過"
+   },
+   "options_download_duplicate_title": {
+      "message": "重複檔名處理方式"
+   },
+   "options_download_feedback_closeAria": {
+      "message": "關閉通知"
+   },
+   "options_download_feedback_detail_chromeUnavailable": {
+      "message": "瀏覽器擴充功能 API 無法使用。請重新開啟設定分頁後再試。"
+   },
+   "options_download_feedback_detail_errorCode": {
+      "message": "錯誤代碼：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_download_feedback_detail_saveFailed": {
+      "message": "無法儲存設定。請稍後再試。"
+   },
+   "options_download_feedback_detail_timeout": {
+      "message": "背景程序未回應。請重新啟動擴充功能後再試。"
+   },
+   "options_download_feedback_reload": {
+      "message": "重新載入"
+   },
+   "options_download_feedback_status_error": {
+      "message": "儲存設定失敗。"
+   },
+   "options_download_feedback_status_saving": {
+      "message": "正在儲存設定…"
+   },
+   "options_download_feedback_status_success": {
+      "message": "設定已儲存。"
+   },
+   "options_download_filenamePreferDisplayImageName_aria": {
+      "message": "優先使用顯示圖片的檔名"
+   },
+   "options_download_filenamePreferDisplayImageName_description": {
+      "message": "即使下載原始尺寸圖片，也會優先使用顯示圖片的檔名，而不是原始尺寸圖片的檔名儲存。顯示圖片的名稱中可能包含「300x300」等尺寸標記。但如果多張圖片使用相同名稱而無法區分，則使用原始尺寸圖片的檔名。"
+   },
+   "options_download_filenamePreferDisplayImageName_disabled": {
+      "message": "已停用優先使用顯示圖片的檔名。"
+   },
+   "options_download_filenamePreferDisplayImageName_enabled": {
+      "message": "已啟用優先使用顯示圖片的檔名。"
+   },
+   "options_download_filenamePreferDisplayImageName_error": {
+      "message": "無法儲存優先使用顯示圖片檔名的設定。"
+   },
+   "options_download_filenamePreferDisplayImageName_pending": {
+      "message": "正在儲存優先使用顯示圖片檔名的設定…"
+   },
+   "options_download_filenamePreferDisplayImageName_title": {
+      "message": "優先使用顯示圖片的檔名"
+   },
+   "options_download_filenameUsePageName_aria": {
+      "message": "將頁面標題作為檔名"
+   },
+   "options_download_filenameUsePageName_description": {
+      "message": "將下載圖片所在頁面的標題作為檔名。"
+   },
+   "options_download_filenameUsePageName_disabled": {
+      "message": "已停用將頁面標題作為檔名。"
+   },
+   "options_download_filenameUsePageName_enabled": {
+      "message": "已啟用將頁面標題作為檔名。"
+   },
+   "options_download_filenameUsePageName_error": {
+      "message": "無法儲存頁面標題檔名設定。"
+   },
+   "options_download_filenameUsePageName_pending": {
+      "message": "正在儲存頁面標題檔名設定…"
+   },
+   "options_download_filenameUsePageName_title": {
+      "message": "將頁面標題作為檔名"
+   },
+   "options_download_filename_section_title": {
+      "message": "檔名"
+   },
+   "options_download_folderName_description": {
+      "message": "在瀏覽器設定的儲存位置中建立的資料夾名稱。"
+   },
+   "options_download_folderName_error": {
+      "message": "無法儲存資料夾名稱。"
+   },
+   "options_download_folderName_pending": {
+      "message": "正在儲存資料夾名稱…"
+   },
+   "options_download_folderName_success": {
+      "message": "已儲存資料夾名稱。"
+   },
+   "options_download_folderName_title": {
+      "message": "資料夾名稱"
+   },
+   "options_download_folderName_validation_dotsOnly": {
+      "message": "資料夾名稱不能僅由句點組成。"
+   },
+   "options_download_folderName_validation_invalidCharacters": {
+      "message": "資料夾名稱包含無效字元。"
+   },
+   "options_download_folderName_validation_invalidEdges": {
+      "message": "資料夾名稱不能以句點、底線、連字號或空白字元開頭或結尾。"
+   },
+   "options_download_folderName_validation_required": {
+      "message": "請輸入資料夾名稱。"
+   },
+   "options_download_folderName_validation_reserved": {
+      "message": "此資料夾名稱為保留名稱，無法使用。"
+   },
+   "options_download_folderName_validation_tooLong": {
+      "message": "資料夾名稱不能超過30個字元。"
+   },
+   "options_download_headerDescription": {
+      "message": "設定下載按鈕、儲存方式等共用行為。"
+   },
+   "options_download_headerTitle": {
+      "message": "共用設定"
+   },
+   "options_download_hideButtonWhenCovered_description": {
+      "message": "當彈出視窗等前景元素覆蓋圖片時，不會在其上方顯示下載按鈕。在某些頁面中，透明圖層等可能導致按鈕無法顯示。此時請關閉此選項。"
+   },
+   "options_download_hideButtonWhenCovered_title": {
+      "message": "有前景元素時隱藏"
+   },
+   "options_download_imageFormat_description": {
+      "message": "某些格式（如 GIF、SVG）無法轉換為 PNG 或 JPG。HEIC/HEIF 僅支援轉換為 JPG。"
+   },
+   "options_download_imageFormat_error": {
+      "message": "無法儲存格式設定。"
+   },
+   "options_download_imageFormat_option_jpg": {
+      "message": "轉換為 JPG"
+   },
+   "options_download_imageFormat_option_original": {
+      "message": "原始格式"
+   },
+   "options_download_imageFormat_option_png": {
+      "message": "轉換為 PNG"
+   },
+   "options_download_imageFormat_pending": {
+      "message": "正在儲存圖片格式…"
+   },
+   "options_download_imageFormat_success": {
+      "message": "儲存格式已設為 $1。"
+   },
+   "options_download_imageFormat_title": {
+      "message": "儲存格式"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_centerSquare": {
+      "message": "中央方形區域"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_description": {
+      "message": "選擇如何取樣圖片區域以比對平均色彩。"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_error": {
+      "message": "無法儲存平均色計算方式。"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_fullImage": {
+      "message": "整張圖片縮小後 + 中心 32×32"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_pending": {
+      "message": "正在儲存平均色計算方式…"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_success": {
+      "message": "已儲存平均色計算方式：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_title": {
+      "message": "連結頁最大圖片的平均色計算方式"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_description": {
+      "message": "超過此大小時，略過驗證並直接下載。"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_error": {
+      "message": "無法儲存連結頁面最大圖片驗證上限。"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_pending": {
+      "message": "正在儲存連結頁最大圖片驗證上限…"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_success": {
+      "message": "已儲存連結頁面最大圖片驗證上限。"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_title": {
+      "message": "連結頁最大圖片驗證上限"
+   },
+   "options_download_log_saveFailed": {
+      "message": "儲存設定失敗"
+   },
+   "options_download_manualSectionSelectionButton_description": {
+      "message": "在圖片下載按鈕附近顯示用於手動指定範圍的按鈕。"
+   },
+   "options_download_manualSectionSelectionButton_title": {
+      "message": "在圖片上顯示區段指定按鈕"
+   },
+   "options_download_midStart_description": {
+      "message": "在頁面中間開始自動捲動批次下載、且上方圖片無法儲存時的動作。"
+   },
+   "options_download_midStart_option_ask": {
+      "message": "每次詢問"
+   },
+   "options_download_midStart_option_here": {
+      "message": "從這裡開始"
+   },
+   "options_download_midStart_option_top": {
+      "message": "從頂端開始"
+   },
+   "options_download_midStart_saveFailed": {
+      "message": "無法儲存從頁面中間開始時的設定。"
+   },
+   "options_download_midStart_title": {
+      "message": "從頁面中間開始時"
+   },
+   "options_download_minImageSize_description": {
+      "message": "小於此尺寸的圖片不會被偵測，因此不會顯示按鈕，也不會包含在批次下載或自動捲動批次下載中。"
+   },
+   "options_download_minImageSize_error": {
+      "message": "無法儲存最小偵測尺寸。"
+   },
+   "options_download_minImageSize_pending": {
+      "message": "正在儲存最小偵測尺寸…"
+   },
+   "options_download_minImageSize_success": {
+      "message": "已儲存最小偵測尺寸。"
+   },
+   "options_download_minImageSize_title": {
+      "message": "最小偵測尺寸"
+   },
+   "options_download_pageFolder_bulkOnlyCheckbox": {
+      "message": "僅限批次下載"
+   },
+   "options_download_pageFolder_checkboxAria": {
+      "message": "儲存到頁面資料夾"
+   },
+   "options_download_pageFolder_description": {
+      "message": "為每個下載頁面建立資料夾。若已啟用專用資料夾或日期資料夾，頁面資料夾會建立在其中。"
+   },
+   "options_download_pageFolder_error": {
+      "message": "無法儲存頁面資料夾設定。"
+   },
+   "options_download_pageFolder_option_always": {
+      "message": "一律"
+   },
+   "options_download_pageFolder_option_bulkOnly": {
+      "message": "僅限批次下載"
+   },
+   "options_download_pageFolder_option_never": {
+      "message": "不使用"
+   },
+   "options_download_pageFolder_pending": {
+      "message": "正在儲存頁面資料夾設定…"
+   },
+   "options_download_pageFolder_success": {
+      "message": "已儲存頁面資料夾設定。"
+   },
+   "options_download_pageFolder_title": {
+      "message": "依頁面分資料夾儲存"
+   },
+   "options_download_postBulk_downloadButton_description": {
+      "message": "支援部分網站的貼文，包括 X、Instagram 與 pixiv。"
+   },
+   "options_download_postBulk_downloadButton_title": {
+      "message": "啟用"
+   },
+   "options_download_postBulk_section_description": {
+      "message": "對於含有多張圖片的貼文，會顯示按鈕以批次下載。僅在顯示一般下載按鈕時可用。"
+   },
+   "options_download_postBulk_section_title": {
+      "message": "貼文批次下載"
+   },
+   "options_download_preferOriginalDisable_description": {
+      "message": "可用時，會從連結頁面下載最高解析度版本。"
+   },
+   "options_download_preferOriginalDisable_title": {
+      "message": "優先原始尺寸"
+   },
+   "options_download_recommendedSectionDisplay_description": {
+      "message": "顯示網站提供的推薦區段。不會影響使用者指定的區段。"
+   },
+   "options_download_recommendedSectionDisplay_title": {
+      "message": "顯示推薦區段"
+   },
+   "options_download_reset_button": {
+      "message": "還原預設值"
+   },
+   "options_download_reset_confirm_cancel": {
+      "message": "取消"
+   },
+   "options_download_reset_confirm_description": {
+      "message": "這會將包含顯示語言在內的共用設定與使用資料分享設定還原為預設值。網站專用設定不會被變更。"
+   },
+   "options_download_reset_confirm_ok": {
+      "message": "OK"
+   },
+   "options_download_reset_confirm_title": {
+      "message": "要還原預設設定嗎？"
+   },
+   "options_download_reset_error": {
+      "message": "無法還原預設設定。"
+   },
+   "options_download_reset_pending": {
+      "message": "正在還原預設設定…"
+   },
+   "options_download_reset_section_description": {
+      "message": "將包含顯示語言在內的共用設定還原為預設值。網站專用設定不會被變更。"
+   },
+   "options_download_reset_section_title": {
+      "message": "重設設定"
+   },
+   "options_download_reset_success": {
+      "message": "已還原預設設定。"
+   },
+   "options_download_sectionAutoDetection_description": {
+      "message": "啟用舊版通用自動偵測。可能會錯誤偵測區段，因此不建議使用。"
+   },
+   "options_download_sectionAutoDetection_title": {
+      "message": "啟用舊版模式（不建議）"
+   },
+   "options_download_sectionDownloadButtonInsertion_description": {
+      "message": "可指定批次下載和捲動下載的區段範圍。僅在顯示下載按鈕時顯示。"
+   },
+   "options_download_sectionDownloadButtonInsertion_section_title": {
+      "message": "區段"
+   },
+   "options_download_sectionDownloadButtonInsertion_title": {
+      "message": "啟用"
+   },
+   "options_download_section_analytics": {
+      "message": "使用分析"
+   },
+   "options_download_section_detection": {
+      "message": "圖片偵測"
+   },
+   "options_download_section_detection_description": {
+      "message": "設定如何偵測圖片，以用於下載按鈕與批次下載目標。不影響拖放下載。"
+   },
+   "options_download_section_download_button": {
+      "message": "下載按鈕"
+   },
+   "options_download_section_download_button_description": {
+      "message": "在圖片左上角顯示下載按鈕。"
+   },
+   "options_download_section_image_download": {
+      "message": "下載"
+   },
+   "options_download_section_misc": {
+      "message": "其他"
+   },
+   "options_download_section_other": {
+      "message": "拖放下載"
+   },
+   "options_download_section_other_description": {
+      "message": "允許以拖放方式下載圖片。"
+   },
+   "options_download_section_speed": {
+      "message": "速度"
+   },
+   "options_download_section_storage": {
+      "message": "儲存選項"
+   },
+   "options_download_sequence_aria": {
+      "message": "批次下載時加入序號"
+   },
+   "options_download_sequence_description": {
+      "message": "依頁面順序在檔名前加上序號。"
+   },
+   "options_download_sequence_error": {
+      "message": "無法儲存批次下載序號設定。"
+   },
+   "options_download_sequence_pending": {
+      "message": "正在儲存批次下載序號設定…"
+   },
+   "options_download_sequence_success": {
+      "message": "已儲存批次下載序號設定。"
+   },
+   "options_download_sequence_title": {
+      "message": "批次下載時加入序號"
+   },
+   "options_download_showPageSectionButton_description": {
+      "message": "在畫面右上角顯示以整個頁面為對象的區段操作按鈕。"
+   },
+   "options_download_showPageSectionButton_title": {
+      "message": "顯示整頁區段"
+   },
+   "options_download_speed_description": {
+      "message": "批次下載時，較快的速度會縮短下載間隔。若下載失敗，建議改用中等或更慢的速度。"
+   },
+   "options_download_speed_error": {
+      "message": "無法儲存速度設定。"
+   },
+   "options_download_speed_limit_remaining_label": {
+      "message": "剩餘正常速度次數（24小時）"
+   },
+   "options_download_speed_limit_remaining_unlimited": {
+      "message": "無限制"
+   },
+   "options_download_speed_option_high": {
+      "message": "高"
+   },
+   "options_download_speed_option_low": {
+      "message": "低"
+   },
+   "options_download_speed_option_medium": {
+      "message": "中"
+   },
+   "options_download_speed_option_ultra": {
+      "message": "極高"
+   },
+   "options_download_speed_pending": {
+      "message": "正在儲存速度設定…"
+   },
+   "options_download_speed_success": {
+      "message": "速度已設為 $1。"
+   },
+   "options_download_speed_title": {
+      "message": "速度"
+   },
+   "options_download_uiLanguage_description": {
+      "message": "選擇擴充功能內使用的顯示語言。"
+   },
+   "options_download_uiLanguage_option_de": {
+      "message": "Deutsch"
+   },
+   "options_download_uiLanguage_option_en": {
+      "message": "English"
+   },
+   "options_download_uiLanguage_option_ja": {
+      "message": "日本語"
+   },
+   "options_download_uiLanguage_option_pl": {
+      "message": "Polski"
+   },
+   "options_download_uiLanguage_option_system": {
+      "message": "跟隨瀏覽器語言"
+   },
+   "options_download_uiLanguage_option_zh_CN": {
+      "message": "简体中文"
+   },
+   "options_download_uiLanguage_option_zh_TW": {
+      "message": "繁體中文"
+   },
+   "options_download_uiLanguage_title": {
+      "message": "顯示語言"
+   },
+   "options_download_usage_count_label": {
+      "message": "剩餘批次次數（7天）"
+   },
+   "options_download_usage_domain_label": {
+      "message": "可新增的網站設定"
+   },
+   "options_download_usage_remaining_suffix": {
+      "message": "剩餘"
+   },
+   "options_download_usage_reset_action": {
+      "message": "開發者：重設使用量"
+   },
+   "options_download_usage_reset_label": {
+      "message": "重設"
+   },
+   "options_download_usage_section_title": {
+      "message": "剩餘免費額度"
+   },
+   "options_download_useRecommendedButtonPosition_description": {
+      "message": "可用時，會自動套用網站建議的設定，例如下載按鈕位置。"
+   },
+   "options_download_useRecommendedButtonPosition_title": {
+      "message": "使用網站建議設定"
+   },
+   "options_help_docs_action": {
+      "message": "開啟"
+   },
+   "options_help_docs_description": {
+      "message": "操作指南和常見問題。"
+   },
+   "options_help_docs_title": {
+      "message": "文件"
+   },
+   "options_help_headerDescription": {
+      "message": "查看文件或與我們聯絡。"
+   },
+   "options_help_headerTitle": {
+      "message": "聯絡與資料"
+   },
+   "options_help_privacy_action": {
+      "message": "查看政策"
+   },
+   "options_help_privacy_description": {
+      "message": "個人資訊的處理。"
+   },
+   "options_help_privacy_title": {
+      "message": "隱私權政策"
+   },
+   "options_help_request_description": {
+      "message": "發送錯誤報告或改進請求。"
+   },
+   "options_help_request_details_label": {
+      "message": "詳細資訊"
+   },
+   "options_help_request_details_placeholder": {
+      "message": "描述步驟、URL 或您想要改進的內容（10-1000 個字元）。"
+   },
+   "options_help_request_error_config": {
+      "message": "此功能的設定不正確。"
+   },
+   "options_help_request_error_invalid": {
+      "message": "詳細資訊必須介於 10 到 1000 個字元之間。"
+   },
+   "options_help_request_error_invalid_email": {
+      "message": "請檢查電子郵件地址格式。"
+   },
+   "options_help_request_error_network": {
+      "message": "網路錯誤。請檢查您的連線。"
+   },
+   "options_help_request_error_rateLimited": {
+      "message": "請求太多。請在 $1 秒後重試。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_help_request_error_server": {
+      "message": "發送失敗。請稍後重試。"
+   },
+   "options_help_request_hint": {
+      "message": "* 回覆可能需要一些時間。視內容而定，我們可能無法回覆。"
+   },
+   "options_help_request_note_link": {
+      "message": "本頁"
+   },
+   "options_help_request_note_prefix": {
+      "message": "如需支援查詢，請使用"
+   },
+   "options_help_request_note_suffix": {
+      "message": "。"
+   },
+   "options_help_request_reinstall_hint": {
+      "message": "* 如果擴充功能無法正常運作，重新安裝可能會改善問題。"
+   },
+   "options_help_request_reply_email_badge": {
+      "message": "建議"
+   },
+   "options_help_request_reply_email_help": {
+      "message": "我們可能會聯絡您以確認詳細情況。填寫電子郵件可提高問題獲得解決的可能性（僅用於處理本次請求）。"
+   },
+   "options_help_request_reply_email_label": {
+      "message": "電子郵件地址"
+   },
+   "options_help_request_reply_email_placeholder": {
+      "message": "example@gmail.com"
+   },
+   "options_help_request_submit": {
+      "message": "送出"
+   },
+   "options_help_request_submitting": {
+      "message": "送出中…"
+   },
+   "options_help_request_success": {
+      "message": "已送出。感謝您的回饋。"
+   },
+   "options_help_request_title": {
+      "message": "回饋"
+   },
+   "options_help_request_type_label": {
+      "message": "類型"
+   },
+   "options_help_request_type_option_bug_report": {
+      "message": "錯誤報告"
+   },
+   "options_help_request_type_option_feature_request": {
+      "message": "功能請求"
+   },
+   "options_help_request_type_option_other": {
+      "message": "其他"
+   },
+   "options_help_request_type_option_site_support": {
+      "message": "網站支援請求"
+   },
+   "options_help_resources_title": {
+      "message": "文件和政策"
+   },
+   "options_help_terms_action": {
+      "message": "查看條款"
+   },
+   "options_help_terms_description": {
+      "message": "服務條款。"
+   },
+   "options_help_terms_title": {
+      "message": "服務條款"
+   },
+   "options_nav_account": {
+      "message": "帳戶"
+   },
+   "options_nav_domains": {
+      "message": "網站設定"
+   },
+   "options_nav_download": {
+      "message": "共用設定"
+   },
+   "options_nav_help": {
+      "message": "聯絡與資料"
+   },
+   "options_sp_block_moveLeft": {
+      "message": "將$1前移",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_block_original": {
+      "message": "原始檔名"
+   },
+   "options_sp_block_remove": {
+      "message": "移除$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_block_saveDate": {
+      "message": "儲存日期時間"
+   },
+   "options_sp_block_saveDateFolder": {
+      "message": "儲存日期"
+   },
+   "options_sp_block_seq": {
+      "message": "序號"
+   },
+   "options_sp_block_site": {
+      "message": "網站"
+   },
+   "options_sp_block_text": {
+      "message": "自訂文字"
+   },
+   "options_sp_block_textPlaceholder": {
+      "message": "輸入文字"
+   },
+   "options_sp_block_title": {
+      "message": "頁面名稱"
+   },
+   "options_sp_blocks_add": {
+      "message": "新增項目"
+   },
+   "options_sp_blocks_toCustom": {
+      "message": "以此為基礎自訂"
+   },
+   "options_sp_dateFolderFormat": {
+      "message": "資料夾中的日期格式"
+   },
+   "options_sp_datetimeFormat": {
+      "message": "檔名中的日期格式"
+   },
+   "options_sp_digits": {
+      "message": "序號位數"
+   },
+   "options_sp_digits_hint": {
+      "message": "批次儲存時的編號。在 Instagram 包含貼文內圖片的自動捲動儲存中，一律為「貼文編號-貼文內編號」（例：0001-02）"
+   },
+   "options_sp_filename_empty": {
+      "message": "以原始檔名儲存"
+   },
+   "options_sp_filename_title": {
+      "message": "檔案命名方式"
+   },
+   "options_sp_folder_add": {
+      "message": "新增層級"
+   },
+   "options_sp_folder_bulkOnly": {
+      "message": "僅批次"
+   },
+   "options_sp_folder_empty": {
+      "message": "直接儲存到下載資料夾"
+   },
+   "options_sp_folder_hint": {
+      "message": "每個區塊代表一層資料夾"
+   },
+   "options_sp_folder_title": {
+      "message": "儲存資料夾"
+   },
+   "options_sp_originalSource": {
+      "message": "「原始檔名」使用的名稱"
+   },
+   "options_sp_originalSource_display": {
+      "message": "顯示中的圖片"
+   },
+   "options_sp_originalSource_origin": {
+      "message": "原尺寸圖片"
+   },
+   "options_sp_preset_current": {
+      "message": "日期時間＋原名"
+   },
+   "options_sp_preset_currentDesc": {
+      "message": "預設。依日期時間、序號、原名排列"
+   },
+   "options_sp_preset_custom": {
+      "message": "自訂"
+   },
+   "options_sp_preset_customDesc": {
+      "message": "自由排列項目和文字"
+   },
+   "options_sp_preset_original": {
+      "message": "保持原名"
+   },
+   "options_sp_preset_originalDesc": {
+      "message": "僅使用圖片網址中的名稱"
+   },
+   "options_sp_preset_page": {
+      "message": "頁面名稱＋編號"
+   },
+   "options_sp_preset_pageDesc": {
+      "message": "方便辨識圖片來自哪個頁面"
+   },
+   "options_sp_preview_bulk": {
+      "message": "批次儲存"
+   },
+   "options_sp_preview_bulkOnlyLegend": {
+      "message": "僅批次儲存時加上"
+   },
+   "options_sp_preview_same": {
+      "message": "批次儲存與單張儲存相同"
+   },
+   "options_sp_preview_sameName": {
+      "message": "同名圖片儲存時會自動加上編號"
+   },
+   "options_sp_preview_sample": {
+      "message": "範例頁面：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_preview_single": {
+      "message": "單張儲存"
+   },
+   "options_sp_preview_title": {
+      "message": "儲存位置和名稱範例"
+   },
+   "options_sp_reset": {
+      "message": "恢復預設"
+   },
+   "options_sp_resetAria": {
+      "message": "將儲存位置和檔案名稱恢復為預設"
+   },
+   "options_sp_resetDescription": {
+      "message": "只會恢復此卡片中的設定，其他設定不變。"
+   },
+   "options_sp_resetExample": {
+      "message": "恢復後的範例"
+   },
+   "options_sp_resetTitle": {
+      "message": "將儲存位置和檔案名稱恢復為預設？"
+   },
+   "options_sp_separator": {
+      "message": "檔名分隔符號"
+   },
+   "options_sp_separator_space": {
+      "message": "空格"
+   },
+   "options_sp_seq_bulkOnlyHint": {
+      "message": "只有批次儲存時才會加上序號"
+   },
+   "page_contentScriptRecovery_description": {
+      "message": "請從瀏覽器工具列開啟 Grabit 彈出視窗，確認連線。如果無法恢復連線，請依照彈出視窗中的指示操作。"
+   },
+   "page_contentScriptRecovery_title": {
+      "message": "與 Grabit 的連線已中斷"
+   },
+   "page_saveLocationPrompt_edgeMessage": {
+      "message": "如果 Edge 提示選擇儲存位置或儲存/開啟檔案，請開啟 $1，並關閉每次下載時詢問操作的設定。"
+   },
+   "page_saveLocationPrompt_message": {
+      "message": "如果出現選擇儲存位置的對話方塊，請開啟 $1，並關閉「下載前詢問每個檔案的儲存位置」。"
+   },
+   "popup_allTabs_busy": {
+      "message": "由於正在下載，未重新載入任何頁面。請在下載完成後重試。"
+   },
+   "popup_allTabs_confirmed": {
+      "message": "已確認連線"
+   },
+   "popup_allTabs_error": {
+      "message": "無法完成操作。請按下按鈕重試。"
+   },
+   "popup_allTabs_failed": {
+      "message": "失敗"
+   },
+   "popup_allTabs_progress": {
+      "message": "已處理"
+   },
+   "popup_allTabs_reload": {
+      "message": "重新載入所有分頁"
+   },
+   "popup_allTabs_reloaded": {
+      "message": "已重新載入"
+   },
+   "popup_allTabs_result": {
+      "message": "處理結果"
+   },
+   "popup_allTabs_running": {
+      "message": "正在重新載入並檢查所有分頁…"
+   },
+   "popup_allTabs_skipped": {
+      "message": "已略過"
+   },
+   "popup_allTabs_unconfirmed": {
+      "message": "未確認連線"
+   },
+   "popup_allTabs_warning": {
+      "message": "適用於所有視窗。各頁面的輸入內容或瀏覽位置可能會遺失。正在下載、正在載入的分頁及不支援的頁面將會略過。"
+   },
+   "popup_autoInsert_checking": {
+      "message": "正在檢查狀態…"
+   },
+   "popup_autoInsert_close": {
+      "message": "關閉"
+   },
+   "popup_autoInsert_label": {
+      "message": "在此網站自動顯示"
+   },
+   "popup_autoInsert_limitFree_body": {
+      "message": "Pro 最多可登記 1000 個網域。"
+   },
+   "popup_autoInsert_limitFree_title": {
+      "message": "Free 方案不能再登記更多網域。"
+   },
+   "popup_autoInsert_limitPro_toast": {
+      "message": "已達上限（1000）。"
+   },
+   "popup_autoInsert_option_common": {
+      "message": "共用設定"
+   },
+   "popup_autoInsert_option_hide": {
+      "message": "隱藏"
+   },
+   "popup_autoInsert_option_show": {
+      "message": "顯示"
+   },
+   "popup_autoInsert_remaining": {
+      "message": "已登記 $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "popup_autoInsert_saveFailed": {
+      "message": "儲存失敗。請稍後再試。"
+   },
+   "popup_autoInsert_tooltip": {
+      "message": "僅覆寫此網站的自動顯示行為。"
+   },
+   "popup_autoInsert_unavailable": {
+      "message": "目前頁面無法使用"
+   },
+   "popup_autoInsert_unknown": {
+      "message": "無法取得狀態"
+   },
+   "popup_autoInsert_upgrade": {
+      "message": "升級到 Pro"
+   },
+   "popup_autoScrollDownload_tooltip": {
+      "message": "自動捲動頁面時執行批次下載。"
+   },
+   "popup_autoScrollIconAria": {
+      "message": "自動捲動批次下載圖示"
+   },
+   "popup_basicFeatures": {
+      "message": "基本功能"
+   },
+   "popup_bulkDownload_tooltip": {
+      "message": "批次下載頁面上已載入的圖片。"
+   },
+   "popup_bulkIconAria": {
+      "message": "批次下載圖示"
+   },
+   "popup_commonSettingsLoading": {
+      "message": "正在載入共通設定…"
+   },
+   "popup_connection_checking": {
+      "message": "正在檢查連線…"
+   },
+   "popup_connection_help": {
+      "message": "關於重新載入"
+   },
+   "popup_connection_reloadOptional": {
+      "message": "重新載入"
+   },
+   "popup_connection_repairing": {
+      "message": "正在恢復與此頁面的連線…"
+   },
+   "popup_connection_slow": {
+      "message": "正在檢查連線"
+   },
+   "popup_contentScriptRecovery_description": {
+      "message": "正在自動檢查連線。"
+   },
+   "popup_contentScriptRecovery_disabled": {
+      "message": "確認與頁面的連線前無法執行操作。"
+   },
+   "popup_contentScriptRecovery_failed": {
+      "message": "無法自動重新載入。請嘗試使用瀏覽器重新載入頁面。"
+   },
+   "popup_contentScriptRecovery_reload": {
+      "message": "重新載入頁面並確認"
+   },
+   "popup_contentScriptRecovery_reloading": {
+      "message": "正在重新載入頁面…"
+   },
+   "popup_contentScriptRecovery_title": {
+      "message": "無法確認與頁面的連線"
+   },
+   "popup_contentScriptRecovery_waiting": {
+      "message": "正在等待頁面載入完成…"
+   },
+   "popup_contentScriptRecovery_warning": {
+      "message": "頁面中的輸入內容或顯示位置可能會遺失。"
+   },
+   "popup_contractStatusLoadError": {
+      "message": "無法確認方案狀態。"
+   },
+   "popup_d_allSites": {
+      "message": "所有網站"
+   },
+   "popup_d_bulkDescription": {
+      "message": "儲存已載入的圖片"
+   },
+   "popup_d_buttonCardTitle": {
+      "message": "在圖片上顯示按鈕"
+   },
+   "popup_d_detailEntry": {
+      "message": "此網站的詳細設定"
+   },
+   "popup_d_followsAllSites": {
+      "message": "沿用所有網站的設定"
+   },
+   "popup_d_hasOverrides": {
+      "message": "有專屬設定"
+   },
+   "popup_d_hideOnPageTooltip": {
+      "message": "僅在此頁面暫時隱藏下載按鈕。重新載入或開啟其他頁面後會恢復。"
+   },
+   "popup_d_hideTemporaryTooltip": {
+      "message": "隱藏此頁面上暫時顯示的下載按鈕。"
+   },
+   "popup_d_limitReleased": {
+      "message": "免費額度限制已解除。"
+   },
+   "popup_d_noOverride": {
+      "message": "全部為共用設定（不占用名額）"
+   },
+   "popup_d_noOverrideRegistered": {
+      "message": "全部使用共用設定（已登記）"
+   },
+   "popup_d_onlyHereHidden": {
+      "message": "僅在此網站隱藏"
+   },
+   "popup_d_onlyHereShown": {
+      "message": "僅在此網站顯示"
+   },
+   "popup_d_overrideCount": {
+      "message": "此網站專屬設定：$1 項"
+   },
+   "popup_d_resetAll": {
+      "message": "全部恢復"
+   },
+   "popup_d_reshowTooltip": {
+      "message": "在此頁面重新顯示已暫時隱藏的下載按鈕。"
+   },
+   "popup_d_retry": {
+      "message": "重試"
+   },
+   "popup_d_saveFailed": {
+      "message": "儲存失敗"
+   },
+   "popup_d_saved": {
+      "message": "已儲存"
+   },
+   "popup_d_saving": {
+      "message": "儲存中…"
+   },
+   "popup_d_scrollDescription": {
+      "message": "邊捲動邊儲存"
+   },
+   "popup_d_status_checking": {
+      "message": "確認中"
+   },
+   "popup_d_status_hidden": {
+      "message": "按鈕已隱藏"
+   },
+   "popup_d_status_shown": {
+      "message": "按鈕顯示中"
+   },
+   "popup_d_status_temporary": {
+      "message": "暫時顯示中"
+   },
+   "popup_d_status_temporaryHidden": {
+      "message": "暫時隱藏中"
+   },
+   "popup_d_status_unavailable": {
+      "message": "無法使用"
+   },
+   "popup_d_tab_button": {
+      "message": "按鈕"
+   },
+   "popup_d_tab_detect": {
+      "message": "偵測"
+   },
+   "popup_d_tab_download": {
+      "message": "儲存"
+   },
+   "popup_d_tab_drag": {
+      "message": "拖放"
+   },
+   "popup_d_tab_post": {
+      "message": "貼文"
+   },
+   "popup_d_tab_section": {
+      "message": "區段"
+   },
+   "popup_d_tablistLabel": {
+      "message": "設定分類"
+   },
+   "popup_d_thisSite": {
+      "message": "此網站"
+   },
+   "popup_domainDisable_active": {
+      "message": "已停用"
+   },
+   "popup_domainDisable_checking": {
+      "message": "正在檢查狀態…"
+   },
+   "popup_domainDisable_inactive": {
+      "message": "正常"
+   },
+   "popup_domainDisable_label": {
+      "message": "在此網域停用"
+   },
+   "popup_domainDisable_limitToast": {
+      "message": "已達上限（1000）。"
+   },
+   "popup_domainDisable_saveFailed": {
+      "message": "儲存失敗。請稍後再試。"
+   },
+   "popup_domainDisable_unavailable": {
+      "message": "此頁面無法設定網域停用"
+   },
+   "popup_domainSetting_additionalSectionMode": {
+      "message": "其他區段的指定方式"
+   },
+   "popup_domainSetting_additionalSectionMode_automatic": {
+      "message": "自動（不建議）"
+   },
+   "popup_domainSetting_additionalSectionMode_description": {
+      "message": "選擇與推薦區段分開顯示的其他區段指定方式。"
+   },
+   "popup_domainSetting_additionalSectionMode_manual": {
+      "message": "手動"
+   },
+   "popup_domainSetting_additionalSectionMode_none": {
+      "message": "無"
+   },
+   "popup_domainSetting_appliesHere": {
+      "message": "套用於此網站"
+   },
+   "popup_domainSetting_back": {
+      "message": "返回"
+   },
+   "popup_domainSetting_bulkIncludePostImages": {
+      "message": "包含在其他批次下載中時也啟用"
+   },
+   "popup_domainSetting_bulkIncludePostImages_description": {
+      "message": "執行區段批次下載等流程時，會優先使用貼文批次下載，而不是一般下載。"
+   },
+   "popup_domainSetting_cancel": {
+      "message": "取消"
+   },
+   "popup_domainSetting_checking": {
+      "message": "檢查中…"
+   },
+   "popup_domainSetting_commonSettingLoadError": {
+      "message": "無法載入共用設定，請重試。"
+   },
+   "popup_domainSetting_commonSettingRetry": {
+      "message": "重試"
+   },
+   "popup_domainSetting_count": {
+      "message": "已登記 $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "popup_domainSetting_disabled": {
+      "message": "已停用"
+   },
+   "popup_domainSetting_discardConfirm": {
+      "message": "要捨棄變更並返回嗎？"
+   },
+   "popup_domainSetting_downloadButton": {
+      "message": "顯示"
+   },
+   "popup_domainSetting_downloadButton_description": {
+      "message": "只針對此網站覆寫自動顯示下載按鈕的設定。"
+   },
+   "popup_domainSetting_downloadButton_option_common": {
+      "message": "共用設定"
+   },
+   "popup_domainSetting_downloadButton_option_hide": {
+      "message": "隱藏"
+   },
+   "popup_domainSetting_downloadButton_option_show": {
+      "message": "顯示"
+   },
+   "popup_domainSetting_downloadButton_position_description": {
+      "message": "若與其他元素衝突，請調整此設定。"
+   },
+   "popup_domainSetting_downloadButton_position_left": {
+      "message": "x"
+   },
+   "popup_domainSetting_downloadButton_position_title": {
+      "message": "位置"
+   },
+   "popup_domainSetting_downloadButton_position_top": {
+      "message": "y"
+   },
+   "popup_domainSetting_downloadButton_position_z": {
+      "message": "z"
+   },
+   "popup_domainSetting_dragDrop": {
+      "message": "拖曳偵測"
+   },
+   "popup_domainSetting_dragDropMode_extended_note": {
+      "message": "更強的圖片拖曳偵測。僅在標準模式無法運作的網站上使用，因為它可能會干擾其他拖曳互動。"
+   },
+   "popup_domainSetting_dragDropMode_option_disabled": {
+      "message": "關閉"
+   },
+   "popup_domainSetting_dragDropMode_option_extended": {
+      "message": "加強"
+   },
+   "popup_domainSetting_dragDropMode_option_normal": {
+      "message": "標準"
+   },
+   "popup_domainSetting_dragDropMode_tip_disabled": {
+      "message": "停用拖放下載。"
+   },
+   "popup_domainSetting_dragDropMode_tip_normal": {
+      "message": "標準偵測模式可在大多數網站上運作，且不易干擾其他互動。"
+   },
+   "popup_domainSetting_dragDrop_description": {
+      "message": "選擇拖曳圖片時的偵測模式。若沒有問題，建議使用標準模式。"
+   },
+   "popup_domainSetting_editScope": {
+      "message": "變更適用範圍"
+   },
+   "popup_domainSetting_editTitle": {
+      "message": "網站設定"
+   },
+   "popup_domainSetting_enabled": {
+      "message": "已啟用"
+   },
+   "popup_domainSetting_hostError": {
+      "message": "請使用目前的主機或其上層網域。"
+   },
+   "popup_domainSetting_hostLabel": {
+      "message": "網域"
+   },
+   "popup_domainSetting_imageFormat": {
+      "message": "儲存格式"
+   },
+   "popup_domainSetting_imageFormat_description": {
+      "message": "某些格式（如 GIF、SVG）無法轉換為 PNG 或 JPG。HEIC/HEIF 僅支援轉換為 JPG。"
+   },
+   "popup_domainSetting_imageFormat_jpg": {
+      "message": "轉換為 JPG"
+   },
+   "popup_domainSetting_imageFormat_original": {
+      "message": "原始格式"
+   },
+   "popup_domainSetting_imageFormat_png": {
+      "message": "轉換為 PNG"
+   },
+   "popup_domainSetting_label": {
+      "message": "網站設定"
+   },
+   "popup_domainSetting_limitFree_body": {
+      "message": "升級到 Pro 後，最多可新增 $1 筆網站設定。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_limitFree_title": {
+      "message": "Free 方案無法再新增更多網站設定。"
+   },
+   "popup_domainSetting_limitPro_body": {
+      "message": "請刪除未使用的網站設定。"
+   },
+   "popup_domainSetting_limitPro_title": {
+      "message": "您已達到 $1 筆網站設定的上限。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_limitToast": {
+      "message": "已達上限（$1）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_manage": {
+      "message": "管理網站設定"
+   },
+   "popup_domainSetting_manualSectionSelectionButton": {
+      "message": "在圖片上顯示區段指定按鈕"
+   },
+   "popup_domainSetting_manualSectionSelectionButton_description": {
+      "message": "在圖片下載按鈕附近顯示用於手動指定範圍的按鈕。"
+   },
+   "popup_domainSetting_minImageSize": {
+      "message": "最小偵測尺寸"
+   },
+   "popup_domainSetting_minImageSize_description": {
+      "message": "小於此尺寸的圖片不會被偵測，因此不會顯示按鈕，也不會包含在批次下載或自動捲動批次下載中。"
+   },
+   "popup_domainSetting_pathError": {
+      "message": "只能設定目前頁面的前綴。"
+   },
+   "popup_domainSetting_pathLabel": {
+      "message": "路徑"
+   },
+   "popup_domainSetting_pathWarn": {
+      "message": "路徑與目前頁面不同。"
+   },
+   "popup_domainSetting_postBulk_downloadButton": {
+      "message": "啟用"
+   },
+   "popup_domainSetting_postBulk_downloadButton_description": {
+      "message": "支援部分網站的貼文，包括 X、Instagram 與 pixiv。"
+   },
+   "popup_domainSetting_postBulk_section_description": {
+      "message": "對於含有多張圖片的貼文，會顯示按鈕以批次下載。僅在顯示一般下載按鈕時可用。"
+   },
+   "popup_domainSetting_preferOriginal": {
+      "message": "優先原始尺寸"
+   },
+   "popup_domainSetting_preferOriginal_description": {
+      "message": "可用時，會從連結頁面下載最高解析度版本。"
+   },
+   "popup_domainSetting_recommendedBadge": {
+      "message": "已套用推薦設定"
+   },
+   "popup_domainSetting_recommendedSectionDisplay": {
+      "message": "顯示推薦區段"
+   },
+   "popup_domainSetting_recommendedSectionDisplay_description": {
+      "message": "顯示網站推薦的區段候選。"
+   },
+   "popup_domainSetting_reset": {
+      "message": "重設"
+   },
+   "popup_domainSetting_resetSite": {
+      "message": "重設此網站的設定"
+   },
+   "popup_domainSetting_save": {
+      "message": "儲存"
+   },
+   "popup_domainSetting_saveFailed": {
+      "message": "儲存失敗。請稍後再試。"
+   },
+   "popup_domainSetting_scopeHelp": {
+      "message": "適用於網址中包含此文字的頁面。"
+   },
+   "popup_domainSetting_scopeLabel": {
+      "message": "目標 URL（模式）"
+   },
+   "popup_domainSetting_sectionAutoDetection": {
+      "message": "啟用舊版模式（不建議）"
+   },
+   "popup_domainSetting_sectionAutoDetection_description": {
+      "message": "啟用舊版通用自動偵測。可能會錯誤偵測區段，因此不建議使用。"
+   },
+   "popup_domainSetting_sectionDownloadButtonInsertion": {
+      "message": "啟用"
+   },
+   "popup_domainSetting_sectionDownloadButtonInsertion_description": {
+      "message": "可指定批次下載和捲動下載的區段範圍。僅在顯示下載按鈕時顯示。"
+   },
+   "popup_domainSetting_sectionSettingLoadError": {
+      "message": "無法載入區段設定。"
+   },
+   "popup_domainSetting_sectionSettingLoading": {
+      "message": "正在載入區段設定…"
+   },
+   "popup_domainSetting_sectionShiftUp": {
+      "message": "區段操作按鈕位置"
+   },
+   "popup_domainSetting_sectionShiftUp_description": {
+      "message": "選擇此網站的區段操作按鈕位置。"
+   },
+   "popup_domainSetting_section_detection": {
+      "message": "圖片偵測"
+   },
+   "popup_domainSetting_section_detection_description": {
+      "message": "設定如何偵測圖片，以用於下載按鈕與批次下載目標。不影響拖放下載。"
+   },
+   "popup_domainSetting_section_download": {
+      "message": "下載"
+   },
+   "popup_domainSetting_section_download_button": {
+      "message": "下載按鈕"
+   },
+   "popup_domainSetting_section_download_button_description": {
+      "message": "在圖片左上角顯示下載按鈕。"
+   },
+   "popup_domainSetting_section_other": {
+      "message": "拖放下載"
+   },
+   "popup_domainSetting_section_other_description": {
+      "message": "允許以拖放方式下載圖片。"
+   },
+   "popup_domainSetting_section_postBulk": {
+      "message": "貼文批次下載"
+   },
+   "popup_domainSetting_section_scope": {
+      "message": "目標 URL（模式）"
+   },
+   "popup_domainSetting_section_sectionDownloadButtonInsertion": {
+      "message": "區段"
+   },
+   "popup_domainSetting_section_speed": {
+      "message": "速度"
+   },
+   "popup_domainSetting_showPageSectionButton": {
+      "message": "顯示整頁區段"
+   },
+   "popup_domainSetting_showPageSectionButton_description": {
+      "message": "在畫面右上角顯示以整個頁面為對象的區段操作按鈕。"
+   },
+   "popup_domainSetting_speedLabel": {
+      "message": "速度"
+   },
+   "popup_domainSetting_speedUseCommon": {
+      "message": "共用設定"
+   },
+   "popup_domainSetting_speed_description": {
+      "message": "批次下載時，較快的速度會縮短下載間隔。若下載失敗，建議改用中等或更慢的速度。"
+   },
+   "popup_domainSetting_statusDirty": {
+      "message": "有尚未儲存的變更"
+   },
+   "popup_domainSetting_statusError": {
+      "message": "無法儲存"
+   },
+   "popup_domainSetting_statusSaved": {
+      "message": "已自動儲存"
+   },
+   "popup_domainSetting_statusSaving": {
+      "message": "正在儲存…"
+   },
+   "popup_domainSetting_titleSuffix": {
+      "message": " 設定"
+   },
+   "popup_domainSetting_toggleClose": {
+      "message": "關閉網站設定"
+   },
+   "popup_domainSetting_toggleOpen": {
+      "message": "開啟網站設定"
+   },
+   "popup_domainSetting_unavailable": {
+      "message": "此頁面無法使用網站設定"
+   },
+   "popup_domainSetting_useCommon": {
+      "message": "共用設定"
+   },
+   "popup_domainSetting_useCommonFull": {
+      "message": "使用共用設定"
+   },
+   "popup_dragHint": {
+      "message": "也可以透過拖曳下載圖片"
+   },
+   "popup_extension_busy": {
+      "message": "請在下載完成後重新啟動。"
+   },
+   "popup_extension_manualRecovery": {
+      "message": "無法確認是否可以安全重新啟動。下載完成後，請在擴充功能管理頁面重新載入 Grabit，或將其關閉後重新開啟。"
+   },
+   "popup_extension_openManager": {
+      "message": "開啟擴充功能管理頁面"
+   },
+   "popup_extension_restart": {
+      "message": "重新啟動 Grabit"
+   },
+   "popup_extension_restartDescription": {
+      "message": "重新啟動 Grabit 以套用更新。請等待下載完成後再操作。"
+   },
+   "popup_extension_restartHelp": {
+      "message": "關於重新啟動"
+   },
+   "popup_extension_restartRequired": {
+      "message": "需要套用更新"
+   },
+   "popup_extension_restartUnconfirmed": {
+      "message": "無法確認是否已重新啟動"
+   },
+   "popup_extension_restarting": {
+      "message": "正在檢查重新啟動狀態…"
+   },
+   "popup_extension_unavailable": {
+      "message": "正在檢查與 Grabit 的連線…"
+   },
+   "popup_hintIconAria": {
+      "message": "提示圖示"
+   },
+   "popup_insertButtons_tooltip": {
+      "message": "在目前頁面上暫時顯示下載按鈕。"
+   },
+   "popup_insertIconAria": {
+      "message": "插入下載按鈕圖示"
+   },
+   "popup_limitWarningAria": {
+      "message": "達到上限警告"
+   },
+   "popup_manualInsertCancel": {
+      "message": "停止插入"
+   },
+   "popup_manualSettingReadError": {
+      "message": "無法確認設定。請重新檢查。"
+   },
+   "popup_pageBuild_changed": {
+      "message": "請重新載入此頁面以套用 Grabit 更新。"
+   },
+   "popup_pageConnection_checking": {
+      "message": "正在檢查與頁面的連線…"
+   },
+   "popup_pageState_check": {
+      "message": "無法確認頁面狀態。正在自動檢查連線。"
+   },
+   "popup_pageState_retry": {
+      "message": "重新檢查頁面狀態"
+   },
+   "popup_pageState_retryUnchanged": {
+      "message": "已重新檢查，但仍無法連線。重新檢查不會重新載入頁面。"
+   },
+   "popup_proFeatures": {
+      "message": "批次儲存"
+   },
+   "popup_scrollDownload": {
+      "message": "捲動下載"
+   },
+   "popup_siteRequest_description": {
+      "message": "將無法儲存或不好用的地方告訴開發團隊。我們會參考這些請求決定支援哪些網站。"
+   },
+   "popup_siteRequest_detailsLabel": {
+      "message": "詳細情況"
+   },
+   "popup_siteRequest_detailsPlaceholder": {
+      "message": "例：商品頁面的放大圖片被儲存為小尺寸"
+   },
+   "popup_siteRequest_doneBody": {
+      "message": "已收到關於 $1 的請求。"
+   },
+   "popup_siteRequest_doneBodyNote": {
+      "message": "我們會參考它決定支援哪些網站。"
+   },
+   "popup_siteRequest_doneNote": {
+      "message": "我們不會個別回覆。如需回覆，請透過[[設定頁面的表單]]送出"
+   },
+   "popup_siteRequest_doneTitle": {
+      "message": "請求已送出"
+   },
+   "popup_siteRequest_emailHelp": {
+      "message": "原則上不回覆，但可能會聯絡您確認情況。如非常希望解決，請填寫。"
+   },
+   "popup_siteRequest_emailLabel": {
+      "message": "電子郵件"
+   },
+   "popup_siteRequest_includeUrl": {
+      "message": "同時傳送目前頁面的網址"
+   },
+   "popup_siteRequest_issue_bulk": {
+      "message": "無法批次下載"
+   },
+   "popup_siteRequest_issue_button": {
+      "message": "按鈕不顯示或礙事"
+   },
+   "popup_siteRequest_issue_cannotSave": {
+      "message": "無法儲存圖片"
+   },
+   "popup_siteRequest_issue_other": {
+      "message": "其他"
+   },
+   "popup_siteRequest_issue_smallImage": {
+      "message": "儲存的圖片太小"
+   },
+   "popup_siteRequest_issue_wrongImage": {
+      "message": "儲存了錯誤的圖片"
+   },
+   "popup_siteRequest_issuesHint": {
+      "message": "可複選"
+   },
+   "popup_siteRequest_issuesLabel": {
+      "message": "遇到的問題"
+   },
+   "popup_siteRequest_optional": {
+      "message": "選填"
+   },
+   "popup_siteRequest_sent": {
+      "message": "已送出此網站的請求"
+   },
+   "popup_siteRequest_submit": {
+      "message": "送出請求"
+   },
+   "popup_siteRequest_title": {
+      "message": "請求支援此網站"
+   },
+   "popup_speedLimited": {
+      "message": "限速"
+   },
+   "popup_usageMayBeCounted": {
+      "message": "無法確認下載是否已開始。使用次數可能已增加。"
+   },
+   "popup_visibility_always": {
+      "message": "一律顯示"
+   },
+   "popup_visibility_alwaysAria": {
+      "message": "一律顯示下載按鈕（所有網站的共用設定）"
+   },
+   "popup_visibility_commonScope": {
+      "message": "所有網站的共用設定"
+   },
+   "popup_visibility_hideOnPage": {
+      "message": "暫時隱藏"
+   },
+   "popup_visibility_hideTemporary": {
+      "message": "隱藏按鈕"
+   },
+   "popup_visibility_reshow": {
+      "message": "重新顯示"
+   },
+   "popup_visibility_siteLabel": {
+      "message": "在 $1 上顯示"
+   },
+   "popup_visibility_siteOverrideHint": {
+      "message": "若要在此網站也一律顯示按鈕，請選擇「$1」。"
+   },
+   "popup_visibility_temporary": {
+      "message": "暫時顯示"
+   },
+   "popup_weeklyUsageLimitReached": {
+      "message": "已達每週使用限制"
+   },
+   "proOnlyBadge_tooltip": {
+      "message": "適用於 Pro 方案"
+   },
+   "progress_close": {
+      "message": "關閉"
+   },
+   "progress_failure_access_denied": {
+      "message": "遭網站拒絕（可能需要登入）"
+   },
+   "progress_failure_network": {
+      "message": "網路錯誤或逾時"
+   },
+   "progress_failure_not_found": {
+      "message": "找不到圖片（已刪除或網址已變更）"
+   },
+   "progress_failure_other": {
+      "message": "其他錯誤"
+   },
+   "progress_failure_retry_blocked": {
+      "message": "其他批次下載完成後即可重試。"
+   },
+   "progress_failure_title": {
+      "message": "失敗原因"
+   },
+   "progress_failure_unavailable": {
+      "message": "有 $1 項在頁面上找不到，無法重試。請重新載入頁面後再儲存。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_retry_failed": {
+      "message": "重試 $1 項失敗的下載",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_speed_label": {
+      "message": "速度：$1"
+   },
+   "progress_speed_limit_body": {
+      "message": "升級到 Pro 可移除速度限制。"
+   },
+   "progress_status_completed_with_failures": {
+      "message": "完成（有失敗）"
+   },
+   "progress_status_retrying": {
+      "message": "等待重試"
+   },
+   "progress_total_count": {
+      "message": "/ $1 項",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_upgrade_to_pro": {
+      "message": "升級到 Pro"
+   },
+   "removeDownloadButtons": {
+      "message": "隱藏下載按鈕"
+   },
+   "review_prompt_body": {
+      "message": "請用一句話告訴我們目前的使用感想。"
+   },
+   "review_prompt_close": {
+      "message": "關閉"
+   },
+   "review_prompt_concern": {
+      "message": "我仍有顧慮"
+   },
+   "review_prompt_feedback_back": {
+      "message": "返回"
+   },
+   "review_prompt_feedback_cancel": {
+      "message": "取消"
+   },
+   "review_prompt_feedback_error": {
+      "message": "發送失敗。請稍後重試。"
+   },
+   "review_prompt_feedback_follow_up_browser_freeze_or_crash": {
+      "message": "瀏覽器卡住或當機"
+   },
+   "review_prompt_feedback_follow_up_bulk_download_failed": {
+      "message": "批次下載失敗"
+   },
+   "review_prompt_feedback_follow_up_bulk_download_progress_slow": {
+      "message": "批次或捲動下載時頁面變卡"
+   },
+   "review_prompt_feedback_follow_up_bulk_partial_saved": {
+      "message": "只儲存了部分圖片"
+   },
+   "review_prompt_feedback_follow_up_bulk_too_slow": {
+      "message": "儲存花費太久"
+   },
+   "review_prompt_feedback_follow_up_button_always_visible": {
+      "message": "不需要時按鈕仍一直顯示"
+   },
+   "review_prompt_feedback_follow_up_button_not_shown": {
+      "message": "下載按鈕沒有出現"
+   },
+   "review_prompt_feedback_follow_up_conversion_feature_limit": {
+      "message": "JPEG/PNG 轉換等 Pro 功能限制不符合需求"
+   },
+   "review_prompt_feedback_follow_up_download_flow_confusing": {
+      "message": "下載流程不清楚"
+   },
+   "review_prompt_feedback_follow_up_download_never_started": {
+      "message": "儲存沒有開始"
+   },
+   "review_prompt_feedback_follow_up_download_started_but_failed": {
+      "message": "儲存開始後中途失敗"
+   },
+   "review_prompt_feedback_follow_up_dynamic_image_miss": {
+      "message": "捲動或載入更多圖片後沒有出現按鈕"
+   },
+   "review_prompt_feedback_follow_up_filename_not_preserved": {
+      "message": "檔名與預期不同"
+   },
+   "review_prompt_feedback_follow_up_free_weekly_quota_limit": {
+      "message": "Free 版每週使用次數限制不符合需求"
+   },
+   "review_prompt_feedback_follow_up_image_miss": {
+      "message": "想儲存的圖片沒有出現按鈕"
+   },
+   "review_prompt_feedback_follow_up_login_required_site_issue": {
+      "message": "需要登入的網站無法運作"
+   },
+   "review_prompt_feedback_follow_up_original_image_not_saved": {
+      "message": "無法儲存原尺寸圖片"
+   },
+   "review_prompt_feedback_follow_up_other": {
+      "message": "其他"
+   },
+   "review_prompt_feedback_follow_up_page_open_or_button_slow": {
+      "message": "開啟頁面後，按鈕出現得太慢"
+   },
+   "review_prompt_feedback_follow_up_popup_hard_to_use": {
+      "message": "彈出視窗不好用"
+   },
+   "review_prompt_feedback_follow_up_pricing_unclear": {
+      "message": "價格或 Pro 功能說明不清楚"
+   },
+   "review_prompt_feedback_follow_up_pro_daily_speed_limit": {
+      "message": "每日速度限制不符合需求"
+   },
+   "review_prompt_feedback_follow_up_pro_feature_pricing_unclear": {
+      "message": "不清楚哪些功能屬於 Pro"
+   },
+   "review_prompt_feedback_follow_up_pro_limit_too_strict": {
+      "message": "免費方案限制太嚴格"
+   },
+   "review_prompt_feedback_follow_up_pro_speed_limit": {
+      "message": "批次或捲動下載的速度限制不符合需求"
+   },
+   "review_prompt_feedback_follow_up_saved_image_low_quality": {
+      "message": "儲存的圖片畫質差"
+   },
+   "review_prompt_feedback_follow_up_saved_image_too_small": {
+      "message": "儲存了小圖片"
+   },
+   "review_prompt_feedback_follow_up_scroll_became_heavy": {
+      "message": "捲動變卡"
+   },
+   "review_prompt_feedback_follow_up_scroll_download_failed": {
+      "message": "捲動下載失敗"
+   },
+   "review_prompt_feedback_follow_up_section_bulk_failed": {
+      "message": "選取範圍的批次下載失敗"
+   },
+   "review_prompt_feedback_follow_up_section_button_intrusive": {
+      "message": "區段操作按鈕造成干擾"
+   },
+   "review_prompt_feedback_follow_up_section_button_not_shown": {
+      "message": "區段操作按鈕沒有出現"
+   },
+   "review_prompt_feedback_follow_up_section_button_wrong_area": {
+      "message": "按鈕出現在想選範圍以外的位置"
+   },
+   "review_prompt_feedback_follow_up_section_scroll_failed": {
+      "message": "選取範圍的捲動下載失敗"
+   },
+   "review_prompt_feedback_follow_up_settings_hard_to_understand": {
+      "message": "設定畫面不容易理解"
+   },
+   "review_prompt_feedback_follow_up_single_download_failed": {
+      "message": "儲存單張圖片失敗"
+   },
+   "review_prompt_feedback_follow_up_site_settings_limit": {
+      "message": "網站設定數量上限不符合需求"
+   },
+   "review_prompt_feedback_follow_up_site_specific_broken": {
+      "message": "以前可用的網站變得不能用"
+   },
+   "review_prompt_feedback_follow_up_target_button_slow": {
+      "message": "按鈕出現得太慢"
+   },
+   "review_prompt_feedback_follow_up_temporary_uninstall": {
+      "message": "目前不需要，或只是暫時移除"
+   },
+   "review_prompt_feedback_follow_up_thumbnail_saved_instead": {
+      "message": "儲存了縮圖"
+   },
+   "review_prompt_feedback_follow_up_title": {
+      "message": "請再詳細說明一下"
+   },
+   "review_prompt_feedback_follow_up_too_many_clicks": {
+      "message": "需要點擊太多次"
+   },
+   "review_prompt_feedback_follow_up_unsupported_site": {
+      "message": "想使用的網站不支援"
+   },
+   "review_prompt_feedback_follow_up_wrong_image_detected": {
+      "message": "不相關的圖片出現了按鈕"
+   },
+   "review_prompt_feedback_follow_up_wrong_image_saved": {
+      "message": "儲存了不同的圖片"
+   },
+   "review_prompt_feedback_free_text_hint": {
+      "message": "若能提供詳細資訊，有些問題最快可在一週內改善。"
+   },
+   "review_prompt_feedback_next": {
+      "message": "下一步"
+   },
+   "review_prompt_feedback_placeholder": {
+      "message": "告訴我們您遇到困難的頁面或您想要改進的地方"
+   },
+   "review_prompt_feedback_problem_site_label": {
+      "message": "發生問題的網站"
+   },
+   "review_prompt_feedback_problem_site_placeholder": {
+      "message": "例：example.com"
+   },
+   "review_prompt_feedback_question": {
+      "message": "有哪些需要改善的地方？\u003Cbr/>請選擇最接近的選項。"
+   },
+   "review_prompt_feedback_rate_limited": {
+      "message": "短時間內送出次數過多，請稍後再試。"
+   },
+   "review_prompt_feedback_reason_bulk_or_scroll_failed": {
+      "message": "批次或捲動下載無法正常運作"
+   },
+   "review_prompt_feedback_reason_download_failed": {
+      "message": "無法儲存圖片"
+   },
+   "review_prompt_feedback_reason_not_needed_or_limit_other": {
+      "message": "目前不需要、免費限制或其他"
+   },
+   "review_prompt_feedback_reason_not_needed_or_other": {
+      "message": "其他"
+   },
+   "review_prompt_feedback_reason_other": {
+      "message": "其他"
+   },
+   "review_prompt_feedback_reason_pro_limit": {
+      "message": "因為 Pro 功能有使用限制"
+   },
+   "review_prompt_feedback_reason_pro_limit_issue": {
+      "message": "Pro 功能限制不符合需求"
+   },
+   "review_prompt_feedback_reason_saved_result_bad": {
+      "message": "儲存的圖片太小、畫質差或檔名不對"
+   },
+   "review_prompt_feedback_reason_section_feature_issue": {
+      "message": "區段操作按鈕或範圍選取無法正常運作"
+   },
+   "review_prompt_feedback_reason_single_download_failed": {
+      "message": "無法儲存圖片"
+   },
+   "review_prompt_feedback_reason_site_not_working": {
+      "message": "想使用的網站無法運作"
+   },
+   "review_prompt_feedback_reason_slow": {
+      "message": "感覺緩慢/沉重"
+   },
+   "review_prompt_feedback_reason_slow_or_heavy": {
+      "message": "顯示或下載很慢，頁面變卡"
+   },
+   "review_prompt_feedback_reason_target_image_button_missing": {
+      "message": "想儲存的圖片沒有出現按鈕"
+   },
+   "review_prompt_feedback_reason_ui_hard_to_use": {
+      "message": "按鈕或操作不清楚、會干擾"
+   },
+   "review_prompt_feedback_reason_unsupported_site": {
+      "message": "它不支援我想要下載的網站"
+   },
+   "review_prompt_feedback_reason_usability": {
+      "message": "很難用"
+   },
+   "review_prompt_feedback_send_note": {
+      "message": "除了您的回答和手動輸入的網站資訊，還會傳送使用次數、方案、版本等資訊。只有開啟使用統計與當機回報時，才會自動附加網域和診斷歷程。"
+   },
+   "review_prompt_feedback_sent": {
+      "message": "感謝您的回饋。"
+   },
+   "review_prompt_feedback_submit": {
+      "message": "傳送回饋"
+   },
+   "review_prompt_feedback_title": {
+      "message": "我們想做得更好，請告訴我們您的想法"
+   },
+   "review_prompt_later": {
+      "message": "稍後再說"
+   },
+   "review_prompt_like": {
+      "message": "很好用"
+   },
+   "review_prompt_review_button": {
+      "message": "前往 Chrome 線上應用程式商店評論"
+   },
+   "review_prompt_thanks_body": {
+      "message": "如果 Grabit 對您有幫助，歡迎到 Chrome 線上應用程式商店留下評論。\u003Cbr/>\u003Cbr/>您的回饋有助於我們改善並持續發展。"
+   },
+   "review_prompt_thanks_title": {
+      "message": "謝謝您！"
+   },
+   "review_prompt_title": {
+      "message": "Grabit 有幫助嗎？"
+   },
+   "runningBadge": {
+      "message": "執行中"
+   },
+   "sectionAutomaticDisableFailedNotice": {
+      "message": "無法關閉區段自動偵測"
+   },
+   "sectionAutomaticDisabledNotice": {
+      "message": "已關閉區段自動偵測"
+   },
+   "sectionBulkBusyNotice": {
+      "message": "另一個下載正在準備或進行中。請等待其完成。"
+   },
+   "sectionBulkCancelledNotice": {
+      "message": "已取消批次下載準備"
+   },
+   "sectionBulkDownloadTitle": {
+      "message": "批次下載"
+   },
+   "sectionBulkDownloadTitleWithCount": {
+      "message": "批次下載（$1 張圖片）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionBulkDownloadTitleWithName": {
+      "message": "批次下載：$1（$2 張圖片）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "sectionBulkPreparingNotice": {
+      "message": "正在準備批次下載"
+   },
+   "sectionBulkStartFailedNotice": {
+      "message": "無法開始批次下載。請重試。"
+   },
+   "sectionBulkStartTimeoutNotice": {
+      "message": "批次下載準備逾時。請重試。"
+   },
+   "sectionBulkTargetChangedNotice": {
+      "message": "區段已變更。請重新選取。"
+   },
+   "sectionBulkUnavailableNotice": {
+      "message": "可儲存的圖片數量不足。請重新選取區段。"
+   },
+   "sectionButtonPositionDown": {
+      "message": "下移"
+   },
+   "sectionButtonPositionLabel": {
+      "message": "按鈕位置（僅此網站）"
+   },
+   "sectionButtonPositionNormal": {
+      "message": "正常"
+   },
+   "sectionButtonPositionUp": {
+      "message": "上移"
+   },
+   "sectionCopyUrls": {
+      "message": "複製圖片連結"
+   },
+   "sectionCopyUrlsEmpty": {
+      "message": "沒有可複製的圖片連結"
+   },
+   "sectionCopyUrlsFailed": {
+      "message": "無法複製圖片連結，請重試。"
+   },
+   "sectionCopyUrlsPartial": {
+      "message": "已複製$1個圖片連結（$2張圖片取得失敗）"
+   },
+   "sectionCopyUrlsPreparing": {
+      "message": "正在取得圖片連結…"
+   },
+   "sectionCopyUrlsSuccess": {
+      "message": "已複製$1個圖片連結"
+   },
+   "sectionCopyUrlsUsage": {
+      "message": "消耗1次批次下載次數"
+   },
+   "sectionDeleteSavedAction": {
+      "message": "刪除區段"
+   },
+   "sectionDeleteSavedFailedNotice": {
+      "message": "無法刪除區段"
+   },
+   "sectionDeleteSavedNotice": {
+      "message": "區段已刪除"
+   },
+   "sectionDisableAutomaticAction": {
+      "message": "關閉區段自動偵測"
+   },
+   "sectionDisablePageAction": {
+      "message": "關閉整頁區段"
+   },
+   "sectionDisableRecommendedAction": {
+      "message": "關閉推薦區段"
+   },
+   "sectionMenuGeneric": {
+      "message": "區段 · $1項"
+   },
+   "sectionMenuManual": {
+      "message": "指定的區段 · $1項"
+   },
+   "sectionMenuPage": {
+      "message": "整個頁面 · $1項"
+   },
+   "sectionMenuRecommended": {
+      "message": "推薦區段 · $1項"
+   },
+   "sectionMenuRemember": {
+      "message": "記住此區段"
+   },
+   "sectionMenuRememberRepeated": {
+      "message": "同時記住相同格式的區段"
+   },
+   "sectionMenuSaved": {
+      "message": "已記住的區段 · $1項"
+   },
+   "sectionMenuScroll": {
+      "message": "捲動下載"
+   },
+   "sectionOutlineToggle": {
+      "message": "區段操作（固定輪廓）"
+   },
+   "sectionPageDisableFailedNotice": {
+      "message": "無法關閉整頁區段"
+   },
+   "sectionPageDisabledNotice": {
+      "message": "已關閉整頁區段"
+   },
+   "sectionRecommendedDisableFailedNotice": {
+      "message": "無法關閉推薦區段"
+   },
+   "sectionRecommendedDisabledNotice": {
+      "message": "已關閉推薦區段"
+   },
+   "sectionSavedDetailsHide": {
+      "message": "隱藏詳細資料"
+   },
+   "sectionSavedDetailsShow": {
+      "message": "顯示詳細資料"
+   },
+   "sectionSavedDetailsTitle": {
+      "message": "儲存時資訊"
+   },
+   "sectionSavedPageYLabel": {
+      "message": "頁面位置"
+   },
+   "sectionSavedPathLabel": {
+      "message": "儲存的路徑"
+   },
+   "sectionSavedPathUnavailable": {
+      "message": "儲存此區段時未記錄路徑。"
+   },
+   "sectionSavedPositionUnavailable": {
+      "message": "儲存此區段時未記錄位置和大小。"
+   },
+   "sectionSavedRepeatModeLabel": {
+      "message": "相同格式的區段"
+   },
+   "sectionSavedSectionsEmpty": {
+      "message": "沒有已儲存的區段。"
+   },
+   "sectionSavedSectionsTitle": {
+      "message": "已儲存的區段"
+   },
+   "sectionSavedSingleModeLabel": {
+      "message": "選取的區段"
+   },
+   "sectionSavedSiteRootPath": {
+      "message": "整個網站"
+   },
+   "sectionSavedSizeLabel": {
+      "message": "大小"
+   },
+   "sectionScrollDownloadTitleWithCount": {
+      "message": "自動捲動批次下載（$1 張圖片）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionScrollDownloadTitleWithCountNoBeta": {
+      "message": "自動捲動批次下載（$1 張圖片）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionShiftUpDisable": {
+      "message": "恢復預設位置"
+   },
+   "sectionShiftUpEnable": {
+      "message": "上移顯示（僅此網站）"
+   },
+   "sectionTemporarilyHide": {
+      "message": "隱藏 10 秒"
+   },
+   "settingOperationAcceptCurrent": {
+      "message": "確認目前設定並繼續"
+   },
+   "settingOperationCapacityError": {
+      "message": "無法準備儲存設定。請重新啟動瀏覽器，再重新開啟設定。"
+   },
+   "settingOperationCheckCurrent": {
+      "message": "檢查目前設定"
+   },
+   "settingOperationCurrentRead": {
+      "message": "已讀取最新設定。請檢查後繼續。"
+   },
+   "settingOperationDurability": {
+      "message": "設定已儲存，但無法確認儲存結果記錄。"
+   },
+   "settingOperationInherited": {
+      "message": "繼承（父層或通用設定）"
+   },
+   "settingOperationLegacy": {
+      "message": "請更新擴充功能以確認儲存結果。"
+   },
+   "settingOperationNoEntries": {
+      "message": "沒有網站專用設定。"
+   },
+   "settingOperationOff": {
+      "message": "關閉"
+   },
+   "settingOperationOn": {
+      "message": "開啟"
+   },
+   "settingOperationPartial": {
+      "message": "僅部分設定已套用。"
+   },
+   "settingOperationPending": {
+      "message": "正在儲存設定。"
+   },
+   "settingOperationPrepareError": {
+      "message": "無法準備儲存設定。請重試。"
+   },
+   "settingOperationPreparing": {
+      "message": "正在準備儲存…"
+   },
+   "settingOperationReadError": {
+      "message": "無法確認最新設定。請重試。"
+   },
+   "settingOperationReload": {
+      "message": "重新讀取設定"
+   },
+   "settingOperationReloadDiscard": {
+      "message": "重新讀取會捨棄尚未儲存的編輯。"
+   },
+   "settingOperationRetry": {
+      "message": "重試"
+   },
+   "settingOperationUnknown": {
+      "message": "無法確認儲存結果。"
+   },
+   "settingOperationVideoButton": {
+      "message": "影片下載按鈕"
+   },
+   "siteOverride_followsCommon": {
+      "message": "沿用共用設定"
+   },
+   "siteOverride_followsParent": {
+      "message": "繼承自 $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "siteOverride_onlyThisSite": {
+      "message": "僅此網站"
+   },
+   "siteOverride_resetToCommon": {
+      "message": "恢復共用設定"
+   },
+   "siteOverride_resetToInherited": {
+      "message": "恢復繼承"
+   },
+   "siteSettingStartOpenSettings": {
+      "message": "開啟設定"
+   },
+   "siteSettingStartPending": {
+      "message": "正在儲存設定。儲存完成後請重新檢查。"
+   },
+   "siteSettingStartReadError": {
+      "message": "無法讀取設定。請重新檢查狀態。"
+   },
+   "siteSettingStartRecheck": {
+      "message": "重新檢查狀態"
+   },
+   "siteSettingStartTitle": {
+      "message": "請確認設定"
+   },
+   "siteSettingStartUnknown": {
+      "message": "無法確認設定的儲存結果。請開啟設定檢查目前狀態。"
+   },
+   "small": {
+      "message": "小"
+   },
+   "stopAutoScrollDownload": {
+      "message": "停止"
+   },
+   "stopBulkDownload": {
+      "message": "停止"
+   },
+   "title": {
+      "message": "一鍵圖片下載器 - Grabit"
+   },
+   "tryTomorrow": {
+      "message": "繼續免費逐張儲存"
+   },
+   "uiThemeDark": {
+      "message": "深色"
+   },
+   "uiThemeLabel": {
+      "message": "顯示主題"
+   },
+   "uiThemeLight": {
+      "message": "淺色"
+   },
+   "uiThemeLoadError": {
+      "message": "無法載入主題。"
+   },
+   "uiThemeLoading": {
+      "message": "正在載入主題…"
+   },
+   "uiThemeRetry": {
+      "message": "重試"
+   },
+   "uiThemeSaveError": {
+      "message": "無法儲存，請重新選擇。"
+   },
+   "uiThemeTitle": {
+      "message": "主題"
+   },
+   "ui_pin_step1": {
+      "message": "開啟瀏覽器右上角的擴充功能選單"
+   },
+   "ui_pin_step2": {
+      "message": "點擊 Grabit 旁邊的釘選圖示"
+   },
+   "unlimitedNow": {
+      "message": "無限制（Pro 方案）"
+   },
+   "upgradeNow": {
+      "message": "查看方案"
+   },
+   "usageLabel": {
+      "message": "批次下載使用量"
+   }
+}

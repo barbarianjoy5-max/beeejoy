@@ -1,0 +1,1 @@
+(self.webpackChunk=self.webpackChunk||[]).push([[88176],{88176:(e,a,r)=>{r.d(a,{activate:()=>i});var t=r(80192),c=r(36635);const i=async e=>({vbarCardOverrides:{getCardTitle:e=>c.h.getVBarTitle(e),getCardIcon:()=>({icon:t.$,size:"medium"})}})}}]);

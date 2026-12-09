@@ -1,0 +1,4391 @@
+{
+   "actionTitle": {
+      "message": "一键图片下载器 - Grabit"
+   },
+   "authCodeRecovery_hint": {
+      "message": "找不到验证码？请检查购买时使用的邮箱和垃圾邮件文件夹。"
+   },
+   "authCodeRecovery_reissue": {
+      "message": "验证码未送达或丢失？"
+   },
+   "authCodeRecovery_support": {
+      "message": "未收到或遗失验证码？请联系客服"
+   },
+   "autoProgress_count": {
+      "message": "已完成 $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "autoProgress_detail": {
+      "message": "成功 $1 · 失败 $2 · 剩余 $3 · 下载中 $4",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         }
+      }
+   },
+   "autoProgress_status_completed": {
+      "message": "已完成"
+   },
+   "autoProgress_status_downloading": {
+      "message": "正在下载"
+   },
+   "autoProgress_status_empty": {
+      "message": "没有可下载的图片"
+   },
+   "autoProgress_status_idle": {
+      "message": "空闲"
+   },
+   "autoProgress_status_preparing": {
+      "message": "准备中…"
+   },
+   "autoProgress_status_resolving": {
+      "message": "正在解析帖子"
+   },
+   "autoProgress_status_retry_wait": {
+      "message": "等待重新解析"
+   },
+   "autoProgress_status_stopped": {
+      "message": "已停止"
+   },
+   "autoProgress_title": {
+      "message": "自动滚动批量下载"
+   },
+   "autoProgress_x_rate_limit": {
+      "description": "Xの読み込み制限によるスクロールDLの途中停止",
+      "message": "因 X 的加载限制而中途停止。"
+   },
+   "autoProgress_x_rate_limit_until": {
+      "description": "Xの読み込み制限による途中停止と再開可能時刻（$1: 現地時刻HH:MM）",
+      "message": "因 X 的加载限制而中途停止。可在 $1 之后继续。"
+   },
+   "autoScrollDownload": {
+      "message": "自动滚动批量下载"
+   },
+   "autoScrollStartChoice_body": {
+      "message": "如果从这里开始，上方的图片将不会被保存。"
+   },
+   "autoScrollStartChoice_changeSetting": {
+      "message": "更改设置"
+   },
+   "autoScrollStartChoice_close": {
+      "message": "关闭（不开始）"
+   },
+   "autoScrollStartChoice_here": {
+      "message": "从这里开始"
+   },
+   "autoScrollStartChoice_moving": {
+      "message": "正在移到顶部"
+   },
+   "autoScrollStartChoice_movingBody": {
+      "message": "将先移到页面顶部，然后开始。"
+   },
+   "autoScrollStartChoice_remember": {
+      "message": "下次不再询问"
+   },
+   "autoScrollStartChoice_remembered": {
+      "message": "已设置为每次都从顶部开始。"
+   },
+   "autoScrollStartChoice_top": {
+      "message": "从顶部开始"
+   },
+   "bulkDownload": {
+      "message": "批量下载"
+   },
+   "bulkProgress_count": {
+      "message": "完成 $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "bulkProgress_count_with_skip": {
+      "message": "完成 $1 / $2（跳过 $3）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         }
+      }
+   },
+   "bulkProgress_detail": {
+      "message": "成功 $1 · 失败 $2 · 剩余 $3 · 下载中 $4",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         }
+      }
+   },
+   "bulkProgress_metric_completed": {
+      "message": "完成"
+   },
+   "bulkProgress_metric_downloading": {
+      "message": "下载中"
+   },
+   "bulkProgress_metric_failed": {
+      "message": "失败"
+   },
+   "bulkProgress_metric_pending": {
+      "message": "剩余"
+   },
+   "bulkProgress_metric_success": {
+      "message": "成功"
+   },
+   "bulkProgress_status_completed": {
+      "message": "已完成"
+   },
+   "bulkProgress_status_downloading": {
+      "message": "正在下载"
+   },
+   "bulkProgress_status_empty": {
+      "message": "没有符合条件的图片"
+   },
+   "bulkProgress_status_idle": {
+      "message": "空闲"
+   },
+   "bulkProgress_status_stopped": {
+      "message": "已停止"
+   },
+   "bulkProgress_title_failed_retry": {
+      "message": "重试失败的下载"
+   },
+   "buttonSize": {
+      "message": "按钮大小"
+   },
+   "commandBulkDownload": {
+      "message": "批量下载此标签页的图片（运行中则停止）"
+   },
+   "commandToggleDownloadButtons": {
+      "message": "显示或隐藏下载按钮"
+   },
+   "content_download_bulk_post_aria": {
+      "message": "下载帖子内的所有图片"
+   },
+   "content_download_bulk_post_downloaded_aria": {
+      "message": "帖子图片已保存（含显示尺寸图片）"
+   },
+   "content_download_bulk_post_downloaded_original_aria": {
+      "message": "帖子内的图片已按原始尺寸下载"
+   },
+   "content_download_bulk_post_downloaded_original_tooltip": {
+      "message": "帖子内的图片已按原始尺寸下载。"
+   },
+   "content_download_bulk_post_downloaded_tooltip": {
+      "message": "帖子中的图片已保存，其中部分以显示尺寸保存。"
+   },
+   "content_download_bulk_post_downloading_aria": {
+      "message": "正在下载帖子内的图片"
+   },
+   "content_download_bulk_post_downloading_tooltip": {
+      "message": "正在下载帖子内的图片。"
+   },
+   "content_download_bulk_post_failed_aria": {
+      "message": "帖子内的部分图片下载失败"
+   },
+   "content_download_bulk_post_failed_tooltip": {
+      "message": "帖子内的部分图片下载失败。点击重试。"
+   },
+   "content_download_bulk_post_partial_aria": {
+      "message": "帖子图片部分已保存、部分失败。点击重试"
+   },
+   "content_download_bulk_post_partial_tooltip": {
+      "message": "帖子中的部分图片已保存，部分保存失败。点击重试。"
+   },
+   "content_download_bulk_post_queued_aria": {
+      "message": "等待开始下载帖子图片"
+   },
+   "content_download_bulk_post_queued_tooltip": {
+      "message": "正在等待开始下载帖子中的图片。"
+   },
+   "content_download_bulk_post_retry_wait_aria": {
+      "message": "等待自动重试帖子图片下载"
+   },
+   "content_download_bulk_post_retry_wait_tooltip": {
+      "message": "帖子图片下载失败，正在等待自动重试。"
+   },
+   "content_download_bulk_post_retrying_after_failure_aria": {
+      "message": "首次失败后仍在处理帖子内图片下载"
+   },
+   "content_download_bulk_post_retrying_after_failure_tooltip": {
+      "message": "首次尝试失败，帖子内图片的下载处理仍在继续。"
+   },
+   "content_download_bulk_post_tooltip": {
+      "message": "点击即可下载帖子内的所有图片。（Pro 功能）"
+   },
+   "content_download_single_aria": {
+      "message": "下载图片"
+   },
+   "content_download_single_downloaded_aria": {
+      "message": "显示图片已保存"
+   },
+   "content_download_single_downloaded_original_aria": {
+      "message": "图片已按原始尺寸下载"
+   },
+   "content_download_single_downloaded_original_tooltip": {
+      "message": "图片已按原始尺寸下载。"
+   },
+   "content_download_single_downloaded_tooltip": {
+      "message": "当前显示的图片已保存。"
+   },
+   "content_download_single_downloading_aria": {
+      "message": "正在下载图片"
+   },
+   "content_download_single_downloading_tooltip": {
+      "message": "正在下载图片。"
+   },
+   "content_download_single_failed_aria": {
+      "message": "图片下载失败"
+   },
+   "content_download_single_failed_tooltip": {
+      "message": "图片下载失败。点击重试。"
+   },
+   "content_download_single_queued_aria": {
+      "message": "等待开始下载图片"
+   },
+   "content_download_single_queued_tooltip": {
+      "message": "正在等待开始下载图片。"
+   },
+   "content_download_single_retry_wait_aria": {
+      "message": "等待自动重试图片下载"
+   },
+   "content_download_single_retry_wait_tooltip": {
+      "message": "图片下载失败，正在等待自动重试。"
+   },
+   "content_download_single_retrying_after_failure_aria": {
+      "message": "首次失败后仍在处理图片下载"
+   },
+   "content_download_single_retrying_after_failure_tooltip": {
+      "message": "首次尝试失败，图片下载处理仍在继续。"
+   },
+   "content_download_single_tooltip": {
+      "message": "点击即可下载图片。"
+   },
+   "contextMenuSaveImage": {
+      "message": "用 Grabit 保存原始尺寸"
+   },
+   "contractVerification_authRecovery": {
+      "message": "无法确认您的登录状态。"
+   },
+   "contractVerification_automatic": {
+      "message": "系统会自动重新验证，无需操作。"
+   },
+   "contractVerification_checking": {
+      "message": "正在验证…"
+   },
+   "contractVerification_compactTitle": {
+      "message": "无法确认订阅（Pro 仍可使用）"
+   },
+   "contractVerification_failed": {
+      "message": "无法更新订阅信息。"
+   },
+   "contractVerification_failedPro": {
+      "message": "无法更新订阅信息。您仍可使用 Pro 功能。"
+   },
+   "contractVerification_lastKnown": {
+      "message": "上次验证的订阅信息"
+   },
+   "contractVerification_lastShort": {
+      "message": "上次确认 $1"
+   },
+   "contractVerification_loginRequired": {
+      "message": "无法恢复登录信息，请重新登录。"
+   },
+   "contractVerification_loginRequiredShort": {
+      "message": "登录已失效，请重新登录。"
+   },
+   "contractVerification_payment": {
+      "message": "请检查您的付款状态。"
+   },
+   "contractVerification_pending": {
+      "message": "Pro（待验证）"
+   },
+   "contractVerification_retry": {
+      "message": "重新确认"
+   },
+   "contractVerification_retryFailed": {
+      "message": "确认失败，请检查网络连接。"
+   },
+   "contractVerification_signInAgain": {
+      "message": "重新登录"
+   },
+   "contractVerification_signInAgainConfirm": {
+      "message": "将退出登录并打开登录页面。重新登录前无法使用 Pro 功能。"
+   },
+   "contractVerification_signInAgainProceed": {
+      "message": "退出并打开"
+   },
+   "contractVerification_supportHint": {
+      "message": "将随反馈发送登录、订阅验证及临时限制状态，用于排查问题。不包含验证码或令牌。"
+   },
+   "contractVerification_suspended": {
+      "message": "由于无法验证订阅，部分功能暂时受限。验证成功后将自动恢复。"
+   },
+   "contractVerification_useFree": {
+      "message": "使用 Free"
+   },
+   "contractVerification_useFreeConfirmFree": {
+      "message": "将退出登录。使用次数和设置保持不变。"
+   },
+   "contractVerification_useFreeConfirmPro": {
+      "message": "将退出登录并使用 Free。要使用 Pro，请重新登录。"
+   },
+   "contractVerification_useFreeProceed": {
+      "message": "退出登录"
+   },
+   "downloadFeedback_canceled": {
+      "message": "已取消保存"
+   },
+   "downloadFeedback_downloading": {
+      "message": "正在下载…"
+   },
+   "downloadFeedback_failed": {
+      "message": "下载失败"
+   },
+   "downloadFeedback_imageNotFound": {
+      "message": "未找到可保存的图片"
+   },
+   "downloadFeedback_saved": {
+      "message": "已保存"
+   },
+   "downloadFeedback_savedDisplay": {
+      "message": "已保存显示中的图片"
+   },
+   "downloadFeedback_savedOriginal": {
+      "message": "已保存原始尺寸"
+   },
+   "downloadRecoveryChecking": {
+      "message": "正在检查…"
+   },
+   "downloadRecoveryClose": {
+      "message": "关闭"
+   },
+   "downloadRecoveryLedgerWriteFailed": {
+      "message": "无法更新下载记录。请检查下载历史记录。"
+   },
+   "downloadRecoveryOpenHistory": {
+      "message": "查看下载记录"
+   },
+   "downloadRecoveryRecheck": {
+      "message": "重新检查状态"
+   },
+   "downloadRecoveryRestoreFailed": {
+      "message": "无法读取下载状态。请重新检查。"
+   },
+   "downloadRecoveryStartUnknown": {
+      "message": "无法确认下载是否已开始。请检查下载记录。"
+   },
+   "downloadRecoveryTitle": {
+      "message": "请检查下载状态"
+   },
+   "downloadSpeed_high": {
+      "message": "高"
+   },
+   "downloadSpeed_low": {
+      "message": "低"
+   },
+   "downloadSpeed_medium": {
+      "message": "中"
+   },
+   "downloadSpeed_proOnlySuffix": {
+      "message": "Pro"
+   },
+   "downloadSpeed_ultra": {
+      "message": "极高"
+   },
+   "downloadSpeed_ultra_warning": {
+      "message": "更快的速度可能会增加服务器负载。请体谅目标网站。"
+   },
+   "dropHere": {
+      "message": "拖到这里"
+   },
+   "dropHereToSave": {
+      "message": "拖放到此处保存"
+   },
+   "dropReleaseToSave": {
+      "message": "松开即可保存"
+   },
+   "dropSaveHint": {
+      "message": "保存到设置的保存位置"
+   },
+   "dropZone": {
+      "message": "下载图片"
+   },
+   "dropbox_downloadIconAria": {
+      "message": "下载图标"
+   },
+   "extDescription": {
+      "message": "一键保存原始尺寸图片。功能强大的下载器，支持批量下载与自动滚动抓取。"
+   },
+   "extName": {
+      "message": "一键图片下载器 - Grabit"
+   },
+   "extraLarge": {
+      "message": "特大"
+   },
+   "freeUsage_badge": {
+      "message": "每周免费50次"
+   },
+   "freeUsage_limitBadge": {
+      "message": "免费次数已用完"
+   },
+   "freeUsage_lowSpeedNotice": {
+      "message": "正常速度的免费次数已用完，将继续以低速保存。"
+   },
+   "freeUsage_remaining": {
+      "message": "免费剩余$1次",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "freeUsage_resetsAt": {
+      "message": "免费次数恢复时间：$1",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "freeUsage_rules": {
+      "message": "批量、自动滚动和帖子下载每7天共可免费使用50次。每次开始批量保存计为1次，并非按图片张数计数。每24小时可按正常速度使用10次，之后仍可低速下载。"
+   },
+   "freeUsage_singleStillAvailable": {
+      "message": "逐张保存仍然免费，且不限次数。"
+   },
+   "header_openSettings": {
+      "message": "打开设置"
+   },
+   "header_proBadgeAria": {
+      "message": "Pro 徽章"
+   },
+   "hidden": {
+      "message": "已隐藏"
+   },
+   "hoverButton_always": {
+      "message": "始终"
+   },
+   "hoverButton_description": {
+      "message": "鼠标悬停在图片上时显示保存按钮。此设置也适用于分区操作按钮：鼠标悬停在分区上时显示。触摸屏上始终显示按钮。"
+   },
+   "hoverButton_homeDescription": {
+      "message": "仅在鼠标悬停时显示图片保存按钮和分区操作按钮（所有网站）"
+   },
+   "hoverButton_hover": {
+      "message": "悬停"
+   },
+   "hoverButton_open": {
+      "message": "打开"
+   },
+   "hoverButton_sectionNotice": {
+      "message": "按钮显示方式遵循“下载按钮”设置（当前：仅鼠标悬停时显示）"
+   },
+   "hoverButton_sectionNoticeCompact": {
+      "message": "显示方式遵循“按钮”标签页（仅鼠标悬停时显示）"
+   },
+   "hoverButton_siteAlways": {
+      "message": "此网站始终显示"
+   },
+   "hoverButton_siteHover": {
+      "message": "此网站仅悬停时显示"
+   },
+   "hoverButton_title": {
+      "message": "仅在鼠标悬停时显示"
+   },
+   "insertDownloadButtons": {
+      "message": "在此页面显示按钮"
+   },
+   "keepDownloadedButtons_description": {
+      "message": "即使未显示按钮，已保存图片（完成或失败）的按钮也会保留在页面上。"
+   },
+   "keepDownloadedButtons_title": {
+      "message": "隐藏时仍保留已保存图片的按钮"
+   },
+   "large": {
+      "message": "大"
+   },
+   "legacySectionNotice_body": {
+      "message": "此功能已弃用。要在通用设置和站点设置中关闭自动检测吗？"
+   },
+   "legacySectionNotice_disable": {
+      "message": "关闭"
+   },
+   "legacySectionNotice_error": {
+      "message": "部分设置未能更改，请重试。"
+   },
+   "legacySectionNotice_keep": {
+      "message": "保持设置"
+   },
+   "legacySectionNotice_title": {
+      "message": "关于自动检测分区"
+   },
+   "limitReachedBanner": {
+      "message": "已达到每周上限"
+   },
+   "limitReachedBody": {
+      "message": "批量、自动滚动和帖子下载共用的免费次数已用完。升级Pro后可不限次数继续使用。"
+   },
+   "limitReachedTitle": {
+      "message": "免费批量下载已达上限"
+   },
+   "manualSectionAlreadySavedNotice": {
+      "message": "此分区已保存"
+   },
+   "manualSectionForgetFailedNotice": {
+      "message": "无法取消记住此分区"
+   },
+   "manualSectionForgottenNotice": {
+      "message": "已取消记住此分区"
+   },
+   "manualSectionRememberAction": {
+      "message": "记住此分区（仅选中的分区）"
+   },
+   "manualSectionRememberFailedNotice": {
+      "message": "无法记住此分区"
+   },
+   "manualSectionRememberRepeatedAction": {
+      "message": "记住此分区（包含相同格式的分区）"
+   },
+   "manualSectionRememberedNotice": {
+      "message": "已记住此分区"
+   },
+   "manualSectionRepeatUnavailableNotice": {
+      "message": "未找到至少两个相同格式的分区"
+   },
+   "manualSectionRepeatedCandidateLabel": {
+      "message": "相同格式"
+   },
+   "manualSectionSaveSiteFailedNotice": {
+      "message": "无法保存网站分区"
+   },
+   "manualSectionSavedSiteNotice": {
+      "message": "分区已保存到站点设置"
+   },
+   "manualSectionSelectionAnyElement": {
+      "message": "也可选择正文或空白处"
+   },
+   "manualSectionSelectionButton": {
+      "message": "指定分区"
+   },
+   "manualSectionSelectionCancel": {
+      "message": "取消"
+   },
+   "manualSectionSelectionCancelButton": {
+      "message": "取消分区指定"
+   },
+   "manualSectionSelectionCount": {
+      "message": "$1 项"
+   },
+   "manualSectionSelectionInstruction": {
+      "message": "请选择批量下载的分区 · 点击另一个点 · 按Esc取消"
+   },
+   "manualSectionSelectionNextPoint": {
+      "message": "点击另一点以指定范围"
+   },
+   "manualSectionSelectionOriginLabel": {
+      "message": "第一个点"
+   },
+   "manualSectionSelectionStatus": {
+      "message": "批量下载目标：$1项 · $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "manualSectionSelectionTitle": {
+      "message": "选择区域"
+   },
+   "medium": {
+      "message": "中"
+   },
+   "minimumImageSize": {
+      "message": "最小检测尺寸"
+   },
+   "onboarding_setup_agree": {
+      "message": "同意发送并开始使用"
+   },
+   "onboarding_setup_image_alt": {
+      "message": "打开扩展程序菜单，点击 Grabit 旁的图钉，将其固定到工具栏的步骤。"
+   },
+   "onboarding_setup_later": {
+      "message": "不发送可选统计和错误报告并开始使用"
+   },
+   "onboarding_setup_page_title": {
+      "message": "开始使用 Grabit 前的准备"
+   },
+   "onboarding_setup_save_error": {
+      "message": "无法保存您的选择，请重试。"
+   },
+   "onboarding_setup_step1_desc": {
+      "message": "点击右上角的扩展图标。"
+   },
+   "onboarding_setup_step1_title": {
+      "message": "打开扩展菜单"
+   },
+   "onboarding_setup_step2_desc": {
+      "message": "点击列表中的图钉以将其显示在工具栏上。"
+   },
+   "onboarding_setup_step2_title": {
+      "message": "固定 Grabit"
+   },
+   "onboarding_setup_steps_aria": {
+      "message": "固定步骤"
+   },
+   "onboarding_setup_steps_title": {
+      "message": "固定步骤"
+   },
+   "onboarding_setup_subtitle": {
+      "message": "固定到工具栏为可选操作，方便随时打开Grabit。"
+   },
+   "onboarding_setup_title": {
+      "message": "开始使用 Grabit 前的准备"
+   },
+   "onboarding_setup_usage_aria": {
+      "message": "发送使用统计和错误报告"
+   },
+   "onboarding_setup_usage_link": {
+      "message": "详情"
+   },
+   "onboarding_setup_usage_text": {
+      "message": "自动发送使用统计和错误报告，以帮助改进 Grabit。"
+   },
+   "onboarding_setup_usage_title": {
+      "message": "发送使用统计和错误报告"
+   },
+   "onboarding_usage_close": {
+      "message": "关闭"
+   },
+   "onboarding_usage_control_text": {
+      "message": "可在设置中的“发送使用统计和错误报告”中关闭可选发送。使用额度管理、身份验证、图片获取等服务功能的通信仍会继续。"
+   },
+   "onboarding_usage_control_title": {
+      "message": "如何停止"
+   },
+   "onboarding_usage_intro": {
+      "message": "在您同意后，Grabit 会发送可选的使用统计数据和自动错误报告，以改进功能并修复问题。关闭此设置不会停止使用额度管理、身份验证等服务功能所需的通信。"
+   },
+   "onboarding_usage_no_send_item1": {
+      "message": "页面的 URL 路径或查询字符串"
+   },
+   "onboarding_usage_no_send_item2": {
+      "message": "图片 URL 或保存的文件名"
+   },
+   "onboarding_usage_no_send_item3": {
+      "message": "姓名、电子邮件地址或付款详细信息"
+   },
+   "onboarding_usage_no_send_title": {
+      "message": "可选统计和自动错误报告中不包含的信息"
+   },
+   "onboarding_usage_page_title": {
+      "message": "关于使用统计和错误报告"
+   },
+   "onboarding_usage_purpose_item1": {
+      "message": "改进功能和可用性"
+   },
+   "onboarding_usage_purpose_item2": {
+      "message": "更快地检测和解决问题"
+   },
+   "onboarding_usage_purpose_title": {
+      "message": "我们为什么收集这个"
+   },
+   "onboarding_usage_send_item1": {
+      "message": "扩展内的事件和操作计数"
+   },
+   "onboarding_usage_send_item2": {
+      "message": "与功能使用、设置操作和错误有关的信息（例如错误类型）"
+   },
+   "onboarding_usage_send_item3": {
+      "message": "失败或错误的类型和发生情况、页面无响应、最后的处理阶段和扩展程序版本（不包括姓名、邮箱地址和付款信息）"
+   },
+   "onboarding_usage_send_item4": {
+      "message": "与 Grabit 功能使用、设置操作或错误相关的网站或图片服务器的主机名，包括子域名（不包含 URL 路径、查询参数或图片 URL）"
+   },
+   "onboarding_usage_send_title": {
+      "message": "我们发送的信息"
+   },
+   "onboarding_usage_title": {
+      "message": "关于使用统计和错误报告"
+   },
+   "openDownloadFolder": {
+      "message": "打开下载文件夹"
+   },
+   "option": {
+      "message": "选项"
+   },
+   "options_account_billing_action": {
+      "message": "管理账单信息"
+   },
+   "options_account_billing_cardDescription": {
+      "message": "在专用管理页面上更新卡详细信息或查看发票。"
+   },
+   "options_account_billing_cardTitle": {
+      "message": "管理付款信息"
+   },
+   "options_account_billing_loading": {
+      "message": "正在准备……"
+   },
+   "options_account_billing_paymentFailedAt": {
+      "message": "最后一次失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_billing_paymentFailedBody": {
+      "message": "请通过“管理账单信息”更新您的付款方式。"
+   },
+   "options_account_billing_paymentFailedTitle": {
+      "message": "付款失败"
+   },
+   "options_account_billing_sectionTitle": {
+      "message": "支付管理"
+   },
+   "options_account_cancel_back": {
+      "message": "返回"
+   },
+   "options_account_cancel_confirmBody": {
+      "message": "Pro 将于 $1 结束，之后不会再扣费。在此之前可随时恢复。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_cancel_continueCancel": {
+      "message": "继续取消"
+   },
+   "options_account_cancel_description": {
+      "message": "立即取消将在当前计费周期结束时停止自动续订。在此日期之前，您可以继续使用 Pro 功能。"
+   },
+   "options_account_cancel_detailsLabel": {
+      "message": "意见（可选）"
+   },
+   "options_account_cancel_detailsPlaceholder": {
+      "message": "欢迎留下意见，帮助我们改进"
+   },
+   "options_account_cancel_entryLink": {
+      "message": "停止自动续订（取消）"
+   },
+   "options_account_cancel_error_alreadyScheduled": {
+      "message": "已经安排取消。"
+   },
+   "options_account_cancel_error_authRequired": {
+      "message": "请在取消之前重新登录并验证您的代码。"
+   },
+   "options_account_cancel_error_authUnavailable": {
+      "message": "我们无法检索您的凭据。请稍后重试。"
+   },
+   "options_account_cancel_error_config": {
+      "message": "服务配置不完整。请联系支持人员。"
+   },
+   "options_account_cancel_error_generic": {
+      "message": "出了点问题。请稍后重试。"
+   },
+   "options_account_cancel_error_invalidResponse": {
+      "message": "收到来自服务器的意外响应。请稍后重试。"
+   },
+   "options_account_cancel_error_network": {
+      "message": "发生网络错误。请检查网络连接后重试。"
+   },
+   "options_account_cancel_error_stripe": {
+      "message": "Stripe 报告错误。请稍后重试或联系支持人员。"
+   },
+   "options_account_cancel_error_subscriptionNotFound": {
+      "message": "我们找不到有效的订阅。请联系支持人员。"
+   },
+   "options_account_cancel_error_timeout": {
+      "message": "服务器响应时间太长。请稍后重试。"
+   },
+   "options_account_cancel_keepPro": {
+      "message": "继续使用 Pro"
+   },
+   "options_account_cancel_keepUntil": {
+      "message": "在 $1 之前仍可继续使用 Pro",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_cancel_lossJpg": {
+      "message": "转换为 JPG"
+   },
+   "options_account_cancel_lossSiteSettings": {
+      "message": "站点设置最多 1,000 条（Free 为 10 条）"
+   },
+   "options_account_cancel_lossSupport": {
+      "message": "优先支持"
+   },
+   "options_account_cancel_lossTitle": {
+      "message": "取消后，以下功能将无法使用"
+   },
+   "options_account_cancel_lossUltraSpeed": {
+      "message": "超高速下载"
+   },
+   "options_account_cancel_lossUnlimited": {
+      "message": "批量、自动滚动与帖子下载不限次数（Free 每周 50 次）"
+   },
+   "options_account_cancel_next": {
+      "message": "下一步"
+   },
+   "options_account_cancel_offerBugAction": {
+      "message": "报告问题"
+   },
+   "options_account_cancel_offerBugBody": {
+      "message": "请告诉我们网站名称和网址，我们会优先调查。"
+   },
+   "options_account_cancel_offerBugTitle": {
+      "message": "遇到问题了吗？"
+   },
+   "options_account_cancel_offerFeedbackAction": {
+      "message": "发送需求"
+   },
+   "options_account_cancel_offerFeedbackBody": {
+      "message": "如果缺少需要的功能，请告诉我们。我们会参考您的意见改进。"
+   },
+   "options_account_cancel_offerFeedbackTitle": {
+      "message": "告诉我们您的需求"
+   },
+   "options_account_cancel_offerGuideAction": {
+      "message": "打开使用指南"
+   },
+   "options_account_cancel_offerGuideBody": {
+      "message": "使用批量下载或自动滚动下载，可一次保存页面中的所有图片。"
+   },
+   "options_account_cancel_offerGuideTitle": {
+      "message": "试试这些实用功能"
+   },
+   "options_account_cancel_offerKeepBody": {
+      "message": "即使取消，在当前计费周期结束前仍可使用 Pro，期间也可随时恢复。"
+   },
+   "options_account_cancel_offerKeepTitle": {
+      "message": "到期前仍可使用 Pro"
+   },
+   "options_account_cancel_offerTitle": {
+      "message": "取消之前，也请考虑以下内容"
+   },
+   "options_account_cancel_reasonLabel": {
+      "message": "如果方便，请告诉我们取消的原因"
+   },
+   "options_account_cancel_reason_bugs": {
+      "message": "我遇到了太多错误"
+   },
+   "options_account_cancel_reason_notUsing": {
+      "message": "我不再经常使用 Grabit"
+   },
+   "options_account_cancel_reason_other": {
+      "message": "其他"
+   },
+   "options_account_cancel_reason_switching": {
+      "message": "我正在切换到另一个工具"
+   },
+   "options_account_cancel_reason_temporary": {
+      "message": "只是想暂时停用"
+   },
+   "options_account_cancel_reason_tooExpensive": {
+      "message": "价格太高"
+   },
+   "options_account_cancel_retentionAlreadyUsed": {
+      "message": "此电子邮件地址已使用过该优惠。"
+   },
+   "options_account_cancel_retentionApply": {
+      "message": "下次续订五折，继续使用"
+   },
+   "options_account_cancel_retentionApplying": {
+      "message": "正在应用优惠…"
+   },
+   "options_account_cancel_retentionBody": {
+      "message": "月付或年付均可，下次续订仅一次享五折，之后恢复原价。每个电子邮件地址限用一次。"
+   },
+   "options_account_cancel_retentionError": {
+      "message": "无法应用优惠，请重试。您也可以继续取消订阅。"
+   },
+   "options_account_cancel_retentionNotEligible": {
+      "message": "您当前的订阅不符合此优惠条件。"
+   },
+   "options_account_cancel_retentionProcessing": {
+      "message": "正在确认优惠，请稍后重试。"
+   },
+   "options_account_cancel_retentionSuccess": {
+      "message": "下次账单享五折，之后恢复原价。"
+   },
+   "options_account_cancel_retentionTitle": {
+      "message": "下次续订享五折，继续使用"
+   },
+   "options_account_cancel_submit": {
+      "message": "停止自动续订"
+   },
+   "options_account_cancel_submitting": {
+      "message": "正在处理取消…"
+   },
+   "options_account_cancel_successAlreadyScheduled": {
+      "message": "已收到您的取消请求。如需保留 Pro，请恢复自动续订。"
+   },
+   "options_account_cancel_successRequested": {
+      "message": "您的取消请求已收到。Pro 功能将保持可用，直至当前期限结束。"
+   },
+   "options_account_cancel_title": {
+      "message": "要停止自动续订吗？"
+   },
+   "options_account_cancel_toastAlreadyScheduled": {
+      "message": "取消请求已安排。"
+   },
+   "options_account_cancel_toastScheduled": {
+      "message": "已安排取消。Pro 功能在 $1 之前仍可使用。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_header_description": {
+      "message": "查看账户信息并完成 Pro 认证。"
+   },
+   "options_account_header_title": {
+      "message": "账户"
+   },
+   "options_account_plan_confirmResume": {
+      "message": "这将取消预定的取消并在下一个计费日期恢复自动续订。继续？"
+   },
+   "options_account_plan_loadingDetail": {
+      "message": "正在加载…"
+   },
+   "options_account_plan_loadingShort": {
+      "message": "加载中…"
+   },
+   "options_account_plan_manageButton": {
+      "message": "管理"
+   },
+   "options_account_plan_menuResume": {
+      "message": "恢复 Pro 方案"
+   },
+   "options_account_plan_menuUpgrade": {
+      "message": "升级方案"
+   },
+   "options_account_plan_metaEmailLabel": {
+      "message": "注册邮箱："
+   },
+   "options_account_plan_metaNextPeriodLabel": {
+      "message": "下次续订："
+   },
+   "options_account_plan_resumeAlreadyActive": {
+      "message": "自动续订已激活。"
+   },
+   "options_account_plan_resumeNote": {
+      "message": "要恢复自动续订，请选择“恢复 Pro 方案”。"
+   },
+   "options_account_plan_resumeSuccess": {
+      "message": "自动续订已恢复。"
+   },
+   "options_account_plan_resume_error_authRequired": {
+      "message": "我们无法验证您的登录会话。请重新登录并重试。"
+   },
+   "options_account_plan_resume_error_chromeUnavailable": {
+      "message": "无法与浏览器通信。重新加载扩展并重试。"
+   },
+   "options_account_plan_resume_error_config": {
+      "message": "由于服务器配置问题，请求无法完成。请稍后重试。"
+   },
+   "options_account_plan_resume_error_emailMismatch": {
+      "message": "登录的账户与注册的电子邮件地址不匹配。您可能使用不同的账户登录。"
+   },
+   "options_account_plan_resume_error_emailNotFound": {
+      "message": "我们无法从当前会话中确定您的电子邮件。请重新登录并重试。"
+   },
+   "options_account_plan_resume_error_emailUnavailable": {
+      "message": "无法检索注册的电子邮件地址。请先重新登录，然后再重试。"
+   },
+   "options_account_plan_resume_error_generic": {
+      "message": "请求失败。请稍后重试。"
+   },
+   "options_account_plan_resume_error_genericWithCode": {
+      "message": "请求失败（错误代码：$1）。请稍后重试。"
+   },
+   "options_account_plan_resume_error_network": {
+      "message": "由于网络问题，请求失败。请检查网络连接后重试。"
+   },
+   "options_account_plan_resume_error_scheduledCancellationNotFound": {
+      "message": "我们找不到预定的取消。我们已刷新您的状态，请检查最新的方案状态。"
+   },
+   "options_account_plan_resume_error_subscriptionAlreadyCanceled": {
+      "message": "订阅已完全取消，无法恢复自动续订。如有需要，请重新购买。"
+   },
+   "options_account_plan_resume_error_subscriptionNotFound": {
+      "message": "我们无法找到订阅信息。请联系支持人员。"
+   },
+   "options_account_plan_sectionTitle": {
+      "message": "管理方案"
+   },
+   "options_account_plan_statusActive": {
+      "message": "Pro 方案已启用。"
+   },
+   "options_account_plan_statusCancelScheduled": {
+      "message": "已安排取消。您可以继续使用 Pro 直至当前期限结束。"
+   },
+   "options_account_plan_statusCancelScheduledWithDate": {
+      "message": "您的方案将于 $1 取消。"
+   },
+   "options_account_plan_statusExpired": {
+      "message": "您的 Pro 方案使用期限已结束。若要再次使用 Pro，请选择“升级方案”。"
+   },
+   "options_account_plan_statusFreeDescription": {
+      "message": "您目前使用 Free 方案。输入 Pro 验证码即可立即切换。"
+   },
+   "options_account_plan_statusIncomplete": {
+      "message": "付款尚未完成。请完成付款及所需的身份验证。"
+   },
+   "options_account_plan_statusIncompleteExpired": {
+      "message": "付款手续已过期。请重新订阅。"
+   },
+   "options_account_plan_statusPastDue": {
+      "message": "付款失败。请更新付款信息以继续订阅。"
+   },
+   "options_account_portal_errorWithCode": {
+      "message": "$1（错误代码：$2）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_portal_errors_authRecovering": {
+      "message": "正在检查登录状态，稍后将自动重试。"
+   },
+   "options_account_portal_errors_chromeUnavailable": {
+      "message": "浏览器扩展程序 API 不可用。请重新加载扩展程序后重试。"
+   },
+   "options_account_portal_errors_customerIdMissing": {
+      "message": "未找到支付服务关联信息。如果刚刚购买，请等待几分钟后重试。"
+   },
+   "options_account_portal_errors_customerNotFound": {
+      "message": "未找到支付服务关联信息。请联系支持团队。"
+   },
+   "options_account_portal_errors_networkError": {
+      "message": "发生网络错误。请检查网络连接后重试。"
+   },
+   "options_account_portal_errors_networkTimeout": {
+      "message": "服务器响应超时。请稍后重试。"
+   },
+   "options_account_portal_errors_portalSessionFailed": {
+      "message": "无法连接账单管理页面。请稍后重试或联系支持团队。"
+   },
+   "options_account_portal_errors_rateLimited": {
+      "message": "短时间内请求过多。请几分钟后重试。"
+   },
+   "options_account_portal_errors_subscriptionInactive": {
+      "message": "未找到有效订阅。请重新购买或联系支持团队。"
+   },
+   "options_account_portal_errors_tokenFailed": {
+      "message": "无法获取身份验证信息。请重新输入验证码后重试。"
+   },
+   "options_account_portal_errors_unauthorized": {
+      "message": "请在设置页面输入验证码并登录 Grabit，然后打开账单管理页面。"
+   },
+   "options_account_portal_loading": {
+      "message": "正在准备计费管理页面…"
+   },
+   "options_account_portal_success": {
+      "message": "在新标签页中打开计费管理页面。"
+   },
+   "options_account_proGuide_sectionTitle": {
+      "message": "准备购买"
+   },
+   "options_account_reauthBanner": {
+      "message": "请重新登录。"
+   },
+   "options_account_reauthBannerEmail": {
+      "message": "请重新登录。已填入上次使用的邮箱地址。"
+   },
+   "options_account_security_notice": {
+      "message": "验证码用于激活Pro，请妥善保管，不要分享给他人。"
+   },
+   "options_account_signedIn_billingAction": {
+      "message": "管理账单信息"
+   },
+   "options_account_signedIn_cancelScheduledDateLabel": {
+      "message": "预定取消日期"
+   },
+   "options_account_signedIn_headerDescription": {
+      "message": "查看账户信息并管理方案和账单。"
+   },
+   "options_account_signedIn_loggedInText": {
+      "message": "已登录"
+   },
+   "options_account_signedIn_logout": {
+      "message": "退出登录"
+   },
+   "options_account_signedIn_nextPeriodLabel": {
+      "message": "下次续订时间"
+   },
+   "options_account_signedIn_registeredEmailLabel": {
+      "message": "注册邮箱"
+   },
+   "options_account_signedIn_verifiedBadge": {
+      "message": "已认证"
+   },
+   "options_account_status_cancelScheduled": {
+      "message": "已安排取消"
+   },
+   "options_account_status_canceled": {
+      "message": "已取消"
+   },
+   "options_account_status_expired": {
+      "message": "Pro 方案已过期"
+   },
+   "options_account_status_free": {
+      "message": "Free 方案"
+   },
+   "options_account_status_pastDue": {
+      "message": "待付款"
+   },
+   "options_account_status_pro": {
+      "message": "Pro 方案"
+   },
+   "options_account_verification_authChecking": {
+      "message": "正在检查登录状态…"
+   },
+   "options_account_verification_authCheckingRetry": {
+      "message": "重新加载"
+   },
+   "options_account_verification_authCheckingTimeout": {
+      "message": "检查登录状态所花费的时间比预期要长。请重新加载。"
+   },
+   "options_account_verification_chromeWarning": {
+      "message": "请从浏览器扩展程序的设置页面访问。普通浏览器标签页无法执行验证。"
+   },
+   "options_account_verification_clearButton": {
+      "message": "清除"
+   },
+   "options_account_verification_codeDescription": {
+      "message": "通过电子邮件收到验证码"
+   },
+   "options_account_verification_codeLabel": {
+      "message": "验证码"
+   },
+   "options_account_verification_codePlaceholder": {
+      "message": "Ab12Cd34Ef56"
+   },
+   "options_account_verification_completedDescription": {
+      "message": "您可以查看您的登录状态。"
+   },
+   "options_account_verification_completedTitle": {
+      "message": "已认证"
+   },
+   "options_account_verification_emailDescription": {
+      "message": "用于购买的电子邮件"
+   },
+   "options_account_verification_emailLabel": {
+      "message": "电子邮件"
+   },
+   "options_account_verification_emailPlaceholder": {
+      "message": "you@example.com"
+   },
+   "options_account_verification_errorCodeLabel": {
+      "message": "错误代码："
+   },
+   "options_account_verification_finalizing": {
+      "message": "已登录。正在获取方案信息…"
+   },
+   "options_account_verification_loggedInSuffix": {
+      "message": "目前已登录。"
+   },
+   "options_account_verification_logout": {
+      "message": "退出登录"
+   },
+   "options_account_verification_logoutConfirmAction": {
+      "message": "退出登录"
+   },
+   "options_account_verification_logoutConfirmCancel": {
+      "message": "取消"
+   },
+   "options_account_verification_logoutConfirmDescription": {
+      "message": "您的验证将被清除，您将回到 Free 方案。您确定要继续吗？"
+   },
+   "options_account_verification_logoutConfirmTitle": {
+      "message": "要退出登录吗？"
+   },
+   "options_account_verification_pricingCtaButton": {
+      "message": "打开定价页面"
+   },
+   "options_account_verification_pricingCtaMessage": {
+      "message": "还没用上 Pro？可从这里查看定价方案。"
+   },
+   "options_account_verification_registeredEmailLabel": {
+      "message": "注册邮箱："
+   },
+   "options_account_verification_sectionTitle": {
+      "message": "已购买：激活Pro"
+   },
+   "options_account_verification_signingOut": {
+      "message": "正在登出…"
+   },
+   "options_account_verification_slowNotice": {
+      "message": "所花费的时间比预期要长。请稍候。"
+   },
+   "options_account_verification_suspended": {
+      "message": "由于无法确认订阅状态，Pro 功能暂时受限。您仍保持登录状态。验证成功后，功能将自动恢复。"
+   },
+   "options_account_verification_verifyButton": {
+      "message": "验证"
+   },
+   "options_account_verification_verifying": {
+      "message": "正在验证…"
+   },
+   "options_account_verify_errorWithCode": {
+      "message": "$1（错误代码：$2）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_verify_errors_authError": {
+      "message": "身份验证过程中发生错误。请重试。"
+   },
+   "options_account_verify_errors_codeSuperseded": {
+      "message": "已发放新的验证码。请输入邮件中最新的验证码。"
+   },
+   "options_account_verify_errors_configError": {
+      "message": "由于缺少配置，无法完成验证。请联系管理员。"
+   },
+   "options_account_verify_errors_customTokenFailed": {
+      "message": "无法生成身份验证令牌。如果问题持续存在，请联系支持团队。"
+   },
+   "options_account_verify_errors_internalError": {
+      "message": "服务器发生错误。请稍后重试。"
+   },
+   "options_account_verify_errors_invalidInput": {
+      "message": "输入无效。请检查邮箱地址和由12位字母或数字组成的验证码。"
+   },
+   "options_account_verify_errors_networkError": {
+      "message": "发生网络错误。请检查网络连接后重试。"
+   },
+   "options_account_verify_errors_networkTimeout": {
+      "message": "服务器响应超时。请稍后重试。"
+   },
+   "options_account_verify_errors_noResponse": {
+      "message": "后台进程未响应。请确认扩展程序已启用后重试。"
+   },
+   "options_account_verify_errors_serverError": {
+      "message": "服务器出现问题。请稍后重试。"
+   },
+   "options_account_verify_errors_unknownError": {
+      "message": "发生未知错误。请稍后重试。"
+   },
+   "options_account_verify_errors_verificationFailed": {
+      "message": "验证失败。请检查输入内容。"
+   },
+   "options_account_verify_hints_codeLength": {
+      "message": "验证码为 $1 位（还需输入 $2 位）。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_account_verify_hints_codePattern": {
+      "message": "验证码仅使用字母数字字符。"
+   },
+   "options_account_verify_hints_emailFormat": {
+      "message": "请检查电子邮件地址格式。"
+   },
+   "options_account_verify_rateLimit_description": {
+      "message": "验证尝试次数已达上限，请稍后重试。"
+   },
+   "options_account_verify_rateLimit_elapsed": {
+      "message": "等待时间已结束，请重新尝试验证。"
+   },
+   "options_account_verify_rateLimit_remaining": {
+      "message": "约 $1 分钟后可重试。"
+   },
+   "options_account_verify_rateLimit_title": {
+      "message": "验证暂时受限"
+   },
+   "options_account_verify_success_email": {
+      "message": "注册邮箱：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_account_verify_success_normal": {
+      "message": "认证成功。您现在已登录。"
+   },
+   "options_account_verify_success_periodEnd": {
+      "message": "下次续订：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_d_addSite": {
+      "message": "添加网站"
+   },
+   "options_d_cardDesc_button": {
+      "message": "显示在图片左上角的保存按钮"
+   },
+   "options_d_cardDesc_detect": {
+      "message": "显示按钮和批量保存的目标图片"
+   },
+   "options_d_cardDesc_display": {
+      "message": "扩展的外观和语言"
+   },
+   "options_d_cardDesc_download": {
+      "message": "保存的图片和速度"
+   },
+   "options_d_cardDesc_drag": {
+      "message": "拖动图片即可保存"
+   },
+   "options_d_cardDesc_other": {
+      "message": "使用数据发送"
+   },
+   "options_d_cardDesc_post": {
+      "message": "X、Instagram、pixiv 等的帖子"
+   },
+   "options_d_cardDesc_section": {
+      "message": "批量保存和滚动保存的范围"
+   },
+   "options_d_cardDesc_storage": {
+      "message": "下载文件夹中的保存位置和名称"
+   },
+   "options_d_card_display": {
+      "message": "显示"
+   },
+   "options_d_card_drag": {
+      "message": "拖放"
+   },
+   "options_d_card_storage": {
+      "message": "保存位置和文件名"
+   },
+   "options_d_commonHeaderDescription": {
+      "message": "所有网站通用的基本行为。单个网站的例外请在[[站点设置]]中设定。"
+   },
+   "options_d_commonOnly": {
+      "message": "所有网站通用"
+   },
+   "options_d_deleteSite": {
+      "message": "删除此网站的设置"
+   },
+   "options_d_downloadsPrefix": {
+      "message": "下载 /"
+   },
+   "options_d_editorEmpty": {
+      "message": "在左侧列表中选择网站后，可在此编辑。"
+   },
+   "options_d_editorTabsLabel": {
+      "message": "设置分类"
+   },
+   "options_d_hint_analytics": {
+      "message": "不会发送可识别个人身份的信息"
+   },
+   "options_d_hint_autoInsert": {
+      "message": "关闭时也可从弹出窗口临时显示"
+   },
+   "options_d_hint_covered": {
+      "message": "不显示被页面其他元素遮挡的按钮"
+   },
+   "options_d_hint_drag": {
+      "message": "仅在标准模式无法正常工作的网站上选择“增强”"
+   },
+   "options_d_hint_folderName": {
+      "message": "最多 30 个字符"
+   },
+   "options_d_hint_format": {
+      "message": "转换为 JPG 需要 Pro"
+   },
+   "options_d_hint_legacy": {
+      "message": "可能会误检测"
+   },
+   "options_d_hint_minSize": {
+      "message": "小于此尺寸的图片不处理（拖动保存除外）"
+   },
+   "options_d_hint_original": {
+      "message": "保存链接指向的高分辨率图片"
+   },
+   "options_d_hint_position": {
+      "message": "与其他内容重叠时调整"
+   },
+   "options_d_hint_postEnabled": {
+      "message": "显示一次保存帖子中所有图片的按钮"
+   },
+   "options_d_hint_recommendedSection": {
+      "message": "提供适合该网站的范围候选"
+   },
+   "options_d_hint_sectionEnabled": {
+      "message": "显示按钮时可指定范围保存"
+   },
+   "options_d_hint_speed": {
+      "message": "失败时建议使用中速或更低"
+   },
+   "options_d_legend": {
+      "message": "标记的项目可在[[站点设置]]中按网站更改，其他项目对所有网站相同。"
+   },
+   "options_d_noOverrides": {
+      "message": "无（全部为通用设置）"
+   },
+   "options_d_notUsed": {
+      "message": "不使用"
+   },
+   "options_d_noteAutoDelete": {
+      "message": "全部为通用设置。保存后将删除此网站的登记。"
+   },
+   "options_d_noteDisabled": {
+      "message": "由于超出上限，此设置已停用。保存后也不会生效。"
+   },
+   "options_d_noteSectionsKeep": {
+      "message": "由于有已保存的分区，此网站的登记会保留。"
+   },
+   "options_d_overLimitBanner": {
+      "message": "超出 Free 上限（$1 个）的 $2 个登记已停用。删除其他登记或升级到 Pro 即可启用。"
+   },
+   "options_d_overrideSites": {
+      "message": "已在 $1 个网站更改"
+   },
+   "options_d_pageFolder_always": {
+      "message": "始终"
+   },
+   "options_d_pageFolder_bulkOnly": {
+      "message": "仅批量时"
+   },
+   "options_d_resetDescription": {
+      "message": "将通用设置和使用数据发送设置恢复为默认值。站点设置不会改变。"
+   },
+   "options_d_rowOverrideCount": {
+      "message": "此网站专属 $1 项"
+   },
+   "options_d_savedInstantly": {
+      "message": "更改会立即保存"
+   },
+   "options_d_savedSectionCount": {
+      "message": "已保存分区 $1 个"
+   },
+   "options_d_scopeLabel": {
+      "message": "适用网址"
+   },
+   "options_d_searchSites": {
+      "message": "搜索网站"
+   },
+   "options_d_seePro": {
+      "message": "查看 Pro"
+   },
+   "options_d_siteOnlySettings": {
+      "message": "仅此网站的设置"
+   },
+   "options_d_siteOverridable": {
+      "message": "可按网站更改"
+   },
+   "options_d_sitesCount": {
+      "message": "已登记 $1 个 / 上限 $2 个（含分区）"
+   },
+   "options_d_sitesHeaderDescription": {
+      "message": "只登记需要与通用设置不同的网站。未更改的项目沿用通用设置。"
+   },
+   "options_d_unsavedNote": {
+      "message": "保存后更改才会生效"
+   },
+   "options_domains_add_button": {
+      "message": "添加"
+   },
+   "options_domains_additionalSectionMode_description": {
+      "message": "选择与推荐分区分开显示的其他分区指定方式。"
+   },
+   "options_domains_additionalSectionMode_label": {
+      "message": "其他分区的指定方式"
+   },
+   "options_domains_additionalSectionMode_option_automatic": {
+      "message": "自动（不推荐）"
+   },
+   "options_domains_additionalSectionMode_option_manual": {
+      "message": "手动"
+   },
+   "options_domains_additionalSectionMode_option_none": {
+      "message": "无"
+   },
+   "options_domains_bulkIncludePostImages_description": {
+      "message": "执行分区批量下载等流程时，会优先使用帖子批量下载，而不是普通下载。"
+   },
+   "options_domains_bulkIncludePostImages_label": {
+      "message": "包含在其他批量下载中时也启用"
+   },
+   "options_domains_cancel_button": {
+      "message": "取消"
+   },
+   "options_domains_customAnchor_delete": {
+      "message": "删除"
+   },
+   "options_domains_customAnchors_empty": {
+      "message": "此 URL 范围没有已保存的指定。"
+   },
+   "options_domains_customAnchors_title": {
+      "message": "已保存的分区指定"
+   },
+   "options_domains_delete_button": {
+      "message": "删除"
+   },
+   "options_domains_downloadButton_description": {
+      "message": "仅针对此网站覆盖自动显示下载按钮的设置。"
+   },
+   "options_domains_downloadButton_label": {
+      "message": "显示"
+   },
+   "options_domains_downloadButton_option_common": {
+      "message": "通用设置"
+   },
+   "options_domains_downloadButton_option_hide": {
+      "message": "隐藏"
+   },
+   "options_domains_downloadButton_option_show": {
+      "message": "显示"
+   },
+   "options_domains_downloadButton_position_description": {
+      "message": "如果它会干扰其他元素，请进行调整。"
+   },
+   "options_domains_downloadButton_position_left": {
+      "message": "x"
+   },
+   "options_domains_downloadButton_position_title": {
+      "message": "位置"
+   },
+   "options_domains_downloadButton_position_top": {
+      "message": "y"
+   },
+   "options_domains_downloadButton_position_z": {
+      "message": "z"
+   },
+   "options_domains_dragDropMode_extended_note": {
+      "message": "更强的图片拖拽检测。仅在标准模式无效的网站上使用，因为它可能干扰其他拖拽交互。"
+   },
+   "options_domains_dragDropMode_option_disabled": {
+      "message": "关闭"
+   },
+   "options_domains_dragDropMode_option_extended": {
+      "message": "增强"
+   },
+   "options_domains_dragDropMode_option_normal": {
+      "message": "标准"
+   },
+   "options_domains_dragDropMode_tip_disabled": {
+      "message": "关闭拖放下载。"
+   },
+   "options_domains_dragDropMode_tip_normal": {
+      "message": "标准检测模式适用于大多数网站，且不会干扰其他交互。"
+   },
+   "options_domains_dragDrop_description": {
+      "message": "选择拖拽图片时的检测模式。如无问题，建议使用标准模式。"
+   },
+   "options_domains_dragDrop_label": {
+      "message": "拖拽检测"
+   },
+   "options_domains_edit_button": {
+      "message": "编辑"
+   },
+   "options_domains_error_invalid_host": {
+      "message": "请输入有效的域名。"
+   },
+   "options_domains_feedback_limit": {
+      "message": "已达到上限（$1）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_feedback_save_failed": {
+      "message": "保存失败。"
+   },
+   "options_domains_feedback_saved": {
+      "message": "已保存。"
+   },
+   "options_domains_formTitle_add": {
+      "message": "添加设置"
+   },
+   "options_domains_formTitle_edit": {
+      "message": "编辑设置"
+   },
+   "options_domains_headerDescription": {
+      "message": "按域名或路径配置设置。"
+   },
+   "options_domains_headerTitle": {
+      "message": "站点设置"
+   },
+   "options_domains_host_label": {
+      "message": "域名"
+   },
+   "options_domains_imageFormat_description": {
+      "message": "某些格式（如 GIF、SVG）无法转换为 PNG 或 JPG。HEIC/HEIF 仅支持转换为 JPG。"
+   },
+   "options_domains_imageFormat_label": {
+      "message": "保存格式"
+   },
+   "options_domains_imageFormat_option_jpg": {
+      "message": "转换为 JPG"
+   },
+   "options_domains_imageFormat_option_original": {
+      "message": "原始格式"
+   },
+   "options_domains_imageFormat_option_png": {
+      "message": "转换为 PNG"
+   },
+   "options_domains_limit_dialog_close": {
+      "message": "关闭"
+   },
+   "options_domains_limit_dialog_free_body": {
+      "message": "升级到 Pro 后，最多可新增 $1 条站点设置。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_limit_dialog_free_title": {
+      "message": "Free 方案无法再新增更多站点设置。"
+   },
+   "options_domains_limit_dialog_manage": {
+      "message": "管理站点设置"
+   },
+   "options_domains_limit_dialog_pro_body": {
+      "message": "请删除未使用的站点设置。"
+   },
+   "options_domains_limit_dialog_pro_title": {
+      "message": "您已达到 $1 条站点设置的上限。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_limit_dialog_upgrade": {
+      "message": "升级到 Pro"
+   },
+   "options_domains_list_count_meta": {
+      "message": "已登记：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_list_empty": {
+      "message": "还没有项目。"
+   },
+   "options_domains_list_limit_meta": {
+      "message": "上限：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_list_meta": {
+      "message": "上限：$1 / 已登记：$2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "options_domains_list_title": {
+      "message": "已登记项目"
+   },
+   "options_domains_loadError": {
+      "message": "无法加载设置。请重试。"
+   },
+   "options_domains_loading": {
+      "message": "加载中…"
+   },
+   "options_domains_manualSectionSelectionButton_description": {
+      "message": "在图片下载按钮附近显示用于手动指定范围的按钮。"
+   },
+   "options_domains_manualSectionSelectionButton_label": {
+      "message": "在图片上显示分区指定按钮"
+   },
+   "options_domains_minImageSize_common": {
+      "message": "通用设置"
+   },
+   "options_domains_minImageSize_description": {
+      "message": "小于此尺寸的图片不会被检测到，因此不会显示按钮，也不会包含在批量下载或自动滚动批量下载中。"
+   },
+   "options_domains_minImageSize_label": {
+      "message": "最小检测尺寸"
+   },
+   "options_domains_path_label": {
+      "message": "路径"
+   },
+   "options_domains_postBulk_downloadButton_description": {
+      "message": "支持部分网站的帖子，包括 X、Instagram 和 pixiv。"
+   },
+   "options_domains_postBulk_downloadButton_label": {
+      "message": "启用"
+   },
+   "options_domains_postBulk_section_description": {
+      "message": "对于包含多张图片的帖子，会显示一个按钮用于批量下载。仅在显示普通下载按钮时可用。"
+   },
+   "options_domains_postBulk_section_title": {
+      "message": "帖子批量下载"
+   },
+   "options_domains_preferOriginal_description": {
+      "message": "可用时，会从链接页面下载最高分辨率版本。"
+   },
+   "options_domains_preferOriginal_label": {
+      "message": "优先原始尺寸"
+   },
+   "options_domains_recommendedSectionDisplay_description": {
+      "message": "显示网站提供的推荐分区。不会影响用户指定的分区。"
+   },
+   "options_domains_recommendedSectionDisplay_label": {
+      "message": "显示推荐分区"
+   },
+   "options_domains_row_disabled": {
+      "message": "已禁用（达到上限）"
+   },
+   "options_domains_row_minImageSize": {
+      "message": "最小检测尺寸：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_row_updatedAt": {
+      "message": "更新于：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_domains_save_button": {
+      "message": "保存"
+   },
+   "options_domains_scope_help": {
+      "message": "适用于 URL 中包含此文本的页面。"
+   },
+   "options_domains_scope_label": {
+      "message": "目标 URL（模式）"
+   },
+   "options_domains_sectionAutoDetection_description": {
+      "message": "启用旧版通用自动检测。可能会错误检测分区，因此不推荐使用。"
+   },
+   "options_domains_sectionAutoDetection_label": {
+      "message": "启用旧版模式（不推荐）"
+   },
+   "options_domains_sectionDownloadButtonInsertion_description": {
+      "message": "可指定批量下载和滚动下载的分区范围。仅在显示下载按钮时显示。"
+   },
+   "options_domains_sectionDownloadButtonInsertion_label": {
+      "message": "启用"
+   },
+   "options_domains_sectionDownloadButtonInsertion_section_title": {
+      "message": "分区"
+   },
+   "options_domains_sectionShiftUp_description": {
+      "message": "选择此网站的分区操作按钮位置。"
+   },
+   "options_domains_sectionShiftUp_label": {
+      "message": "分区操作按钮位置"
+   },
+   "options_domains_section_detection": {
+      "message": "图片检测"
+   },
+   "options_domains_section_detection_description": {
+      "message": "设置如何检测图片，用于下载按钮和批量下载目标。不影响拖放下载。"
+   },
+   "options_domains_section_download": {
+      "message": "下载"
+   },
+   "options_domains_section_download_button": {
+      "message": "下载按钮"
+   },
+   "options_domains_section_download_button_description": {
+      "message": "在图片左上角显示下载按钮。"
+   },
+   "options_domains_section_other": {
+      "message": "拖放下载"
+   },
+   "options_domains_section_other_description": {
+      "message": "允许通过拖放下载图片。"
+   },
+   "options_domains_section_scope": {
+      "message": "目标 URL（模式）"
+   },
+   "options_domains_section_speed": {
+      "message": "速度"
+   },
+   "options_domains_showPageSectionButton_description": {
+      "message": "在屏幕右上角显示以整个页面为对象的分区操作按钮。"
+   },
+   "options_domains_showPageSectionButton_label": {
+      "message": "显示整页分区"
+   },
+   "options_domains_speed_description": {
+      "message": "批量下载时，更快的速度会缩短下载间隔。如果下载失败，建议改用中等或更慢的速度。"
+   },
+   "options_domains_speed_label": {
+      "message": "速度"
+   },
+   "options_domains_speed_option_high": {
+      "message": "高"
+   },
+   "options_domains_speed_option_low": {
+      "message": "低"
+   },
+   "options_domains_speed_option_medium": {
+      "message": "中"
+   },
+   "options_domains_speed_option_ultra": {
+      "message": "极高"
+   },
+   "options_domains_speed_useCommon": {
+      "message": "通用设置"
+   },
+   "options_domains_useCommon_label": {
+      "message": "通用设置"
+   },
+   "options_download_additionalSectionMode_description": {
+      "message": "选择与推荐分区分开显示的其他分区指定方式。"
+   },
+   "options_download_additionalSectionMode_option_automatic": {
+      "message": "自动（不推荐）"
+   },
+   "options_download_additionalSectionMode_option_manual": {
+      "message": "手动"
+   },
+   "options_download_additionalSectionMode_option_none": {
+      "message": "无"
+   },
+   "options_download_additionalSectionMode_title": {
+      "message": "其他分区的指定方式"
+   },
+   "options_download_analyticsConsent_aria": {
+      "message": "允许共享使用数据"
+   },
+   "options_download_analyticsConsent_description": {
+      "message": "自动发送使用统计和错误报告，以帮助改进 Grabit。"
+   },
+   "options_download_analyticsConsent_details": {
+      "message": "详细信息"
+   },
+   "options_download_analyticsConsent_error": {
+      "message": "无法保存使用数据共享设置。"
+   },
+   "options_download_analyticsConsent_label": {
+      "message": "我同意共享"
+   },
+   "options_download_analyticsConsent_loadError": {
+      "message": "无法加载设置。请重试。"
+   },
+   "options_download_analyticsConsent_loading": {
+      "message": "正在加载设置…"
+   },
+   "options_download_analyticsConsent_pending": {
+      "message": "正在保存使用数据共享设置…"
+   },
+   "options_download_analyticsConsent_success": {
+      "message": "已保存使用数据共享设置。"
+   },
+   "options_download_analyticsConsent_title": {
+      "message": "发送使用统计和错误报告"
+   },
+   "options_download_autoInsert_description": {
+      "message": "在所有页面加载时自动显示下载按钮。"
+   },
+   "options_download_autoInsert_title": {
+      "message": "显示"
+   },
+   "options_download_bulkIncludePostImages_description": {
+      "message": "执行分区批量下载等流程时，会优先使用帖子批量下载，而不是普通下载。"
+   },
+   "options_download_bulkIncludePostImages_title": {
+      "message": "包含在其他批量下载中时也启用"
+   },
+   "options_download_buttonSize_description": {
+      "message": "设置下载按钮的显示大小。"
+   },
+   "options_download_buttonSize_error": {
+      "message": "无法保存按钮大小。"
+   },
+   "options_download_buttonSize_option_large": {
+      "message": "大"
+   },
+   "options_download_buttonSize_option_medium": {
+      "message": "中"
+   },
+   "options_download_buttonSize_option_small": {
+      "message": "小"
+   },
+   "options_download_buttonSize_pending": {
+      "message": "正在保存按钮大小…"
+   },
+   "options_download_buttonSize_success": {
+      "message": "按钮大小已设为 $1。"
+   },
+   "options_download_buttonSize_title": {
+      "message": "显示大小"
+   },
+   "options_download_commonDownloadButtonPosition_description": {
+      "message": "默认位置（若有网站建议设置，则以其为优先）。"
+   },
+   "options_download_commonDownloadButtonPosition_left": {
+      "message": "x"
+   },
+   "options_download_commonDownloadButtonPosition_title": {
+      "message": "按钮位置"
+   },
+   "options_download_commonDownloadButtonPosition_top": {
+      "message": "y"
+   },
+   "options_download_commonDownloadButtonPosition_z": {
+      "message": "z"
+   },
+   "options_download_dateFolderFormat_error": {
+      "message": "无法保存日期文件夹格式。"
+   },
+   "options_download_dateFolderFormat_pending": {
+      "message": "正在保存日期文件夹格式…"
+   },
+   "options_download_dateFolderFormat_success": {
+      "message": "已保存日期文件夹格式。"
+   },
+   "options_download_dateFolder_description": {
+      "message": "创建下载日期的文件夹。如果已启用专用文件夹，日期文件夹会创建在其中。"
+   },
+   "options_download_dateFolder_disabled": {
+      "message": "已禁用日期文件夹。"
+   },
+   "options_download_dateFolder_enabled": {
+      "message": "已启用日期文件夹。"
+   },
+   "options_download_dateFolder_error": {
+      "message": "无法保存日期文件夹设置。"
+   },
+   "options_download_dateFolder_format_title": {
+      "message": "文件夹格式"
+   },
+   "options_download_dateFolder_format_yyyy_mm_dd": {
+      "message": "YYYY-MM-DD"
+   },
+   "options_download_dateFolder_format_yyyymmdd": {
+      "message": "YYYYMMDD"
+   },
+   "options_download_dateFolder_pending": {
+      "message": "正在保存日期文件夹设置…"
+   },
+   "options_download_dateFolder_title": {
+      "message": "保存到日期文件夹"
+   },
+   "options_download_dateFolder_toggleAria": {
+      "message": "保存到日期文件夹"
+   },
+   "options_download_datetimePrefix_aria": {
+      "message": "在开头添加日期时间"
+   },
+   "options_download_datetimePrefix_description": {
+      "message": "在文件名前添加日期和时间前缀（批量下载 / 自动滚动批量下载会使用批次开始时间）。"
+   },
+   "options_download_datetimePrefix_error": {
+      "message": "无法保存文件名前缀时间设置。"
+   },
+   "options_download_datetimePrefix_option_date": {
+      "message": "YYYYMMDD"
+   },
+   "options_download_datetimePrefix_option_date_dash": {
+      "message": "YYYY-MM-DD"
+   },
+   "options_download_datetimePrefix_option_millis": {
+      "message": "YYYYMMDD_HHMMSS_SSS"
+   },
+   "options_download_datetimePrefix_option_none": {
+      "message": "不添加"
+   },
+   "options_download_datetimePrefix_option_seconds": {
+      "message": "YYYYMMDD_HHMMSS"
+   },
+   "options_download_datetimePrefix_option_time_millis": {
+      "message": "HHMMSS_SSS"
+   },
+   "options_download_datetimePrefix_option_time_seconds": {
+      "message": "HHMMSS"
+   },
+   "options_download_datetimePrefix_pending": {
+      "message": "正在保存文件名前缀时间设置…"
+   },
+   "options_download_datetimePrefix_success": {
+      "message": "已保存文件名前缀时间设置。"
+   },
+   "options_download_datetimePrefix_title": {
+      "message": "在开头添加日期时间"
+   },
+   "options_download_dedicatedFolder_checkboxAria": {
+      "message": "保存到专用文件夹"
+   },
+   "options_download_dedicatedFolder_checkboxLabel": {
+      "message": "启用"
+   },
+   "options_download_dedicatedFolder_description": {
+      "message": "在浏览器设置的保存位置中创建 Grabit 专用文件夹。"
+   },
+   "options_download_dedicatedFolder_disableLabel": {
+      "message": "停用"
+   },
+   "options_download_dedicatedFolder_disabled": {
+      "message": "已禁用专用文件夹。"
+   },
+   "options_download_dedicatedFolder_enabled": {
+      "message": "已启用专用文件夹。"
+   },
+   "options_download_dedicatedFolder_error": {
+      "message": "无法保存专用文件夹设置。"
+   },
+   "options_download_dedicatedFolder_pending": {
+      "message": "正在保存专用文件夹设置…"
+   },
+   "options_download_dedicatedFolder_title": {
+      "message": "保存到专用文件夹"
+   },
+   "options_download_destination_order_note": {
+      "message": "按以下顺序保存：专用文件夹 / 日期文件夹 / 页面文件夹。"
+   },
+   "options_download_destination_section_title": {
+      "message": "保存位置"
+   },
+   "options_download_dragDropDisable_description": {
+      "message": "选择拖拽图片时的检测模式。如无问题，建议使用标准模式。"
+   },
+   "options_download_dragDropDisable_title": {
+      "message": "拖拽检测"
+   },
+   "options_download_dragDropMode_extended_note": {
+      "message": "更强的图片拖拽检测。仅在标准模式无效的网站上使用，因为它可能干扰其他拖拽交互。"
+   },
+   "options_download_dragDropMode_option_disabled": {
+      "message": "关闭"
+   },
+   "options_download_dragDropMode_option_extended": {
+      "message": "增强"
+   },
+   "options_download_dragDropMode_option_normal": {
+      "message": "标准"
+   },
+   "options_download_dragDropMode_tip_disabled": {
+      "message": "禁用通过拖放下载。"
+   },
+   "options_download_dragDropMode_tip_normal": {
+      "message": "标准检测模式适用于大多数网站，且不会干扰其他交互。"
+   },
+   "options_download_duplicate_description": {
+      "message": "设置如何处理同名文件。"
+   },
+   "options_download_duplicate_option_overwrite": {
+      "message": "覆盖"
+   },
+   "options_download_duplicate_option_rename": {
+      "message": "添加编号后保存"
+   },
+   "options_download_duplicate_option_skip": {
+      "message": "跳过"
+   },
+   "options_download_duplicate_title": {
+      "message": "重复文件名处理方式"
+   },
+   "options_download_feedback_closeAria": {
+      "message": "关闭通知"
+   },
+   "options_download_feedback_detail_chromeUnavailable": {
+      "message": "浏览器扩展程序 API 不可用。请重新打开设置标签页后重试。"
+   },
+   "options_download_feedback_detail_errorCode": {
+      "message": "错误代码：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_download_feedback_detail_saveFailed": {
+      "message": "无法保存设置。请稍后重试。"
+   },
+   "options_download_feedback_detail_timeout": {
+      "message": "后台进程未响应。请重启扩展程序后重试。"
+   },
+   "options_download_feedback_reload": {
+      "message": "重新载入"
+   },
+   "options_download_feedback_status_error": {
+      "message": "保存设置失败。"
+   },
+   "options_download_feedback_status_saving": {
+      "message": "正在保存设置…"
+   },
+   "options_download_feedback_status_success": {
+      "message": "设置已保存。"
+   },
+   "options_download_filenamePreferDisplayImageName_aria": {
+      "message": "优先使用显示图片的文件名"
+   },
+   "options_download_filenamePreferDisplayImageName_description": {
+      "message": "即使下载原图，也会优先使用显示图片的文件名，而不是原图的文件名保存。显示图片的名称中可能包含“300x300”等尺寸标记。但如果多张图片使用相同名称而无法区分，则使用原图的文件名。"
+   },
+   "options_download_filenamePreferDisplayImageName_disabled": {
+      "message": "已停用优先使用显示图片的文件名。"
+   },
+   "options_download_filenamePreferDisplayImageName_enabled": {
+      "message": "已启用优先使用显示图片的文件名。"
+   },
+   "options_download_filenamePreferDisplayImageName_error": {
+      "message": "无法保存优先使用显示图片文件名的设置。"
+   },
+   "options_download_filenamePreferDisplayImageName_pending": {
+      "message": "正在保存优先使用显示图片文件名的设置…"
+   },
+   "options_download_filenamePreferDisplayImageName_title": {
+      "message": "优先使用显示图片的文件名"
+   },
+   "options_download_filenameUsePageName_aria": {
+      "message": "将页面标题作为文件名"
+   },
+   "options_download_filenameUsePageName_description": {
+      "message": "将下载图片所在页面的标题作为文件名。"
+   },
+   "options_download_filenameUsePageName_disabled": {
+      "message": "已停用将页面标题作为文件名。"
+   },
+   "options_download_filenameUsePageName_enabled": {
+      "message": "已启用将页面标题作为文件名。"
+   },
+   "options_download_filenameUsePageName_error": {
+      "message": "无法保存页面标题文件名设置。"
+   },
+   "options_download_filenameUsePageName_pending": {
+      "message": "正在保存页面标题文件名设置…"
+   },
+   "options_download_filenameUsePageName_title": {
+      "message": "将页面标题作为文件名"
+   },
+   "options_download_filename_section_title": {
+      "message": "文件名"
+   },
+   "options_download_folderName_description": {
+      "message": "在浏览器设置的保存位置中创建的文件夹名称。"
+   },
+   "options_download_folderName_error": {
+      "message": "无法保存文件夹名称。"
+   },
+   "options_download_folderName_pending": {
+      "message": "正在保存文件夹名称…"
+   },
+   "options_download_folderName_success": {
+      "message": "已保存文件夹名称。"
+   },
+   "options_download_folderName_title": {
+      "message": "文件夹名称"
+   },
+   "options_download_folderName_validation_dotsOnly": {
+      "message": "文件夹名称不能仅由句点组成。"
+   },
+   "options_download_folderName_validation_invalidCharacters": {
+      "message": "文件夹名称包含无效字符。"
+   },
+   "options_download_folderName_validation_invalidEdges": {
+      "message": "文件夹名称不能以句点、下划线、连字符或空白字符开头或结尾。"
+   },
+   "options_download_folderName_validation_required": {
+      "message": "请输入文件夹名称。"
+   },
+   "options_download_folderName_validation_reserved": {
+      "message": "此文件夹名称为保留名称，无法使用。"
+   },
+   "options_download_folderName_validation_tooLong": {
+      "message": "文件夹名称不能超过30个字符。"
+   },
+   "options_download_headerDescription": {
+      "message": "配置下载按钮、保存方式等通用行为。"
+   },
+   "options_download_headerTitle": {
+      "message": "通用设置"
+   },
+   "options_download_hideButtonWhenCovered_description": {
+      "message": "当弹出窗口等前景元素覆盖图片时，不会在其上方显示下载按钮。在某些页面中，透明图层等可能导致按钮无法显示。此时请关闭此选项。"
+   },
+   "options_download_hideButtonWhenCovered_title": {
+      "message": "存在前景元素时隐藏"
+   },
+   "options_download_imageFormat_description": {
+      "message": "某些格式（如 GIF、SVG）无法转换为 PNG 或 JPG。HEIC/HEIF 仅支持转换为 JPG。"
+   },
+   "options_download_imageFormat_error": {
+      "message": "无法保存格式设置。"
+   },
+   "options_download_imageFormat_option_jpg": {
+      "message": "转换为 JPG"
+   },
+   "options_download_imageFormat_option_original": {
+      "message": "原始格式"
+   },
+   "options_download_imageFormat_option_png": {
+      "message": "转换为 PNG"
+   },
+   "options_download_imageFormat_pending": {
+      "message": "正在保存图片格式…"
+   },
+   "options_download_imageFormat_success": {
+      "message": "保存格式已设为 $1。"
+   },
+   "options_download_imageFormat_title": {
+      "message": "保存格式"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_centerSquare": {
+      "message": "中心方形区域"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_description": {
+      "message": "选择如何对图片区域进行采样以匹配平均颜色。"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_error": {
+      "message": "无法保存平均色计算方式。"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_fullImage": {
+      "message": "整张图缩小后 + 中心 32×32"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_pending": {
+      "message": "正在保存平均色计算方式…"
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_success": {
+      "message": "已保存平均色计算方式：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_download_linkPageMaxImageAverageColorMethod_title": {
+      "message": "链接页最大图片的平均色计算方式"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_description": {
+      "message": "超出此大小时，跳过验证并直接下载。"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_error": {
+      "message": "无法保存链接页最大图片验证上限。"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_pending": {
+      "message": "正在保存链接页最大图片验证上限…"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_success": {
+      "message": "已保存链接页最大图片验证上限。"
+   },
+   "options_download_linkPageMaxImageValidationMaxMB_title": {
+      "message": "链接页最大图片验证上限"
+   },
+   "options_download_log_saveFailed": {
+      "message": "保存设置失败"
+   },
+   "options_download_manualSectionSelectionButton_description": {
+      "message": "在图片下载按钮附近显示用于手动指定范围的按钮。"
+   },
+   "options_download_manualSectionSelectionButton_title": {
+      "message": "在图片上显示分区指定按钮"
+   },
+   "options_download_midStart_description": {
+      "message": "在页面中间开始自动滚动批量下载、且上方图片无法保存时的操作。"
+   },
+   "options_download_midStart_option_ask": {
+      "message": "每次询问"
+   },
+   "options_download_midStart_option_here": {
+      "message": "从这里开始"
+   },
+   "options_download_midStart_option_top": {
+      "message": "从顶部开始"
+   },
+   "options_download_midStart_saveFailed": {
+      "message": "无法保存从页面中间开始时的设置。"
+   },
+   "options_download_midStart_title": {
+      "message": "从页面中间开始时"
+   },
+   "options_download_minImageSize_description": {
+      "message": "小于此尺寸的图片不会被检测到，因此不会显示按钮，也不会包含在批量下载或自动滚动批量下载中。"
+   },
+   "options_download_minImageSize_error": {
+      "message": "无法保存最小检测尺寸。"
+   },
+   "options_download_minImageSize_pending": {
+      "message": "正在保存最小检测尺寸…"
+   },
+   "options_download_minImageSize_success": {
+      "message": "已保存最小检测尺寸。"
+   },
+   "options_download_minImageSize_title": {
+      "message": "最小检测尺寸"
+   },
+   "options_download_pageFolder_bulkOnlyCheckbox": {
+      "message": "仅限批量下载"
+   },
+   "options_download_pageFolder_checkboxAria": {
+      "message": "保存到页面文件夹"
+   },
+   "options_download_pageFolder_description": {
+      "message": "为每个下载页面创建文件夹。如果已启用专用文件夹或日期文件夹，页面文件夹会创建在其中。"
+   },
+   "options_download_pageFolder_error": {
+      "message": "无法保存页面文件夹设置。"
+   },
+   "options_download_pageFolder_option_always": {
+      "message": "始终"
+   },
+   "options_download_pageFolder_option_bulkOnly": {
+      "message": "仅限批量下载"
+   },
+   "options_download_pageFolder_option_never": {
+      "message": "不使用"
+   },
+   "options_download_pageFolder_pending": {
+      "message": "正在保存页面文件夹设置…"
+   },
+   "options_download_pageFolder_success": {
+      "message": "已保存页面文件夹设置。"
+   },
+   "options_download_pageFolder_title": {
+      "message": "按页面分文件夹保存"
+   },
+   "options_download_postBulk_downloadButton_description": {
+      "message": "支持部分网站的帖子，包括 X、Instagram 和 pixiv。"
+   },
+   "options_download_postBulk_downloadButton_title": {
+      "message": "启用"
+   },
+   "options_download_postBulk_section_description": {
+      "message": "对于包含多张图片的帖子，会显示一个按钮用于批量下载。仅在显示普通下载按钮时可用。"
+   },
+   "options_download_postBulk_section_title": {
+      "message": "帖子批量下载"
+   },
+   "options_download_preferOriginalDisable_description": {
+      "message": "可用时，会从链接页面下载最高分辨率版本。"
+   },
+   "options_download_preferOriginalDisable_title": {
+      "message": "优先原始尺寸"
+   },
+   "options_download_recommendedSectionDisplay_description": {
+      "message": "显示网站提供的推荐分区。不会影响用户指定的分区。"
+   },
+   "options_download_recommendedSectionDisplay_title": {
+      "message": "显示推荐分区"
+   },
+   "options_download_reset_button": {
+      "message": "恢复默认值"
+   },
+   "options_download_reset_confirm_cancel": {
+      "message": "取消"
+   },
+   "options_download_reset_confirm_description": {
+      "message": "这会将包括显示语言在内的通用设置和使用数据共享设置恢复为默认值。站点设置不会更改。"
+   },
+   "options_download_reset_confirm_ok": {
+      "message": "确定"
+   },
+   "options_download_reset_confirm_title": {
+      "message": "要恢复默认设置吗？"
+   },
+   "options_download_reset_error": {
+      "message": "无法恢复默认设置。"
+   },
+   "options_download_reset_pending": {
+      "message": "正在恢复默认设置…"
+   },
+   "options_download_reset_section_description": {
+      "message": "将包括显示语言在内的通用设置恢复为默认值。站点设置不会更改。"
+   },
+   "options_download_reset_section_title": {
+      "message": "重置设置"
+   },
+   "options_download_reset_success": {
+      "message": "已恢复默认设置。"
+   },
+   "options_download_sectionAutoDetection_description": {
+      "message": "启用旧版通用自动检测。可能会错误检测分区，因此不推荐使用。"
+   },
+   "options_download_sectionAutoDetection_title": {
+      "message": "启用旧版模式（不推荐）"
+   },
+   "options_download_sectionDownloadButtonInsertion_description": {
+      "message": "可指定批量下载和滚动下载的分区范围。仅在显示下载按钮时显示。"
+   },
+   "options_download_sectionDownloadButtonInsertion_section_title": {
+      "message": "分区"
+   },
+   "options_download_sectionDownloadButtonInsertion_title": {
+      "message": "启用"
+   },
+   "options_download_section_analytics": {
+      "message": "使用分析"
+   },
+   "options_download_section_detection": {
+      "message": "图片检测"
+   },
+   "options_download_section_detection_description": {
+      "message": "设置如何检测图片，用于下载按钮和批量下载目标。不影响拖放下载。"
+   },
+   "options_download_section_download_button": {
+      "message": "下载按钮"
+   },
+   "options_download_section_download_button_description": {
+      "message": "在图片左上角显示下载按钮。"
+   },
+   "options_download_section_image_download": {
+      "message": "下载"
+   },
+   "options_download_section_misc": {
+      "message": "其他"
+   },
+   "options_download_section_other": {
+      "message": "拖放下载"
+   },
+   "options_download_section_other_description": {
+      "message": "允许通过拖放下载图片。"
+   },
+   "options_download_section_speed": {
+      "message": "速度"
+   },
+   "options_download_section_storage": {
+      "message": "保存选项"
+   },
+   "options_download_sequence_aria": {
+      "message": "批量下载时添加序号"
+   },
+   "options_download_sequence_description": {
+      "message": "按页面顺序在文件名前添加序号。"
+   },
+   "options_download_sequence_error": {
+      "message": "无法保存批量下载序号设置。"
+   },
+   "options_download_sequence_pending": {
+      "message": "正在保存批量下载序号设置…"
+   },
+   "options_download_sequence_success": {
+      "message": "已保存批量下载序号设置。"
+   },
+   "options_download_sequence_title": {
+      "message": "批量下载时添加序号"
+   },
+   "options_download_showPageSectionButton_description": {
+      "message": "在屏幕右上角显示以整个页面为对象的分区操作按钮。"
+   },
+   "options_download_showPageSectionButton_title": {
+      "message": "显示整页分区"
+   },
+   "options_download_speed_description": {
+      "message": "批量下载时，更快的速度会缩短下载间隔。如果下载失败，建议改用中等或更慢的速度。"
+   },
+   "options_download_speed_error": {
+      "message": "无法保存速度设置。"
+   },
+   "options_download_speed_limit_remaining_label": {
+      "message": "剩余正常速度次数（24小时）"
+   },
+   "options_download_speed_limit_remaining_unlimited": {
+      "message": "不限"
+   },
+   "options_download_speed_option_high": {
+      "message": "高"
+   },
+   "options_download_speed_option_low": {
+      "message": "低"
+   },
+   "options_download_speed_option_medium": {
+      "message": "中"
+   },
+   "options_download_speed_option_ultra": {
+      "message": "极高"
+   },
+   "options_download_speed_pending": {
+      "message": "正在保存速度设置…"
+   },
+   "options_download_speed_success": {
+      "message": "速度已设为 $1。"
+   },
+   "options_download_speed_title": {
+      "message": "速度"
+   },
+   "options_download_uiLanguage_description": {
+      "message": "选择扩展程序内使用的显示语言。"
+   },
+   "options_download_uiLanguage_option_de": {
+      "message": "Deutsch"
+   },
+   "options_download_uiLanguage_option_en": {
+      "message": "English"
+   },
+   "options_download_uiLanguage_option_ja": {
+      "message": "日本語"
+   },
+   "options_download_uiLanguage_option_pl": {
+      "message": "Polski"
+   },
+   "options_download_uiLanguage_option_system": {
+      "message": "跟随浏览器语言"
+   },
+   "options_download_uiLanguage_option_zh_CN": {
+      "message": "简体中文"
+   },
+   "options_download_uiLanguage_option_zh_TW": {
+      "message": "繁体中文"
+   },
+   "options_download_uiLanguage_title": {
+      "message": "显示语言"
+   },
+   "options_download_usage_count_label": {
+      "message": "剩余批量次数（7天）"
+   },
+   "options_download_usage_domain_label": {
+      "message": "可新增的站点设置"
+   },
+   "options_download_usage_remaining_suffix": {
+      "message": "剩余"
+   },
+   "options_download_usage_reset_action": {
+      "message": "开发者：重置用量"
+   },
+   "options_download_usage_reset_label": {
+      "message": "重置"
+   },
+   "options_download_usage_section_title": {
+      "message": "剩余免费额度"
+   },
+   "options_download_useRecommendedButtonPosition_description": {
+      "message": "可用时，会自动应用网站建议设置，例如下载按钮位置。"
+   },
+   "options_download_useRecommendedButtonPosition_title": {
+      "message": "使用网站建议设置"
+   },
+   "options_help_docs_action": {
+      "message": "打开"
+   },
+   "options_help_docs_description": {
+      "message": "操作指南和常见问题解答。"
+   },
+   "options_help_docs_title": {
+      "message": "文档"
+   },
+   "options_help_headerDescription": {
+      "message": "查看文档或联系我们。"
+   },
+   "options_help_headerTitle": {
+      "message": "联系与资料"
+   },
+   "options_help_privacy_action": {
+      "message": "查看政策"
+   },
+   "options_help_privacy_description": {
+      "message": "个人信息的处理。"
+   },
+   "options_help_privacy_title": {
+      "message": "隐私政策"
+   },
+   "options_help_request_description": {
+      "message": "发送错误报告或改进请求。"
+   },
+   "options_help_request_details_label": {
+      "message": "详细信息"
+   },
+   "options_help_request_details_placeholder": {
+      "message": "描述步骤、URL 或您想要改进的内容（10-1000 个字符）。"
+   },
+   "options_help_request_error_config": {
+      "message": "此功能配置不正确。"
+   },
+   "options_help_request_error_invalid": {
+      "message": "详细信息必须介于 10 到 1000 个字符之间。"
+   },
+   "options_help_request_error_invalid_email": {
+      "message": "请检查电子邮件地址格式。"
+   },
+   "options_help_request_error_network": {
+      "message": "网络错误。请检查您的连接。"
+   },
+   "options_help_request_error_rateLimited": {
+      "message": "请求太多。请在 $1 秒后重试。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_help_request_error_server": {
+      "message": "发送失败。请稍后重试。"
+   },
+   "options_help_request_hint": {
+      "message": "* 回复可能需要一些时间。根据内容，我们可能无法回复。"
+   },
+   "options_help_request_note_link": {
+      "message": "本页"
+   },
+   "options_help_request_note_prefix": {
+      "message": "如需支持查询，请使用"
+   },
+   "options_help_request_note_suffix": {
+      "message": "。"
+   },
+   "options_help_request_reinstall_hint": {
+      "message": "* 如果扩展程序无法正常工作，重新安装可能会改善问题。"
+   },
+   "options_help_request_reply_email_badge": {
+      "message": "推荐"
+   },
+   "options_help_request_reply_email_help": {
+      "message": "我们可能会联系您以确认详细情况。填写邮箱可提高问题得到解决的可能性（仅用于处理本次请求）。"
+   },
+   "options_help_request_reply_email_label": {
+      "message": "电子邮件地址"
+   },
+   "options_help_request_reply_email_placeholder": {
+      "message": "example@gmail.com"
+   },
+   "options_help_request_submit": {
+      "message": "发送"
+   },
+   "options_help_request_submitting": {
+      "message": "发送中…"
+   },
+   "options_help_request_success": {
+      "message": "已发送。感谢您的反馈。"
+   },
+   "options_help_request_title": {
+      "message": "反馈"
+   },
+   "options_help_request_type_label": {
+      "message": "类型"
+   },
+   "options_help_request_type_option_bug_report": {
+      "message": "错误报告"
+   },
+   "options_help_request_type_option_feature_request": {
+      "message": "功能请求"
+   },
+   "options_help_request_type_option_other": {
+      "message": "其他"
+   },
+   "options_help_request_type_option_site_support": {
+      "message": "网站支持请求"
+   },
+   "options_help_resources_title": {
+      "message": "文档与条款"
+   },
+   "options_help_terms_action": {
+      "message": "查看条款"
+   },
+   "options_help_terms_description": {
+      "message": "服务条款。"
+   },
+   "options_help_terms_title": {
+      "message": "服务条款"
+   },
+   "options_nav_account": {
+      "message": "账户"
+   },
+   "options_nav_domains": {
+      "message": "站点设置"
+   },
+   "options_nav_download": {
+      "message": "常用设置"
+   },
+   "options_nav_help": {
+      "message": "联系与资料"
+   },
+   "options_sp_block_moveLeft": {
+      "message": "将$1前移",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_block_original": {
+      "message": "原文件名"
+   },
+   "options_sp_block_remove": {
+      "message": "移除$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_block_saveDate": {
+      "message": "保存日期时间"
+   },
+   "options_sp_block_saveDateFolder": {
+      "message": "保存日期"
+   },
+   "options_sp_block_seq": {
+      "message": "序号"
+   },
+   "options_sp_block_site": {
+      "message": "网站"
+   },
+   "options_sp_block_text": {
+      "message": "自定义文字"
+   },
+   "options_sp_block_textPlaceholder": {
+      "message": "输入文字"
+   },
+   "options_sp_block_title": {
+      "message": "页面名称"
+   },
+   "options_sp_blocks_add": {
+      "message": "添加项目"
+   },
+   "options_sp_blocks_toCustom": {
+      "message": "以此为基础自定义"
+   },
+   "options_sp_dateFolderFormat": {
+      "message": "文件夹中的日期格式"
+   },
+   "options_sp_datetimeFormat": {
+      "message": "文件名中的日期格式"
+   },
+   "options_sp_digits": {
+      "message": "序号位数"
+   },
+   "options_sp_digits_hint": {
+      "message": "批量保存时的编号。在 Instagram 包含帖子内图片的自动滚动保存中，始终为“帖子编号-帖子内编号”（如 0001-02）"
+   },
+   "options_sp_filename_empty": {
+      "message": "以原文件名保存"
+   },
+   "options_sp_filename_title": {
+      "message": "文件命名方式"
+   },
+   "options_sp_folder_add": {
+      "message": "添加层级"
+   },
+   "options_sp_folder_bulkOnly": {
+      "message": "仅批量"
+   },
+   "options_sp_folder_empty": {
+      "message": "直接保存到下载文件夹"
+   },
+   "options_sp_folder_hint": {
+      "message": "每个块代表一层文件夹"
+   },
+   "options_sp_folder_title": {
+      "message": "保存文件夹"
+   },
+   "options_sp_originalSource": {
+      "message": "“原文件名”使用的名称"
+   },
+   "options_sp_originalSource_display": {
+      "message": "显示的图片"
+   },
+   "options_sp_originalSource_origin": {
+      "message": "原尺寸图片"
+   },
+   "options_sp_preset_current": {
+      "message": "日期时间＋原名"
+   },
+   "options_sp_preset_currentDesc": {
+      "message": "默认。按日期时间、序号、原名排列"
+   },
+   "options_sp_preset_custom": {
+      "message": "自定义"
+   },
+   "options_sp_preset_customDesc": {
+      "message": "自由排列项目和文字"
+   },
+   "options_sp_preset_original": {
+      "message": "保持原名"
+   },
+   "options_sp_preset_originalDesc": {
+      "message": "仅使用图片URL中的名称"
+   },
+   "options_sp_preset_page": {
+      "message": "页面名称＋编号"
+   },
+   "options_sp_preset_pageDesc": {
+      "message": "便于识别图片来自哪个页面"
+   },
+   "options_sp_preview_bulk": {
+      "message": "批量保存"
+   },
+   "options_sp_preview_bulkOnlyLegend": {
+      "message": "仅批量保存时添加"
+   },
+   "options_sp_preview_same": {
+      "message": "批量保存和单张保存相同"
+   },
+   "options_sp_preview_sameName": {
+      "message": "同名图片保存时会自动加上编号"
+   },
+   "options_sp_preview_sample": {
+      "message": "示例页面：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "options_sp_preview_single": {
+      "message": "单张保存"
+   },
+   "options_sp_preview_title": {
+      "message": "保存位置和名称示例"
+   },
+   "options_sp_reset": {
+      "message": "恢复默认"
+   },
+   "options_sp_resetAria": {
+      "message": "将保存位置和文件名恢复为默认"
+   },
+   "options_sp_resetDescription": {
+      "message": "仅恢复此卡片中的设置，其他设置不变。"
+   },
+   "options_sp_resetExample": {
+      "message": "恢复后的示例"
+   },
+   "options_sp_resetTitle": {
+      "message": "将保存位置和文件名恢复为默认？"
+   },
+   "options_sp_separator": {
+      "message": "文件名分隔符"
+   },
+   "options_sp_separator_space": {
+      "message": "空格"
+   },
+   "options_sp_seq_bulkOnlyHint": {
+      "message": "仅在批量保存时添加序号"
+   },
+   "page_contentScriptRecovery_description": {
+      "message": "请从浏览器工具栏打开 Grabit 弹出窗口，检查连接。如果无法恢复连接，请按照弹出窗口中的提示操作。"
+   },
+   "page_contentScriptRecovery_title": {
+      "message": "与 Grabit 的连接已断开"
+   },
+   "page_saveLocationPrompt_edgeMessage": {
+      "message": "如果 Edge 提示选择保存位置或保存/打开文件，请打开 $1，并关闭每次下载时询问操作的设置。"
+   },
+   "page_saveLocationPrompt_message": {
+      "message": "如果出现选择保存位置的对话框，请打开 $1，并关闭“下载前询问每个文件的保存位置”。"
+   },
+   "popup_allTabs_busy": {
+      "message": "由于正在下载，未重新加载任何页面。请在下载完成后重试。"
+   },
+   "popup_allTabs_confirmed": {
+      "message": "已确认连接"
+   },
+   "popup_allTabs_error": {
+      "message": "未能完成操作。请点击按钮重试。"
+   },
+   "popup_allTabs_failed": {
+      "message": "失败"
+   },
+   "popup_allTabs_progress": {
+      "message": "已处理"
+   },
+   "popup_allTabs_reload": {
+      "message": "重新加载所有标签页"
+   },
+   "popup_allTabs_reloaded": {
+      "message": "已重新加载"
+   },
+   "popup_allTabs_result": {
+      "message": "处理结果"
+   },
+   "popup_allTabs_running": {
+      "message": "正在重新加载并检查所有标签页…"
+   },
+   "popup_allTabs_skipped": {
+      "message": "已跳过"
+   },
+   "popup_allTabs_unconfirmed": {
+      "message": "未确认连接"
+   },
+   "popup_allTabs_warning": {
+      "message": "适用于所有窗口。各页面的输入内容或浏览位置可能会丢失。正在下载、正在加载的标签页以及不支持的页面将被跳过。"
+   },
+   "popup_autoInsert_checking": {
+      "message": "正在检查状态…"
+   },
+   "popup_autoInsert_close": {
+      "message": "关闭"
+   },
+   "popup_autoInsert_label": {
+      "message": "在此网站自动显示"
+   },
+   "popup_autoInsert_limitFree_body": {
+      "message": "Pro 最多可登记 1000 个域名。"
+   },
+   "popup_autoInsert_limitFree_title": {
+      "message": "Free 方案不能再登记更多域名。"
+   },
+   "popup_autoInsert_limitPro_toast": {
+      "message": "已达到上限（1000）。"
+   },
+   "popup_autoInsert_option_common": {
+      "message": "通用设置"
+   },
+   "popup_autoInsert_option_hide": {
+      "message": "隐藏"
+   },
+   "popup_autoInsert_option_show": {
+      "message": "显示"
+   },
+   "popup_autoInsert_remaining": {
+      "message": "已登记 $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "popup_autoInsert_saveFailed": {
+      "message": "保存失败。请稍后再试。"
+   },
+   "popup_autoInsert_tooltip": {
+      "message": "仅覆盖此网站的自动显示行为。"
+   },
+   "popup_autoInsert_unavailable": {
+      "message": "当前页面不可用"
+   },
+   "popup_autoInsert_unknown": {
+      "message": "无法获取状态"
+   },
+   "popup_autoInsert_upgrade": {
+      "message": "升级到 Pro"
+   },
+   "popup_autoScrollDownload_tooltip": {
+      "message": "自动滚动页面时运行批量下载。"
+   },
+   "popup_autoScrollIconAria": {
+      "message": "自动滚动批量下载图标"
+   },
+   "popup_basicFeatures": {
+      "message": "基本功能"
+   },
+   "popup_bulkDownload_tooltip": {
+      "message": "批量下载页面上加载的图片。"
+   },
+   "popup_bulkIconAria": {
+      "message": "批量下载图标"
+   },
+   "popup_commonSettingsLoading": {
+      "message": "正在加载通用设置…"
+   },
+   "popup_connection_checking": {
+      "message": "正在检查连接…"
+   },
+   "popup_connection_help": {
+      "message": "关于重新加载"
+   },
+   "popup_connection_reloadOptional": {
+      "message": "重新加载"
+   },
+   "popup_connection_repairing": {
+      "message": "正在恢复与此页面的连接…"
+   },
+   "popup_connection_slow": {
+      "message": "正在检查连接"
+   },
+   "popup_contentScriptRecovery_description": {
+      "message": "正在自动检查连接。"
+   },
+   "popup_contentScriptRecovery_disabled": {
+      "message": "确认与页面的连接前无法执行操作。"
+   },
+   "popup_contentScriptRecovery_failed": {
+      "message": "无法自动重新加载。请尝试使用浏览器重新加载页面。"
+   },
+   "popup_contentScriptRecovery_reload": {
+      "message": "重新加载页面并检查"
+   },
+   "popup_contentScriptRecovery_reloading": {
+      "message": "正在重新加载页面…"
+   },
+   "popup_contentScriptRecovery_title": {
+      "message": "无法确认与页面的连接"
+   },
+   "popup_contentScriptRecovery_waiting": {
+      "message": "正在等待页面加载完成…"
+   },
+   "popup_contentScriptRecovery_warning": {
+      "message": "页面中的输入内容或显示位置可能会丢失。"
+   },
+   "popup_contractStatusLoadError": {
+      "message": "无法确认套餐状态。"
+   },
+   "popup_d_allSites": {
+      "message": "所有网站"
+   },
+   "popup_d_bulkDescription": {
+      "message": "保存已加载的图片"
+   },
+   "popup_d_buttonCardTitle": {
+      "message": "在图片上显示按钮"
+   },
+   "popup_d_detailEntry": {
+      "message": "此网站的详细设置"
+   },
+   "popup_d_followsAllSites": {
+      "message": "跟随所有网站的设置"
+   },
+   "popup_d_hasOverrides": {
+      "message": "有专属设置"
+   },
+   "popup_d_hideOnPageTooltip": {
+      "message": "仅在此页面暂时隐藏下载按钮。重新加载或打开其他页面后会恢复。"
+   },
+   "popup_d_hideTemporaryTooltip": {
+      "message": "隐藏此页面上临时显示的下载按钮。"
+   },
+   "popup_d_limitReleased": {
+      "message": "免费额度限制已解除。"
+   },
+   "popup_d_noOverride": {
+      "message": "全部为通用设置（不占用名额）"
+   },
+   "popup_d_noOverrideRegistered": {
+      "message": "全部使用通用设置（已注册）"
+   },
+   "popup_d_onlyHereHidden": {
+      "message": "仅在此网站隐藏"
+   },
+   "popup_d_onlyHereShown": {
+      "message": "仅在此网站显示"
+   },
+   "popup_d_overrideCount": {
+      "message": "此网站专属设置：$1 项"
+   },
+   "popup_d_resetAll": {
+      "message": "全部恢复"
+   },
+   "popup_d_reshowTooltip": {
+      "message": "在此页面重新显示已临时隐藏的下载按钮。"
+   },
+   "popup_d_retry": {
+      "message": "重试"
+   },
+   "popup_d_saveFailed": {
+      "message": "保存失败"
+   },
+   "popup_d_saved": {
+      "message": "已保存"
+   },
+   "popup_d_saving": {
+      "message": "正在保存…"
+   },
+   "popup_d_scrollDescription": {
+      "message": "边滚动边保存"
+   },
+   "popup_d_status_checking": {
+      "message": "检查中"
+   },
+   "popup_d_status_hidden": {
+      "message": "按钮已隐藏"
+   },
+   "popup_d_status_shown": {
+      "message": "按钮显示中"
+   },
+   "popup_d_status_temporary": {
+      "message": "临时显示中"
+   },
+   "popup_d_status_temporaryHidden": {
+      "message": "临时隐藏中"
+   },
+   "popup_d_status_unavailable": {
+      "message": "不可用"
+   },
+   "popup_d_tab_button": {
+      "message": "按钮"
+   },
+   "popup_d_tab_detect": {
+      "message": "检测"
+   },
+   "popup_d_tab_download": {
+      "message": "保存"
+   },
+   "popup_d_tab_drag": {
+      "message": "拖放"
+   },
+   "popup_d_tab_post": {
+      "message": "帖子"
+   },
+   "popup_d_tab_section": {
+      "message": "分区"
+   },
+   "popup_d_tablistLabel": {
+      "message": "设置分类"
+   },
+   "popup_d_thisSite": {
+      "message": "此网站"
+   },
+   "popup_domainDisable_active": {
+      "message": "已禁用"
+   },
+   "popup_domainDisable_checking": {
+      "message": "正在检查状态…"
+   },
+   "popup_domainDisable_inactive": {
+      "message": "正常"
+   },
+   "popup_domainDisable_label": {
+      "message": "在此域名停用"
+   },
+   "popup_domainDisable_limitToast": {
+      "message": "已达到上限（1000）。"
+   },
+   "popup_domainDisable_saveFailed": {
+      "message": "保存失败。请稍后再试。"
+   },
+   "popup_domainDisable_unavailable": {
+      "message": "此页面无法设置域名停用"
+   },
+   "popup_domainSetting_additionalSectionMode": {
+      "message": "其他分区的指定方式"
+   },
+   "popup_domainSetting_additionalSectionMode_automatic": {
+      "message": "自动（不推荐）"
+   },
+   "popup_domainSetting_additionalSectionMode_description": {
+      "message": "选择与推荐分区分开显示的其他分区指定方式。"
+   },
+   "popup_domainSetting_additionalSectionMode_manual": {
+      "message": "手动"
+   },
+   "popup_domainSetting_additionalSectionMode_none": {
+      "message": "无"
+   },
+   "popup_domainSetting_appliesHere": {
+      "message": "应用于此网站"
+   },
+   "popup_domainSetting_back": {
+      "message": "返回"
+   },
+   "popup_domainSetting_bulkIncludePostImages": {
+      "message": "包含在其他批量下载中时也启用"
+   },
+   "popup_domainSetting_bulkIncludePostImages_description": {
+      "message": "执行分区批量下载等流程时，会优先使用帖子批量下载，而不是普通下载。"
+   },
+   "popup_domainSetting_cancel": {
+      "message": "取消"
+   },
+   "popup_domainSetting_checking": {
+      "message": "检查中…"
+   },
+   "popup_domainSetting_commonSettingLoadError": {
+      "message": "无法加载通用设置，请重试。"
+   },
+   "popup_domainSetting_commonSettingRetry": {
+      "message": "重试"
+   },
+   "popup_domainSetting_count": {
+      "message": "已登记 $1 / $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "popup_domainSetting_disabled": {
+      "message": "已禁用"
+   },
+   "popup_domainSetting_discardConfirm": {
+      "message": "要放弃更改并返回吗？"
+   },
+   "popup_domainSetting_downloadButton": {
+      "message": "显示"
+   },
+   "popup_domainSetting_downloadButton_description": {
+      "message": "仅针对此网站覆盖自动显示下载按钮的设置。"
+   },
+   "popup_domainSetting_downloadButton_option_common": {
+      "message": "通用设置"
+   },
+   "popup_domainSetting_downloadButton_option_hide": {
+      "message": "隐藏"
+   },
+   "popup_domainSetting_downloadButton_option_show": {
+      "message": "显示"
+   },
+   "popup_domainSetting_downloadButton_position_description": {
+      "message": "如果它会干扰其他元素，请进行调整。"
+   },
+   "popup_domainSetting_downloadButton_position_left": {
+      "message": "x"
+   },
+   "popup_domainSetting_downloadButton_position_title": {
+      "message": "位置"
+   },
+   "popup_domainSetting_downloadButton_position_top": {
+      "message": "y"
+   },
+   "popup_domainSetting_downloadButton_position_z": {
+      "message": "z"
+   },
+   "popup_domainSetting_dragDrop": {
+      "message": "拖拽检测"
+   },
+   "popup_domainSetting_dragDropMode_extended_note": {
+      "message": "更强的图片拖拽检测。仅在标准模式无效的网站上使用，因为它可能干扰其他拖拽交互。"
+   },
+   "popup_domainSetting_dragDropMode_option_disabled": {
+      "message": "关闭"
+   },
+   "popup_domainSetting_dragDropMode_option_extended": {
+      "message": "增强"
+   },
+   "popup_domainSetting_dragDropMode_option_normal": {
+      "message": "标准"
+   },
+   "popup_domainSetting_dragDropMode_tip_disabled": {
+      "message": "禁用通过拖放下载。"
+   },
+   "popup_domainSetting_dragDropMode_tip_normal": {
+      "message": "标准检测模式适用于大多数网站，且不会干扰其他交互。"
+   },
+   "popup_domainSetting_dragDrop_description": {
+      "message": "选择拖拽图片时的检测模式。如无问题，建议使用标准模式。"
+   },
+   "popup_domainSetting_editScope": {
+      "message": "更改适用范围"
+   },
+   "popup_domainSetting_editTitle": {
+      "message": "站点设置"
+   },
+   "popup_domainSetting_enabled": {
+      "message": "已启用"
+   },
+   "popup_domainSetting_hostError": {
+      "message": "请使用当前主机或其父级域名。"
+   },
+   "popup_domainSetting_hostLabel": {
+      "message": "域名"
+   },
+   "popup_domainSetting_imageFormat": {
+      "message": "保存格式"
+   },
+   "popup_domainSetting_imageFormat_description": {
+      "message": "某些格式（如 GIF、SVG）无法转换为 PNG 或 JPG。HEIC/HEIF 仅支持转换为 JPG。"
+   },
+   "popup_domainSetting_imageFormat_jpg": {
+      "message": "转换为 JPG"
+   },
+   "popup_domainSetting_imageFormat_original": {
+      "message": "原始格式"
+   },
+   "popup_domainSetting_imageFormat_png": {
+      "message": "转换为 PNG"
+   },
+   "popup_domainSetting_label": {
+      "message": "站点设置"
+   },
+   "popup_domainSetting_limitFree_body": {
+      "message": "升级到 Pro 后，最多可新增 $1 条站点设置。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_limitFree_title": {
+      "message": "Free 方案无法再新增更多站点设置。"
+   },
+   "popup_domainSetting_limitPro_body": {
+      "message": "请删除未使用的站点设置。"
+   },
+   "popup_domainSetting_limitPro_title": {
+      "message": "您已达到 $1 条站点设置的上限。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_limitToast": {
+      "message": "已达到上限（$1）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "popup_domainSetting_manage": {
+      "message": "管理站点设置"
+   },
+   "popup_domainSetting_manualSectionSelectionButton": {
+      "message": "在图片上显示分区指定按钮"
+   },
+   "popup_domainSetting_manualSectionSelectionButton_description": {
+      "message": "在图片下载按钮附近显示用于手动指定范围的按钮。"
+   },
+   "popup_domainSetting_minImageSize": {
+      "message": "最小检测尺寸"
+   },
+   "popup_domainSetting_minImageSize_description": {
+      "message": "小于此尺寸的图片不会被检测到，因此不会显示按钮，也不会包含在批量下载或自动滚动批量下载中。"
+   },
+   "popup_domainSetting_pathError": {
+      "message": "只能设置当前页面的前缀。"
+   },
+   "popup_domainSetting_pathLabel": {
+      "message": "路径"
+   },
+   "popup_domainSetting_pathWarn": {
+      "message": "路径与当前页面不同。"
+   },
+   "popup_domainSetting_postBulk_downloadButton": {
+      "message": "启用"
+   },
+   "popup_domainSetting_postBulk_downloadButton_description": {
+      "message": "支持部分网站的帖子，包括 X、Instagram 和 pixiv。"
+   },
+   "popup_domainSetting_postBulk_section_description": {
+      "message": "对于包含多张图片的帖子，会显示一个按钮用于批量下载。仅在显示普通下载按钮时可用。"
+   },
+   "popup_domainSetting_preferOriginal": {
+      "message": "优先原始尺寸"
+   },
+   "popup_domainSetting_preferOriginal_description": {
+      "message": "可用时，会从链接页面下载最高分辨率版本。"
+   },
+   "popup_domainSetting_recommendedBadge": {
+      "message": "已应用推荐设置"
+   },
+   "popup_domainSetting_recommendedSectionDisplay": {
+      "message": "显示推荐分区"
+   },
+   "popup_domainSetting_recommendedSectionDisplay_description": {
+      "message": "显示网站推荐的分区候选。"
+   },
+   "popup_domainSetting_reset": {
+      "message": "重置"
+   },
+   "popup_domainSetting_resetSite": {
+      "message": "重置此网站的设置"
+   },
+   "popup_domainSetting_save": {
+      "message": "保存"
+   },
+   "popup_domainSetting_saveFailed": {
+      "message": "保存失败。请稍后再试。"
+   },
+   "popup_domainSetting_scopeHelp": {
+      "message": "适用于 URL 中包含此文本的页面。"
+   },
+   "popup_domainSetting_scopeLabel": {
+      "message": "目标 URL（模式）"
+   },
+   "popup_domainSetting_sectionAutoDetection": {
+      "message": "启用旧版模式（不推荐）"
+   },
+   "popup_domainSetting_sectionAutoDetection_description": {
+      "message": "启用旧版通用自动检测。可能会错误检测分区，因此不推荐使用。"
+   },
+   "popup_domainSetting_sectionDownloadButtonInsertion": {
+      "message": "启用"
+   },
+   "popup_domainSetting_sectionDownloadButtonInsertion_description": {
+      "message": "可指定批量下载和滚动下载的分区范围。仅在显示下载按钮时显示。"
+   },
+   "popup_domainSetting_sectionSettingLoadError": {
+      "message": "无法加载分区设置。"
+   },
+   "popup_domainSetting_sectionSettingLoading": {
+      "message": "正在加载分区设置…"
+   },
+   "popup_domainSetting_sectionShiftUp": {
+      "message": "分区操作按钮位置"
+   },
+   "popup_domainSetting_sectionShiftUp_description": {
+      "message": "选择此网站的分区操作按钮位置。"
+   },
+   "popup_domainSetting_section_detection": {
+      "message": "图片检测"
+   },
+   "popup_domainSetting_section_detection_description": {
+      "message": "设置如何检测图片，用于下载按钮和批量下载目标。不影响拖放下载。"
+   },
+   "popup_domainSetting_section_download": {
+      "message": "下载"
+   },
+   "popup_domainSetting_section_download_button": {
+      "message": "下载按钮"
+   },
+   "popup_domainSetting_section_download_button_description": {
+      "message": "在图片左上角显示下载按钮。"
+   },
+   "popup_domainSetting_section_other": {
+      "message": "拖放下载"
+   },
+   "popup_domainSetting_section_other_description": {
+      "message": "允许通过拖放下载图片。"
+   },
+   "popup_domainSetting_section_postBulk": {
+      "message": "帖子批量下载"
+   },
+   "popup_domainSetting_section_scope": {
+      "message": "目标 URL（模式）"
+   },
+   "popup_domainSetting_section_sectionDownloadButtonInsertion": {
+      "message": "分区"
+   },
+   "popup_domainSetting_section_speed": {
+      "message": "速度"
+   },
+   "popup_domainSetting_showPageSectionButton": {
+      "message": "显示整页分区"
+   },
+   "popup_domainSetting_showPageSectionButton_description": {
+      "message": "在屏幕右上角显示以整个页面为对象的分区操作按钮。"
+   },
+   "popup_domainSetting_speedLabel": {
+      "message": "速度"
+   },
+   "popup_domainSetting_speedUseCommon": {
+      "message": "通用设置"
+   },
+   "popup_domainSetting_speed_description": {
+      "message": "批量下载时，更快的速度会缩短下载间隔。如果下载失败，建议改用中等或更慢的速度。"
+   },
+   "popup_domainSetting_statusDirty": {
+      "message": "有未保存的更改"
+   },
+   "popup_domainSetting_statusError": {
+      "message": "无法保存"
+   },
+   "popup_domainSetting_statusSaved": {
+      "message": "已自动保存"
+   },
+   "popup_domainSetting_statusSaving": {
+      "message": "正在保存…"
+   },
+   "popup_domainSetting_titleSuffix": {
+      "message": " 设置"
+   },
+   "popup_domainSetting_toggleClose": {
+      "message": "关闭站点设置"
+   },
+   "popup_domainSetting_toggleOpen": {
+      "message": "打开站点设置"
+   },
+   "popup_domainSetting_unavailable": {
+      "message": "此页面无法使用站点设置"
+   },
+   "popup_domainSetting_useCommon": {
+      "message": "通用设置"
+   },
+   "popup_domainSetting_useCommonFull": {
+      "message": "使用通用设置"
+   },
+   "popup_dragHint": {
+      "message": "也可以通过拖动下载图片"
+   },
+   "popup_extension_busy": {
+      "message": "请在下载完成后重新启动。"
+   },
+   "popup_extension_manualRecovery": {
+      "message": "无法确认是否可以安全重启。下载完成后，请在扩展程序管理页面重新加载 Grabit，或将其关闭后重新开启。"
+   },
+   "popup_extension_openManager": {
+      "message": "打开扩展程序管理页面"
+   },
+   "popup_extension_restart": {
+      "message": "重新启动 Grabit"
+   },
+   "popup_extension_restartDescription": {
+      "message": "重启 Grabit 以应用更新。请等待下载完成后再操作。"
+   },
+   "popup_extension_restartHelp": {
+      "message": "关于重启"
+   },
+   "popup_extension_restartRequired": {
+      "message": "需要应用更新"
+   },
+   "popup_extension_restartUnconfirmed": {
+      "message": "无法确认是否已重启"
+   },
+   "popup_extension_restarting": {
+      "message": "正在检查重启状态…"
+   },
+   "popup_extension_unavailable": {
+      "message": "正在检查与 Grabit 的连接…"
+   },
+   "popup_hintIconAria": {
+      "message": "提示图标"
+   },
+   "popup_insertButtons_tooltip": {
+      "message": "当前页面上暂时显示下载按钮。"
+   },
+   "popup_insertIconAria": {
+      "message": "插入下载按钮图标"
+   },
+   "popup_limitWarningAria": {
+      "message": "达到上限警告"
+   },
+   "popup_manualInsertCancel": {
+      "message": "停止插入"
+   },
+   "popup_manualSettingReadError": {
+      "message": "无法确认设置。请重新检查。"
+   },
+   "popup_pageBuild_changed": {
+      "message": "请重新加载此页面以应用 Grabit 更新。"
+   },
+   "popup_pageConnection_checking": {
+      "message": "正在检查与页面的连接…"
+   },
+   "popup_pageState_check": {
+      "message": "无法确认页面状态。正在自动检查连接。"
+   },
+   "popup_pageState_retry": {
+      "message": "重新检查页面状态"
+   },
+   "popup_pageState_retryUnchanged": {
+      "message": "已重新检查，但仍无法连接。重新检查不会重新加载页面。"
+   },
+   "popup_proFeatures": {
+      "message": "批量保存"
+   },
+   "popup_scrollDownload": {
+      "message": "滚动下载"
+   },
+   "popup_siteRequest_description": {
+      "message": "将无法保存或不好用的地方告诉开发团队。我们会参考这些请求决定支持哪些网站。"
+   },
+   "popup_siteRequest_detailsLabel": {
+      "message": "详细情况"
+   },
+   "popup_siteRequest_detailsPlaceholder": {
+      "message": "例：商品页面的放大图片被保存为小尺寸"
+   },
+   "popup_siteRequest_doneBody": {
+      "message": "已收到关于 $1 的请求。"
+   },
+   "popup_siteRequest_doneBodyNote": {
+      "message": "我们会参考它决定支持哪些网站。"
+   },
+   "popup_siteRequest_doneNote": {
+      "message": "我们不会单独回复。如需回复，请通过[[设置页面的表单]]发送"
+   },
+   "popup_siteRequest_doneTitle": {
+      "message": "请求已发送"
+   },
+   "popup_siteRequest_emailHelp": {
+      "message": "原则上不回复，但可能会联系您确认情况。如非常希望解决，请填写。"
+   },
+   "popup_siteRequest_emailLabel": {
+      "message": "电子邮箱"
+   },
+   "popup_siteRequest_includeUrl": {
+      "message": "同时发送当前页面的网址"
+   },
+   "popup_siteRequest_issue_bulk": {
+      "message": "无法批量下载"
+   },
+   "popup_siteRequest_issue_button": {
+      "message": "按钮不显示或碍事"
+   },
+   "popup_siteRequest_issue_cannotSave": {
+      "message": "无法保存图片"
+   },
+   "popup_siteRequest_issue_other": {
+      "message": "其他"
+   },
+   "popup_siteRequest_issue_smallImage": {
+      "message": "保存的图片太小"
+   },
+   "popup_siteRequest_issue_wrongImage": {
+      "message": "保存了错误的图片"
+   },
+   "popup_siteRequest_issuesHint": {
+      "message": "可多选"
+   },
+   "popup_siteRequest_issuesLabel": {
+      "message": "遇到的问题"
+   },
+   "popup_siteRequest_optional": {
+      "message": "选填"
+   },
+   "popup_siteRequest_sent": {
+      "message": "已提交此网站的请求"
+   },
+   "popup_siteRequest_submit": {
+      "message": "发送请求"
+   },
+   "popup_siteRequest_title": {
+      "message": "请求支持此网站"
+   },
+   "popup_speedLimited": {
+      "message": "限速"
+   },
+   "popup_usageMayBeCounted": {
+      "message": "无法确认下载是否已开始。使用次数可能已增加。"
+   },
+   "popup_visibility_always": {
+      "message": "始终显示"
+   },
+   "popup_visibility_alwaysAria": {
+      "message": "始终显示下载按钮（所有网站的通用设置）"
+   },
+   "popup_visibility_commonScope": {
+      "message": "所有网站的通用设置"
+   },
+   "popup_visibility_hideOnPage": {
+      "message": "临时隐藏"
+   },
+   "popup_visibility_hideTemporary": {
+      "message": "隐藏按钮"
+   },
+   "popup_visibility_reshow": {
+      "message": "重新显示"
+   },
+   "popup_visibility_siteLabel": {
+      "message": "在 $1 上显示"
+   },
+   "popup_visibility_siteOverrideHint": {
+      "message": "如需在此网站也始终显示按钮，请选择“$1”。"
+   },
+   "popup_visibility_temporary": {
+      "message": "临时显示"
+   },
+   "popup_weeklyUsageLimitReached": {
+      "message": "已达到每周使用限制"
+   },
+   "proOnlyBadge_tooltip": {
+      "message": "适用于 Pro 方案"
+   },
+   "progress_close": {
+      "message": "关闭"
+   },
+   "progress_failure_access_denied": {
+      "message": "被网站拒绝（可能需要登录）"
+   },
+   "progress_failure_network": {
+      "message": "网络错误或超时"
+   },
+   "progress_failure_not_found": {
+      "message": "找不到图片（已删除或网址已变更）"
+   },
+   "progress_failure_other": {
+      "message": "其他错误"
+   },
+   "progress_failure_retry_blocked": {
+      "message": "其他批量下载完成后即可重试。"
+   },
+   "progress_failure_title": {
+      "message": "失败原因"
+   },
+   "progress_failure_unavailable": {
+      "message": "有 $1 项在页面上找不到，无法重试。请重新加载页面后再保存。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_retry_failed": {
+      "message": "重试 $1 项失败的下载",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_speed_label": {
+      "message": "速度：$1"
+   },
+   "progress_speed_limit_body": {
+      "message": "升级到 Pro 可移除速度限制。"
+   },
+   "progress_status_completed_with_failures": {
+      "message": "完成（有失败）"
+   },
+   "progress_status_retrying": {
+      "message": "等待重试"
+   },
+   "progress_total_count": {
+      "message": "/ $1 项",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "progress_upgrade_to_pro": {
+      "message": "升级到 Pro"
+   },
+   "removeDownloadButtons": {
+      "message": "隐藏下载按钮"
+   },
+   "review_prompt_body": {
+      "message": "用一句话告诉我们您目前的使用感受。"
+   },
+   "review_prompt_close": {
+      "message": "关闭"
+   },
+   "review_prompt_concern": {
+      "message": "我仍有顾虑"
+   },
+   "review_prompt_feedback_back": {
+      "message": "返回"
+   },
+   "review_prompt_feedback_cancel": {
+      "message": "取消"
+   },
+   "review_prompt_feedback_error": {
+      "message": "发送失败。请稍后重试。"
+   },
+   "review_prompt_feedback_follow_up_browser_freeze_or_crash": {
+      "message": "浏览器卡住或崩溃"
+   },
+   "review_prompt_feedback_follow_up_bulk_download_failed": {
+      "message": "批量下载失败"
+   },
+   "review_prompt_feedback_follow_up_bulk_download_progress_slow": {
+      "message": "批量或滚动下载时页面变卡"
+   },
+   "review_prompt_feedback_follow_up_bulk_partial_saved": {
+      "message": "只保存了部分图片"
+   },
+   "review_prompt_feedback_follow_up_bulk_too_slow": {
+      "message": "保存耗时太久"
+   },
+   "review_prompt_feedback_follow_up_button_always_visible": {
+      "message": "不需要时按钮仍一直显示"
+   },
+   "review_prompt_feedback_follow_up_button_not_shown": {
+      "message": "下载按钮没有出现"
+   },
+   "review_prompt_feedback_follow_up_conversion_feature_limit": {
+      "message": "JPEG/PNG 转换等 Pro 功能限制不符合需求"
+   },
+   "review_prompt_feedback_follow_up_download_flow_confusing": {
+      "message": "下载流程不清楚"
+   },
+   "review_prompt_feedback_follow_up_download_never_started": {
+      "message": "保存没有开始"
+   },
+   "review_prompt_feedback_follow_up_download_started_but_failed": {
+      "message": "保存开始后中途失败"
+   },
+   "review_prompt_feedback_follow_up_dynamic_image_miss": {
+      "message": "滚动或加载更多图片后没有出现按钮"
+   },
+   "review_prompt_feedback_follow_up_filename_not_preserved": {
+      "message": "文件名与预期不同"
+   },
+   "review_prompt_feedback_follow_up_free_weekly_quota_limit": {
+      "message": "Free 版每周使用次数限制不符合需求"
+   },
+   "review_prompt_feedback_follow_up_image_miss": {
+      "message": "想保存的图片没有出现按钮"
+   },
+   "review_prompt_feedback_follow_up_login_required_site_issue": {
+      "message": "需要登录的网站无法正常工作"
+   },
+   "review_prompt_feedback_follow_up_original_image_not_saved": {
+      "message": "无法保存原尺寸图片"
+   },
+   "review_prompt_feedback_follow_up_other": {
+      "message": "其他"
+   },
+   "review_prompt_feedback_follow_up_page_open_or_button_slow": {
+      "message": "打开页面后，按钮出现得太慢"
+   },
+   "review_prompt_feedback_follow_up_popup_hard_to_use": {
+      "message": "弹窗不好用"
+   },
+   "review_prompt_feedback_follow_up_pricing_unclear": {
+      "message": "价格或 Pro 功能说明不清楚"
+   },
+   "review_prompt_feedback_follow_up_pro_daily_speed_limit": {
+      "message": "每日速度限制不符合需求"
+   },
+   "review_prompt_feedback_follow_up_pro_feature_pricing_unclear": {
+      "message": "不清楚哪些功能属于 Pro"
+   },
+   "review_prompt_feedback_follow_up_pro_limit_too_strict": {
+      "message": "免费方案限制太严格"
+   },
+   "review_prompt_feedback_follow_up_pro_speed_limit": {
+      "message": "批量或滚动下载的速度限制不符合需求"
+   },
+   "review_prompt_feedback_follow_up_saved_image_low_quality": {
+      "message": "保存的图片画质差"
+   },
+   "review_prompt_feedback_follow_up_saved_image_too_small": {
+      "message": "保存了小图片"
+   },
+   "review_prompt_feedback_follow_up_scroll_became_heavy": {
+      "message": "滚动变卡"
+   },
+   "review_prompt_feedback_follow_up_scroll_download_failed": {
+      "message": "滚动下载失败"
+   },
+   "review_prompt_feedback_follow_up_section_bulk_failed": {
+      "message": "所选范围的批量下载失败"
+   },
+   "review_prompt_feedback_follow_up_section_button_intrusive": {
+      "message": "分区操作按钮造成干扰"
+   },
+   "review_prompt_feedback_follow_up_section_button_not_shown": {
+      "message": "分区操作按钮没有出现"
+   },
+   "review_prompt_feedback_follow_up_section_button_wrong_area": {
+      "message": "按钮出现在想选范围以外的位置"
+   },
+   "review_prompt_feedback_follow_up_section_scroll_failed": {
+      "message": "所选范围的滚动下载失败"
+   },
+   "review_prompt_feedback_follow_up_settings_hard_to_understand": {
+      "message": "设置页面不容易理解"
+   },
+   "review_prompt_feedback_follow_up_single_download_failed": {
+      "message": "保存单张图片失败"
+   },
+   "review_prompt_feedback_follow_up_site_settings_limit": {
+      "message": "站点设置数量上限不符合需求"
+   },
+   "review_prompt_feedback_follow_up_site_specific_broken": {
+      "message": "以前可用的网站变得不能用"
+   },
+   "review_prompt_feedback_follow_up_target_button_slow": {
+      "message": "按钮出现得太慢"
+   },
+   "review_prompt_feedback_follow_up_temporary_uninstall": {
+      "message": "现在不需要，或只是暂时移除"
+   },
+   "review_prompt_feedback_follow_up_thumbnail_saved_instead": {
+      "message": "保存了缩略图"
+   },
+   "review_prompt_feedback_follow_up_title": {
+      "message": "请再详细说明一下"
+   },
+   "review_prompt_feedback_follow_up_too_many_clicks": {
+      "message": "需要点击太多次"
+   },
+   "review_prompt_feedback_follow_up_unsupported_site": {
+      "message": "想使用的网站不支持"
+   },
+   "review_prompt_feedback_follow_up_wrong_image_detected": {
+      "message": "不相关的图片出现了按钮"
+   },
+   "review_prompt_feedback_follow_up_wrong_image_saved": {
+      "message": "保存了不同的图片"
+   },
+   "review_prompt_feedback_free_text_hint": {
+      "message": "如果您分享详细信息，一些问题可以在短短一周内得到解决。"
+   },
+   "review_prompt_feedback_next": {
+      "message": "下一步"
+   },
+   "review_prompt_feedback_placeholder": {
+      "message": "告诉我们您遇到困难的页面或您想要改进的地方"
+   },
+   "review_prompt_feedback_problem_site_label": {
+      "message": "发生问题的网站"
+   },
+   "review_prompt_feedback_problem_site_placeholder": {
+      "message": "例：example.com"
+   },
+   "review_prompt_feedback_question": {
+      "message": "有哪些需要改进的地方？\u003Cbr/>请选择最接近的选项。"
+   },
+   "review_prompt_feedback_rate_limited": {
+      "message": "短时间内提交的内容过多。请稍后重试。"
+   },
+   "review_prompt_feedback_reason_bulk_or_scroll_failed": {
+      "message": "批量或滚动下载无法正常工作"
+   },
+   "review_prompt_feedback_reason_download_failed": {
+      "message": "无法保存图片"
+   },
+   "review_prompt_feedback_reason_not_needed_or_limit_other": {
+      "message": "现在不需要、免费限制或其他"
+   },
+   "review_prompt_feedback_reason_not_needed_or_other": {
+      "message": "其他"
+   },
+   "review_prompt_feedback_reason_other": {
+      "message": "其他"
+   },
+   "review_prompt_feedback_reason_pro_limit": {
+      "message": "因为 Pro 功能有使用限制"
+   },
+   "review_prompt_feedback_reason_pro_limit_issue": {
+      "message": "Pro 功能限制不符合需求"
+   },
+   "review_prompt_feedback_reason_saved_result_bad": {
+      "message": "保存的图片太小、画质差或文件名不对"
+   },
+   "review_prompt_feedback_reason_section_feature_issue": {
+      "message": "分区操作按钮或范围选择无法正常工作"
+   },
+   "review_prompt_feedback_reason_single_download_failed": {
+      "message": "无法保存图片"
+   },
+   "review_prompt_feedback_reason_site_not_working": {
+      "message": "想使用的网站无法正常工作"
+   },
+   "review_prompt_feedback_reason_slow": {
+      "message": "运行缓慢、卡顿"
+   },
+   "review_prompt_feedback_reason_slow_or_heavy": {
+      "message": "显示或下载很慢，页面变卡"
+   },
+   "review_prompt_feedback_reason_target_image_button_missing": {
+      "message": "想保存的图片没有出现按钮"
+   },
+   "review_prompt_feedback_reason_ui_hard_to_use": {
+      "message": "按钮或操作不清楚、会干扰"
+   },
+   "review_prompt_feedback_reason_unsupported_site": {
+      "message": "它不支持我想要下载的网站"
+   },
+   "review_prompt_feedback_reason_usability": {
+      "message": "很难用"
+   },
+   "review_prompt_feedback_send_note": {
+      "message": "除您的回答和手动输入的网站信息外，还会发送使用次数、方案、版本等信息。仅在开启使用统计和错误报告时，才会自动附加域名和诊断历史。"
+   },
+   "review_prompt_feedback_sent": {
+      "message": "感谢您的反馈。"
+   },
+   "review_prompt_feedback_submit": {
+      "message": "发送反馈"
+   },
+   "review_prompt_feedback_title": {
+      "message": "我们希望改进，所以请告诉我们"
+   },
+   "review_prompt_later": {
+      "message": "稍后"
+   },
+   "review_prompt_like": {
+      "message": "很喜欢"
+   },
+   "review_prompt_review_button": {
+      "message": "去 Chrome 网上应用店评价"
+   },
+   "review_prompt_thanks_body": {
+      "message": "如果 Grabit 对您有帮助，欢迎在 Chrome 网上应用店留下评价。\u003Cbr/>\u003Cbr/>您的反馈将帮助我们不断改进。"
+   },
+   "review_prompt_thanks_title": {
+      "message": "感谢您！"
+   },
+   "review_prompt_title": {
+      "message": "Grabit 有帮助吗？"
+   },
+   "runningBadge": {
+      "message": "运行中"
+   },
+   "sectionAutomaticDisableFailedNotice": {
+      "message": "无法关闭分区自动检测"
+   },
+   "sectionAutomaticDisabledNotice": {
+      "message": "已关闭分区自动检测"
+   },
+   "sectionBulkBusyNotice": {
+      "message": "另一个下载正在准备或进行中。请等待其完成。"
+   },
+   "sectionBulkCancelledNotice": {
+      "message": "已取消批量下载准备"
+   },
+   "sectionBulkDownloadTitle": {
+      "message": "批量下载"
+   },
+   "sectionBulkDownloadTitleWithCount": {
+      "message": "批量下载（$1 张图片）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionBulkDownloadTitleWithName": {
+      "message": "批量下载：$1（$2 张图片）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "sectionBulkPreparingNotice": {
+      "message": "正在准备批量下载"
+   },
+   "sectionBulkStartFailedNotice": {
+      "message": "无法开始批量下载。请重试。"
+   },
+   "sectionBulkStartTimeoutNotice": {
+      "message": "批量下载准备超时。请重试。"
+   },
+   "sectionBulkTargetChangedNotice": {
+      "message": "区域已更改。请重新选择。"
+   },
+   "sectionBulkUnavailableNotice": {
+      "message": "可保存的图片数量不足。请重新选择区域。"
+   },
+   "sectionButtonPositionDown": {
+      "message": "下移"
+   },
+   "sectionButtonPositionLabel": {
+      "message": "按钮位置（仅此网站）"
+   },
+   "sectionButtonPositionNormal": {
+      "message": "正常"
+   },
+   "sectionButtonPositionUp": {
+      "message": "上移"
+   },
+   "sectionCopyUrls": {
+      "message": "复制图片链接"
+   },
+   "sectionCopyUrlsEmpty": {
+      "message": "没有可复制的图片链接"
+   },
+   "sectionCopyUrlsFailed": {
+      "message": "无法复制图片链接，请重试。"
+   },
+   "sectionCopyUrlsPartial": {
+      "message": "已复制$1个图片链接（$2张图片获取失败）"
+   },
+   "sectionCopyUrlsPreparing": {
+      "message": "正在获取图片链接…"
+   },
+   "sectionCopyUrlsSuccess": {
+      "message": "已复制$1个图片链接"
+   },
+   "sectionCopyUrlsUsage": {
+      "message": "消耗1次批量下载次数"
+   },
+   "sectionDeleteSavedAction": {
+      "message": "删除分区"
+   },
+   "sectionDeleteSavedFailedNotice": {
+      "message": "无法删除分区"
+   },
+   "sectionDeleteSavedNotice": {
+      "message": "分区已删除"
+   },
+   "sectionDisableAutomaticAction": {
+      "message": "关闭分区自动检测"
+   },
+   "sectionDisablePageAction": {
+      "message": "关闭整页分区"
+   },
+   "sectionDisableRecommendedAction": {
+      "message": "关闭推荐分区"
+   },
+   "sectionMenuGeneric": {
+      "message": "分区 · $1项"
+   },
+   "sectionMenuManual": {
+      "message": "指定的分区 · $1项"
+   },
+   "sectionMenuPage": {
+      "message": "整个页面 · $1项"
+   },
+   "sectionMenuRecommended": {
+      "message": "推荐分区 · $1项"
+   },
+   "sectionMenuRemember": {
+      "message": "记住此分区"
+   },
+   "sectionMenuRememberRepeated": {
+      "message": "同时记住相同格式的分区"
+   },
+   "sectionMenuSaved": {
+      "message": "已记住的分区 · $1项"
+   },
+   "sectionMenuScroll": {
+      "message": "滚动下载"
+   },
+   "sectionOutlineToggle": {
+      "message": "分区操作（固定轮廓）"
+   },
+   "sectionPageDisableFailedNotice": {
+      "message": "无法关闭整页分区"
+   },
+   "sectionPageDisabledNotice": {
+      "message": "已关闭整页分区"
+   },
+   "sectionRecommendedDisableFailedNotice": {
+      "message": "无法关闭推荐分区"
+   },
+   "sectionRecommendedDisabledNotice": {
+      "message": "已关闭推荐分区"
+   },
+   "sectionSavedDetailsHide": {
+      "message": "隐藏详情"
+   },
+   "sectionSavedDetailsShow": {
+      "message": "显示详情"
+   },
+   "sectionSavedDetailsTitle": {
+      "message": "保存时信息"
+   },
+   "sectionSavedPageYLabel": {
+      "message": "页面位置"
+   },
+   "sectionSavedPathLabel": {
+      "message": "保存的路径"
+   },
+   "sectionSavedPathUnavailable": {
+      "message": "保存此分区时未记录路径。"
+   },
+   "sectionSavedPositionUnavailable": {
+      "message": "保存此分区时未记录位置和大小。"
+   },
+   "sectionSavedRepeatModeLabel": {
+      "message": "相同格式的分区"
+   },
+   "sectionSavedSectionsEmpty": {
+      "message": "没有已保存的分区。"
+   },
+   "sectionSavedSectionsTitle": {
+      "message": "已保存的分区"
+   },
+   "sectionSavedSingleModeLabel": {
+      "message": "选中的分区"
+   },
+   "sectionSavedSiteRootPath": {
+      "message": "整个网站"
+   },
+   "sectionSavedSizeLabel": {
+      "message": "大小"
+   },
+   "sectionScrollDownloadTitleWithCount": {
+      "message": "自动滚动批量下载（$1 张图片）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionScrollDownloadTitleWithCountNoBeta": {
+      "message": "自动滚动批量下载（$1 张图片）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "sectionShiftUpDisable": {
+      "message": "恢复默认位置"
+   },
+   "sectionShiftUpEnable": {
+      "message": "上移显示（仅此网站）"
+   },
+   "sectionTemporarilyHide": {
+      "message": "隐藏 10 秒"
+   },
+   "settingOperationAcceptCurrent": {
+      "message": "确认当前设置并继续"
+   },
+   "settingOperationCapacityError": {
+      "message": "无法准备保存设置。请重启浏览器，然后重新打开设置。"
+   },
+   "settingOperationCheckCurrent": {
+      "message": "检查当前设置"
+   },
+   "settingOperationCurrentRead": {
+      "message": "已读取最新设置。请检查后继续。"
+   },
+   "settingOperationDurability": {
+      "message": "设置已保存，但无法确认保存结果记录。"
+   },
+   "settingOperationInherited": {
+      "message": "继承（父级或通用设置）"
+   },
+   "settingOperationLegacy": {
+      "message": "请更新扩展程序以确认保存结果。"
+   },
+   "settingOperationNoEntries": {
+      "message": "没有网站专用设置。"
+   },
+   "settingOperationOff": {
+      "message": "关闭"
+   },
+   "settingOperationOn": {
+      "message": "开启"
+   },
+   "settingOperationPartial": {
+      "message": "仅部分设置已生效。"
+   },
+   "settingOperationPending": {
+      "message": "正在保存设置。"
+   },
+   "settingOperationPrepareError": {
+      "message": "无法准备保存设置。请重试。"
+   },
+   "settingOperationPreparing": {
+      "message": "正在准备保存…"
+   },
+   "settingOperationReadError": {
+      "message": "无法确认最新设置。请重试。"
+   },
+   "settingOperationReload": {
+      "message": "重新读取设置"
+   },
+   "settingOperationReloadDiscard": {
+      "message": "重新读取会丢弃未保存的编辑。"
+   },
+   "settingOperationRetry": {
+      "message": "重试"
+   },
+   "settingOperationUnknown": {
+      "message": "无法确认保存结果。"
+   },
+   "settingOperationVideoButton": {
+      "message": "视频下载按钮"
+   },
+   "siteOverride_followsCommon": {
+      "message": "跟随通用设置"
+   },
+   "siteOverride_followsParent": {
+      "message": "继承自 $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "siteOverride_onlyThisSite": {
+      "message": "仅此网站"
+   },
+   "siteOverride_resetToCommon": {
+      "message": "恢复通用设置"
+   },
+   "siteOverride_resetToInherited": {
+      "message": "恢复继承"
+   },
+   "siteSettingStartOpenSettings": {
+      "message": "打开设置"
+   },
+   "siteSettingStartPending": {
+      "message": "正在保存设置。保存完成后请重新检查。"
+   },
+   "siteSettingStartReadError": {
+      "message": "无法读取设置。请重新检查状态。"
+   },
+   "siteSettingStartRecheck": {
+      "message": "重新检查状态"
+   },
+   "siteSettingStartTitle": {
+      "message": "请确认设置"
+   },
+   "siteSettingStartUnknown": {
+      "message": "无法确认设置的保存结果。请打开设置检查当前状态。"
+   },
+   "small": {
+      "message": "小"
+   },
+   "stopAutoScrollDownload": {
+      "message": "停止"
+   },
+   "stopBulkDownload": {
+      "message": "停止"
+   },
+   "title": {
+      "message": "一键图片下载器 - Grabit"
+   },
+   "tryTomorrow": {
+      "message": "继续免费逐张保存"
+   },
+   "uiThemeDark": {
+      "message": "深色"
+   },
+   "uiThemeLabel": {
+      "message": "显示主题"
+   },
+   "uiThemeLight": {
+      "message": "浅色"
+   },
+   "uiThemeLoadError": {
+      "message": "无法加载主题。"
+   },
+   "uiThemeLoading": {
+      "message": "正在加载主题…"
+   },
+   "uiThemeRetry": {
+      "message": "重试"
+   },
+   "uiThemeSaveError": {
+      "message": "无法保存，请重新选择。"
+   },
+   "uiThemeTitle": {
+      "message": "主题"
+   },
+   "ui_pin_step1": {
+      "message": "打开浏览器右上角的扩展程序菜单"
+   },
+   "ui_pin_step2": {
+      "message": "点击 Grabit 旁边的固定图标"
+   },
+   "unlimitedNow": {
+      "message": "无限制（Pro 方案）"
+   },
+   "upgradeNow": {
+      "message": "查看方案"
+   },
+   "usageLabel": {
+      "message": "批量下载用量"
+   }
+}

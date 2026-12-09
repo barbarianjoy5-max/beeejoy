@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.js": "/main.js",
+    "content_script.js": "/content_script.js",
+    "main_world_bridge.js": "/main_world_bridge.js",
+    "background_script.js": "/background_script.js",
+    "options.js": "/options.js",
+    "offscreen.js": "/offscreen.js",
+    "index.html": "/index.html"
+  },
+  "entrypoints": [
+    "main.js"
+  ]
+}

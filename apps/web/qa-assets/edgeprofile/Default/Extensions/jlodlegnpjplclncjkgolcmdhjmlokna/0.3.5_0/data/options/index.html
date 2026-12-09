@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Options Page :: Download with Free Download Manager</title>
+  <link rel="stylesheet" type="text/css" href="index.css">
+  <meta charset="utf-8">
+  <meta name="description" content="Free Download Manager accelerates all types of downloads (files, video, torrents). It's a smart and fast internet download manager for Windows and macOS.">
+</head>
+
+<body>
+  <div class="grid">
+    <span>Executable</span>
+    <input type="text" id="executable">
+    <span></span>
+    <span class="note">Absolute path of the Free Download Manager</span>
+    <span>Arguments</span>
+    <input type="text" id="args">
+    <span class="hidden">Remote Server</span>
+    <input class="hidden" type="text" id="remote">
+    <span></span>
+    <span class="note">The keywords that you can pass to the Free Download Manager include <code>[URL]</code> (URL of the source, whether it be an image, video, audio, or hyperlink), <code>[REFERRER]</code> (URL of the webpage that contains the source), <code>[USERAGENT]</code> (the user-agent string), <code>[FILENAME]</code> (the name of the file detected from the source, or an empty string if no filename was detected), and <code>[DISK]</code> (the absolute path of the detected file on the user's disk, or an empty string if no filename was detected).</span>
+    <span></span>
+    <pre class="note">
+fdm.exe [-fs] [-url=]url1 [-url=]url2 ...
+
+-fs - force silent mode.
+If url contains spaces it should be in quotes.
+
+Example:
+fdm.exe -fs "http://site.com/read me.txt"</pre>
+    <input type="checkbox" id="batch">
+    <label for="batch">Batch mode</label>
+    <span></span>
+    <span class="note">When sending multiple links to the external download manager, the extension has two options: send all links at once or send them one by one with a delay.</span>
+    <label for="delay">Delay</label>
+    <input type="number" id="delay" min=50>
+    <span></span>
+    <span class="note">If the "Batch mode" is disabled, this milliseconds delay applies between sending multiple jobs to the Free Download Manager.</span>
+  </div>
+
+  <h1>Context Menu</h1>
+  <table style="margin-top: 10px;">
+    <colgroup>
+      <col width="24">
+      <col>
+    </colgroup>
+    <tbody>
+      <tr>
+        <td><input type="checkbox" id="context.open-link"></td>
+        <td><label for="context.open-link">Display "Download Link" context menu item</label></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" id="context.open-video"></td>
+        <td><label for="context.open-video">Display "Download Media" context menu item</label></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" id="context.grab"></td>
+        <td><label for="context.grab">Display "Download all Links" context menu item</label></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" id="context.extract"></td>
+        <td><label for="context.extract">Display "Extract Links from Selection" context menu item</label></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h1>Mime Type</h1>
+  <p>
+    Exclude the following <a href="https://developer.mozilla.org/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Complete_list_of_MIME_types">mime-types</a> when integration is enabled (When the browser action's button is active, downloading files with the following mime-types are not being interrupted by this extension)
+
+    <textarea style="width: 100%" rows="3" id="mimes"></textarea>
+  </p>
+  <p>
+    <h1>Interrupt</h1>
+    <textarea style="width: 100%" rows="3" id="whitelist" placeholder="e.g.: google.com, bing.com"></textarea>
+    <p class="note">A comma-separated list of hostnames to interrupt the built-in download manager only if the extension's interruption mode is active from the browser action button. If the list is not empty, only download requests from these hostnames will be automatically interrupted. Use the right-click context menu to send a job to the Free Download Manager for all other hostnames. You must include the link's hostname, not the page's hostname for this list to work.</p>
+  </p>
+
+  <p>
+    <button id="test">Test Page</button> - <button id="reset">Reset</button>
+    <button id="support">Support Development</button> - <button id="save">Save Options</button>
+    <span id="status"></span>
+  </p>
+
+  <script src="index.js"></script>
+</body>
+</html>

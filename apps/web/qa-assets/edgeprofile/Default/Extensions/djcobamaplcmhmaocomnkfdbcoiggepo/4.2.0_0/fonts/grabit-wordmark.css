@@ -1,0 +1,3 @@
+/* Grabitのワードマーク用フォント。Lato Blackを「Grabit」の6文字に絞った別名版（OFL-Lato.txt）。
+   生成元: shared/brand/fonts/Lato-Black.woff → scripts/brand/export_brand_assets.py */
+@font-face{font-family:'Grabit Wordmark';src:url('grabit-wordmark.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
