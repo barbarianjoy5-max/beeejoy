@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --test tests/",
+    "test:download": "node --test tests/url-validation.test.mjs"
   },
   "dependencies": {
     "@insforge/sdk": "^1.5.2",

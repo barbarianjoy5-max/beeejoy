@@ -1,131 +1,229 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/insforge-server";
-import { validateUp4EverUrl } from "@/lib/external-download";
-import { DownloadProvider } from "@/lib/types";
+import { detectExternalProvider, validateExternalDownloadUrl } from "@/lib/external-download";
+import { getApprovedExternalHosts } from "@/lib/download/approved-hosts";
+import { getProviderLabel } from "@/lib/download/providers";
+import type { DownloadCandidate, ResolvedDownload } from "@/lib/download/resolve";
+import {
+  DEFAULT_INSFORGE_BUCKET,
+  loadDownloadCandidates,
+  logEstimatedEgress,
+  orderDownloadCandidates,
+  resolveCandidateUrl,
+  resolveFirstAvailable,
+} from "@/lib/download/resolve";
+import { checkDownloadRateLimit, getClientKey } from "@/lib/download/rate-limit";
+
+export const dynamic = "force-dynamic";
 
 interface RouteParams {
   params: Promise<{ slug: string }>;
 }
 
-async function getDownloadUrlForSource(adminDb: any, source: any): Promise<string | null> {
-  const config = source.config || {};
-  const provider = source.provider as DownloadProvider;
-
-  try {
-    switch (provider) {
-      case "insforge_storage": {
-        const { bucket, path } = config;
-        if (!bucket || !path) return null;
-        const { data, error } = await adminDb.storage.from(bucket).createSignedUrl(path, 60);
-        if (error || !data?.signedUrl) return null;
-        return data.signedUrl;
-      }
-
-      case "vercel_blob": {
-        const { blob_url } = config;
-        if (!blob_url) return null;
-        return blob_url;
-      }
-
-      case "google_drive": {
-        const { file_id } = config;
-        if (!file_id) return null;
-        return `https://drive.google.com/uc?export=download&id=${file_id}`;
-      }
-
-      case "mega": {
-        const { file_id, file_key } = config;
-        if (!file_id || !file_key) return null;
-        return `https://mega.nz/file/${file_id}#${file_key}`;
-      }
-
-      case "pixeldrain": {
-        const { file_id } = config;
-        if (!file_id) return null;
-        return `https://pixeldrain.com/api/file/${file_id}`;
-      }
-
-      case "gofile": {
-        const { file_id } = config;
-        if (!file_id) return null;
-        return `https://gofile.io/d/${file_id}`;
-      }
-
-      case "up4ever": {
-        const { file_code, public_url } = config;
-        if (public_url) {
-          const validated = validateUp4EverUrl(public_url);
-          if (validated) return validated;
-        }
-        if (file_code) {
-          return `https://up4ever.net/${file_code}`;
-        }
-        return null;
-      }
-
-      case "custom_url": {
-        const { url } = config;
-        if (!url) return null;
-        try {
-          new URL(url);
-          return url;
-        } catch {
-          return null;
-        }
-      }
-
-      default:
-        return null;
-    }
-  } catch (err) {
-    console.error(`Error getting download URL for ${provider}:`, err);
-    return null;
-  }
+interface ResolvedProductDownload {
+  resolved: ResolvedDownload;
+  candidate: DownloadCandidate | null;
+  via: "source" | "legacy_metadata" | "release";
 }
 
-async function logEgress(adminDb: any, source: any, productId: string, fileSizeBytes: number | null) {
-  if (!fileSizeBytes || fileSizeBytes <= 0) return;
-  
-  try {
-    const config = source.config || {};
-    const bucket = config.bucket || "product-files";
-    const path = config.path || "unknown";
-    
-    // Call the database function to log egress
-    await adminDb.database.rpc("log_storage_egress", {
-      p_bucket_name: bucket,
-      p_object_path: path,
-      p_bytes_transferred: fileSizeBytes,
-      p_product_id: productId,
-      p_download_source_id: source.id,
-      p_user_agent: "download-handler",
-      p_referrer: "web"
-    });
-  } catch (err) {
-    console.warn("Failed to log storage egress:", err);
-  }
+function noStoreJson(body: Record<string, unknown>, status = 200): NextResponse {
+  return NextResponse.json(body, {
+    status,
+    headers: {
+      "Cache-Control": "no-store, max-age=0",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
 }
 
-async function checkFreeDownloadPaused(adminDb: any): Promise<boolean> {
+function noStoreRedirect(url: string, status = 302): NextResponse {
+  return NextResponse.redirect(url, {
+    status,
+    headers: { "Cache-Control": "no-store, max-age=0" },
+  });
+}
+
+/** NextResponse.redirect requires an absolute URL. */
+function absoluteUrl(req: NextRequest, path: string): string {
+  return new URL(path, req.url).toString();
+}
+
+/** Sends the visitor back to the product page with a reason instead of raw JSON. */
+function productPageUrl(slug: string, code: string): string {
+  return `/products/${encodeURIComponent(slug)}?download=${encodeURIComponent(code)}`;
+}
+
+function productPageRedirect(req: NextRequest, slug: string, code: string): NextResponse {
+  return noStoreRedirect(absoluteUrl(req, productPageUrl(slug, code)));
+}
+
+async function getFreeDownloadPauseState(
+  adminDb: any
+): Promise<{ isPaused: boolean; reason: string | null }> {
   try {
     const { data, error } = await adminDb.database
       .from("free_download_controls")
-      .select("is_paused")
+      .select("is_paused, pause_reason")
       .limit(1)
-      .single();
-    if (error || !data) return false;
-    return data.is_paused === true;
+      .maybeSingle();
+    if (error || !data) return { isPaused: false, reason: null };
+    return {
+      isPaused: data.is_paused === true,
+      reason:
+        typeof data.pause_reason === "string" && data.pause_reason.trim()
+          ? data.pause_reason.trim()
+          : null,
+    };
   } catch {
-    return false;
+    return { isPaused: false, reason: null };
   }
 }
 
+/**
+ * Best known package size for a product. Used as the ESTIMATE recorded for
+ * legacy external links, which carry no size of their own. Returns null when
+ * nothing is known, in which case no estimated egress is recorded.
+ */
+async function loadKnownPackageBytes(adminDb: any, product: any): Promise<number | null> {
+  const metadata = product.metadata || {};
+  const fromMetadata = Number(
+    metadata.file_size_bytes ?? metadata.file_size ?? metadata.package_size_bytes
+  );
+  if (Number.isFinite(fromMetadata) && fromMetadata > 0) return Math.round(fromMetadata);
+
+  const { data: release, error } = await adminDb.database
+    .from("software_releases")
+    .select("file_size_bytes")
+    .eq("product_id", product.id)
+    .eq("is_active", true)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error || !release) return null;
+  const size = Number(release.file_size_bytes);
+  return Number.isFinite(size) && size > 0 ? Math.round(size) : null;
+}
+
+/**
+ * Resolves the download for a product through the configured sources first, then
+ * the legacy metadata fields, then the legacy release table. Keeping the legacy
+ * branches last is what preserves every pre-existing Up4ever product.
+ */
+async function resolveProductDownload(
+  adminDb: any,
+  product: any,
+  preferredSourceId?: string | null
+): Promise<ResolvedProductDownload | null> {
+  const candidates = await loadDownloadCandidates(adminDb, product.id);
+  const ordered = orderDownloadCandidates(candidates, preferredSourceId);
+
+  if (ordered.length > 0) {
+    const { resolved } = await resolveFirstAvailable(adminDb, ordered);
+    if (resolved) {
+      const candidate = ordered.find((item) => item.id === resolved.sourceId) || null;
+      return { resolved, candidate, via: "source" };
+    }
+  }
+
+  const metadata = product.metadata || {};
+
+  if (
+    typeof metadata.up4ever_public_url === "string" ||
+    typeof metadata.external_download_url === "string"
+  ) {
+    // Both legacy keys are tried in priority order: the Up4ever-specific key
+    // first (older records), then the generic key written by newer code. Both
+    // are checked against the same approved-host list the seller API uses, so
+    // an admin-approved host saved through the seller form still downloads.
+    const approvedHosts = await getApprovedExternalHosts(adminDb);
+    const legacyUrls = [
+      validateExternalDownloadUrl(metadata.up4ever_public_url, approvedHosts),
+      validateExternalDownloadUrl(metadata.external_download_url, approvedHosts),
+    ];
+    const legacyUrl = legacyUrls.find((value): value is string => Boolean(value));
+
+    if (legacyUrl) {
+      const provider = detectExternalProvider(legacyUrl);
+      return {
+        via: "legacy_metadata",
+        candidate: null,
+        resolved: {
+          url: legacyUrl,
+          provider,
+          sourceId: null,
+          displayName:
+            provider === "custom_url"
+              ? "External link (legacy)"
+              : `${getProviderLabel(provider)} (legacy link)`,
+          estimatedBytes: await loadKnownPackageBytes(adminDb, product),
+        },
+      };
+    }
+  }
+
+  const { data: release, error: relErr } = await adminDb.database
+    .from("software_releases")
+    .select("storage_path, file_size_bytes")
+    .eq("product_id", product.id)
+    .eq("is_active", true)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (!relErr && release?.storage_path) {
+    const releaseCandidate: DownloadCandidate = {
+      id: `release:${product.id}`,
+      provider: "insforge_storage",
+      displayName: "InsForge Storage release",
+      priority: 100,
+      isPrimary: false,
+      fileSizeBytes: release.file_size_bytes ?? null,
+      config: { bucket: DEFAULT_INSFORGE_BUCKET, path: release.storage_path },
+      directDownloadUrl: null,
+    };
+    const url = await resolveCandidateUrl(adminDb, releaseCandidate);
+    if (url) {
+      return {
+        via: "release",
+        candidate: releaseCandidate,
+        resolved: {
+          url,
+          provider: "insforge_storage",
+          sourceId: null,
+          displayName: releaseCandidate.displayName,
+          estimatedBytes: release.file_size_bytes ?? null,
+        },
+      };
+    }
+  }
+
+  return null;
+}
+
 export async function GET(req: NextRequest, { params }: RouteParams) {
+  return handleDownload(req, params, false);
+}
+
+export async function HEAD(req: NextRequest, { params }: RouteParams) {
+  return handleDownload(req, params, true);
+}
+
+async function handleDownload(
+  req: NextRequest,
+  params: RouteParams["params"],
+  isHead: boolean
+) {
   try {
     const { slug } = await params;
     if (!slug) {
-      return NextResponse.json({ error: "Product slug is required" }, { status: 400 });
+      return noStoreJson({ error: "Product slug is required" }, 400);
     }
+
+    const { searchParams } = new URL(req.url);
+    const isProbe = searchParams.get("probe") === "1";
+    const wantsJson = isProbe || searchParams.get("format") === "json";
+    const preferredSourceId = searchParams.get("source");
 
     const adminDb = getAdminClient();
 
@@ -136,109 +234,88 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
       .maybeSingle();
 
     if (prodErr || !product) {
-      return NextResponse.json({ error: "Product not found" }, { status: 404 });
+      return wantsJson
+        ? noStoreJson({ status: "not_found", error: "Product not found" }, 404)
+        : productPageRedirect(req, slug, "not_found");
     }
 
     if (product.status !== "published") {
-      return NextResponse.json(
-        { error: "This product is not currently available for download" },
-        { status: 404 }
-      );
+      return wantsJson
+        ? noStoreJson({ status: "unavailable", error: "This product is not available" }, 404)
+        : productPageRedirect(req, slug, "unavailable");
     }
 
     if (product.product_type !== "free") {
-      return NextResponse.json(
-        { error: "Access denied. Premium software must be ordered through WhatsApp." },
-        { status: 403 }
+      return wantsJson
+        ? noStoreJson(
+            { status: "forbidden", error: "Premium software must be ordered through the seller." },
+            403
+          )
+        : productPageRedirect(req, slug, "premium");
+    }
+
+    const pauseState = await getFreeDownloadPauseState(adminDb);
+    if (pauseState.isPaused) {
+      const reason = pauseState.reason || "Free downloads are temporarily paused. Please try again later.";
+      return wantsJson
+        ? noStoreJson({ status: "paused", paused: true, error: reason }, 503)
+        : productPageRedirect(req, slug, "paused");
+    }
+
+    // Throttle before touching providers or signing storage URLs: resolution is
+    // the expensive part, so probes and already-throttled clients must not reach it.
+    const limit = checkDownloadRateLimit(getClientKey(req));
+    if (!limit.allowed) {
+      return noStoreJson(
+        {
+          status: "rate_limited",
+          error: "Too many downloads from this connection. Please try again shortly.",
+          retry_after_seconds: limit.retryAfterSeconds,
+        },
+        429
       );
     }
 
-    // Check if free downloads are paused
-    const isPaused = await checkFreeDownloadPaused(adminDb);
-    if (isPaused) {
-      return NextResponse.json(
-        { error: "Free downloads are temporarily paused. Please try again later." },
-        { status: 503 }
-      );
-    }
+    const resolved = await resolveProductDownload(adminDb, product, preferredSourceId);
 
-    // 1. Get download sources from new table (primary first, then by priority)
-    // Use the public function that excludes config (no credentials exposed)
-    const { data: sources, error: sourcesErr } = await adminDb.database.rpc(
-      "get_product_download_sources_public",
-      { p_product_id: product.id }
-    );
-
-    if (!sourcesErr && sources && sources.length > 0) {
-      // Try each source in priority order
-      for (const source of sources) {
-        // For URL generation, we need config - fetch it securely using admin client
-        const { data: fullSource, error: fullSourceErr } = await adminDb.database
-          .from("product_download_sources")
-          .select("config")
-          .eq("id", source.id)
-          .single();
-        
-        if (fullSourceErr || !fullSource) continue;
-        
-        const sourceWithConfig = { ...source, config: fullSource.config };
-        const downloadUrl = await getDownloadUrlForSource(adminDb, sourceWithConfig);
-        
-        if (downloadUrl) {
-          // Log successful download source usage and egress
-          console.log(`Download from ${source.provider} (${source.display_name}) for product ${slug}`);
-          await logEgress(adminDb, sourceWithConfig, product.id, source.file_size_bytes);
-          return NextResponse.redirect(downloadUrl, 302);
-        }
+    if (isProbe) {
+      if (!resolved) {
+        return noStoreJson({ status: "unavailable", error: "No download package attached" }, 404);
       }
+      return noStoreJson({
+        status: "available",
+        provider: resolved.resolved.provider,
+        display_name: resolved.resolved.displayName,
+        via: resolved.via,
+        estimated_bytes: resolved.resolved.estimatedBytes,
+        download_url: `/api/download/${encodeURIComponent(slug)}${
+          preferredSourceId ? `?source=${encodeURIComponent(preferredSourceId)}` : ""
+        }`,
+      });
     }
 
-    // 2. Fallback to legacy metadata fields (for backward compatibility)
-    const metadata = product.metadata || {};
-
-    if (metadata.up4ever_public_url && typeof metadata.up4ever_public_url === "string") {
-      const validated = validateUp4EverUrl(metadata.up4ever_public_url);
-      if (validated) {
-        return NextResponse.redirect(validated, 302);
-      }
+    if (!resolved) {
+      return wantsJson
+        ? noStoreJson({ status: "unavailable", error: "No download package attached" }, 404)
+        : productPageRedirect(req, slug, "unavailable");
     }
 
-    const externalUrl = validateUp4EverUrl(metadata.external_download_url || "");
-    if (externalUrl) {
-      return NextResponse.redirect(externalUrl, 302);
+    // Egress is recorded as an ESTIMATE from the stored package size before the
+    // browser is handed to the provider; bytes actually transferred are not
+    // observable from here. HEAD probes are link checks, not transfers.
+    if (!isHead) {
+      await logEstimatedEgress(adminDb, {
+        productId: product.id,
+        candidate: resolved.candidate,
+        resolved: resolved.resolved,
+        bytes: resolved.resolved.estimatedBytes,
+        req,
+      });
     }
 
-    // 3. Fallback to software_releases table (InsForge Storage)
-    const { data: release, error: relErr } = await adminDb.database
-      .from("software_releases")
-      .select("storage_path")
-      .eq("product_id", product.id)
-      .eq("is_active", true)
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-    if (!relErr && release && release.storage_path) {
-      const { data: signedData, error: signErr } = await adminDb.storage
-        .from("software-packages")
-        .createSignedUrl(release.storage_path, 60);
-
-      if (!signErr && signedData?.signedUrl) {
-        // Log egress for legacy downloads too
-        await logEgress(adminDb, { config: { bucket: "software-packages", path: release.storage_path } }, product.id, null);
-        return NextResponse.redirect(signedData.signedUrl, 302);
-      }
-    }
-
-    return NextResponse.json(
-      { error: "No download package is currently attached to this product" },
-      { status: 404 }
-    );
+    return noStoreRedirect(resolved.resolved.url);
   } catch (err: any) {
     console.error("Download route error:", err);
-    return NextResponse.json(
-      { error: err?.message || "Internal server error" },
-      { status: 500 }
-    );
+    return noStoreJson({ error: err?.message || "Internal server error" }, 500);
   }
 }

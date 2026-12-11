@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useMemo, useState, useCallback } from "react";
 import { useAuth, getClientAccessToken } from "../../../lib/auth-context";
 import { insforge } from "../../../lib/insforge";
 import { Product, Vendor, formatPrice } from "../../../lib/types";
 import { getYouTubeEmbedUrl } from "../../../lib/youtube";
 import { compressImageToWebP } from "../../../lib/image-compress";
+import { validateDownloadUrl } from "../../../lib/download/url-validation";
 import {
   Package,
   Upload,
@@ -118,6 +119,15 @@ export default function SellerDashboardPage() {
   const [zipUploadProgress, setZipUploadProgress] = useState<number | null>(null);
   const [externalDownloadUrl, setExternalDownloadUrl] = useState("");
   const [existingThumbnailUrl, setExistingThumbnailUrl] = useState<string | null>(null);
+
+  // Live structural check (HTTPS, credentials, private hosts, malformed URLs) so
+  // the seller sees a problem before submitting. Host approval is decided by the
+  // API, which also knows the admin-managed hosts, so an unapproved-but-valid
+  // host is only warned about here, never blocked client-side.
+  const externalUrlCheck = useMemo(
+    () => (externalDownloadUrl.trim() ? validateDownloadUrl(externalDownloadUrl) : null),
+    [externalDownloadUrl]
+  );
 
   // Profile edit state
   const [profileStoreName, setProfileStoreName] = useState("");
@@ -462,6 +472,7 @@ export default function SellerDashboardPage() {
     setZipFile(null);
     setZipUploadProgress(null);
     setExistingThumbnailUrl(null);
+    setExternalDownloadUrl("");
   };
 
   // Start edit product
@@ -505,6 +516,11 @@ export default function SellerDashboardPage() {
     setImagePreview(null);
     setZipFile(null);
     setZipUploadProgress(null);
+    // Pre-fill the existing link: the PUT handler rewrites the field from the
+    // form, so leaving it blank used to silently drop a working download link.
+    setExternalDownloadUrl(
+      prod.metadata?.external_download_url || prod.metadata?.up4ever_public_url || ""
+    );
     setActiveTab("upload");
   };
 
@@ -2088,7 +2104,7 @@ export default function SellerDashboardPage() {
                 />
                 <p className="mt-1 text-[11px] text-zinc-500">
                   {productType === "free"
-                    ? "Required .zip file for Free software. Uploaded to Up4ever for 1-click downloads. Max 500 MB."
+                    ? "Required .zip file for Free software. Uploaded to the configured download host (Up4ever by default) for 1-click downloads. Max 500 MB."
                     : "Optional for Premium (deliverable via WhatsApp)."}
                 </p>
                 {zipFile && (
@@ -2108,21 +2124,44 @@ export default function SellerDashboardPage() {
                 )}
               </div>
 
-              {/* UP4EVER Download Link */}
+              {/* External Download Link (any approved host, Up4ever included) */}
               <div>
                 <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-                  UP4EVER Download Link <span className="text-zinc-500 text-[11px]">(Optional)</span>
+                  External Download Link <span className="text-zinc-500 text-[11px]">(Optional)</span>
                 </label>
                 <input
                   type="url"
                   value={externalDownloadUrl}
                   onChange={(e) => setExternalDownloadUrl(e.target.value)}
-                  placeholder="Paste your UP4EVER download page URL here."
-                  className="block w-full text-xs rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-zinc-100 placeholder-zinc-500 focus:border-amber-500 focus:outline-none"
+                  placeholder="https://drive.google.com/... or https://www.up-4ever.net/... (any approved host)"
+                  className={`block w-full text-xs rounded-lg border bg-zinc-950 px-3 py-2 text-zinc-100 placeholder-zinc-500 focus:outline-none ${
+                    externalUrlCheck && !externalUrlCheck.ok && externalUrlCheck.code !== "host_not_approved"
+                      ? "border-rose-500/60 focus:border-rose-500"
+                      : "border-zinc-700 focus:border-amber-500"
+                  }`}
                 />
-                <p className="mt-1 text-[11px] text-zinc-500">
-                  Optional. If provided, this link will be used for product downloads instead of the uploaded package.
-                </p>
+                {externalUrlCheck && !externalUrlCheck.ok ? (
+                  <p
+                    className={`mt-1 text-[11px] leading-relaxed ${
+                      externalUrlCheck.code === "host_not_approved" ? "text-amber-400" : "text-rose-400"
+                    }`}
+                  >
+                    {externalUrlCheck.message}
+                    {externalUrlCheck.code === "host_not_approved" && (
+                      <>
+                        {" "}
+                        If this host is not one of the built-in providers it must be approved by an admin
+                        (Admin → Download Operations → Approved download hosts) before the link is accepted.
+                      </>
+                    )}
+                  </p>
+                ) : (
+                  <p className="mt-1 text-[11px] text-zinc-500">
+                    Accepts any HTTPS link from a supported provider (Google Drive, Dropbox, Pixeldrain, MEGA,
+                    Gofile, OneDrive, MediaFire, Up4ever) or any host an admin has approved. If provided, this
+                    link is used for downloads instead of the uploaded package.
+                  </p>
+                )}
               </div>
             </div>
 

@@ -24,12 +24,28 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+// The download route redirects back here with ?download=<code> when it cannot
+// hand the visitor to a file (paused, missing package, premium, throttled).
+const DOWNLOAD_NOTICES: Record<string, string> = {
+  not_found: "We couldn't find that software. It may have been removed.",
+  unavailable: "This download isn't available right now. Please try again later.",
+  premium: "Premium software is delivered directly by the seller.",
+  paused: "Free downloads are temporarily paused. Please try again later.",
+  rate_limited: "Too many download attempts from your connection. Please wait a moment.",
+};
+
 export default function ProductDetailPage({ params }: PageProps) {
   const { slug } = use(params);
   const [product, setProduct] = useState<Product | null>(null);
   const [categoryName, setCategoryName] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("download");
+    if (code && DOWNLOAD_NOTICES[code]) setDownloadNotice(DOWNLOAD_NOTICES[code]);
+  }, []);
 
   useEffect(() => {
     async function loadProduct() {
@@ -301,6 +317,12 @@ export default function ProductDetailPage({ params }: PageProps) {
               {/* Free Direct Download */}
               {isFree ? (
                 <div className="space-y-4">
+                  {downloadNotice && (
+                    <div className="flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-[11px] text-amber-200">
+                      <AlertCircle className="h-4 w-4 shrink-0 text-amber-400" />
+                      <span>{downloadNotice}</span>
+                    </div>
+                  )}
                   <a
                     href={`/api/download/${product.slug}`}
                     className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3.5 text-xs font-bold text-zinc-950 hover:bg-emerald-400 shadow-lg shadow-emerald-500/20 transition-all text-center"

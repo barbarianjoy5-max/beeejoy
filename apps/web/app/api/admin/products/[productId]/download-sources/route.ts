@@ -1,6 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAuthenticatedAdmin } from "@/lib/insforge-server";
-import { DownloadProvider, DownloadSourceStatus, DOWNLOAD_PROVIDERS, DOWNLOAD_SOURCE_STATUSES } from "@/lib/types";
+import { DownloadSourceStatus, DOWNLOAD_PROVIDERS } from "@/lib/types";
+import { validateDownloadSourceUrls } from "@/lib/download/source-validation";
+
+export const dynamic = "force-dynamic";
+
+function normalizeSourceMetadata(provider: string, body: any) {
+  const rawConfig = body.config && typeof body.config === "object" ? { ...body.config } : {};
+
+  if (provider === "insforge_storage") {
+    if (!rawConfig.bucket || typeof rawConfig.bucket !== "string" || !rawConfig.bucket.trim()) {
+      rawConfig.bucket = "software-packages";
+    } else {
+      rawConfig.bucket = rawConfig.bucket.trim();
+    }
+    if (typeof rawConfig.path === "string") {
+      rawConfig.path = rawConfig.path.trim();
+    }
+  }
+
+  const fileName =
+    (typeof body.file_name === "string" && body.file_name.trim()) ||
+    (typeof rawConfig.file_name === "string" && rawConfig.file_name.trim()) ||
+    (typeof rawConfig.path === "string" && rawConfig.path.trim()
+      ? rawConfig.path.trim().split("/").pop() || null
+      : null);
+
+  const rawSize = body.file_size_bytes ?? rawConfig.file_size_bytes;
+  const parsedSize = rawSize !== undefined && rawSize !== null && rawSize !== "" ? Number(rawSize) : null;
+  const fileSizeBytes = parsedSize !== null && Number.isFinite(parsedSize) && parsedSize >= 0 ? Math.round(parsedSize) : null;
+
+  return { config: rawConfig, fileName, fileSizeBytes };
+}
 
 export async function GET(
   request: NextRequest,
@@ -14,7 +45,6 @@ export async function GET(
 
     const { productId } = await params;
 
-    // Verify product exists
     const { data: product, error: productError } = await auth.adminDb.database
       .from("products")
       .select("id")
@@ -25,7 +55,6 @@ export async function GET(
       return NextResponse.json({ error: "Product not found" }, { status: 404 });
     }
 
-    // Get download sources
     const { data: sources, error } = await auth.adminDb.database
       .from("product_download_sources")
       .select("*")
@@ -56,7 +85,6 @@ export async function POST(
     const { productId } = await params;
     const body = await request.json();
 
-    // Verify product exists
     const { data: product, error: productError } = await auth.adminDb.database
       .from("products")
       .select("id")
@@ -67,8 +95,7 @@ export async function POST(
       return NextResponse.json({ error: "Product not found" }, { status: 404 });
     }
 
-    // Validate input
-    const { provider, display_name, priority, is_primary, config, direct_download_url, file_name, file_size_bytes, checksum_sha256 } = body;
+    const { provider, display_name, priority, is_primary, direct_download_url, checksum_sha256 } = body;
 
     if (!provider || !DOWNLOAD_PROVIDERS.includes(provider)) {
       return NextResponse.json({ error: "Invalid provider" }, { status: 400 });
@@ -78,7 +105,23 @@ export async function POST(
       return NextResponse.json({ error: "Display name is required" }, { status: 400 });
     }
 
-    // If setting as primary, unset other primary sources for this product
+    const urlCheck = validateDownloadSourceUrls({ config: body.config, direct_download_url });
+    if (!urlCheck.ok) {
+      return NextResponse.json({ error: urlCheck.error }, { status: 400 });
+    }
+
+    const { config, fileName, fileSizeBytes } = normalizeSourceMetadata(provider, {
+      ...body,
+      config: urlCheck.config,
+    });
+
+    if (provider === "insforge_storage" && !config.path) {
+      return NextResponse.json(
+        { error: "InsForge Storage requires a file path (or upload a file first)." },
+        { status: 400 }
+      );
+    }
+
     if (is_primary) {
       await auth.adminDb.database
         .from("product_download_sources")
@@ -87,7 +130,6 @@ export async function POST(
         .eq("is_primary", true);
     }
 
-    // Create download source
     const { data: source, error } = await auth.adminDb.database
       .from("product_download_sources")
       .insert([
@@ -95,13 +137,13 @@ export async function POST(
           product_id: productId,
           provider,
           display_name: display_name.trim(),
-          priority: priority || 100,
-          is_primary: is_primary || false,
+          priority: Number(priority) || 100,
+          is_primary: Boolean(is_primary),
           status: "active" as DownloadSourceStatus,
-          config: config || {},
-          direct_download_url: direct_download_url || null,
-          file_name: file_name || null,
-          file_size_bytes: file_size_bytes || null,
+          config,
+          direct_download_url: urlCheck.directDownloadUrl,
+          file_name: fileName,
+          file_size_bytes: fileSizeBytes,
           checksum_sha256: checksum_sha256 || null,
         },
       ])

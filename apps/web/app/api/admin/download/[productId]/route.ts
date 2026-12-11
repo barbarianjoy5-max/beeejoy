@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient, getUserClient } from "@/lib/insforge-server";
+import {
+  loadDownloadCandidates,
+  orderDownloadCandidates,
+  resolveFirstAvailable,
+} from "@/lib/download/resolve";
 
 const SINGLE_ADMIN_UUID = "e2f6c2a3-a0e4-46bf-a13f-5b6d088f839d";
 
@@ -71,27 +76,38 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
       .limit(1)
       .maybeSingle();
 
-    if (relErr || !release || !release.storage_path) {
-      return NextResponse.json(
-        { error: "No package file attached to this product" },
-        { status: 404 }
-      );
+    if (!relErr && release?.storage_path) {
+      // 6. Generate 300s signed URL from private software-packages bucket
+      const { data: signedData, error: signErr } = await adminDb.storage
+        .from("software-packages")
+        .createSignedUrl(release.storage_path, 300);
+
+      if (!signErr && signedData?.signedUrl) {
+        return NextResponse.json({ downloadUrl: signedData.signedUrl });
+      }
     }
 
-    // 6. Generate 300s signed URL from private software-packages bucket
-    const { data: signedData, error: signErr } = await adminDb.storage
-      .from("software-packages")
-      .createSignedUrl(release.storage_path, 300);
-
-    if (signErr || !signedData?.signedUrl) {
-      return NextResponse.json(
-        { error: "Failed to generate download link" },
-        { status: 500 }
+    // Fallback: use the shared resolver so ordering and URL validation match the
+    // public download endpoint exactly instead of a second, divergent copy.
+    const candidates = await loadDownloadCandidates(adminDb, productId);
+    if (candidates.length > 0) {
+      const { resolved } = await resolveFirstAvailable(
+        adminDb,
+        orderDownloadCandidates(candidates)
       );
+      if (resolved) {
+        return NextResponse.json({
+          downloadUrl: resolved.url,
+          provider: resolved.provider,
+          source: resolved.displayName,
+        });
+      }
     }
 
-    // Return the signed URL to the admin dashboard
-    return NextResponse.json({ downloadUrl: signedData.signedUrl });
+    return NextResponse.json(
+      { error: "No package file attached to this product" },
+      { status: 404 }
+    );
   } catch (err: any) {
     console.error("Admin download error:", err);
     return NextResponse.json(

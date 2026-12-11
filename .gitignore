@@ -33,7 +33,15 @@ dist/
 *.patch
 deploy.ps1
 gcm_*.txt
-
+*.tmp.mjs
+tmp-*
+apps/web/tmp-*
+apps/web/qa-assets/
+apps/web/scripts/cdp-*
+apps/web/scripts/hero-media-qa.mjs
+apps/web/shot-*.png
+apps/web/test-cdp-shot.png
+apps/web/verify-gif.mjs
 
 .vercel
 .env*

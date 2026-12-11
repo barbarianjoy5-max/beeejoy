@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAuthenticatedAdmin } from "@/lib/insforge-server";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(request: NextRequest) {
   try {
     const auth = await getAuthenticatedAdmin(request);
@@ -16,7 +18,7 @@ export async function GET(request: NextRequest) {
 
     let query = auth.adminDb.database
       .from("storage_egress_logs")
-      .select("*")
+      .select("*", { count: "exact" })
       .order("downloaded_at", { ascending: false })
       .range(offset, offset + limit - 1);
 
@@ -33,7 +35,6 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    // Get summary stats
     const { data: stats, error: statsErr } = await auth.adminDb.database
       .from("storage_egress_logs")
       .select("bucket_name, bytes_transferred");
@@ -42,14 +43,15 @@ export async function GET(request: NextRequest) {
     const byBucket: Record<string, number> = {};
     if (!statsErr && stats) {
       for (const row of stats) {
-        totalBytes += row.bytes_transferred;
-        byBucket[row.bucket_name] = (byBucket[row.bucket_name] || 0) + row.bytes_transferred;
+        const bytes = Number(row.bytes_transferred) || 0;
+        totalBytes += bytes;
+        byBucket[row.bucket_name] = (byBucket[row.bucket_name] || 0) + bytes;
       }
     }
 
     return NextResponse.json({
       logs: data || [],
-      totalCount: count,
+      totalCount: count ?? (stats?.length || 0),
       summary: {
         total_bytes: totalBytes,
         total_gb: (totalBytes / (1024 * 1024 * 1024)).toFixed(2),

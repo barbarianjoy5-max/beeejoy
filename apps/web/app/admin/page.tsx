@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useAuth, getClientAccessToken } from "../../lib/auth-context";
 import { insforge } from "../../lib/insforge";
-import { Product, formatPrice, HomepageAnimationConfig, VisorVideoConfig, HeroMediaConfig, SiteBrandingConfig, HeroContentConfig, SiteThemeColors, SiteThemeFonts, DownloadProvider, DownloadSourceStatus, ProductDownloadSource, CreateDownloadSourceInput } from "../../lib/types";
+import { Product, formatPrice, HomepageAnimationConfig, VisorVideoConfig, HeroMediaConfig, SiteBrandingConfig, HeroContentConfig, SiteThemeColors, SiteThemeFonts, DownloadProvider, DownloadSourceStatus, ProductDownloadSource, CreateDownloadSourceInput, FreeDownloadControl, StorageEgressLog, StorageQuotaAlert } from "../../lib/types";
 import { DEFAULT_HERO_CONTENT, HERO_LIMITS, normalizeHeroContent } from "../../lib/hero-content";
 import {
   BRANDING_SIZE_LIMITS,
@@ -90,8 +90,15 @@ import {
   Shield,
   Cloud,
   Database,
+  Activity,
 } from "lucide-react";
 import Link from "next/link";
+import {
+  PROVIDER_CATALOG,
+  getProviderConfigTemplateJson,
+  getProviderDefinition,
+  isAdHostedProvider,
+} from "../../lib/download/providers";
 
 /**
  * One smooth range control for a branding display size.
@@ -161,7 +168,7 @@ function BrandingSizeSlider({
 
 export default function AdminDashboardPage() {
   const { user, profile, isAdmin, isLoading: authLoading } = useAuth();
-  const [adminTab, setAdminTab] = useState<"overview" | "products" | "reviews" | "sellers" | "animation" | "visor" | "heroMedia" | "hero" | "branding" | "analytics" | "membership" | "financial">("overview");
+  const [adminTab, setAdminTab] = useState<"overview" | "products" | "downloads" | "reviews" | "sellers" | "animation" | "visor" | "heroMedia" | "hero" | "branding" | "analytics" | "membership" | "financial">("overview");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [loadingData, setLoadingData] = useState(false);
@@ -283,52 +290,51 @@ export default function AdminDashboardPage() {
     display_name: "",
     priority: 100,
     is_primary: false,
-    config: {},
+    config: { bucket: "software-packages", path: "", file_size_bytes: 0 },
   });
+  const [downloadSourceConfigText, setDownloadSourceConfigText] = useState<string>(
+    '{\n  "bucket": "software-packages",\n  "path": "",\n  "file_size_bytes": 0\n}'
+  );
+  const [downloadSourceUploadFile, setDownloadSourceUploadFile] = useState<File | null>(null);
+  const [uploadingSourceFile, setUploadingSourceFile] = useState(false);
   const [downloadSourceFeedback, setDownloadSourceFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
   const [downloadSourceActionLoading, setDownloadSourceActionLoading] = useState<string | null>(null);
 
-  // Helper functions for download sources
+  // Global Download Controls, Storage Egress & 70% Quota Alerts state
+  const [freeDownloadControl, setFreeDownloadControl] = useState<FreeDownloadControl | null>(null);
+  const [pauseReasonDraft, setPauseReasonDraft] = useState("");
+  const [savingPauseControl, setSavingPauseControl] = useState(false);
+  const [egressLogs, setEgressLogs] = useState<StorageEgressLog[]>([]);
+  const [egressSummary, setEgressSummary] = useState<{ total_bytes: number; total_gb: string; by_bucket: Record<string, number> }>({
+    total_bytes: 0,
+    total_gb: "0.00",
+    by_bucket: {},
+  });
+  const [quotaAlerts, setQuotaAlerts] = useState<(StorageQuotaAlert & { usage_percent?: number; remaining_bytes?: number; remaining_gb?: string })[]>([]);
+  const [quotaForm, setQuotaForm] = useState({ bucket_name: "software-packages", quota_mb: "1024", threshold_percent: "70" });
+  const [loadingDownloadOps, setLoadingDownloadOps] = useState(false);
+  const [savingQuotaAlert, setSavingQuotaAlert] = useState(false);
+
+  // Admin-managed allowlist of external download hosts (site_settings).
+  const [approvedHosts, setApprovedHosts] = useState<string[]>([]);
+  const [approvedHostsDraft, setApprovedHostsDraft] = useState("");
+  const [builtInHosts, setBuiltInHosts] = useState<string[]>([]);
+  const [savingApprovedHosts, setSavingApprovedHosts] = useState(false);
+
+  // Helper functions for download sources.
+  // All provider metadata comes from lib/download/providers so the dropdown,
+  // JSON placeholder and help text cannot drift apart.
   const getConfigPlaceholder = (provider: string): string => {
-    const placeholders: Record<string, string> = {
-      insforge_storage: '{\n  "bucket": "product-files",\n  "path": "vendor_id/product_id/filename.zip",\n  "file_size_bytes": 12345678\n}',
-      vercel_blob: '{\n  "blob_url": "https://xxx.blob.vercel-storage.com/...",\n  "pathname": "...",\n  "file_size_bytes": 12345678\n}',
-      google_drive: '{\n  "file_id": "1abc...",\n  "file_name": "software.zip",\n  "file_size_bytes": 12345678\n}',
-      mega: '{\n  "file_id": "abc123",\n  "file_key": "xyz",\n  "file_name": "software.zip",\n  "file_size_bytes": 12345678\n}',
-      pixeldrain: '{\n  "file_id": "abc123",\n  "file_name": "software.zip",\n  "file_size_bytes": 12345678\n}',
-      gofile: '{\n  "file_id": "abc123",\n  "file_name": "software.zip",\n  "file_size_bytes": 12345678\n}',
-      up4ever: '{\n  "file_code": "ABC123",\n  "file_name": "software.zip",\n  "file_size_bytes": 12345678,\n  "public_url": "https://..."\n}',
-      custom_url: '{\n  "url": "https://example.com/file.zip",\n  "file_name": "software.zip",\n  "file_size_bytes": 12345678,\n  "headers": {}\n}',
-    };
-    return placeholders[provider] || "{}";
+    return getProviderConfigTemplateJson(provider);
   };
 
   const getConfigHelpText = (provider: string): string => {
-    const helpTexts: Record<string, string> = {
-      insforge_storage: "Bucket name and file path in InsForge Storage. File must be uploaded to the bucket first.",
-      vercel_blob: "Vercel Blob URL and pathname. Requires BLOB_READ_WRITE_TOKEN in Vercel project.",
-      google_drive: "Google Drive file ID (from shareable link). File must be publicly accessible or use service account.",
-      mega: "MEGA file ID and decryption key. Obtain from MEGA export or API.",
-      pixeldrain: "Pixeldrain file ID from the download page URL.",
-      gofile: "Gofile file ID from the download page.",
-      up4ever: "Up4ever file code from the upload. Public URL optional for direct access.",
-      custom_url: "Direct download URL. Optional headers for authentication. File size helps show progress.",
-    };
-    return helpTexts[provider] || "Provider-specific configuration in JSON format.";
+    return getProviderDefinition(provider).configHelp;
   };
 
   const getProviderLabel = (provider: string): string => {
-    const labels: Record<string, string> = {
-      insforge_storage: "InsForge Storage",
-      vercel_blob: "Vercel Blob",
-      google_drive: "Google Drive",
-      mega: "MEGA",
-      pixeldrain: "Pixeldrain",
-      gofile: "Gofile",
-      up4ever: "Up4ever",
-      custom_url: "Custom URL",
-    };
-    return labels[provider] || provider;
+    const definition = getProviderDefinition(provider);
+    return definition.adInterstitial ? `${definition.label} (ad-hosted)` : definition.label;
   };
 
   const formatBytes = (bytes: number): string => {
@@ -1551,6 +1557,7 @@ export default function AdminDashboardPage() {
       loadMembershipPayments();
       loadMembershipPricing();
       loadCategories();
+      loadDownloadOperations();
     }
   }, [isAdmin]);
 
@@ -1608,13 +1615,16 @@ export default function AdminDashboardPage() {
     setExistingThumbnailUrl(null);
     setDownloadSources([]);
     setEditingDownloadSourceId(null);
+    const defaultCfg = { bucket: "software-packages", path: "", file_size_bytes: 0 };
     setDownloadSourceForm({
       provider: "insforge_storage",
       display_name: "",
       priority: 100,
       is_primary: false,
-      config: {},
+      config: defaultCfg,
     });
+    setDownloadSourceConfigText(JSON.stringify(defaultCfg, null, 2));
+    setDownloadSourceUploadFile(null);
     setDownloadSourceFeedback(null);
   };
 
@@ -1876,41 +1886,291 @@ export default function AdminDashboardPage() {
   // Reset download source form
   const resetDownloadSourceForm = () => {
     setEditingDownloadSourceId(null);
+    const defaultCfg = { bucket: "software-packages", path: "", file_size_bytes: 0 };
     setDownloadSourceForm({
       provider: "insforge_storage",
       display_name: "",
       priority: 100,
       is_primary: false,
-      config: {},
+      config: defaultCfg,
     });
+    setDownloadSourceConfigText(JSON.stringify(defaultCfg, null, 2));
+    setDownloadSourceUploadFile(null);
     setDownloadSourceFeedback(null);
   };
 
   // Start editing a download source
   const startEditDownloadSource = (source: ProductDownloadSource) => {
     setEditingDownloadSourceId(source.id);
+    const cfg = source.config || {};
     setDownloadSourceForm({
       provider: source.provider,
       display_name: source.display_name,
       priority: source.priority,
       is_primary: source.is_primary,
-      config: source.config,
+      config: cfg,
     });
+    setDownloadSourceConfigText(JSON.stringify(cfg, null, 2));
+    setDownloadSourceUploadFile(null);
   };
 
   // Handle download source form input changes
   const handleDownloadSourceFormChange = (field: string, value: any) => {
-    setDownloadSourceForm((prev) => ({ ...prev, [field]: value }));
+    setDownloadSourceForm((prev) => {
+      const next = { ...prev, [field]: value };
+      if (field === "provider" && !editingDownloadSourceId) {
+        const placeholder = getConfigPlaceholder(String(value));
+        try {
+          const parsed = JSON.parse(placeholder);
+          next.config = parsed;
+          setDownloadSourceConfigText(placeholder);
+        } catch {
+          next.config = {};
+          setDownloadSourceConfigText("{}");
+        }
+      }
+      return next;
+    });
   };
 
-  // Handle config JSON input
+  // Handle config JSON input without snapping back mid-typing
   const handleDownloadSourceConfigChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const raw = e.target.value;
+    setDownloadSourceConfigText(raw);
     try {
-      const config = JSON.parse(e.target.value);
+      const config = JSON.parse(raw);
       setDownloadSourceForm((prev) => ({ ...prev, config }));
       setDownloadSourceFeedback(null);
-    } catch (err) {
+    } catch {
       setDownloadSourceFeedback({ type: "error", message: "Invalid JSON configuration" });
+    }
+  };
+
+  // Upload file directly to InsForge Storage (software-packages) for insforge_storage source
+  const handleUploadDownloadSourceFile = async () => {
+    if (!downloadSourceUploadFile || !editingProductId) return;
+    setUploadingSourceFile(true);
+    setDownloadSourceFeedback(null);
+    try {
+      const safeName = downloadSourceUploadFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const storagePath = `sources/${editingProductId}/${Date.now()}-${safeName}`;
+      const uploadRes = await insforge.storage.from("software-packages").upload(storagePath, downloadSourceUploadFile);
+      if (uploadRes.error) {
+        throw new Error(uploadRes.error.message || "Failed to upload file to InsForge Storage");
+      }
+
+      const nextConfig = {
+        bucket: "software-packages",
+        path: storagePath,
+        file_name: downloadSourceUploadFile.name,
+        file_size_bytes: downloadSourceUploadFile.size,
+      };
+      setDownloadSourceForm((prev) => ({
+        ...prev,
+        provider: "insforge_storage",
+        display_name: prev.display_name?.trim() ? prev.display_name : "Primary (InsForge Storage)",
+        config: nextConfig,
+      }));
+      setDownloadSourceConfigText(JSON.stringify(nextConfig, null, 2));
+      setDownloadSourceUploadFile(null);
+      setDownloadSourceFeedback({
+        type: "success",
+        message: `Uploaded "${downloadSourceUploadFile.name}" (${formatBytes(downloadSourceUploadFile.size)}) to software-packages. Click Add/Update Download Source to save.`,
+      });
+    } catch (err: any) {
+      setDownloadSourceFeedback({ type: "error", message: err?.message || "InsForge Storage upload failed" });
+    } finally {
+      setUploadingSourceFile(false);
+    }
+  };
+
+  // Verify a download source is still reachable. Records last_verified_at,
+  // error_message and status on the source; never reorders or re-enables it.
+  const handleVerifyDownloadSource = async (productId: string, source: ProductDownloadSource) => {
+    setDownloadSourceActionLoading(`verify_${source.id}`);
+    setDownloadSourceFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch(
+        `/api/admin/products/${productId}/download-sources/${source.id}/verify`,
+        { method: "POST", headers: { Authorization: `Bearer ${token}` } }
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Verification failed");
+      await loadDownloadSources(productId);
+      setDownloadSourceFeedback({
+        type: data.ok ? "success" : "error",
+        message: data.ok
+          ? `"${source.display_name}" is reachable (HTTP ${data.http_status ?? 200} on ${data.host || "provider"}). Checked ${new Date(data.checked_at).toLocaleString()}.`
+          : `"${source.display_name}" failed verification: ${data.error || "unreachable"}.`,
+      });
+    } catch (err: any) {
+      setDownloadSourceFeedback({ type: "error", message: err?.message || "Verification failed" });
+    } finally {
+      setDownloadSourceActionLoading(null);
+    }
+  };
+
+  // Load free download pause control, 70% quota alerts, and egress logs
+  const loadDownloadOperations = async () => {
+    setLoadingDownloadOps(true);
+    try {
+      const token = await getClientAccessToken();
+      const headers = { Authorization: `Bearer ${token}` };
+      const [ctrlRes, quotaRes, egressRes, hostsRes] = await Promise.all([
+        fetch("/api/admin/free-download-control", { headers }),
+        fetch("/api/admin/quota-alerts", { headers }),
+        fetch("/api/admin/storage-egress?limit=50", { headers }),
+        fetch("/api/admin/download-hosts", { headers }),
+      ]);
+      if (ctrlRes.ok) {
+        const ctrlData = await ctrlRes.json();
+        setFreeDownloadControl(ctrlData.control || null);
+        setPauseReasonDraft(ctrlData.control?.pause_reason || "");
+      }
+      if (quotaRes.ok) {
+        const quotaData = await quotaRes.json();
+        setQuotaAlerts(quotaData.alerts || []);
+      }
+      if (egressRes.ok) {
+        const egressData = await egressRes.json();
+        setEgressLogs(egressData.logs || []);
+        setEgressSummary(egressData.summary || { total_bytes: 0, total_gb: "0.00", by_bucket: {} });
+      }
+      if (hostsRes.ok) {
+        const hostsData = await hostsRes.json();
+        setApprovedHosts(hostsData.hosts || []);
+        setApprovedHostsDraft((hostsData.hosts || []).join("\n"));
+        setBuiltInHosts(hostsData.built_in_hosts || []);
+      }
+    } catch (err) {
+      console.warn("Failed to load download operations:", err);
+    } finally {
+      setLoadingDownloadOps(false);
+    }
+  };
+
+  // Toggle Pause / Resume for all free downloads
+  const handleToggleFreeDownloadPause = async (pause: boolean) => {
+    setSavingPauseControl(true);
+    setFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/free-download-control", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          is_paused: pause,
+          pause_reason: pause ? pauseReasonDraft.trim() || "Manually paused by admin" : null,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to update free download control");
+      setFreeDownloadControl(data.control);
+      setFeedback({ type: "success", message: data.message });
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err?.message || "Failed to update download pause status" });
+    } finally {
+      setSavingPauseControl(false);
+    }
+  };
+
+  // Save the admin-managed allowlist of external download hosts. Sellers can
+  // only link to these hosts plus the built-in provider hosts.
+  const handleSaveApprovedHosts = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingApprovedHosts(true);
+    setFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/download-hosts", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          hosts: approvedHostsDraft
+            .split(/[\s,]+/)
+            .map((host) => host.trim())
+            .filter(Boolean),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to save approved download hosts");
+      setApprovedHosts(data.hosts || []);
+      setApprovedHostsDraft((data.hosts || []).join("\n"));
+      setFeedback({ type: "success", message: data.message });
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err?.message || "Failed to save approved download hosts" });
+    } finally {
+      setSavingApprovedHosts(false);
+    }
+  };
+
+  // Save / configure 70% storage quota alert
+  const handleSaveQuotaAlert = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingQuotaAlert(true);
+    setFeedback(null);
+    try {
+      const quotaMb = Number(quotaForm.quota_mb);
+      const thresholdPct = Number(quotaForm.threshold_percent);
+      if (!Number.isFinite(quotaMb) || quotaMb <= 0) {
+        throw new Error("Quota (MB) must be a positive number.");
+      }
+      if (!Number.isFinite(thresholdPct) || thresholdPct < 1 || thresholdPct > 100) {
+        throw new Error("Threshold (%) must be between 1 and 100.");
+      }
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/quota-alerts", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          bucket_name: quotaForm.bucket_name.trim() || "software-packages",
+          quota_bytes: Math.round(quotaMb * 1024 * 1024),
+          threshold_percent: thresholdPct,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to save quota alert");
+      setFeedback({ type: "success", message: data.message || "Quota alert saved." });
+      await loadDownloadOperations();
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err?.message || "Failed to save quota alert" });
+    } finally {
+      setSavingQuotaAlert(false);
+    }
+  };
+
+  // Reset triggered quota alert
+  const handleResetQuotaAlert = async (bucketName: string) => {
+    setSavingQuotaAlert(true);
+    setFeedback(null);
+    try {
+      const token = await getClientAccessToken();
+      const res = await fetch("/api/admin/quota-alerts", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          bucket_name: bucketName,
+          alert_triggered: false,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to reset quota alert");
+      setFeedback({ type: "success", message: `Alert cleared for ${bucketName}.` });
+      await loadDownloadOperations();
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err?.message || "Failed to reset quota alert" });
+    } finally {
+      setSavingQuotaAlert(false);
     }
   };
 
@@ -1921,6 +2181,16 @@ export default function AdminDashboardPage() {
     setDownloadSourceFeedback(null);
 
     try {
+      // Submit what the editor currently shows. `downloadSourceForm.config` keeps
+      // the last VALID JSON, so submitting it blindly would silently save a
+      // different config than the admin sees when the textarea is mid-edit/invalid.
+      let config: unknown;
+      try {
+        config = JSON.parse(downloadSourceConfigText);
+      } catch {
+        throw new Error("Configuration JSON is invalid. Fix it before saving.");
+      }
+
       const token = await getClientAccessToken();
       const url = editingDownloadSourceId
         ? `/api/admin/products/${productId}/download-sources/${editingDownloadSourceId}`
@@ -1933,7 +2203,7 @@ export default function AdminDashboardPage() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(downloadSourceForm),
+        body: JSON.stringify({ ...downloadSourceForm, config }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to save download source");
@@ -2227,6 +2497,7 @@ export default function AdminDashboardPage() {
     (p: any) => p.status === "paid_pending_review"
   ).length;
 
+  const triggeredQuotaAlerts = quotaAlerts.filter((a) => a.alert_triggered);
   const adminNavGroups: {
     label: string;
     items: { key: typeof adminTab; label: string; Icon: any; badge?: number }[];
@@ -2242,6 +2513,7 @@ export default function AdminDashboardPage() {
       label: "Product Management",
       items: [
         { key: "products", label: "All Products", Icon: Package },
+        { key: "downloads", label: "Downloads & Storage", Icon: HardDrive, badge: triggeredQuotaAlerts.length || undefined },
         { key: "reviews", label: "Pending Reviews", Icon: Clock, badge: pendingProducts.length },
       ],
     },
@@ -2310,6 +2582,7 @@ export default function AdminDashboardPage() {
               loadHeroMediaSettings();
               loadBrandingSettings();
               loadHeroContent();
+              loadDownloadOperations();
             }}
             disabled={loadingData || loadingReviews || loadingSellers || loadingAnimation || loadingVisor || loadingHeroMedia || loadingBranding || loadingHero}
             className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-300 shadow-sm transition-all hover:border-zinc-700 hover:text-white disabled:opacity-50"
@@ -2414,6 +2687,49 @@ export default function AdminDashboardPage() {
         </nav>
       </aside>
       <div className="min-w-0 flex-1">
+
+      {/* Global Free Download Pause / 70% Quota Alert Banner */}
+      {(freeDownloadControl?.is_paused || triggeredQuotaAlerts.length > 0) && (
+        <div className="mb-6 space-y-2">
+          {freeDownloadControl?.is_paused && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+              <div className="flex items-center gap-2">
+                <AlertCircle className="h-4 w-4 text-rose-400 shrink-0" />
+                <span>
+                  <strong>Free Downloads PAUSED:</strong> {freeDownloadControl.pause_reason || "Paused by admin"}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAdminTab("downloads")}
+                className="rounded-lg border border-rose-400/40 bg-rose-500/20 px-2.5 py-1 text-[11px] font-bold text-rose-100 hover:bg-rose-500/30"
+              >
+                Manage Controls
+              </button>
+            </div>
+          )}
+          {triggeredQuotaAlerts.map((alert) => (
+            <div
+              key={alert.id}
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs text-amber-200"
+            >
+              <div className="flex items-center gap-2">
+                <AlertCircle className="h-4 w-4 text-amber-400 shrink-0" />
+                <span>
+                  <strong>Storage Quota Alert ({alert.bucket_name}):</strong> {alert.usage_percent ?? 0}% used ({formatBytes(alert.used_bytes)} / {formatBytes(alert.quota_bytes)}, threshold {alert.threshold_percent}%)
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAdminTab("downloads")}
+                className="rounded-lg border border-amber-400/40 bg-amber-500/20 px-2.5 py-1 text-[11px] font-bold text-amber-100 hover:bg-amber-500/30"
+              >
+                View Quota & Egress
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Feedback banner */}
       {feedback && (
@@ -6241,22 +6557,31 @@ export default function AdminDashboardPage() {
 
                 {/* Add/Edit Download Source Form */}
                 <form onSubmit={(e) => handleSubmitDownloadSource(e, editingProductId!)} className="space-y-4 text-xs mb-6">
-                  <div className="flex items-center gap-2 p-3 rounded-xl border border-zinc-800 bg-zinc-950">
-                    <label className="text-xs font-bold uppercase text-zinc-400 w-24">Provider</label>
-                    <select
-                      value={downloadSourceForm.provider}
-                      onChange={(e) => handleDownloadSourceFormChange("provider", e.target.value)}
-                      className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-zinc-100 focus:border-amber-500 focus:outline-none cursor-pointer"
-                    >
-                      <option value="insforge_storage">InsForge Storage (Private, Signed URLs)</option>
-                      <option value="vercel_blob">Vercel Blob</option>
-                      <option value="google_drive">Google Drive</option>
-                      <option value="mega">MEGA</option>
-                      <option value="pixeldrain">Pixeldrain</option>
-                      <option value="gofile">Gofile</option>
-                      <option value="up4ever">Up4ever</option>
-                      <option value="custom_url">Custom URL</option>
-                    </select>
+                  <div className="p-3 rounded-xl border border-zinc-800 bg-zinc-950 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <label className="text-xs font-bold uppercase text-zinc-400 w-24">Provider</label>
+                      <select
+                        value={downloadSourceForm.provider}
+                        onChange={(e) => handleDownloadSourceFormChange("provider", e.target.value)}
+                        className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-zinc-100 focus:border-amber-500 focus:outline-none cursor-pointer"
+                      >
+                        {PROVIDER_CATALOG.map((definition) => (
+                          <option key={definition.provider} value={definition.provider}>
+                            {definition.label}
+                            {definition.supportsUpload ? " (upload supported)" : ""}
+                            {definition.adInterstitial ? " - opens ad pages" : ""}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <p className="text-[10px] text-zinc-500 pl-[6.5rem]">
+                      {getProviderDefinition(downloadSourceForm.provider || "insforge_storage").summary}
+                      {isAdHostedProvider(downloadSourceForm.provider || "insforge_storage") && (
+                        <span className="text-amber-500/90">
+                          {" "}Visitors may see third-party ad pages before the file.
+                        </span>
+                      )}
+                    </p>
                   </div>
 
                   <div>
@@ -6299,13 +6624,37 @@ export default function AdminDashboardPage() {
                     </div>
                   </div>
 
+                    {downloadSourceForm.provider === "insforge_storage" && (
+                      <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-3 space-y-2">
+                        <label className="block font-bold uppercase text-zinc-400">
+                          Upload File to InsForge Storage <span className="text-zinc-500 font-normal">(software-packages)</span>
+                        </label>
+                        <div className="flex flex-col sm:flex-row gap-2">
+                          <input
+                            type="file"
+                            onChange={(e) => setDownloadSourceUploadFile(e.target.files?.[0] || null)}
+                            className="block w-full text-zinc-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-zinc-800 file:text-xs file:font-bold file:text-zinc-200 hover:file:bg-zinc-700"
+                          />
+                          <button
+                            type="button"
+                            disabled={!downloadSourceUploadFile || uploadingSourceFile}
+                            onClick={handleUploadDownloadSourceFile}
+                            className="shrink-0 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-zinc-950 hover:bg-amber-400 disabled:opacity-40 flex items-center justify-center gap-1.5"
+                          >
+                            {uploadingSourceFile ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
+                            <span>{uploadingSourceFile ? "Uploading..." : "Upload to Storage"}</span>
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
                     <div>
                       <label className="block font-bold uppercase text-zinc-400 mb-1.5">
                         Configuration (JSON) <span className="text-zinc-500 font-normal">(Provider-specific)</span>
                       </label>
                       <textarea
                         rows={6}
-                        value={JSON.stringify(downloadSourceForm.config, null, 2)}
+                        value={downloadSourceConfigText}
                         onChange={handleDownloadSourceConfigChange}
                         placeholder={getConfigPlaceholder(downloadSourceForm.provider || "insforge_storage")}
                         className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2 font-mono text-[10px] text-zinc-100 placeholder-zinc-500 focus:border-amber-500 focus:outline-none"
@@ -6404,10 +6753,35 @@ export default function AdminDashboardPage() {
                                     {source.file_name} {source.file_size_bytes && `(${formatBytes(source.file_size_bytes)})`}
                                   </p>
                                 )}
+                                <p className="text-[10px] mt-0.5">
+                                  {source.error_message ? (
+                                    <span className="text-rose-400">{source.error_message}</span>
+                                  ) : source.last_verified_at ? (
+                                    <span className="text-zinc-500">
+                                      Verified {new Date(source.last_verified_at).toLocaleString()}
+                                    </span>
+                                  ) : (
+                                    <span className="text-zinc-600">Never verified</span>
+                                  )}
+                                </p>
                               </div>
                             </div>
 
                             <div className="flex items-center gap-1.5 self-end sm:self-center">
+                              <button
+                                type="button"
+                                onClick={() => handleVerifyDownloadSource(editingProductId!, source)}
+                                title="Test this source now"
+                                disabled={!!downloadSourceActionLoading}
+                                className="rounded-lg border border-zinc-800 bg-zinc-900 p-2 text-zinc-400 hover:border-amber-500/40 hover:text-amber-400 transition-colors disabled:opacity-40"
+                              >
+                                {downloadSourceActionLoading === `verify_${source.id}` ? (
+                                  <Loader2 className="h-4 w-4 animate-spin" />
+                                ) : (
+                                  <Activity className="h-4 w-4" />
+                                )}
+                              </button>
+
                               <button
                                 type="button"
                                 onClick={() => startEditDownloadSource(source)}
@@ -6635,6 +7009,308 @@ export default function AdminDashboardPage() {
                 })}
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* TAB: DOWNLOADS, QUOTA ALERTS & STORAGE EGRESS */}
+      {adminTab === "downloads" && (
+        <div className="space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-3">
+            <div>
+              <h2 className="text-lg font-bold text-white">Downloads, Quota Alerts & Storage Egress</h2>
+              <p className="text-xs text-zinc-500 mt-1">
+                Pause or resume free downloads globally, configure the 70% InsForge Storage quota alert, and inspect egress logs.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={loadDownloadOperations}
+              disabled={loadingDownloadOps}
+              className="flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-300 hover:border-amber-500/50 hover:text-amber-300 transition-colors disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${loadingDownloadOps ? "animate-spin" : ""}`} />
+              Refresh
+            </button>
+          </div>
+
+          {/* 1. Global Free Download Pause / Resume Control */}
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="text-base font-bold text-white">Free Download Pause / Resume Control</h3>
+                <p className="text-xs text-zinc-400 mt-0.5">
+                  Immediately pauses all <code className="font-mono text-zinc-300">/api/download/[slug]</code> endpoints with HTTP 503 when enabled.
+                </p>
+              </div>
+              <span
+                className={`rounded-full border px-3 py-1 text-xs font-bold uppercase ${
+                  freeDownloadControl?.is_paused
+                    ? "border-rose-500/40 bg-rose-500/15 text-rose-300"
+                    : "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+                }`}
+              >
+                {freeDownloadControl?.is_paused ? "PAUSED" : "ACTIVE"}
+              </span>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-[1fr_auto] items-end">
+              <div>
+                <label className="block text-[11px] font-bold uppercase text-zinc-400 mb-1.5">
+                  Pause Reason (shown to users when paused)
+                </label>
+                <input
+                  type="text"
+                  value={pauseReasonDraft}
+                  onChange={(e) => setPauseReasonDraft(e.target.value)}
+                  placeholder="e.g. Scheduled storage maintenance or quota protection"
+                  className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-amber-500 focus:outline-none"
+                />
+              </div>
+
+              {freeDownloadControl?.is_paused ? (
+                <button
+                  type="button"
+                  disabled={savingPauseControl}
+                  onClick={() => handleToggleFreeDownloadPause(false)}
+                  className="rounded-xl bg-emerald-500 px-5 py-2.5 text-xs font-bold text-zinc-950 hover:bg-emerald-400 disabled:opacity-50 flex items-center gap-2"
+                >
+                  {savingPauseControl && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                  <span>Resume Free Downloads</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={savingPauseControl}
+                  onClick={() => handleToggleFreeDownloadPause(true)}
+                  className="rounded-xl bg-rose-500 px-5 py-2.5 text-xs font-bold text-white hover:bg-rose-400 disabled:opacity-50 flex items-center gap-2"
+                >
+                  {savingPauseControl && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                  <span>Pause Free Downloads</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* 2. 70% Storage Quota Alerts */}
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-5 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 space-y-4">
+              <div>
+                <h3 className="text-base font-bold text-white">Configure Quota Alert (70% Default)</h3>
+                <p className="text-xs text-zinc-400 mt-0.5">
+                  Triggers an alert when InsForge Storage bucket egress reaches the threshold percentage.
+                </p>
+              </div>
+              <form onSubmit={handleSaveQuotaAlert} className="space-y-3 text-xs">
+                <div>
+                  <label className="block font-bold uppercase text-zinc-400 mb-1">Bucket Name</label>
+                  <input
+                    type="text"
+                    required
+                    value={quotaForm.bucket_name}
+                    onChange={(e) => setQuotaForm((p) => ({ ...p, bucket_name: e.target.value }))}
+                    className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2 text-zinc-100 font-mono focus:border-amber-500 focus:outline-none"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-bold uppercase text-zinc-400 mb-1">Monthly Quota (MB)</label>
+                    <input
+                      type="number"
+                      min="1"
+                      step="any"
+                      required
+                      value={quotaForm.quota_mb}
+                      onChange={(e) => setQuotaForm((p) => ({ ...p, quota_mb: e.target.value }))}
+                      className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2 text-zinc-100 font-mono focus:border-amber-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold uppercase text-zinc-400 mb-1">Threshold (%)</label>
+                    <input
+                      type="number"
+                      min="1"
+                      max="100"
+                      required
+                      value={quotaForm.threshold_percent}
+                      onChange={(e) => setQuotaForm((p) => ({ ...p, threshold_percent: e.target.value }))}
+                      className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2 text-zinc-100 font-mono focus:border-amber-500 focus:outline-none"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  disabled={savingQuotaAlert}
+                  className="w-full rounded-xl bg-amber-500 py-2.5 text-xs font-bold text-zinc-950 hover:bg-amber-400 disabled:opacity-50 flex items-center justify-center gap-2"
+                >
+                  {savingQuotaAlert && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                  <span>Save Quota Alert</span>
+                </button>
+              </form>
+            </div>
+
+            <div className="lg:col-span-7 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-bold text-white">Quota Status & Alerts</h3>
+                <span className="text-xs text-zinc-400">
+                  Total Egress (estimated): <strong className="text-white">{formatBytes(egressSummary.total_bytes)}</strong> ({egressSummary.total_gb} GB)
+                </span>
+              </div>
+
+              {quotaAlerts.length === 0 ? (
+                <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-6 text-center text-xs text-zinc-400">
+                  No quota alert configured yet. Save one on the left (e.g. <code className="font-mono text-zinc-200">software-packages</code> at 70%).
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {quotaAlerts.map((alert) => {
+                    const pct = Math.min(100, alert.usage_percent || 0);
+                    return (
+                      <div key={alert.id} className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4 space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono text-xs font-bold text-white">{alert.bucket_name}</span>
+                            {alert.alert_triggered ? (
+                              <span className="rounded-full border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-300">
+                                {alert.threshold_percent}% Alert Triggered
+                              </span>
+                            ) : (
+                              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-400">
+                                Healthy
+                              </span>
+                            )}
+                          </div>
+                          <span className="text-xs font-mono text-zinc-300">
+                            {formatBytes(alert.used_bytes)} / {formatBytes(alert.quota_bytes)} ({alert.usage_percent ?? 0}%)
+                          </span>
+                        </div>
+                        <div className="h-2 w-full rounded-full bg-zinc-800 overflow-hidden">
+                          <div
+                            className={`h-full transition-all ${
+                              alert.alert_triggered ? "bg-amber-500" : "bg-emerald-500"
+                            }`}
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                        <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                          <span>Threshold: {alert.threshold_percent}%</span>
+                          {alert.alert_triggered && (
+                            <button
+                              type="button"
+                              disabled={savingQuotaAlert}
+                              onClick={() => handleResetQuotaAlert(alert.bucket_name)}
+                              className="text-amber-400 hover:text-amber-300 font-semibold"
+                            >
+                              Clear Alert Flag
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* 3. Recent Storage Egress Logs */}
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-base font-bold text-white">
+                Storage Egress Logs ({egressLogs.length})
+                <span className="ml-2 rounded-full border border-zinc-700 bg-zinc-950 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-zinc-400">
+                  estimated
+                </span>
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {Object.entries(egressSummary.by_bucket || {}).map(([bucket, bytes]) => (
+                  <span key={bucket} className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-[11px] font-mono text-zinc-300">
+                    {bucket}: {formatBytes(bytes)}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {egressLogs.length === 0 ? (
+              <p className="text-xs text-zinc-500 py-6 text-center">No download egress events recorded yet.</p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-zinc-800 text-[11px] uppercase text-zinc-500">
+                      <th className="py-2 pr-4">Time</th>
+                      <th className="py-2 pr-4">Bucket / Source</th>
+                      <th className="py-2 pr-4">Object / File</th>
+                      <th className="py-2 text-right">Size</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-800/60">
+                    {egressLogs.map((log) => (
+                      <tr key={log.id} className="text-zinc-300">
+                        <td className="py-2 pr-4 whitespace-nowrap text-zinc-500 font-mono text-[11px]">
+                          {new Date(log.downloaded_at).toLocaleString()}
+                        </td>
+                        <td className="py-2 pr-4 font-mono text-[11px] text-amber-400">{log.bucket_name}</td>
+                        <td className="py-2 pr-4 font-mono text-[11px] truncate max-w-xs">{log.object_path}</td>
+                        <td className="py-2 text-right font-mono text-[11px]">{formatBytes(Number(log.bytes_transferred) || 0)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <p className="text-[11px] text-zinc-500">
+              Egress is <strong className="text-zinc-300">estimated</strong>: each row records the file size at the moment the
+              download was handed off. Partial or aborted transfers are not measured, so treat totals as an upper-bound
+              estimate rather than billed bandwidth.
+            </p>
+          </div>
+
+          {/* 4. Approved external download hosts (admin-managed allowlist) */}
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-base font-bold text-white">
+                Approved Download Hosts ({approvedHosts.length})
+              </h3>
+              <span className="rounded-full border border-zinc-700 bg-zinc-950 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-zinc-400">
+                site_settings
+              </span>
+            </div>
+            <p className="text-[11px] text-zinc-500 leading-relaxed">
+              Sellers may link to any host on this list in addition to the built-in provider hosts. Enter one hostname per
+              line (for example <code className="font-mono text-zinc-300">files.example.com</code>); subdomains are accepted
+              automatically and URLs are reduced to their hostname. Localhost, private IPs and bare labels are always
+              rejected.
+            </p>
+            {builtInHosts.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {builtInHosts.map((host) => (
+                  <span
+                    key={host}
+                    className="rounded-lg border border-zinc-800 bg-zinc-950 px-2 py-1 text-[10px] font-mono text-zinc-400"
+                  >
+                    {host}
+                  </span>
+                ))}
+              </div>
+            )}
+            <form onSubmit={handleSaveApprovedHosts} className="space-y-3">
+              <textarea
+                rows={6}
+                value={approvedHostsDraft}
+                onChange={(e) => setApprovedHostsDraft(e.target.value)}
+                placeholder={"files.example.com\ndownloads.example.net"}
+                className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2 font-mono text-xs text-zinc-100 placeholder-zinc-600 focus:border-amber-500 focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={savingApprovedHosts}
+                className="w-full rounded-xl bg-amber-500 py-2.5 text-xs font-bold text-zinc-950 hover:bg-amber-400 disabled:opacity-50 flex items-center justify-center gap-2"
+              >
+                {savingApprovedHosts && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                <span>Save Approved Hosts</span>
+              </button>
+            </form>
           </div>
         </div>
       )}

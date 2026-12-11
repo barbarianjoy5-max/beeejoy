@@ -6,8 +6,40 @@ import {
   resolveVendorMembershipState,
 } from "@/lib/membership-plans";
 import { deleteReplacedPublicAsset, publicAssetPathFromUrl } from "@/lib/storage-cleanup";
-import { validateUp4EverUrl } from "@/lib/external-download";
-import { uploadFile as uploadToUp4Ever, isFeatureEnabled as isUp4EverEnabled, getMaxUploadBytes } from "@/lib/up4ever";
+import { validateExternalDownloadUrlDetailed } from "@/lib/external-download";
+import { getApprovedExternalHosts } from "@/lib/download/approved-hosts";
+import { getUploadProviderReadiness, uploadPackage } from "@/lib/download/upload";
+
+/**
+ * Validates a seller-supplied external download link against the full approved
+ * host list (provider catalog + public hosts + admin-approved hosts + env).
+ *
+ * POST and PUT both go through this function so the accept/reject rules and the
+ * wording of the error can never drift apart. Rejections carry a ready-to-show
+ * message that explains how an unsupported host gets approved.
+ */
+async function resolveSellerExternalUrl(
+  adminDb: any,
+  raw: string
+): Promise<
+  | { ok: true; url: string | null; provider: string | null }
+  | { ok: false; message: string; code: string }
+> {
+  if (!raw) return { ok: true, url: null, provider: null };
+
+  const approvedHosts = await getApprovedExternalHosts(adminDb);
+  const result = validateExternalDownloadUrlDetailed(raw, approvedHosts);
+
+  if (!result.ok) {
+    return {
+      ok: false,
+      message: result.message || "Invalid external download link.",
+      code: "INVALID_EXTERNAL_DOWNLOAD_URL",
+    };
+  }
+
+  return { ok: true, url: result.url, provider: result.provider };
+}
 
 // Simple in-memory deduplication cache for FREE product submissions
 // Key: vendorId:slug (or vendorId:fileName for new products)
@@ -98,10 +130,14 @@ async function validateAndPrepareMetadata(
   externalDownloadUrlRaw: string,
   metadataPayload: Record<string, any>
 ): Promise<{ externalDownloadUrl: string | null; metadataPayload: Record<string, any>; priceCents: number }> {
-  const externalDownloadUrl = externalDownloadUrlRaw ? validateUp4EverUrl(externalDownloadUrlRaw) : null;
-  if (externalDownloadUrlRaw && !externalDownloadUrl) {
-    throw new Error("Invalid UP4EVER download URL. Use an HTTPS link on up-4ever.net or www.up-4ever.net.");
+  const externalResult = await resolveSellerExternalUrl(auth.adminDb, externalDownloadUrlRaw);
+  if (!externalResult.ok) {
+    const error: Error & { statusCode?: number; code?: string } = new Error(externalResult.message);
+    error.statusCode = 400;
+    error.code = externalResult.code;
+    throw error;
   }
+  const externalDownloadUrl = externalResult.url;
 
   if (externalDownloadUrl) metadataPayload.external_download_url = externalDownloadUrl;
   if (youtubeUrl) metadataPayload.youtube_url = youtubeUrl;
@@ -298,7 +334,7 @@ export async function POST(req: NextRequest) {
     const hasZipPath = Boolean(zipStoragePath);
 
     if (isFree && !hasZipFile && !hasZipPath && !hasExternalUrl) {
-      return NextResponse.json({ error: "At least one download source (ZIP package or UP4EVER link) is required for Free Download products." }, { status: 400 });
+      return NextResponse.json({ error: "At least one download source (ZIP package or external download link) is required for Free Download products." }, { status: 400 });
     }
 
     const metadataPayload: Record<string, any> = {};
@@ -313,14 +349,20 @@ export async function POST(req: NextRequest) {
       metadataPayload
     );
 
-    let up4everFileCode: string | null = null;
-    let up4everPublicUrl: string | null = null;
     let finalZipStoragePath: string | null = null;
     let finalZipSize: number | null = null;
 
     if (isFree && hasZipFile) {
-      if (!isUp4EverEnabled()) {
-        return NextResponse.json({ error: "Free product ZIP upload is temporarily unavailable. Please try again later or provide an external UP4EVER link." }, { status: 503 });
+      const readiness = getUploadProviderReadiness();
+      if (!readiness.ready) {
+        return NextResponse.json(
+          {
+            error: `${readiness.reason} Alternatively, provide an external download link.`,
+            code: "UPLOAD_PROVIDER_UNAVAILABLE",
+            upload_provider: readiness.provider,
+          },
+          { status: 503 }
+        );
       }
 
       if (!zipFile!.name.toLowerCase().endsWith(".zip")) {
@@ -328,13 +370,17 @@ export async function POST(req: NextRequest) {
       }
 
       try {
-        const result = await uploadToUp4Ever(zipFile!);
-        up4everFileCode = result.fileCode;
-        up4everPublicUrl = result.publicUrl;
-        validatedMetadata.up4ever_file_code = up4everFileCode;
-        validatedMetadata.up4ever_public_url = up4everPublicUrl;
+        const uploaded = await uploadPackage(zipFile!);
+        // Generic keys are provider-agnostic. The Up4ever keys are still written
+        // so every legacy fallback and existing product keeps working unchanged.
+        validatedMetadata.download_provider = uploaded.provider;
+        validatedMetadata.download_public_url = uploaded.publicUrl;
+        if (uploaded.provider === "up4ever") {
+          validatedMetadata.up4ever_file_code = uploaded.fileCode;
+          validatedMetadata.up4ever_public_url = uploaded.publicUrl;
+        }
       } catch (uploadErr: any) {
-        console.error("Up4ever upload failed:", uploadErr);
+        console.error("Package upload failed:", uploadErr);
         return NextResponse.json({ error: `File upload failed: ${uploadErr.message}` }, { status: 500 });
       }
     } else if (!isFree && hasZipPath) {
@@ -393,7 +439,16 @@ export async function POST(req: NextRequest) {
     });
   } catch (err: any) {
     console.error("Seller create product error:", err);
-    return NextResponse.json({ error: err?.message || "Internal server error" }, { status: 500 });
+    // Validation failures (e.g. an unapproved download host) are the seller's
+    // to fix, so they answer 400 with the explanatory message instead of 500.
+    const isValidationError = Number(err?.statusCode) === 400;
+    return NextResponse.json(
+      {
+        error: err?.message || "Internal server error",
+        ...(isValidationError && err?.code ? { code: err.code } : {}),
+      },
+      { status: isValidationError ? 400 : 500 }
+    );
   }
 }
 
@@ -587,12 +642,17 @@ export async function PUT(req: NextRequest) {
       delete metadataPayload.youtube_url;
     }
 
-    const externalDownloadUrl = externalDownloadUrlRaw ? validateUp4EverUrl(externalDownloadUrlRaw) : null;
+    // Same validator as POST: approved hosts (provider catalog + admin-approved
+    // + env), HTTPS only, no credentials, no private/internal targets.
+    const externalResult = await resolveSellerExternalUrl(auth.adminDb, externalDownloadUrlRaw ?? "");
+    if (!externalResult.ok) {
+      return NextResponse.json(
+        { error: externalResult.message, code: externalResult.code },
+        { status: 400 }
+      );
+    }
     if (externalDownloadUrlRaw !== undefined) {
-      if (externalDownloadUrlRaw && !externalDownloadUrl) {
-        return NextResponse.json({ error: "Invalid UP4EVER download URL. Use an HTTPS link on up-4ever.net or www.up-4ever.net." }, { status: 400 });
-      }
-      if (externalDownloadUrl) metadataPayload.external_download_url = externalDownloadUrl;
+      if (externalResult.url) metadataPayload.external_download_url = externalResult.url;
       else delete metadataPayload.external_download_url;
     }
 
@@ -604,18 +664,24 @@ export async function PUT(req: NextRequest) {
     const hasZipFile = zipFile !== null;
     const hasZipPath = Boolean(zipStoragePath);
 
-    if (isFree && !hasZipFile && !hasZipPath && !hasExternalUrl && !existingProd.metadata?.up4ever_file_code && !existingProd.metadata?.external_download_url) {
-      return NextResponse.json({ error: "At least one download source (ZIP package or UP4EVER link) is required for Free Download products." }, { status: 400 });
+    if (isFree && !hasZipFile && !hasZipPath && !hasExternalUrl && !existingProd.metadata?.up4ever_file_code && !existingProd.metadata?.download_public_url && !existingProd.metadata?.external_download_url) {
+      return NextResponse.json({ error: "At least one download source (ZIP package or external download link) is required for Free Download products." }, { status: 400 });
     }
 
-    let up4everFileCode: string | null = null;
-    let up4everPublicUrl: string | null = null;
     let finalZipStoragePath: string | null = null;
     let finalZipSize: number | null = null;
 
     if (isFree && hasZipFile) {
-      if (!isUp4EverEnabled()) {
-        return NextResponse.json({ error: "Free product ZIP upload is temporarily unavailable. Please try again later or provide an external UP4EVER link." }, { status: 503 });
+      const readiness = getUploadProviderReadiness();
+      if (!readiness.ready) {
+        return NextResponse.json(
+          {
+            error: `${readiness.reason} Alternatively, provide an external download link.`,
+            code: "UPLOAD_PROVIDER_UNAVAILABLE",
+            upload_provider: readiness.provider,
+          },
+          { status: 503 }
+        );
       }
 
       if (!zipFile!.name.toLowerCase().endsWith(".zip")) {
@@ -623,13 +689,15 @@ export async function PUT(req: NextRequest) {
       }
 
       try {
-        const result = await uploadToUp4Ever(zipFile!);
-        up4everFileCode = result.fileCode;
-        up4everPublicUrl = result.publicUrl;
-        metadataPayload.up4ever_file_code = up4everFileCode;
-        metadataPayload.up4ever_public_url = up4everPublicUrl;
+        const uploaded = await uploadPackage(zipFile!);
+        metadataPayload.download_provider = uploaded.provider;
+        metadataPayload.download_public_url = uploaded.publicUrl;
+        if (uploaded.provider === "up4ever") {
+          metadataPayload.up4ever_file_code = uploaded.fileCode;
+          metadataPayload.up4ever_public_url = uploaded.publicUrl;
+        }
       } catch (uploadErr: any) {
-        console.error("Up4ever upload failed:", uploadErr);
+        console.error("Package upload failed:", uploadErr);
         return NextResponse.json({ error: `File upload failed: ${uploadErr.message}` }, { status: 500 });
       }
     } else if (!isFree && hasZipPath) {
