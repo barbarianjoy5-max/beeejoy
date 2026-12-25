@@ -1,0 +1,371 @@
+﻿{
+    "edgeCount":  28,
+    "referencesToManagedAuthSchema":  10,
+    "note":  "10 foreign keys point at auth.users, an InsForge-managed table whose rows are deliberately NOT part of this export. Those user ids must already exist on the Supabase target before the dependent rows can be inserted.",
+    "foreignKeys":  [
+                        {
+                            "childTable":  "analytics_download_clicks",
+                            "constraint":  "analytics_download_clicks_download_source_id_fkey",
+                            "parentTable":  "product_download_sources",
+                            "pairs":  [
+                                          {
+                                              "column":  "download_source_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "SET NULL",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "analytics_download_clicks",
+                            "constraint":  "analytics_download_clicks_product_id_fkey",
+                            "parentTable":  "products",
+                            "pairs":  [
+                                          {
+                                              "column":  "product_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "SET NULL",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "free_download_controls",
+                            "constraint":  "free_download_controls_paused_by_fkey",
+                            "parentTable":  "auth.users",
+                            "pairs":  [
+                                          {
+                                              "column":  "paused_by",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "SET NULL",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "license_activations",
+                            "constraint":  "license_activations_license_id_fkey",
+                            "parentTable":  "licenses",
+                            "pairs":  [
+                                          {
+                                              "column":  "license_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "CASCADE",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "licenses",
+                            "constraint":  "licenses_customer_id_fkey",
+                            "parentTable":  "auth.users",
+                            "pairs":  [
+                                          {
+                                              "column":  "customer_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "RESTRICT",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "licenses",
+                            "constraint":  "licenses_order_id_fkey",
+                            "parentTable":  "orders",
+                            "pairs":  [
+                                          {
+                                              "column":  "order_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "RESTRICT",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "licenses",
+                            "constraint":  "licenses_product_id_fkey",
+                            "parentTable":  "products",
+                            "pairs":  [
+                                          {
+                                              "column":  "product_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "RESTRICT",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "manual_payment_submissions",
+                            "constraint":  "manual_payment_submissions_order_id_fkey",
+                            "parentTable":  "orders",
+                            "pairs":  [
+                                          {
+                                              "column":  "order_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "CASCADE",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "manual_payment_submissions",
+                            "constraint":  "manual_payment_submissions_reviewed_by_fkey",
+                            "parentTable":  "auth.users",
+                            "pairs":  [
+                                          {
+                                              "column":  "reviewed_by",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "SET NULL",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "membership_payments",
+                            "constraint":  "membership_payments_reviewed_by_fkey",
+                            "parentTable":  "auth.users",
+                            "pairs":  [
+                                          {
+                                              "column":  "reviewed_by",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "NO ACTION",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "membership_payments",
+                            "constraint":  "membership_payments_user_id_fkey",
+                            "parentTable":  "auth.users",
+                            "pairs":  [
+                                          {
+                                              "column":  "user_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "RESTRICT",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "membership_payments",
+                            "constraint":  "membership_payments_vendor_id_fkey",
+                            "parentTable":  "vendors",
+                            "pairs":  [
+                                          {
+                                              "column":  "vendor_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "RESTRICT",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "order_items",
+                            "constraint":  "order_items_order_id_fkey",
+                            "parentTable":  "orders",
+                            "pairs":  [
+                                          {
+                                              "column":  "order_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "CASCADE",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "order_items",
+                            "constraint":  "order_items_product_id_fkey",
+                            "parentTable":  "products",
+                            "pairs":  [
+                                          {
+                                              "column":  "product_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "RESTRICT",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "order_items",
+                            "constraint":  "order_items_release_id_fkey",
+                            "parentTable":  "software_releases",
+                            "pairs":  [
+                                          {
+                                              "column":  "release_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "SET NULL",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "order_items",
+                            "constraint":  "order_items_vendor_id_fkey",
+                            "parentTable":  "vendors",
+                            "pairs":  [
+                                          {
+                                              "column":  "vendor_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "RESTRICT",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "orders",
+                            "constraint":  "orders_customer_id_fkey",
+                            "parentTable":  "auth.users",
+                            "pairs":  [
+                                          {
+                                              "column":  "customer_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "RESTRICT",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "product_download_sources",
+                            "constraint":  "product_download_sources_product_id_fkey",
+                            "parentTable":  "products",
+                            "pairs":  [
+                                          {
+                                              "column":  "product_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "CASCADE",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "products",
+                            "constraint":  "products_category_id_fkey",
+                            "parentTable":  "categories",
+                            "pairs":  [
+                                          {
+                                              "column":  "category_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "SET NULL",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "products",
+                            "constraint":  "products_vendor_id_fkey",
+                            "parentTable":  "vendors",
+                            "pairs":  [
+                                          {
+                                              "column":  "vendor_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "CASCADE",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "profiles",
+                            "constraint":  "profiles_id_fkey",
+                            "parentTable":  "auth.users",
+                            "pairs":  [
+                                          {
+                                              "column":  "id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "CASCADE",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "seller_withdrawals",
+                            "constraint":  "seller_withdrawals_processed_by_fkey",
+                            "parentTable":  "auth.users",
+                            "pairs":  [
+                                          {
+                                              "column":  "processed_by",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "SET NULL",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "seller_withdrawals",
+                            "constraint":  "seller_withdrawals_vendor_id_fkey",
+                            "parentTable":  "vendors",
+                            "pairs":  [
+                                          {
+                                              "column":  "vendor_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "RESTRICT",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "software_releases",
+                            "constraint":  "software_releases_product_id_fkey",
+                            "parentTable":  "products",
+                            "pairs":  [
+                                          {
+                                              "column":  "product_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "CASCADE",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "storage_egress_logs",
+                            "constraint":  "storage_egress_logs_download_source_id_fkey",
+                            "parentTable":  "product_download_sources",
+                            "pairs":  [
+                                          {
+                                              "column":  "download_source_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "SET NULL",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "storage_egress_logs",
+                            "constraint":  "storage_egress_logs_downloaded_by_fkey",
+                            "parentTable":  "auth.users",
+                            "pairs":  [
+                                          {
+                                              "column":  "downloaded_by",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "SET NULL",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "storage_egress_logs",
+                            "constraint":  "storage_egress_logs_product_id_fkey",
+                            "parentTable":  "products",
+                            "pairs":  [
+                                          {
+                                              "column":  "product_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "SET NULL",
+                            "onUpdate":  "NO ACTION"
+                        },
+                        {
+                            "childTable":  "vendors",
+                            "constraint":  "vendors_user_id_fkey",
+                            "parentTable":  "auth.users",
+                            "pairs":  [
+                                          {
+                                              "column":  "user_id",
+                                              "references":  "id"
+                                          }
+                                      ],
+                            "onDelete":  "RESTRICT",
+                            "onUpdate":  "NO ACTION"
+                        }
+                    ]
+}

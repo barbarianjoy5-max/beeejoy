@@ -1,0 +1,53 @@
+﻿{
+    "package":  "insforge-data-export",
+    "purpose":  "Data and storage inventory supporting the InsForge to Supabase migration",
+    "generatedAt":  "2026-12-25T21:03:09Z",
+    "source":  {
+                   "platform":  "InsForge",
+                   "project":  "beeejoy",
+                   "projectId":  "24d8903d-beb9-4025-abad-06cc0f5644bf",
+                   "appkey":  "js5krty8",
+                   "region":  "ap-southeast",
+                   "cliVersion":  "latest via npx @insforge/cli"
+               },
+    "database":  {
+                     "tables":  20,
+                     "populatedTables":  12,
+                     "totalRows":  661,
+                     "foreignKeyEdges":  28,
+                     "generatedColumns":  2,
+                     "identityColumns":  0,
+                     "rowValuesPublished":  false,
+                     "artifacts":  [
+                                       "database/tables-structure.json",
+                                       "database/row-counts.json",
+                                       "database/foreign-keys.json",
+                                       "database/generated-columns.json",
+                                       "database/import-order.json",
+                                       "database/sensitive-data-classification.json"
+                                   ]
+                 },
+    "storage":  {
+                    "buckets":  2,
+                    "objects":  82,
+                    "totalBytes":  41219178,
+                    "filesPreserved":  82,
+                    "filesFailed":  0,
+                    "fileContentsPublished":  false,
+                    "artifacts":  [
+                                      "storage/objects.json",
+                                      "storage/buckets.json",
+                                      "storage/SHA256SUMS.txt",
+                                      "storage/download-verification.json"
+                                  ]
+                },
+    "localOnlyArtifacts":  {
+                               "fullRowExport":  ".audit-scratch/full-export.json",
+                               "storageFileTree":  ".audit-scratch/storage-objects/",
+                               "reason":  "Contains personal, financial and tracking data plus private-bucket binaries. Kept on this machine under a path excluded by .gitignore."
+                           },
+    "integrity":  {
+                      "perFileSha256":  "82 digests recorded in storage/objects.json and storage/SHA256SUMS.txt",
+                      "byteTotalReconciled":  true
+                  }
+}

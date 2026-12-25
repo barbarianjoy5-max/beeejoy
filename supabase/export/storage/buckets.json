@@ -1,0 +1,14 @@
+﻿[
+    {
+        "name":  "public-assets",
+        "public":  true,
+        "objects":  77,
+        "createdAt":  "2026-10-16T16:11:42.243Z"
+    },
+    {
+        "name":  "software-packages",
+        "public":  false,
+        "objects":  5,
+        "createdAt":  "2026-10-16T16:11:53.423Z"
+    }
+]

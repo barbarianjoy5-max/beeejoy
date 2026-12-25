@@ -1,0 +1,9 @@
+﻿{
+    "attempted":  82,
+    "verified":  82,
+    "failed":  0,
+    "method":  "each object downloaded through the InsForge CLI and its byte length compared against the storage catalog size",
+    "failureDetails":  [
+
+                       ]
+}

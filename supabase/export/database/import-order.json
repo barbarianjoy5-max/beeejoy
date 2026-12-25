@@ -1,0 +1,27 @@
+﻿{
+    "computedFrom":  "public-schema foreign key edges only",
+    "tableCount":  20,
+    "insertOrder":  [
+                        "analytics_page_views",
+                        "analytics_visitors",
+                        "categories",
+                        "free_download_controls",
+                        "orders",
+                        "profiles",
+                        "site_settings",
+                        "storage_quota_alerts",
+                        "vendors",
+                        "manual_payment_submissions",
+                        "membership_payments",
+                        "products",
+                        "seller_withdrawals",
+                        "licenses",
+                        "product_download_sources",
+                        "software_releases",
+                        "analytics_download_clicks",
+                        "license_activations",
+                        "order_items",
+                        "storage_egress_logs"
+                    ],
+    "note":  "Insert in this order to satisfy foreign keys without disabling constraints. auth.users rows are a prerequisite for the eight tables that reference them."
+}

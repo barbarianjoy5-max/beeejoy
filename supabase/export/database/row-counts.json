@@ -1,0 +1,149 @@
+﻿{
+    "method":  "exact COUNT(*) per table taken from the full row export, not pg_class.reltuples",
+    "tableCount":  20,
+    "populatedTableCount":  12,
+    "totalRows":  661,
+    "note":  "analytics_page_views shows +1 drift against the catalog estimate, which is why exact counts are used for the manifest.",
+    "tables":  [
+                   {
+                       "table":  "analytics_download_clicks",
+                       "exactRows":  11,
+                       "catalogEstimate":  11,
+                       "estimateDrift":  0,
+                       "populated":  true
+                   },
+                   {
+                       "table":  "analytics_page_views",
+                       "exactRows":  379,
+                       "catalogEstimate":  378,
+                       "estimateDrift":  1,
+                       "populated":  true
+                   },
+                   {
+                       "table":  "analytics_visitors",
+                       "exactRows":  211,
+                       "catalogEstimate":  211,
+                       "estimateDrift":  0,
+                       "populated":  true
+                   },
+                   {
+                       "table":  "categories",
+                       "exactRows":  8,
+                       "catalogEstimate":  8,
+                       "estimateDrift":  0,
+                       "populated":  true
+                   },
+                   {
+                       "table":  "free_download_controls",
+                       "exactRows":  1,
+                       "catalogEstimate":  1,
+                       "estimateDrift":  0,
+                       "populated":  true
+                   },
+                   {
+                       "table":  "license_activations",
+                       "exactRows":  0,
+                       "catalogEstimate":  0,
+                       "estimateDrift":  0,
+                       "populated":  false
+                   },
+                   {
+                       "table":  "licenses",
+                       "exactRows":  0,
+                       "catalogEstimate":  0,
+                       "estimateDrift":  0,
+                       "populated":  false
+                   },
+                   {
+                       "table":  "manual_payment_submissions",
+                       "exactRows":  0,
+                       "catalogEstimate":  0,
+                       "estimateDrift":  0,
+                       "populated":  false
+                   },
+                   {
+                       "table":  "membership_payments",
+                       "exactRows":  6,
+                       "catalogEstimate":  6,
+                       "estimateDrift":  0,
+                       "populated":  true
+                   },
+                   {
+                       "table":  "order_items",
+                       "exactRows":  0,
+                       "catalogEstimate":  0,
+                       "estimateDrift":  0,
+                       "populated":  false
+                   },
+                   {
+                       "table":  "orders",
+                       "exactRows":  0,
+                       "catalogEstimate":  0,
+                       "estimateDrift":  0,
+                       "populated":  false
+                   },
+                   {
+                       "table":  "product_download_sources",
+                       "exactRows":  0,
+                       "catalogEstimate":  0,
+                       "estimateDrift":  0,
+                       "populated":  false
+                   },
+                   {
+                       "table":  "products",
+                       "exactRows":  11,
+                       "catalogEstimate":  11,
+                       "estimateDrift":  0,
+                       "populated":  true
+                   },
+                   {
+                       "table":  "profiles",
+                       "exactRows":  11,
+                       "catalogEstimate":  11,
+                       "estimateDrift":  0,
+                       "populated":  true
+                   },
+                   {
+                       "table":  "seller_withdrawals",
+                       "exactRows":  0,
+                       "catalogEstimate":  0,
+                       "estimateDrift":  0,
+                       "populated":  false
+                   },
+                   {
+                       "table":  "site_settings",
+                       "exactRows":  7,
+                       "catalogEstimate":  7,
+                       "estimateDrift":  0,
+                       "populated":  true
+                   },
+                   {
+                       "table":  "software_releases",
+                       "exactRows":  1,
+                       "catalogEstimate":  1,
+                       "estimateDrift":  0,
+                       "populated":  true
+                   },
+                   {
+                       "table":  "storage_egress_logs",
+                       "exactRows":  10,
+                       "catalogEstimate":  10,
+                       "estimateDrift":  0,
+                       "populated":  true
+                   },
+                   {
+                       "table":  "storage_quota_alerts",
+                       "exactRows":  0,
+                       "catalogEstimate":  0,
+                       "estimateDrift":  0,
+                       "populated":  false
+                   },
+                   {
+                       "table":  "vendors",
+                       "exactRows":  5,
+                       "catalogEstimate":  5,
+                       "estimateDrift":  0,
+                       "populated":  true
+                   }
+               ]
+}

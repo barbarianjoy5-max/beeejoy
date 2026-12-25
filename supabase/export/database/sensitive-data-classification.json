@@ -1,0 +1,110 @@
+﻿{
+    "publishedRowValues":  false,
+    "targetVisibility":  "public GitHub repository barbarianjoy5-max/beeejoy",
+    "policy":  "Because the target branch is world-readable and git history cannot be scrubbed without a rewrite, no row values are published. Structure, counts and integrity evidence only.",
+    "emptyTablesNotListed":  [
+                                 "license_activations",
+                                 "licenses",
+                                 "manual_payment_submissions",
+                                 "order_items",
+                                 "orders",
+                                 "product_download_sources",
+                                 "seller_withdrawals",
+                                 "storage_quota_alerts"
+                             ],
+    "populatedTableClassification":  [
+                                         {
+                                             "table":  "profiles",
+                                             "rows":  11,
+                                             "classification":  "personal-identifier",
+                                             "reason":  "email and full_name are populated on every row; direct personal data."
+                                         },
+                                         {
+                                             "table":  "vendors",
+                                             "rows":  5,
+                                             "classification":  "financial",
+                                             "reason":  "payout_info is populated on every row and holds seller payout destinations."
+                                         },
+                                         {
+                                             "table":  "membership_payments",
+                                             "rows":  6,
+                                             "classification":  "financial",
+                                             "reason":  "reference, invoice/gateway identifiers and checkout_url are populated on every row; a checkout URL is a bearer-capable link."
+                                         },
+                                         {
+                                             "table":  "analytics_page_views",
+                                             "rows":  379,
+                                             "classification":  "behavioural-tracking",
+                                             "reason":  "visitor_id plus page path and referrer is pseudonymous behavioural data."
+                                         },
+                                         {
+                                             "table":  "analytics_visitors",
+                                             "rows":  211,
+                                             "classification":  "behavioural-tracking",
+                                             "reason":  "visitor_id cohort identifiers."
+                                         },
+                                         {
+                                             "table":  "analytics_download_clicks",
+                                             "rows":  11,
+                                             "classification":  "behavioural-tracking",
+                                             "reason":  "visitor_id tied to download events."
+                                         },
+                                         {
+                                             "table":  "storage_egress_logs",
+                                             "rows":  10,
+                                             "classification":  "device-fingerprint",
+                                             "reason":  "user_agent and referrer are populated on every row, plus the downloading user id."
+                                         },
+                                         {
+                                             "table":  "site_settings",
+                                             "rows":  7,
+                                             "classification":  "internal-configuration",
+                                             "reason":  "operational config including approved download hosts."
+                                         },
+                                         {
+                                             "table":  "free_download_controls",
+                                             "rows":  1,
+                                             "classification":  "internal-operations",
+                                             "reason":  "pause reason and the administrator id that paused downloads."
+                                         },
+                                         {
+                                             "table":  "products",
+                                             "rows":  11,
+                                             "classification":  "business-data",
+                                             "reason":  "catalog text is public on the storefront, but vendor_id linkage and pricing metadata are commercial data."
+                                         },
+                                         {
+                                             "table":  "categories",
+                                             "rows":  8,
+                                             "classification":  "business-data",
+                                             "reason":  "public storefront catalog."
+                                         },
+                                         {
+                                             "table":  "software_releases",
+                                             "rows":  1,
+                                             "classification":  "business-data",
+                                             "reason":  "storage_path points into the private software-packages bucket."
+                                         }
+                                     ],
+    "excludedManagedTables":  [
+                                  "auth.users",
+                                  "storage.s3_access_keys"
+                              ],
+    "excludedManagedTablesReason":  "auth.users holds password hashes and identity providers; storage.s3_access_keys holds encrypted secret access keys. Neither is read or exported by this package.",
+    "storageKeyDisclosure":  {
+                                 "keysContainingUuid":  33,
+                                 "bucketsAffected":  {
+                                                         "public-assets":  33
+                                                     },
+                                 "pathPrefixesAffected":  {
+                                                              "avatars":  33
+                                                          },
+                                 "assessment":  "The UUID-bearing keys are all avatar uploads inside the public-assets bucket, which InsForge already serves by public URL, so publishing the key list adds no new exposure beyond what the storefront already discloses. The identifier is a pseudonymous user id, not a name or email.",
+                                 "recommendation":  "If the Supabase target should not carry user ids in object paths, re-key these objects during upload; the original key is preserved in the local-only inventory for that decision."
+                             },
+    "privateBucketKeysPublished":  {
+                                       "bucket":  "software-packages",
+                                       "objects":  5,
+                                       "note":  "Keys only, never bytes. This bucket has public=false on InsForge and must stay private on Supabase."
+                                   }
+}

@@ -1,0 +1,1521 @@
+﻿{
+    "schemaOnly":  true,
+    "containsRowValues":  false,
+    "exportedAt":  "2026-12-25T20:40:38.671Z",
+    "database":  "InsForge public schema",
+    "tableCount":  20,
+    "totalRows":  661,
+    "populatedTableCount":  12,
+    "tables":  [
+                   {
+                       "table":  "analytics_download_clicks",
+                       "exactRowCount":  11,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "bigint",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "nextval(\u0027analytics_download_clicks_id_seq\u0027::regclass)"
+                                       },
+                                       {
+                                           "name":  "visitor_id",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "click_id",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "product_id",
+                                           "type":  "uuid",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "product_slug",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "provider",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "download_source_id",
+                                           "type":  "uuid",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "occurred_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "click_date",
+                                           "type":  "date",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       }
+                                   ],
+                       "indexCount":  3,
+                       "foreignKeyCount":  2,
+                       "policyCount":  1,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "analytics_page_views",
+                       "exactRowCount":  379,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "bigint",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "nextval(\u0027analytics_page_views_id_seq\u0027::regclass)"
+                                       },
+                                       {
+                                           "name":  "visitor_id",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "page_path",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "product_slug",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "referrer_domain",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "occurred_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "view_date",
+                                           "type":  "date",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       }
+                                   ],
+                       "indexCount":  4,
+                       "foreignKeyCount":  0,
+                       "policyCount":  1,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "analytics_visitors",
+                       "exactRowCount":  211,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "visitor_id",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "first_seen_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "first_referrer_domain",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       }
+                                   ],
+                       "indexCount":  2,
+                       "foreignKeyCount":  0,
+                       "policyCount":  1,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "categories",
+                       "exactRowCount":  8,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "name",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "slug",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "description",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "icon",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "display_order",
+                                           "type":  "integer",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "0"
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  3,
+                       "foreignKeyCount":  0,
+                       "policyCount":  2,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "free_download_controls",
+                       "exactRowCount":  1,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "is_paused",
+                                           "type":  "boolean",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "false"
+                                       },
+                                       {
+                                           "name":  "paused_by",
+                                           "type":  "uuid",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "paused_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "pause_reason",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "updated_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  1,
+                       "foreignKeyCount":  1,
+                       "policyCount":  2,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "license_activations",
+                       "exactRowCount":  0,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "license_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "machine_fingerprint",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "device_name",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "os_info",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "host_app_version",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "last_ping_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  4,
+                       "foreignKeyCount":  1,
+                       "policyCount":  2,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "licenses",
+                       "exactRowCount":  0,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "order_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "customer_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "product_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "license_key_hash",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "key_prefix",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027active\u0027::text"
+                                       },
+                                       {
+                                           "name":  "max_activations",
+                                           "type":  "integer",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "2"
+                                       },
+                                       {
+                                           "name":  "current_activations",
+                                           "type":  "integer",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "0"
+                                       },
+                                       {
+                                           "name":  "grace_period_days",
+                                           "type":  "integer",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "7"
+                                       },
+                                       {
+                                           "name":  "expires_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "updated_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  7,
+                       "foreignKeyCount":  3,
+                       "policyCount":  2,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "manual_payment_submissions",
+                       "exactRowCount":  0,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "order_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "payment_channel",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "sender_identifier",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "transaction_ref",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "receipt_storage_path",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027submitted\u0027::text"
+                                       },
+                                       {
+                                           "name":  "reviewed_by",
+                                           "type":  "uuid",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "reviewed_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "admin_notes",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  4,
+                       "foreignKeyCount":  2,
+                       "policyCount":  3,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "membership_payments",
+                       "exactRowCount":  6,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "vendor_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "user_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "plan",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "amount_bdt",
+                                           "type":  "numeric",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "currency",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027BDT\u0027::text"
+                                       },
+                                       {
+                                           "name":  "reference",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "invoice_id",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "gateway_txn_id",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027pending\u0027::text"
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "paid_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "reviewed_by",
+                                           "type":  "uuid",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "reviewed_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "admin_notes",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "checkout_url",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "checkout_claimed_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "checkout_url_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "duration_value",
+                                           "type":  "integer",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "duration_unit",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "activated_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "expires_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       }
+                                   ],
+                       "indexCount":  7,
+                       "foreignKeyCount":  3,
+                       "policyCount":  2,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "order_items",
+                       "exactRowCount":  0,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "order_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "product_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "release_id",
+                                           "type":  "uuid",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "vendor_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "unit_price_cents",
+                                           "type":  "integer",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "vendor_payout_cents",
+                                           "type":  "integer",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "0"
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  4,
+                       "foreignKeyCount":  4,
+                       "policyCount":  4,
+                       "triggerCount":  5
+                   },
+                   {
+                       "table":  "orders",
+                       "exactRowCount":  0,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "order_number",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "customer_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "total_amount_cents",
+                                           "type":  "integer",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "0"
+                                       },
+                                       {
+                                           "name":  "currency",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027BDT\u0027::text"
+                                       },
+                                       {
+                                           "name":  "payment_method",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027pending_payment\u0027::text"
+                                       },
+                                       {
+                                           "name":  "notes",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "updated_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  5,
+                       "foreignKeyCount":  1,
+                       "policyCount":  4,
+                       "triggerCount":  1
+                   },
+                   {
+                       "table":  "product_download_sources",
+                       "exactRowCount":  0,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "product_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "provider",
+                                           "type":  "USER-DEFINED",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "display_name",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "priority",
+                                           "type":  "integer",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "100"
+                                       },
+                                       {
+                                           "name":  "is_primary",
+                                           "type":  "boolean",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "false"
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "USER-DEFINED",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027active\u0027::download_source_status"
+                                       },
+                                       {
+                                           "name":  "config",
+                                           "type":  "jsonb",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027{}\u0027::jsonb"
+                                       },
+                                       {
+                                           "name":  "direct_download_url",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "file_name",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "file_size_bytes",
+                                           "type":  "bigint",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "checksum_sha256",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "last_verified_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "error_message",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "updated_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  6,
+                       "foreignKeyCount":  1,
+                       "policyCount":  3,
+                       "triggerCount":  2
+                   },
+                   {
+                       "table":  "products",
+                       "exactRowCount":  11,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "vendor_id",
+                                           "type":  "uuid",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "category_id",
+                                           "type":  "uuid",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "title",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "slug",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "tagline",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "description",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "product_type",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027cep_extension\u0027::text"
+                                       },
+                                       {
+                                           "name":  "price_cents",
+                                           "type":  "integer",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "0"
+                                       },
+                                       {
+                                           "name":  "currency",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027BDT\u0027::text"
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027draft\u0027::text"
+                                       },
+                                       {
+                                           "name":  "thumbnail_url",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "screenshots",
+                                           "type":  "jsonb",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027[]\u0027::jsonb"
+                                       },
+                                       {
+                                           "name":  "metadata",
+                                           "type":  "jsonb",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027{}\u0027::jsonb"
+                                       },
+                                       {
+                                           "name":  "is_featured",
+                                           "type":  "boolean",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "false"
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "updated_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  6,
+                       "foreignKeyCount":  2,
+                       "policyCount":  4,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "profiles",
+                       "exactRowCount":  11,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "email",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "full_name",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "avatar_url",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "phone",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "role",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027customer\u0027::text"
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "updated_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  2,
+                       "foreignKeyCount":  1,
+                       "policyCount":  3,
+                       "triggerCount":  1
+                   },
+                   {
+                       "table":  "seller_withdrawals",
+                       "exactRowCount":  0,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "vendor_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "amount_bdt",
+                                           "type":  "numeric",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "payment_method",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "account_number",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "account_details",
+                                           "type":  "jsonb",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027{}\u0027::jsonb"
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027pending\u0027::text"
+                                       },
+                                       {
+                                           "name":  "rejection_reason",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "processed_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "processed_by",
+                                           "type":  "uuid",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "transaction_reference",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "notes",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "updated_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  3,
+                       "foreignKeyCount":  2,
+                       "policyCount":  2,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "site_settings",
+                       "exactRowCount":  7,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "key",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "value",
+                                           "type":  "jsonb",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027{}\u0027::jsonb"
+                                       },
+                                       {
+                                           "name":  "updated_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  1,
+                       "foreignKeyCount":  0,
+                       "policyCount":  2,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "software_releases",
+                       "exactRowCount":  1,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "product_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "version_str",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "changelog",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "storage_path",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "file_checksum_sha256",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "file_size_bytes",
+                                           "type":  "bigint",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "min_host_version",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "max_host_version",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "is_active",
+                                           "type":  "boolean",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "true"
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  4,
+                       "foreignKeyCount":  1,
+                       "policyCount":  1,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "storage_egress_logs",
+                       "exactRowCount":  10,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "bucket_name",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "object_path",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "bytes_transferred",
+                                           "type":  "bigint",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "product_id",
+                                           "type":  "uuid",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "download_source_id",
+                                           "type":  "uuid",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "downloaded_by",
+                                           "type":  "uuid",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "downloaded_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "user_agent",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "referrer",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       }
+                                   ],
+                       "indexCount":  5,
+                       "foreignKeyCount":  3,
+                       "policyCount":  2,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "storage_quota_alerts",
+                       "exactRowCount":  0,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "bucket_name",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "quota_bytes",
+                                           "type":  "bigint",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "used_bytes",
+                                           "type":  "bigint",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "threshold_percent",
+                                           "type":  "numeric",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "70.00"
+                                       },
+                                       {
+                                           "name":  "alert_triggered",
+                                           "type":  "boolean",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "false"
+                                       },
+                                       {
+                                           "name":  "alert_sent_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "updated_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       }
+                                   ],
+                       "indexCount":  2,
+                       "foreignKeyCount":  0,
+                       "policyCount":  1,
+                       "triggerCount":  0
+                   },
+                   {
+                       "table":  "vendors",
+                       "exactRowCount":  5,
+                       "rlsEnabled":  true,
+                       "columns":  [
+                                       {
+                                           "name":  "id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "gen_random_uuid()"
+                                       },
+                                       {
+                                           "name":  "user_id",
+                                           "type":  "uuid",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "store_name",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "slug",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "bio",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "status",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027pending\u0027::text"
+                                       },
+                                       {
+                                           "name":  "commission_rate",
+                                           "type":  "numeric",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "15.00"
+                                       },
+                                       {
+                                           "name":  "payout_info",
+                                           "type":  "jsonb",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027{}\u0027::jsonb"
+                                       },
+                                       {
+                                           "name":  "created_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "updated_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "now()"
+                                       },
+                                       {
+                                           "name":  "cover_url",
+                                           "type":  "text",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "membership_plan",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027basic\u0027::text"
+                                       },
+                                       {
+                                           "name":  "product_limit",
+                                           "type":  "integer",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "999"
+                                       },
+                                       {
+                                           "name":  "whatsapp_enabled",
+                                           "type":  "boolean",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "true"
+                                       },
+                                       {
+                                           "name":  "profile_picture_enabled",
+                                           "type":  "boolean",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "true"
+                                       },
+                                       {
+                                           "name":  "cover_photo_enabled",
+                                           "type":  "boolean",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "true"
+                                       },
+                                       {
+                                           "name":  "product_priority",
+                                           "type":  "integer",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "0"
+                                       },
+                                       {
+                                           "name":  "showcase_enabled",
+                                           "type":  "boolean",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "false"
+                                       },
+                                       {
+                                           "name":  "downloadable_enabled",
+                                           "type":  "boolean",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "true"
+                                       },
+                                       {
+                                           "name":  "membership_activated_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "membership_expires_at",
+                                           "type":  "timestamp with time zone",
+                                           "nullable":  "YES",
+                                           "columnDefault":  null
+                                       },
+                                       {
+                                           "name":  "free_basic_status",
+                                           "type":  "text",
+                                           "nullable":  "NO",
+                                           "columnDefault":  "\u0027inherit\u0027::text"
+                                       }
+                                   ],
+                       "indexCount":  7,
+                       "foreignKeyCount":  1,
+                       "policyCount":  4,
+                       "triggerCount":  1
+                   }
+               ]
+}

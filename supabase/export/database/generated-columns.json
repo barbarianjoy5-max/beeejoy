@@ -1,0 +1,27 @@
+﻿{
+    "generatedColumnCount":  2,
+    "generatedColumns":  [
+                             {
+                                 "table":  "analytics_download_clicks",
+                                 "column":  "click_date",
+                                 "isGenerated":  "ALWAYS",
+                                 "stored":  true,
+                                 "expression":  "analytics_dhaka_day(occurred_at)",
+                                 "importRule":  "EXCLUDE this column from the INSERT column list - PostgreSQL computes it."
+                             },
+                             {
+                                 "table":  "analytics_page_views",
+                                 "column":  "view_date",
+                                 "isGenerated":  "ALWAYS",
+                                 "stored":  true,
+                                 "expression":  "analytics_dhaka_day(occurred_at)",
+                                 "importRule":  "EXCLUDE this column from the INSERT column list - PostgreSQL computes it."
+                             }
+                         ],
+    "identityColumnCount":  0,
+    "identityColumns":  [
+
+                        ],
+    "sequenceNote":  "No identity columns exist in the public schema, so no setval/sequence resynchronisation is required after import. Primary keys are uuid values produced by gen_random_uuid().",
+    "serialAndDefaultsNote":  "Columns whose columnDefault is gen_random_uuid() may be omitted from INSERT statements; supplied ids are preserved verbatim by the migration because they are referenced by foreign keys."
+}
