@@ -1,0 +1,44 @@
+﻿{
+  "rows": [
+    {
+      "total_users": "11",
+      "verified": "11",
+      "unverified": "0",
+      "null_password": "5",
+      "empty_password": "0",
+      "anonymous": "0",
+      "project_admins": "0"
+    }
+  ],
+  "rowCount": 1,
+  "fields": [
+    {
+      "name": "total_users",
+      "dataTypeID": 20
+    },
+    {
+      "name": "verified",
+      "dataTypeID": 20
+    },
+    {
+      "name": "unverified",
+      "dataTypeID": 20
+    },
+    {
+      "name": "null_password",
+      "dataTypeID": 20
+    },
+    {
+      "name": "empty_password",
+      "dataTypeID": 20
+    },
+    {
+      "name": "anonymous",
+      "dataTypeID": 20
+    },
+    {
+      "name": "project_admins",
+      "dataTypeID": 20
+    }
+  ]
+}

@@ -1,0 +1,1494 @@
+﻿{
+  "rows": [
+    {
+      "table_name": "analytics_visitors",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "analytics_visitors",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "analytics_visitors",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "analytics_visitors",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "analytics_visitors",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "analytics_visitors",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "analytics_visitors",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "analytics_visitors",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "categories",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "license_activations",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "order_items",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "vendors",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "products",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "products",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "products",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "products",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "products",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "products",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "products",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "products",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "products",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "products",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "products",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "products",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "products",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "products",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "products",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "orders",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "public_software_releases",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "profiles",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "public_vendors",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "membership_payments",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "membership_payments",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "membership_payments",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "membership_payments",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "membership_payments",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "membership_payments",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "membership_payments",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "membership_payments",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "licenses",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "software_releases",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "site_settings",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "product_download_sources",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "anon",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "anon",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "anon",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "free_download_controls",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "grantee": "project_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "grantee": "project_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "grantee": "project_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "grantee": "project_admin",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "grantee": "project_admin",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "grantee": "project_admin",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "grantee": "project_admin",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    }
+  ],
+  "rowCount": 295,
+  "fields": [
+    {
+      "name": "table_name",
+      "dataTypeID": 19
+    },
+    {
+      "name": "grantee",
+      "dataTypeID": 19
+    },
+    {
+      "name": "privilege_type",
+      "dataTypeID": 1043
+    }
+  ]
+}

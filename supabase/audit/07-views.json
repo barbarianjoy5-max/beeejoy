@@ -1,0 +1,23 @@
+﻿{
+  "rows": [
+    {
+      "table_name": "public_software_releases",
+      "view_definition": " SELECT sr.id,\n    sr.product_id,\n    sr.version_str,\n    sr.changelog,\n    sr.file_checksum_sha256,\n    sr.file_size_bytes,\n    sr.min_host_version,\n    sr.max_host_version,\n    sr.is_active,\n    sr.created_at\n   FROM (software_releases sr\n     JOIN products p ON ((p.id = sr.product_id)))\n  WHERE ((sr.is_active = true) AND (p.status = 'published'::text));"
+    },
+    {
+      "table_name": "public_vendors",
+      "view_definition": " SELECT vendors.id,\n    vendors.store_name,\n    vendors.slug,\n    vendors.bio,\n    vendors.cover_url,\n    vendors.created_at\n   FROM vendors\n  WHERE (vendors.status = 'active'::text);"
+    }
+  ],
+  "rowCount": 2,
+  "fields": [
+    {
+      "name": "table_name",
+      "dataTypeID": 19
+    },
+    {
+      "name": "view_definition",
+      "dataTypeID": 1043
+    }
+  ]
+}

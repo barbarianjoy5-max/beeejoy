@@ -1,0 +1,71 @@
+﻿{
+  "rows": [
+    {
+      "tablename": "analytics_download_clicks"
+    },
+    {
+      "tablename": "analytics_page_views"
+    },
+    {
+      "tablename": "analytics_visitors"
+    },
+    {
+      "tablename": "categories"
+    },
+    {
+      "tablename": "free_download_controls"
+    },
+    {
+      "tablename": "license_activations"
+    },
+    {
+      "tablename": "licenses"
+    },
+    {
+      "tablename": "manual_payment_submissions"
+    },
+    {
+      "tablename": "membership_payments"
+    },
+    {
+      "tablename": "order_items"
+    },
+    {
+      "tablename": "orders"
+    },
+    {
+      "tablename": "product_download_sources"
+    },
+    {
+      "tablename": "products"
+    },
+    {
+      "tablename": "profiles"
+    },
+    {
+      "tablename": "seller_withdrawals"
+    },
+    {
+      "tablename": "site_settings"
+    },
+    {
+      "tablename": "software_releases"
+    },
+    {
+      "tablename": "storage_egress_logs"
+    },
+    {
+      "tablename": "storage_quota_alerts"
+    },
+    {
+      "tablename": "vendors"
+    }
+  ],
+  "rowCount": 20,
+  "fields": [
+    {
+      "name": "tablename",
+      "dataTypeID": 19
+    }
+  ]
+}

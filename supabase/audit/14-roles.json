@@ -1,0 +1,139 @@
+﻿{
+  "rows": [
+    {
+      "rolname": "anon",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "authenticated",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "pg_checkpoint",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "pg_database_owner",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "pg_execute_server_program",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "pg_monitor",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "pg_read_all_data",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "pg_read_all_settings",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "pg_read_all_stats",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "pg_read_server_files",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "pg_signal_backend",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "pg_stat_scan_tables",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "pg_write_all_data",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "pg_write_server_files",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false
+    },
+    {
+      "rolname": "postgres",
+      "rolsuper": true,
+      "rolcanlogin": true,
+      "rolbypassrls": true,
+      "rolcreaterole": true
+    },
+    {
+      "rolname": "project_admin",
+      "rolsuper": false,
+      "rolcanlogin": false,
+      "rolbypassrls": true,
+      "rolcreaterole": false
+    }
+  ],
+  "rowCount": 16,
+  "fields": [
+    {
+      "name": "rolname",
+      "dataTypeID": 19
+    },
+    {
+      "name": "rolsuper",
+      "dataTypeID": 16
+    },
+    {
+      "name": "rolcanlogin",
+      "dataTypeID": 16
+    },
+    {
+      "name": "rolbypassrls",
+      "dataTypeID": 16
+    },
+    {
+      "name": "rolcreaterole",
+      "dataTypeID": 16
+    }
+  ]
+}

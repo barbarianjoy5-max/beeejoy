@@ -1,0 +1,601 @@
+﻿{
+  "rows": [
+    {
+      "bucket": "public-assets",
+      "key": "animations/hero-animation-1793915521928.webm",
+      "size": 4691878,
+      "mime_type": "video/webm",
+      "uploaded_at": "2026-11-05T21:52:17.602Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793799139619.jpg",
+      "size": 196329,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-04T13:32:22.627Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793799225954.jpg",
+      "size": 117899,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-04T13:33:49.055Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793799247866.webp",
+      "size": 166178,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-11-04T13:34:09.561Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793799649330.jpg",
+      "size": 196329,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-04T13:40:51.919Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793814619360.jpg",
+      "size": 20579,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-04T17:50:21.693Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793934354985.svg",
+      "size": 1353,
+      "mime_type": "application/octet-stream",
+      "uploaded_at": "2026-11-06T03:05:56.433Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793934928504.svg",
+      "size": 1049471,
+      "mime_type": "application/octet-stream",
+      "uploaded_at": "2026-11-06T03:15:32.429Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793934952359.png",
+      "size": 897400,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-06T03:15:52.941Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793935184502.png",
+      "size": 897400,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-06T03:19:52.396Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793937980710.png",
+      "size": 897400,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-06T04:06:30.853Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793938426705.png",
+      "size": 897400,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-06T04:13:58.238Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793938641418.png",
+      "size": 897400,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-06T04:17:31.540Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793938701094.png",
+      "size": 897400,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-06T04:18:27.489Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793938831054.png",
+      "size": 897400,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-06T04:20:34.096Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793938947710.png",
+      "size": 897400,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-06T04:22:30.669Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793939064616.png",
+      "size": 897400,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-06T04:24:27.904Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793939420759.png",
+      "size": 897400,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-06T04:30:33.416Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793939465853.png",
+      "size": 897400,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-06T04:31:08.793Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793939665646.webp",
+      "size": 14362,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-11-06T04:34:27.589Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793939886324.webp",
+      "size": 14362,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-11-06T04:38:08.121Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793939906228.webp",
+      "size": 14362,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-11-06T04:38:27.541Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793940149483.png",
+      "size": 897400,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-06T04:42:38.575Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793940178505.webp",
+      "size": 14362,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-11-06T04:42:59.811Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793940229631.webp",
+      "size": 14362,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-11-06T04:43:51.378Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793940427129.webp",
+      "size": 14362,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-11-06T04:47:08.936Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793940516083.webp",
+      "size": 14362,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-11-06T04:48:37.850Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793940527723.webp",
+      "size": 14362,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-11-06T04:48:48.258Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793940778987.webp",
+      "size": 14362,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-11-06T04:53:00.796Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793941513339.webp",
+      "size": 14362,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-11-06T05:05:15.442Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1793941830072.webp",
+      "size": 14362,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-11-06T05:10:31.898Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/0af44fc0-0edd-4e62-aed2-56e3486d9373-1796845982469.webp",
+      "size": 33258,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-09T19:53:09.203Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/4d0ef7ad-ab77-416e-9873-ce095830d003-1793799312821.jpg",
+      "size": 196329,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-04T13:35:16.352Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "avatars/8fb4bd77-bccf-4eb2-b1c2-08e206a1d56a-1793878552222.jpg",
+      "size": 280177,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-05T11:35:55.312Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "branding/icon-1793922542144.svg",
+      "size": 1215,
+      "mime_type": "application/octet-stream",
+      "uploaded_at": "2026-11-05T23:49:03.578Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "branding/icon-light-1794338157841.svg",
+      "size": 1165,
+      "mime_type": "application/octet-stream",
+      "uploaded_at": "2026-11-10T19:15:59.800Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "branding/icon-light-1794338205977.svg",
+      "size": 1165,
+      "mime_type": "application/octet-stream",
+      "uploaded_at": "2026-11-10T19:16:47.776Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "branding/wordmark-1796584703545.svg",
+      "size": 2840,
+      "mime_type": "application/octet-stream",
+      "uploaded_at": "2026-12-06T19:18:24.643Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "branding/wordmark-1796584740098.svg",
+      "size": 2840,
+      "mime_type": "application/octet-stream",
+      "uploaded_at": "2026-12-06T19:19:01.201Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "branding/wordmark-light-1796584703769.svg",
+      "size": 2566,
+      "mime_type": "application/octet-stream",
+      "uploaded_at": "2026-12-06T19:18:24.809Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "covers/all-rip-software-1793878555433.jpg",
+      "size": 280177,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-05T11:35:56.231Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "covers/beeejoy-official-1793799142783.jpg",
+      "size": 73743,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-04T13:32:24.160Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "covers/beeejoy-official-1796845984963.webp",
+      "size": 23416,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-09T19:53:10.083Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "covers/joy-1793799316514.jpg",
+      "size": 73743,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-04T13:35:17.822Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/accurip-emerald-2025-v01-15-00-dtf-screen-printing-rip-software-full-setup-installation-1793907258080.jpg",
+      "size": 29361,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-05T19:34:20.794Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/astatute-1796993455551.png",
+      "size": 1484696,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-12-11T12:51:03.800Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/astatute-graphics-1796987431890.webp",
+      "size": 58738,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-11T11:10:35.380Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/astatute-graphics-1796987888693.webp",
+      "size": 58738,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-11T11:18:11.883Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/astatute-graphics-1796988936094.png",
+      "size": 1608726,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-12-11T11:35:42.995Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/astatute-graphics-1796993997447.webp",
+      "size": 59352,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-11T13:00:02.313Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/astatute-graphics-bundle-1796993355755.png",
+      "size": 1484696,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-12-11T12:49:20.611Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/astatute-graphics-bundle-1796993406471.png",
+      "size": 1484696,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-12-11T12:50:17.363Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/astatute-graphics-bundle-1796993434086.png",
+      "size": 1484696,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-12-11T12:50:42.182Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/astatute-graphics-plugin-1796994112111.webp",
+      "size": 58738,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-11T13:01:55.345Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/beeejoy-test-software-1793357202819.png",
+      "size": 70,
+      "mime_type": null,
+      "uploaded_at": "2026-10-30T10:46:44.398Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/bejoy-com-1796589553113.webp",
+      "size": 8242,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-06T20:39:15.023Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/bijoy52-1796670786339.webp",
+      "size": 16580,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-07T19:13:09.269Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/bijoy52-1796671115773.webp",
+      "size": 16580,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-07T19:18:38.314Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/capcut-2026-download-1796708461376.webp",
+      "size": 59996,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-08T05:41:04.370Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/capcut-2026-download-1796708926931.webp",
+      "size": 59996,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-08T05:48:49.238Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/demo-1796593598470.webp",
+      "size": 3016,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-06T21:46:40.097Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/demo-soft-1794336023143.png",
+      "size": 897400,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-10T18:40:34.385Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/easysign-2026-professional-sign-making-printing-software-rip-design-software-1793883637013.png",
+      "size": 106243,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-05T13:00:39.725Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/flexi-dtf-pro-build-4900-dtf-printing-rip-software-1793879141319.jpg",
+      "size": 133997,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-05T11:45:44.126Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/full-flow-test.png",
+      "size": 70,
+      "mime_type": null,
+      "uploaded_at": "2026-10-30T10:46:27.950Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/game-on-1794167658474.png",
+      "size": 2009793,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-11-08T19:54:24.204Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/lnkrip-7-2-rip-software-full-features-printing-solution-1794034713271.jpg",
+      "size": 86965,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-07T06:58:35.844Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/movavi-screen-recorder-1796580068733.webp",
+      "size": 65290,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-06T18:01:11.125Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/mozaik-14-1-1-4-software-complete-installation-setup-full-version-1793892574675.webp",
+      "size": 9034,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-11-05T15:29:36.878Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/neostampa-26-9-rip-software-all-windowa-full-setup-installation-1793509588845.jpg",
+      "size": 59838,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-01T05:06:30.908Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/psd-thumbnail-viewer-1796509961701.webp",
+      "size": 47748,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-05T22:32:44.563Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/sai-flexi-complete-26-9-sign-print-design-software-1796611025389.webp",
+      "size": 172940,
+      "mime_type": "image/webp",
+      "uploaded_at": "2026-12-07T02:37:07.986Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/software-1793377424117.jpg",
+      "size": 355654,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-10-30T16:23:47.452Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/test-product-1793351151656.png",
+      "size": 158528,
+      "mime_type": "image/png",
+      "uploaded_at": "2026-10-30T09:05:54.167Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "thumbnails/test-software-upload-1793796207831.jpg",
+      "size": 1460294,
+      "mime_type": "image/jpeg",
+      "uploaded_at": "2026-11-04T12:43:38.016Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "videos/game-on-1794167790169.mp4",
+      "size": 2248149,
+      "mime_type": "video/mp4",
+      "uploaded_at": "2026-11-08T19:56:35.611Z"
+    },
+    {
+      "bucket": "public-assets",
+      "key": "videos/test-software-upload-1793796254080.mp4",
+      "size": 369076,
+      "mime_type": "video/mp4",
+      "uploaded_at": "2026-11-04T12:44:16.643Z"
+    },
+    {
+      "bucket": "software-packages",
+      "key": "releases/beeejoy-test-software-v1.0.0.zip",
+      "size": 394,
+      "mime_type": null,
+      "uploaded_at": "2026-10-30T10:46:45.048Z"
+    },
+    {
+      "bucket": "software-packages",
+      "key": "releases/bejoy-com-1796589555292.zip",
+      "size": 44885,
+      "mime_type": "application/x-zip-compressed",
+      "uploaded_at": "2026-12-06T20:39:16.049Z"
+    },
+    {
+      "bucket": "software-packages",
+      "key": "releases/bijoy52-1796889740531.zip",
+      "size": 5369895,
+      "mime_type": "application/x-zip-compressed",
+      "uploaded_at": "2026-12-10T08:02:24.171Z"
+    },
+    {
+      "bucket": "software-packages",
+      "key": "releases/test-product-v1.0.0.zip",
+      "size": 653318,
+      "mime_type": "application/x-zip-compressed",
+      "uploaded_at": "2026-10-30T09:05:56.874Z"
+    },
+    {
+      "bucket": "software-packages",
+      "key": "releases/test-product-v1.1.0.zip",
+      "size": 653318,
+      "mime_type": "application/x-zip-compressed",
+      "uploaded_at": "2026-10-30T09:07:30.959Z"
+    }
+  ],
+  "rowCount": 82,
+  "fields": [
+    {
+      "name": "bucket",
+      "dataTypeID": 25
+    },
+    {
+      "name": "key",
+      "dataTypeID": 25
+    },
+    {
+      "name": "size",
+      "dataTypeID": 23
+    },
+    {
+      "name": "mime_type",
+      "dataTypeID": 25
+    },
+    {
+      "name": "uploaded_at",
+      "dataTypeID": 1184
+    }
+  ]
+}

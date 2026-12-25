@@ -1,0 +1,11 @@
+﻿
+  InsForge CLI Context
+
+  User:          [REDACTED - CLI account identity, not needed for migration]
+  Default Org:   (none)
+
+  Project:       beeejoy (24d8903d-beb9-4025-abad-06cc0f5644bf)
+  App Key:       js5krty8
+  Region:        ap-southeast
+  OSS Host:      https://js5krty8.ap-southeast.insforge.app
+

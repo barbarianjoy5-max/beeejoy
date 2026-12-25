@@ -42,6 +42,7 @@ apps/web/scripts/hero-media-qa.mjs
 apps/web/shot-*.png
 apps/web/test-cdp-shot.png
 apps/web/verify-gif.mjs
+.audit-scratch/
 
 .vercel
 .env*

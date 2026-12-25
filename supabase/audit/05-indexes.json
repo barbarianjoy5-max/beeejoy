@@ -1,0 +1,419 @@
+﻿{
+  "rows": [
+    {
+      "tablename": "analytics_download_clicks",
+      "indexname": "analytics_download_clicks_pkey",
+      "indexdef": "CREATE UNIQUE INDEX analytics_download_clicks_pkey ON public.analytics_download_clicks USING btree (id)"
+    },
+    {
+      "tablename": "analytics_download_clicks",
+      "indexname": "idx_adc_product_by_date",
+      "indexdef": "CREATE INDEX idx_adc_product_by_date ON public.analytics_download_clicks USING btree (click_date, product_slug)"
+    },
+    {
+      "tablename": "analytics_download_clicks",
+      "indexname": "uq_adc_click_id",
+      "indexdef": "CREATE UNIQUE INDEX uq_adc_click_id ON public.analytics_download_clicks USING btree (click_id)"
+    },
+    {
+      "tablename": "analytics_page_views",
+      "indexname": "analytics_page_views_pkey",
+      "indexdef": "CREATE UNIQUE INDEX analytics_page_views_pkey ON public.analytics_page_views USING btree (id)"
+    },
+    {
+      "tablename": "analytics_page_views",
+      "indexname": "idx_analytics_pv_product_by_date",
+      "indexdef": "CREATE INDEX idx_analytics_pv_product_by_date ON public.analytics_page_views USING btree (view_date, product_slug) WHERE (product_slug IS NOT NULL)"
+    },
+    {
+      "tablename": "analytics_page_views",
+      "indexname": "idx_analytics_pv_view_date",
+      "indexdef": "CREATE INDEX idx_analytics_pv_view_date ON public.analytics_page_views USING btree (view_date)"
+    },
+    {
+      "tablename": "analytics_page_views",
+      "indexname": "uq_analytics_pv_visitor_path_day",
+      "indexdef": "CREATE UNIQUE INDEX uq_analytics_pv_visitor_path_day ON public.analytics_page_views USING btree (visitor_id, page_path, view_date)"
+    },
+    {
+      "tablename": "analytics_visitors",
+      "indexname": "analytics_visitors_pkey",
+      "indexdef": "CREATE UNIQUE INDEX analytics_visitors_pkey ON public.analytics_visitors USING btree (visitor_id)"
+    },
+    {
+      "tablename": "analytics_visitors",
+      "indexname": "idx_analytics_visitors_first_seen",
+      "indexdef": "CREATE INDEX idx_analytics_visitors_first_seen ON public.analytics_visitors USING btree (first_seen_at)"
+    },
+    {
+      "tablename": "categories",
+      "indexname": "categories_pkey",
+      "indexdef": "CREATE UNIQUE INDEX categories_pkey ON public.categories USING btree (id)"
+    },
+    {
+      "tablename": "categories",
+      "indexname": "categories_slug_key",
+      "indexdef": "CREATE UNIQUE INDEX categories_slug_key ON public.categories USING btree (slug)"
+    },
+    {
+      "tablename": "categories",
+      "indexname": "idx_categories_slug",
+      "indexdef": "CREATE INDEX idx_categories_slug ON public.categories USING btree (slug)"
+    },
+    {
+      "tablename": "free_download_controls",
+      "indexname": "free_download_controls_pkey",
+      "indexdef": "CREATE UNIQUE INDEX free_download_controls_pkey ON public.free_download_controls USING btree (id)"
+    },
+    {
+      "tablename": "license_activations",
+      "indexname": "idx_activations_license",
+      "indexdef": "CREATE INDEX idx_activations_license ON public.license_activations USING btree (license_id)"
+    },
+    {
+      "tablename": "license_activations",
+      "indexname": "idx_activations_machine",
+      "indexdef": "CREATE INDEX idx_activations_machine ON public.license_activations USING btree (machine_fingerprint)"
+    },
+    {
+      "tablename": "license_activations",
+      "indexname": "license_activations_pkey",
+      "indexdef": "CREATE UNIQUE INDEX license_activations_pkey ON public.license_activations USING btree (id)"
+    },
+    {
+      "tablename": "license_activations",
+      "indexname": "uq_license_machine",
+      "indexdef": "CREATE UNIQUE INDEX uq_license_machine ON public.license_activations USING btree (license_id, machine_fingerprint)"
+    },
+    {
+      "tablename": "licenses",
+      "indexname": "idx_licenses_customer",
+      "indexdef": "CREATE INDEX idx_licenses_customer ON public.licenses USING btree (customer_id)"
+    },
+    {
+      "tablename": "licenses",
+      "indexname": "idx_licenses_hash",
+      "indexdef": "CREATE INDEX idx_licenses_hash ON public.licenses USING btree (license_key_hash)"
+    },
+    {
+      "tablename": "licenses",
+      "indexname": "idx_licenses_product",
+      "indexdef": "CREATE INDEX idx_licenses_product ON public.licenses USING btree (product_id)"
+    },
+    {
+      "tablename": "licenses",
+      "indexname": "idx_licenses_status",
+      "indexdef": "CREATE INDEX idx_licenses_status ON public.licenses USING btree (status)"
+    },
+    {
+      "tablename": "licenses",
+      "indexname": "licenses_license_key_hash_key",
+      "indexdef": "CREATE UNIQUE INDEX licenses_license_key_hash_key ON public.licenses USING btree (license_key_hash)"
+    },
+    {
+      "tablename": "licenses",
+      "indexname": "licenses_pkey",
+      "indexdef": "CREATE UNIQUE INDEX licenses_pkey ON public.licenses USING btree (id)"
+    },
+    {
+      "tablename": "licenses",
+      "indexname": "uq_order_product_license",
+      "indexdef": "CREATE UNIQUE INDEX uq_order_product_license ON public.licenses USING btree (order_id, product_id)"
+    },
+    {
+      "tablename": "manual_payment_submissions",
+      "indexname": "idx_payment_submissions_order",
+      "indexdef": "CREATE INDEX idx_payment_submissions_order ON public.manual_payment_submissions USING btree (order_id)"
+    },
+    {
+      "tablename": "manual_payment_submissions",
+      "indexname": "idx_payment_submissions_status",
+      "indexdef": "CREATE INDEX idx_payment_submissions_status ON public.manual_payment_submissions USING btree (status)"
+    },
+    {
+      "tablename": "manual_payment_submissions",
+      "indexname": "manual_payment_submissions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX manual_payment_submissions_pkey ON public.manual_payment_submissions USING btree (id)"
+    },
+    {
+      "tablename": "manual_payment_submissions",
+      "indexname": "uq_active_payment_channel_trx",
+      "indexdef": "CREATE UNIQUE INDEX uq_active_payment_channel_trx ON public.manual_payment_submissions USING btree (payment_channel, upper(TRIM(BOTH FROM transaction_ref))) WHERE (status = ANY (ARRAY['submitted'::text, 'verified'::text]))"
+    },
+    {
+      "tablename": "membership_payments",
+      "indexname": "idx_membership_payments_status",
+      "indexdef": "CREATE INDEX idx_membership_payments_status ON public.membership_payments USING btree (status)"
+    },
+    {
+      "tablename": "membership_payments",
+      "indexname": "idx_membership_payments_user",
+      "indexdef": "CREATE INDEX idx_membership_payments_user ON public.membership_payments USING btree (user_id)"
+    },
+    {
+      "tablename": "membership_payments",
+      "indexname": "idx_membership_payments_vendor",
+      "indexdef": "CREATE INDEX idx_membership_payments_vendor ON public.membership_payments USING btree (vendor_id)"
+    },
+    {
+      "tablename": "membership_payments",
+      "indexname": "membership_payments_pkey",
+      "indexdef": "CREATE UNIQUE INDEX membership_payments_pkey ON public.membership_payments USING btree (id)"
+    },
+    {
+      "tablename": "membership_payments",
+      "indexname": "membership_payments_reference_key",
+      "indexdef": "CREATE UNIQUE INDEX membership_payments_reference_key ON public.membership_payments USING btree (reference)"
+    },
+    {
+      "tablename": "membership_payments",
+      "indexname": "uq_membership_payments_active_vendor_plan",
+      "indexdef": "CREATE UNIQUE INDEX uq_membership_payments_active_vendor_plan ON public.membership_payments USING btree (vendor_id, plan) WHERE (status = ANY (ARRAY['pending'::text, 'paid_pending_review'::text]))"
+    },
+    {
+      "tablename": "membership_payments",
+      "indexname": "uq_membership_payments_gateway_txn",
+      "indexdef": "CREATE UNIQUE INDEX uq_membership_payments_gateway_txn ON public.membership_payments USING btree (gateway_txn_id) WHERE (gateway_txn_id IS NOT NULL)"
+    },
+    {
+      "tablename": "order_items",
+      "indexname": "idx_order_items_order",
+      "indexdef": "CREATE INDEX idx_order_items_order ON public.order_items USING btree (order_id)"
+    },
+    {
+      "tablename": "order_items",
+      "indexname": "idx_order_items_product",
+      "indexdef": "CREATE INDEX idx_order_items_product ON public.order_items USING btree (product_id)"
+    },
+    {
+      "tablename": "order_items",
+      "indexname": "idx_order_items_vendor",
+      "indexdef": "CREATE INDEX idx_order_items_vendor ON public.order_items USING btree (vendor_id)"
+    },
+    {
+      "tablename": "order_items",
+      "indexname": "order_items_pkey",
+      "indexdef": "CREATE UNIQUE INDEX order_items_pkey ON public.order_items USING btree (id)"
+    },
+    {
+      "tablename": "orders",
+      "indexname": "idx_orders_customer",
+      "indexdef": "CREATE INDEX idx_orders_customer ON public.orders USING btree (customer_id)"
+    },
+    {
+      "tablename": "orders",
+      "indexname": "idx_orders_number",
+      "indexdef": "CREATE INDEX idx_orders_number ON public.orders USING btree (order_number)"
+    },
+    {
+      "tablename": "orders",
+      "indexname": "idx_orders_status",
+      "indexdef": "CREATE INDEX idx_orders_status ON public.orders USING btree (status)"
+    },
+    {
+      "tablename": "orders",
+      "indexname": "orders_order_number_key",
+      "indexdef": "CREATE UNIQUE INDEX orders_order_number_key ON public.orders USING btree (order_number)"
+    },
+    {
+      "tablename": "orders",
+      "indexname": "orders_pkey",
+      "indexdef": "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)"
+    },
+    {
+      "tablename": "product_download_sources",
+      "indexname": "idx_download_sources_priority",
+      "indexdef": "CREATE INDEX idx_download_sources_priority ON public.product_download_sources USING btree (product_id, priority)"
+    },
+    {
+      "tablename": "product_download_sources",
+      "indexname": "idx_download_sources_product",
+      "indexdef": "CREATE INDEX idx_download_sources_product ON public.product_download_sources USING btree (product_id)"
+    },
+    {
+      "tablename": "product_download_sources",
+      "indexname": "idx_download_sources_provider",
+      "indexdef": "CREATE INDEX idx_download_sources_provider ON public.product_download_sources USING btree (provider)"
+    },
+    {
+      "tablename": "product_download_sources",
+      "indexname": "idx_download_sources_status",
+      "indexdef": "CREATE INDEX idx_download_sources_status ON public.product_download_sources USING btree (status)"
+    },
+    {
+      "tablename": "product_download_sources",
+      "indexname": "product_download_sources_pkey",
+      "indexdef": "CREATE UNIQUE INDEX product_download_sources_pkey ON public.product_download_sources USING btree (id)"
+    },
+    {
+      "tablename": "product_download_sources",
+      "indexname": "uq_product_primary_download",
+      "indexdef": "CREATE UNIQUE INDEX uq_product_primary_download ON public.product_download_sources USING btree (product_id) WHERE (is_primary = true)"
+    },
+    {
+      "tablename": "products",
+      "indexname": "idx_products_category",
+      "indexdef": "CREATE INDEX idx_products_category ON public.products USING btree (category_id)"
+    },
+    {
+      "tablename": "products",
+      "indexname": "idx_products_slug",
+      "indexdef": "CREATE INDEX idx_products_slug ON public.products USING btree (slug)"
+    },
+    {
+      "tablename": "products",
+      "indexname": "idx_products_status",
+      "indexdef": "CREATE INDEX idx_products_status ON public.products USING btree (status)"
+    },
+    {
+      "tablename": "products",
+      "indexname": "idx_products_vendor",
+      "indexdef": "CREATE INDEX idx_products_vendor ON public.products USING btree (vendor_id)"
+    },
+    {
+      "tablename": "products",
+      "indexname": "products_pkey",
+      "indexdef": "CREATE UNIQUE INDEX products_pkey ON public.products USING btree (id)"
+    },
+    {
+      "tablename": "products",
+      "indexname": "products_slug_key",
+      "indexdef": "CREATE UNIQUE INDEX products_slug_key ON public.products USING btree (slug)"
+    },
+    {
+      "tablename": "profiles",
+      "indexname": "idx_profiles_role",
+      "indexdef": "CREATE INDEX idx_profiles_role ON public.profiles USING btree (role)"
+    },
+    {
+      "tablename": "profiles",
+      "indexname": "profiles_pkey",
+      "indexdef": "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)"
+    },
+    {
+      "tablename": "seller_withdrawals",
+      "indexname": "idx_seller_withdrawals_status_created",
+      "indexdef": "CREATE INDEX idx_seller_withdrawals_status_created ON public.seller_withdrawals USING btree (status, created_at DESC)"
+    },
+    {
+      "tablename": "seller_withdrawals",
+      "indexname": "idx_seller_withdrawals_vendor_status",
+      "indexdef": "CREATE INDEX idx_seller_withdrawals_vendor_status ON public.seller_withdrawals USING btree (vendor_id, status)"
+    },
+    {
+      "tablename": "seller_withdrawals",
+      "indexname": "seller_withdrawals_pkey",
+      "indexdef": "CREATE UNIQUE INDEX seller_withdrawals_pkey ON public.seller_withdrawals USING btree (id)"
+    },
+    {
+      "tablename": "site_settings",
+      "indexname": "site_settings_pkey",
+      "indexdef": "CREATE UNIQUE INDEX site_settings_pkey ON public.site_settings USING btree (key)"
+    },
+    {
+      "tablename": "software_releases",
+      "indexname": "idx_software_releases_active",
+      "indexdef": "CREATE INDEX idx_software_releases_active ON public.software_releases USING btree (is_active)"
+    },
+    {
+      "tablename": "software_releases",
+      "indexname": "idx_software_releases_product",
+      "indexdef": "CREATE INDEX idx_software_releases_product ON public.software_releases USING btree (product_id)"
+    },
+    {
+      "tablename": "software_releases",
+      "indexname": "software_releases_pkey",
+      "indexdef": "CREATE UNIQUE INDEX software_releases_pkey ON public.software_releases USING btree (id)"
+    },
+    {
+      "tablename": "software_releases",
+      "indexname": "uq_product_release_version",
+      "indexdef": "CREATE UNIQUE INDEX uq_product_release_version ON public.software_releases USING btree (product_id, version_str)"
+    },
+    {
+      "tablename": "storage_egress_logs",
+      "indexname": "idx_egress_logs_bucket",
+      "indexdef": "CREATE INDEX idx_egress_logs_bucket ON public.storage_egress_logs USING btree (bucket_name)"
+    },
+    {
+      "tablename": "storage_egress_logs",
+      "indexname": "idx_egress_logs_downloaded_at",
+      "indexdef": "CREATE INDEX idx_egress_logs_downloaded_at ON public.storage_egress_logs USING btree (downloaded_at)"
+    },
+    {
+      "tablename": "storage_egress_logs",
+      "indexname": "idx_egress_logs_product",
+      "indexdef": "CREATE INDEX idx_egress_logs_product ON public.storage_egress_logs USING btree (product_id)"
+    },
+    {
+      "tablename": "storage_egress_logs",
+      "indexname": "idx_egress_logs_source",
+      "indexdef": "CREATE INDEX idx_egress_logs_source ON public.storage_egress_logs USING btree (download_source_id)"
+    },
+    {
+      "tablename": "storage_egress_logs",
+      "indexname": "storage_egress_logs_pkey",
+      "indexdef": "CREATE UNIQUE INDEX storage_egress_logs_pkey ON public.storage_egress_logs USING btree (id)"
+    },
+    {
+      "tablename": "storage_quota_alerts",
+      "indexname": "storage_quota_alerts_pkey",
+      "indexdef": "CREATE UNIQUE INDEX storage_quota_alerts_pkey ON public.storage_quota_alerts USING btree (id)"
+    },
+    {
+      "tablename": "storage_quota_alerts",
+      "indexname": "uq_bucket_alert",
+      "indexdef": "CREATE UNIQUE INDEX uq_bucket_alert ON public.storage_quota_alerts USING btree (bucket_name)"
+    },
+    {
+      "tablename": "vendors",
+      "indexname": "idx_vendors_membership_expiry",
+      "indexdef": "CREATE INDEX idx_vendors_membership_expiry ON public.vendors USING btree (membership_plan, membership_expires_at) WHERE (membership_expires_at IS NOT NULL)"
+    },
+    {
+      "tablename": "vendors",
+      "indexname": "idx_vendors_slug",
+      "indexdef": "CREATE INDEX idx_vendors_slug ON public.vendors USING btree (slug)"
+    },
+    {
+      "tablename": "vendors",
+      "indexname": "idx_vendors_status",
+      "indexdef": "CREATE INDEX idx_vendors_status ON public.vendors USING btree (status)"
+    },
+    {
+      "tablename": "vendors",
+      "indexname": "idx_vendors_user_id",
+      "indexdef": "CREATE INDEX idx_vendors_user_id ON public.vendors USING btree (user_id)"
+    },
+    {
+      "tablename": "vendors",
+      "indexname": "vendors_pkey",
+      "indexdef": "CREATE UNIQUE INDEX vendors_pkey ON public.vendors USING btree (id)"
+    },
+    {
+      "tablename": "vendors",
+      "indexname": "vendors_slug_key",
+      "indexdef": "CREATE UNIQUE INDEX vendors_slug_key ON public.vendors USING btree (slug)"
+    },
+    {
+      "tablename": "vendors",
+      "indexname": "vendors_user_id_key",
+      "indexdef": "CREATE UNIQUE INDEX vendors_user_id_key ON public.vendors USING btree (user_id)"
+    }
+  ],
+  "rowCount": 80,
+  "fields": [
+    {
+      "name": "tablename",
+      "dataTypeID": 19
+    },
+    {
+      "name": "indexname",
+      "dataTypeID": 19
+    },
+    {
+      "name": "indexdef",
+      "dataTypeID": 25
+    }
+  ]
+}

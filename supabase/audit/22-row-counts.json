@@ -1,0 +1,95 @@
+﻿{
+  "rows": [
+    {
+      "table_name": "analytics_download_clicks",
+      "approx_rows": "11"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "approx_rows": "378"
+    },
+    {
+      "table_name": "analytics_visitors",
+      "approx_rows": "211"
+    },
+    {
+      "table_name": "categories",
+      "approx_rows": "8"
+    },
+    {
+      "table_name": "free_download_controls",
+      "approx_rows": "1"
+    },
+    {
+      "table_name": "license_activations",
+      "approx_rows": "0"
+    },
+    {
+      "table_name": "licenses",
+      "approx_rows": "0"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "approx_rows": "0"
+    },
+    {
+      "table_name": "membership_payments",
+      "approx_rows": "6"
+    },
+    {
+      "table_name": "order_items",
+      "approx_rows": "0"
+    },
+    {
+      "table_name": "orders",
+      "approx_rows": "0"
+    },
+    {
+      "table_name": "product_download_sources",
+      "approx_rows": "0"
+    },
+    {
+      "table_name": "products",
+      "approx_rows": "11"
+    },
+    {
+      "table_name": "profiles",
+      "approx_rows": "11"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "approx_rows": "0"
+    },
+    {
+      "table_name": "site_settings",
+      "approx_rows": "7"
+    },
+    {
+      "table_name": "software_releases",
+      "approx_rows": "1"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "approx_rows": "10"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "approx_rows": "0"
+    },
+    {
+      "table_name": "vendors",
+      "approx_rows": "5"
+    }
+  ],
+  "rowCount": 20,
+  "fields": [
+    {
+      "name": "table_name",
+      "dataTypeID": 19
+    },
+    {
+      "name": "approx_rows",
+      "dataTypeID": 20
+    }
+  ]
+}

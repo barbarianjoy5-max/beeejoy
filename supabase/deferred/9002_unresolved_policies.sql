@@ -1,0 +1,50 @@
+-- ============================================================================
+-- BEESOFT  InsForge -> Supabase migration package
+-- STATUS: PREPARED LOCALLY. NOT EXECUTED AGAINST ANY DATABASE.
+-- Source of truth: live export in supabase/audit/ (Phase 1.5), NOT migrations/.
+-- Blueprint: supabase/audit/PHASE-2.5-MIGRATION-BLUEPRINT.md
+-- Blockers: supabase/migrations/UNRESOLVED-ITEMS.md
+-- Every statement below is derived from a named artifact; nothing is invented.
+-- ============================================================================
+-- FILE 9002 - QUARANTINED policies. Nothing in this file is safe to apply as-is.
+
+-- ============================================================================
+-- POLICY 1: storage_egress_logs "Service role insert egress logg..."
+-- Extracted verbatim from 11-policies.json:
+--   CREATE POLICY "Service role insert egress logs" ON public.storage_egress_logs FOR INSERT TO public
+--     WITH CHECK (true);
+-- WHY QUARANTINED: the name says "service role", but 14-roles.json proves service_role
+--   does not exist on InsForge, and the live policy targets {public} with WITH CHECK
+--   (true) - no auth.uid(), no is_admin(). Combined with the anon INSERT table grant in
+--   9.1, ANY ANONYMOUS VISITOR CAN INSERT ARBITRARY EGRESS ROWS. Those rows feed
+--   storage_quota_alerts.used_bytes via log_storage_egress(), so anonymous traffic can
+--   inflate recorded quota usage. Copying it blindly would port that hole to Supabase,
+--   where the table grant set is reproduced verbatim. Owner decision required: U-7.
+--
+-- OPTION A (matches the policy name; recommended, needs a code check that downloads
+--   still log egress when the writer is service_role rather than the app role):
+--     CREATE POLICY "Service role insert egress logs" ON public.storage_egress_logs
+--       FOR INSERT TO service_role WITH CHECK (true);
+-- OPTION B (keep live behaviour exactly, accept the hole):
+--     CREATE POLICY "Service role insert egress logs" ON public.storage_egress_logs
+--       FOR INSERT TO public WITH CHECK (true);
+-- OPTION C (restrict to authenticated + require a real user):
+--     CREATE POLICY "Service role insert egress logs" ON public.storage_egress_logs
+--       FOR INSERT TO authenticated WITH CHECK (auth.uid() IS NOT NULL);
+-- Until one is chosen, storage_egress_logs keeps INSERT enabled but UNPERMITTED for every
+--   role, which is fail-closed: writes fail loudly instead of silently allowing anon writes.
+-- ============================================================================
+
+-- POLICY 2-5: the 4 drifted policies that target {authenticated} instead of {public}
+--   membership_payments_admin_all, membership_payments_select_own,
+--   seller_withdrawals_select_admin, seller_withdrawals_select_vendor.
+-- They are emitted LIVE in 0008 (faithful to the export). Flagged here for one reason:
+--   the 3 drifted tables have SELECT-only policies, so every write path must go through
+--   the SECURITY DEFINER RPCs in 0005. If auth.uid() does not behave as expected (U-1),
+--   these 4 policies plus the RPCs fail together. Verify with 9003 case 4.
+
+-- POLICY 6-7: the 2 unconditioned public reads
+--   categories "Public read categories"           USING (true)
+--   free_download_controls "Public read ..."      USING (true)
+-- Verified INTENTIONAL (public catalogue/pause-status reads) and emitted live in 0008.
+-- Recorded here so a later reviewer does not mistake them for oversights.

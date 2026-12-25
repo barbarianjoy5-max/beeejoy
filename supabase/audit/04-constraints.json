@@ -1,0 +1,641 @@
+﻿{
+  "rows": [
+    {
+      "table_name": "analytics_download_clicks",
+      "conname": "analytics_download_clicks_download_source_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (download_source_id) REFERENCES product_download_sources(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "conname": "analytics_download_clicks_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "conname": "analytics_download_clicks_product_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "conname": "ck_adc_click_date",
+      "contype": "c",
+      "def": "CHECK (((click_date >= '2020-01-01'::date) AND (click_date <= '2100-12-31'::date)))"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "conname": "ck_adc_click_id",
+      "contype": "c",
+      "def": "CHECK ((click_id ~ '^[0-9a-f-]{36}$'::text))"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "conname": "ck_adc_product_slug",
+      "contype": "c",
+      "def": "CHECK ((product_slug ~ '^[a-z0-9-]{1,200}$'::text))"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "conname": "ck_adc_provider",
+      "contype": "c",
+      "def": "CHECK (((provider IS NULL) OR (provider ~ '^[a-z0-9_]{1,64}$'::text)))"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "conname": "ck_adc_visitor_id",
+      "contype": "c",
+      "def": "CHECK (((visitor_id IS NULL) OR (visitor_id ~ '^[0-9a-f]{32}$'::text)))"
+    },
+    {
+      "table_name": "analytics_download_clicks",
+      "conname": "uq_adc_click_id",
+      "contype": "u",
+      "def": "UNIQUE (click_id)"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "conname": "analytics_page_views_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "conname": "ck_analytics_pv_page_path",
+      "contype": "c",
+      "def": "CHECK ((page_path ~ '^/[^[:cntrl:][:space:]]{0,199}$'::text))"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "conname": "ck_analytics_pv_product_slug",
+      "contype": "c",
+      "def": "CHECK (((product_slug IS NULL) OR (product_slug ~ '^[a-z0-9-]{1,200}$'::text)))"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "conname": "ck_analytics_pv_referrer_domain",
+      "contype": "c",
+      "def": "CHECK (((referrer_domain IS NULL) OR (referrer_domain ~ '^[a-z0-9.-]{1,253}$'::text)))"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "conname": "ck_analytics_pv_view_date",
+      "contype": "c",
+      "def": "CHECK (((view_date >= '2020-01-01'::date) AND (view_date <= '2100-12-31'::date)))"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "conname": "ck_analytics_pv_visitor_id",
+      "contype": "c",
+      "def": "CHECK ((visitor_id ~ '^[0-9a-f]{32}$'::text))"
+    },
+    {
+      "table_name": "analytics_page_views",
+      "conname": "uq_analytics_pv_visitor_path_day",
+      "contype": "u",
+      "def": "UNIQUE (visitor_id, page_path, view_date)"
+    },
+    {
+      "table_name": "analytics_visitors",
+      "conname": "analytics_visitors_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (visitor_id)"
+    },
+    {
+      "table_name": "analytics_visitors",
+      "conname": "ck_analytics_visitor_id",
+      "contype": "c",
+      "def": "CHECK ((visitor_id ~ '^[0-9a-f]{32}$'::text))"
+    },
+    {
+      "table_name": "analytics_visitors",
+      "conname": "ck_analytics_visitor_referrer",
+      "contype": "c",
+      "def": "CHECK (((first_referrer_domain IS NULL) OR (first_referrer_domain ~ '^[a-z0-9.-]{1,253}$'::text)))"
+    },
+    {
+      "table_name": "categories",
+      "conname": "categories_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "categories",
+      "conname": "categories_slug_key",
+      "contype": "u",
+      "def": "UNIQUE (slug)"
+    },
+    {
+      "table_name": "free_download_controls",
+      "conname": "free_download_controls_paused_by_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (paused_by) REFERENCES auth.users(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "free_download_controls",
+      "conname": "free_download_controls_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "license_activations",
+      "conname": "license_activations_license_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (license_id) REFERENCES licenses(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "license_activations",
+      "conname": "license_activations_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "license_activations",
+      "conname": "uq_license_machine",
+      "contype": "u",
+      "def": "UNIQUE (license_id, machine_fingerprint)"
+    },
+    {
+      "table_name": "licenses",
+      "conname": "licenses_current_activations_check",
+      "contype": "c",
+      "def": "CHECK ((current_activations >= 0))"
+    },
+    {
+      "table_name": "licenses",
+      "conname": "licenses_customer_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (customer_id) REFERENCES auth.users(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "licenses",
+      "conname": "licenses_grace_period_days_check",
+      "contype": "c",
+      "def": "CHECK ((grace_period_days >= 0))"
+    },
+    {
+      "table_name": "licenses",
+      "conname": "licenses_license_key_hash_key",
+      "contype": "u",
+      "def": "UNIQUE (license_key_hash)"
+    },
+    {
+      "table_name": "licenses",
+      "conname": "licenses_max_activations_check",
+      "contype": "c",
+      "def": "CHECK ((max_activations >= 1))"
+    },
+    {
+      "table_name": "licenses",
+      "conname": "licenses_order_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "licenses",
+      "conname": "licenses_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "licenses",
+      "conname": "licenses_product_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "licenses",
+      "conname": "licenses_status_check",
+      "contype": "c",
+      "def": "CHECK ((status = ANY (ARRAY['active'::text, 'suspended'::text, 'revoked'::text, 'expired'::text])))"
+    },
+    {
+      "table_name": "licenses",
+      "conname": "uq_order_product_license",
+      "contype": "u",
+      "def": "UNIQUE (order_id, product_id)"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "conname": "manual_payment_submissions_order_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "conname": "manual_payment_submissions_payment_channel_check",
+      "contype": "c",
+      "def": "CHECK ((payment_channel = ANY (ARRAY['bkash'::text, 'nagad'::text, 'bank'::text])))"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "conname": "manual_payment_submissions_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "conname": "manual_payment_submissions_reviewed_by_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (reviewed_by) REFERENCES auth.users(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "manual_payment_submissions",
+      "conname": "manual_payment_submissions_status_check",
+      "contype": "c",
+      "def": "CHECK ((status = ANY (ARRAY['submitted'::text, 'verified'::text, 'rejected'::text])))"
+    },
+    {
+      "table_name": "membership_payments",
+      "conname": "membership_payments_amount_bdt_check",
+      "contype": "c",
+      "def": "CHECK ((amount_bdt > (0)::numeric))"
+    },
+    {
+      "table_name": "membership_payments",
+      "conname": "membership_payments_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "membership_payments",
+      "conname": "membership_payments_plan_check",
+      "contype": "c",
+      "def": "CHECK ((plan = ANY (ARRAY['basic'::text, 'premium'::text, 'pro'::text])))"
+    },
+    {
+      "table_name": "membership_payments",
+      "conname": "membership_payments_reference_key",
+      "contype": "u",
+      "def": "UNIQUE (reference)"
+    },
+    {
+      "table_name": "membership_payments",
+      "conname": "membership_payments_reviewed_by_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (reviewed_by) REFERENCES auth.users(id)"
+    },
+    {
+      "table_name": "membership_payments",
+      "conname": "membership_payments_status_check",
+      "contype": "c",
+      "def": "CHECK ((status = ANY (ARRAY['pending'::text, 'paid_pending_review'::text, 'approved'::text, 'rejected'::text, 'failed'::text])))"
+    },
+    {
+      "table_name": "membership_payments",
+      "conname": "membership_payments_user_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "membership_payments",
+      "conname": "membership_payments_vendor_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (vendor_id) REFERENCES vendors(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "order_items",
+      "conname": "order_items_order_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "order_items",
+      "conname": "order_items_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "order_items",
+      "conname": "order_items_product_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "order_items",
+      "conname": "order_items_release_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (release_id) REFERENCES software_releases(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "order_items",
+      "conname": "order_items_unit_price_cents_check",
+      "contype": "c",
+      "def": "CHECK ((unit_price_cents >= 0))"
+    },
+    {
+      "table_name": "order_items",
+      "conname": "order_items_vendor_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (vendor_id) REFERENCES vendors(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "orders",
+      "conname": "orders_customer_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (customer_id) REFERENCES auth.users(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "orders",
+      "conname": "orders_order_number_key",
+      "contype": "u",
+      "def": "UNIQUE (order_number)"
+    },
+    {
+      "table_name": "orders",
+      "conname": "orders_payment_method_check",
+      "contype": "c",
+      "def": "CHECK ((payment_method = ANY (ARRAY['bkash_manual'::text, 'nagad_manual'::text, 'bank_manual'::text, 'gateway_modular'::text])))"
+    },
+    {
+      "table_name": "orders",
+      "conname": "orders_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "orders",
+      "conname": "orders_status_check",
+      "contype": "c",
+      "def": "CHECK ((status = ANY (ARRAY['pending_payment'::text, 'under_review'::text, 'completed'::text, 'cancelled'::text, 'refunded'::text])))"
+    },
+    {
+      "table_name": "orders",
+      "conname": "orders_total_amount_cents_check",
+      "contype": "c",
+      "def": "CHECK ((total_amount_cents >= 0))"
+    },
+    {
+      "table_name": "product_download_sources",
+      "conname": "product_download_sources_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "product_download_sources",
+      "conname": "product_download_sources_product_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "products",
+      "conname": "products_category_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "products",
+      "conname": "products_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "products",
+      "conname": "products_price_cents_check",
+      "contype": "c",
+      "def": "CHECK ((price_cents >= 0))"
+    },
+    {
+      "table_name": "products",
+      "conname": "products_product_type_check",
+      "contype": "c",
+      "def": "CHECK ((product_type = ANY (ARRAY['free'::text, 'premium'::text, 'cep_extension'::text, 'script'::text, 'standalone'::text, 'plugin'::text])))"
+    },
+    {
+      "table_name": "products",
+      "conname": "products_slug_key",
+      "contype": "u",
+      "def": "UNIQUE (slug)"
+    },
+    {
+      "table_name": "products",
+      "conname": "products_status_check",
+      "contype": "c",
+      "def": "CHECK ((status = ANY (ARRAY['draft'::text, 'pending_review'::text, 'published'::text, 'archived'::text])))"
+    },
+    {
+      "table_name": "products",
+      "conname": "products_vendor_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (vendor_id) REFERENCES vendors(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "profiles",
+      "conname": "profiles_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "profiles",
+      "conname": "profiles_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "profiles",
+      "conname": "profiles_role_check",
+      "contype": "c",
+      "def": "CHECK ((role = ANY (ARRAY['customer'::text, 'vendor'::text, 'admin'::text])))"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "conname": "seller_withdrawals_account_details_check",
+      "contype": "c",
+      "def": "CHECK ((jsonb_typeof(account_details) = 'object'::text))"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "conname": "seller_withdrawals_account_number_check",
+      "contype": "c",
+      "def": "CHECK ((length(TRIM(BOTH FROM account_number)) > 0))"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "conname": "seller_withdrawals_amount_bdt_check",
+      "contype": "c",
+      "def": "CHECK (((amount_bdt <> 'NaN'::numeric) AND (amount_bdt > 0.00) AND (amount_bdt <= 10000000.00)))"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "conname": "seller_withdrawals_paid_reference_check",
+      "contype": "c",
+      "def": "CHECK (((status <> 'paid'::text) OR ((status = 'paid'::text) AND (transaction_reference IS NOT NULL) AND (length(TRIM(BOTH FROM transaction_reference)) > 0))))"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "conname": "seller_withdrawals_payment_method_check",
+      "contype": "c",
+      "def": "CHECK ((payment_method = ANY (ARRAY['bkash'::text, 'nagad'::text, 'bank'::text])))"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "conname": "seller_withdrawals_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "conname": "seller_withdrawals_processed_by_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (processed_by) REFERENCES auth.users(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "conname": "seller_withdrawals_processed_check",
+      "contype": "c",
+      "def": "CHECK ((((status = 'pending'::text) AND (processed_at IS NULL) AND (processed_by IS NULL)) OR ((status <> 'pending'::text) AND (processed_at IS NOT NULL))))"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "conname": "seller_withdrawals_status_check",
+      "contype": "c",
+      "def": "CHECK ((status = ANY (ARRAY['pending'::text, 'approved'::text, 'paid'::text, 'rejected'::text])))"
+    },
+    {
+      "table_name": "seller_withdrawals",
+      "conname": "seller_withdrawals_vendor_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (vendor_id) REFERENCES vendors(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "site_settings",
+      "conname": "site_settings_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (key)"
+    },
+    {
+      "table_name": "software_releases",
+      "conname": "software_releases_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "software_releases",
+      "conname": "software_releases_product_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "software_releases",
+      "conname": "uq_product_release_version",
+      "contype": "u",
+      "def": "UNIQUE (product_id, version_str)"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "conname": "storage_egress_logs_download_source_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (download_source_id) REFERENCES product_download_sources(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "conname": "storage_egress_logs_downloaded_by_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (downloaded_by) REFERENCES auth.users(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "conname": "storage_egress_logs_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "storage_egress_logs",
+      "conname": "storage_egress_logs_product_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "conname": "storage_quota_alerts_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "storage_quota_alerts",
+      "conname": "uq_bucket_alert",
+      "contype": "u",
+      "def": "UNIQUE (bucket_name)"
+    },
+    {
+      "table_name": "vendors",
+      "conname": "chk_vendors_free_basic_status",
+      "contype": "c",
+      "def": "CHECK ((free_basic_status = ANY (ARRAY['inherit'::text, 'granted'::text, 'revoked'::text])))"
+    },
+    {
+      "table_name": "vendors",
+      "conname": "vendors_commission_rate_check",
+      "contype": "c",
+      "def": "CHECK (((commission_rate >= (0)::numeric) AND (commission_rate <= (100)::numeric)))"
+    },
+    {
+      "table_name": "vendors",
+      "conname": "vendors_membership_plan_check",
+      "contype": "c",
+      "def": "CHECK ((membership_plan = ANY (ARRAY['basic'::text, 'premium'::text, 'pro'::text, 'custom'::text])))"
+    },
+    {
+      "table_name": "vendors",
+      "conname": "vendors_pkey",
+      "contype": "p",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "vendors",
+      "conname": "vendors_product_limit_check",
+      "contype": "c",
+      "def": "CHECK ((product_limit >= 0))"
+    },
+    {
+      "table_name": "vendors",
+      "conname": "vendors_product_priority_check",
+      "contype": "c",
+      "def": "CHECK ((product_priority >= 0))"
+    },
+    {
+      "table_name": "vendors",
+      "conname": "vendors_slug_key",
+      "contype": "u",
+      "def": "UNIQUE (slug)"
+    },
+    {
+      "table_name": "vendors",
+      "conname": "vendors_status_check",
+      "contype": "c",
+      "def": "CHECK ((status = ANY (ARRAY['pending'::text, 'active'::text, 'suspended'::text])))"
+    },
+    {
+      "table_name": "vendors",
+      "conname": "vendors_user_id_fkey",
+      "contype": "f",
+      "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "vendors",
+      "conname": "vendors_user_id_key",
+      "contype": "u",
+      "def": "UNIQUE (user_id)"
+    }
+  ],
+  "rowCount": 103,
+  "fields": [
+    {
+      "name": "table_name",
+      "dataTypeID": 19
+    },
+    {
+      "name": "conname",
+      "dataTypeID": 19
+    },
+    {
+      "name": "contype",
+      "dataTypeID": 18
+    },
+    {
+      "name": "def",
+      "dataTypeID": 25
+    }
+  ]
+}

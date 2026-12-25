@@ -1,0 +1,163 @@
+﻿{
+  "auth": {
+    "oAuthProviders": [
+      "github",
+      "google"
+    ],
+    "customOAuthProviders": [],
+    "smtpConfig": {
+      "enabled": false,
+      "host": "",
+      "port": 465,
+      "username": "",
+      "hasPassword": false,
+      "senderEmail": "",
+      "senderName": "",
+      "minIntervalSeconds": 60
+    },
+    "requireEmailVerification": true,
+    "passwordMinLength": 6,
+    "requireNumber": false,
+    "requireLowercase": false,
+    "requireUppercase": false,
+    "requireSpecialChar": false,
+    "verifyEmailMethod": "code",
+    "resetPasswordMethod": "code",
+    "allowedRedirectUrls": [],
+    "disableSignup": false
+  },
+  "database": {
+    "tables": [
+      {
+        "tableName": "analytics_download_clicks",
+        "recordCount": 11
+      },
+      {
+        "tableName": "analytics_page_views",
+        "recordCount": 378
+      },
+      {
+        "tableName": "analytics_visitors",
+        "recordCount": 211
+      },
+      {
+        "tableName": "categories",
+        "recordCount": 8
+      },
+      {
+        "tableName": "free_download_controls",
+        "recordCount": 1
+      },
+      {
+        "tableName": "license_activations",
+        "recordCount": 0
+      },
+      {
+        "tableName": "licenses",
+        "recordCount": 0
+      },
+      {
+        "tableName": "manual_payment_submissions",
+        "recordCount": 0
+      },
+      {
+        "tableName": "membership_payments",
+        "recordCount": 6
+      },
+      {
+        "tableName": "order_items",
+        "recordCount": 0
+      },
+      {
+        "tableName": "orders",
+        "recordCount": 0
+      },
+      {
+        "tableName": "product_download_sources",
+        "recordCount": 0
+      },
+      {
+        "tableName": "products",
+        "recordCount": 11
+      },
+      {
+        "tableName": "profiles",
+        "recordCount": 11
+      },
+      {
+        "tableName": "seller_withdrawals",
+        "recordCount": 0
+      },
+      {
+        "tableName": "site_settings",
+        "recordCount": 7
+      },
+      {
+        "tableName": "software_releases",
+        "recordCount": 1
+      },
+      {
+        "tableName": "storage_egress_logs",
+        "recordCount": 10
+      },
+      {
+        "tableName": "storage_quota_alerts",
+        "recordCount": 0
+      },
+      {
+        "tableName": "vendors",
+        "recordCount": 5
+      }
+    ],
+    "totalSizeInGB": 0.01421294268220663,
+    "hint": "To retrieve detailed schema information for a specific table, call the get-table-schema tool with the table name."
+  },
+  "storage": {
+    "buckets": [
+      {
+        "name": "public-assets",
+        "public": true,
+        "createdAt": "2026-10-16T16:11:42.243Z",
+        "objectCount": 77
+      },
+      {
+        "name": "software-packages",
+        "public": false,
+        "createdAt": "2026-10-16T16:11:53.423Z",
+        "objectCount": 5
+      }
+    ],
+    "totalSizeInGB": 0.03838835097849369
+  },
+  "functions": [],
+  "realtime": {
+    "channels": [],
+    "permissions": {
+      "subscribe": {
+        "policies": []
+      },
+      "publish": {
+        "policies": []
+      }
+    }
+  },
+  "deployments": {
+    "customSlug": null
+  },
+  "compute": {
+    "defaultProvider": "fly",
+    "providers": {
+      "fly": {
+        "scaleToZero": true,
+        "regions": true,
+        "ingressModes": [
+          "host"
+        ],
+        "sourceBuild": "flyctl",
+        "deployTokenIssuance": true,
+        "defaultIngress": "host"
+      }
+    }
+  },
+  "version": "1.0.0"
+}

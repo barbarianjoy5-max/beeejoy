@@ -1,0 +1,97 @@
+﻿{
+  "rows": [
+    {
+      "table_name": "users",
+      "ordinal_position": 1,
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "users",
+      "ordinal_position": 2,
+      "column_name": "email",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "users",
+      "ordinal_position": 3,
+      "column_name": "password",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "users",
+      "ordinal_position": 4,
+      "column_name": "email_verified",
+      "data_type": "boolean",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "users",
+      "ordinal_position": 5,
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "users",
+      "ordinal_position": 6,
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "users",
+      "ordinal_position": 7,
+      "column_name": "profile",
+      "data_type": "jsonb",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "users",
+      "ordinal_position": 8,
+      "column_name": "metadata",
+      "data_type": "jsonb",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "users",
+      "ordinal_position": 9,
+      "column_name": "is_project_admin",
+      "data_type": "boolean",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "users",
+      "ordinal_position": 10,
+      "column_name": "is_anonymous",
+      "data_type": "boolean",
+      "is_nullable": "NO"
+    }
+  ],
+  "rowCount": 10,
+  "fields": [
+    {
+      "name": "table_name",
+      "dataTypeID": 19
+    },
+    {
+      "name": "ordinal_position",
+      "dataTypeID": 23
+    },
+    {
+      "name": "column_name",
+      "dataTypeID": 19
+    },
+    {
+      "name": "data_type",
+      "dataTypeID": 1043
+    },
+    {
+      "name": "is_nullable",
+      "dataTypeID": 1043
+    }
+  ]
+}

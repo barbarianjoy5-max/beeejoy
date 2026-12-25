@@ -1,0 +1,23 @@
+﻿{
+  "rows": [
+    {
+      "k": "name",
+      "users": "11"
+    },
+    {
+      "k": "avatar_url",
+      "users": "7"
+    }
+  ],
+  "rowCount": 2,
+  "fields": [
+    {
+      "name": "k",
+      "dataTypeID": 25
+    },
+    {
+      "name": "users",
+      "dataTypeID": 20
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+﻿{
+  "rows": [
+    {
+      "table_name": "buckets",
+      "column_name": "name",
+      "data_type": "text"
+    },
+    {
+      "table_name": "buckets",
+      "column_name": "public",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "buckets",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "buckets",
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "buckets",
+      "column_name": "cors_rules",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "buckets",
+      "column_name": "versioning_status",
+      "data_type": "text"
+    },
+    {
+      "table_name": "config",
+      "column_name": "id",
+      "data_type": "uuid"
+    },
+    {
+      "table_name": "config",
+      "column_name": "max_file_size_mb",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "config",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "config",
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "object_tags",
+      "column_name": "bucket",
+      "data_type": "text"
+    },
+    {
+      "table_name": "object_tags",
+      "column_name": "key",
+      "data_type": "text"
+    },
+    {
+      "table_name": "object_tags",
+      "column_name": "tag_key",
+      "data_type": "text"
+    },
+    {
+      "table_name": "object_tags",
+      "column_name": "tag_value",
+      "data_type": "text"
+    },
+    {
+      "table_name": "objects",
+      "column_name": "bucket",
+      "data_type": "text"
+    },
+    {
+      "table_name": "objects",
+      "column_name": "key",
+      "data_type": "text"
+    },
+    {
+      "table_name": "objects",
+      "column_name": "size",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "objects",
+      "column_name": "mime_type",
+      "data_type": "text"
+    },
+    {
+      "table_name": "objects",
+      "column_name": "uploaded_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "objects",
+      "column_name": "uploaded_by",
+      "data_type": "text"
+    },
+    {
+      "table_name": "objects",
+      "column_name": "uploaded_via",
+      "data_type": "text"
+    },
+    {
+      "table_name": "objects",
+      "column_name": "s3_access_key_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "objects",
+      "column_name": "etag",
+      "data_type": "text"
+    },
+    {
+      "table_name": "s3_access_keys",
+      "column_name": "id",
+      "data_type": "uuid"
+    },
+    {
+      "table_name": "s3_access_keys",
+      "column_name": "access_key_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "s3_access_keys",
+      "column_name": "secret_access_key_encrypted",
+      "data_type": "text"
+    },
+    {
+      "table_name": "s3_access_keys",
+      "column_name": "description",
+      "data_type": "text"
+    },
+    {
+      "table_name": "s3_access_keys",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "s3_access_keys",
+      "column_name": "last_used_at",
+      "data_type": "timestamp with time zone"
+    }
+  ],
+  "rowCount": 29,
+  "fields": [
+    {
+      "name": "table_name",
+      "dataTypeID": 19
+    },
+    {
+      "name": "column_name",
+      "dataTypeID": 19
+    },
+    {
+      "name": "data_type",
+      "dataTypeID": 1043
+    }
+  ]
+}
