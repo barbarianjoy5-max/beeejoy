@@ -1,0 +1,23 @@
+﻿{
+  "rows": [
+    {
+      "sequencename": "analytics_download_clicks_id_seq",
+      "last_value": "12"
+    },
+    {
+      "sequencename": "analytics_page_views_id_seq",
+      "last_value": "717"
+    }
+  ],
+  "rowCount": 2,
+  "fields": [
+    {
+      "name": "sequencename",
+      "dataTypeID": 19
+    },
+    {
+      "name": "last_value",
+      "dataTypeID": 20
+    }
+  ]
+}

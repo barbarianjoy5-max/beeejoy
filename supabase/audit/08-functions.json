@@ -1,0 +1,1336 @@
+﻿{
+  "rows": [
+    {
+      "proname": "activate_license_machine",
+      "args": "p_license_key_hash text, p_product_slug text, p_machine_fingerprint text, p_device_name text DEFAULT 'Unknown device'::text, p_os_info text DEFAULT 'Unknown OS'::text, p_host_app_version text DEFAULT 'Illustrator'::text",
+      "returns": "jsonb",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.activate_license_machine(p_license_key_hash text, p_product_slug text, p_machine_fingerprint text, p_device_name text DEFAULT 'Unknown device'::text, p_os_info text DEFAULT 'Unknown OS'::text, p_host_app_version text DEFAULT 'Illustrator'::text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE\n  v_license RECORD;\n  v_activation_id UUID;\n  v_grace_hours INT;\n  v_grace_until TIMESTAMPTZ;\nBEGIN\n  -- 1. Exclusively lock the target license row to eliminate activation race conditions\n  SELECT \n    l.id,\n    l.status,\n    l.max_activations,\n    l.current_activations,\n    l.grace_period_days,\n    l.expires_at,\n    p.slug AS product_slug\n  INTO v_license\n  FROM public.licenses l\n  INNER JOIN public.products p ON p.id = l.product_id\n  WHERE l.license_key_hash = p_license_key_hash\n    AND p.slug = p_product_slug\n  FOR UPDATE OF l;\n\n  IF v_license.id IS NULL THEN\n    RETURN jsonb_build_object('valid', false, 'reason', 'Invalid license key or product mismatch');\n  END IF;\n\n  IF v_license.status != 'active' THEN\n    RETURN jsonb_build_object('valid', false, 'reason', 'License status is ' || v_license.status);\n  END IF;\n\n  IF v_license.expires_at IS NOT NULL AND v_license.expires_at < now() THEN\n    RETURN jsonb_build_object('valid', false, 'reason', 'License has expired');\n  END IF;\n\n  -- 2. Check if this machine is already registered\n  SELECT id INTO v_activation_id\n  FROM public.license_activations\n  WHERE license_id = v_license.id AND machine_fingerprint = p_machine_fingerprint;\n\n  IF v_activation_id IS NOT NULL THEN\n    -- Existing activation: update heartbeat ping\n    UPDATE public.license_activations\n    SET last_ping_at = now()\n    WHERE id = v_activation_id;\n  ELSE\n    -- New activation: enforce serialized quota check\n    IF v_license.current_activations >= v_license.max_activations THEN\n      RETURN jsonb_build_object(\n        'valid', false, \n        'reason', format('Activation quota exceeded (%s/%s machines in use)', v_license.current_activations, v_license.max_activations)\n      );\n    END IF;\n\n    -- Register activation\n    INSERT INTO public.license_activations (\n      license_id,\n      machine_fingerprint,\n      device_name,\n      os_info,\n      host_app_version,\n      last_ping_at\n    ) VALUES (\n      v_license.id,\n      p_machine_fingerprint,\n      p_device_name,\n      p_os_info,\n      p_host_app_version,\n      now()\n    );\n\n    -- Increment count\n    UPDATE public.licenses\n    SET current_activations = current_activations + 1,\n        updated_at = now()\n    WHERE id = v_license.id;\n\n    v_license.current_activations := v_license.current_activations + 1;\n  END IF;\n\n  v_grace_hours := COALESCE(v_license.grace_period_days, 7) * 24;\n  v_grace_until := now() + (v_grace_hours || ' hours')::INTERVAL;\n\n  RETURN jsonb_build_object(\n    'valid', true,\n    'product', v_license.product_slug,\n    'status', 'active',\n    'current_activations', v_license.current_activations,\n    'max_activations', v_license.max_activations,\n    'offline_grace_until', v_grace_until,\n    'server_time', now()\n  );\nEND;\n$function$\n"
+    },
+    {
+      "proname": "admin_update_seller_withdrawal",
+      "args": "p_withdrawal_id uuid, p_new_status text, p_rejection_reason text DEFAULT NULL::text, p_transaction_reference text DEFAULT NULL::text, p_notes text DEFAULT NULL::text",
+      "returns": "seller_withdrawals",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.admin_update_seller_withdrawal(p_withdrawal_id uuid, p_new_status text, p_rejection_reason text DEFAULT NULL::text, p_transaction_reference text DEFAULT NULL::text, p_notes text DEFAULT NULL::text)\n RETURNS seller_withdrawals\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'public', 'pg_temp'\nAS $function$\nDECLARE\n    v_admin_uid UUID;\n    v_target_vendor_id UUID;\n    v_withdrawal public.seller_withdrawals;\n    v_clean_target_status TEXT;\n    v_clean_reference TEXT;\n    v_clean_rejection TEXT;\n    v_clean_notes TEXT;\n    v_updated_record public.seller_withdrawals;\nBEGIN\n    v_admin_uid := auth.uid();\n    IF v_admin_uid IS NULL THEN\n        RAISE EXCEPTION 'Authentication required.';\n    END IF;\n\n    IF NOT public.is_admin() THEN\n        RAISE EXCEPTION 'Unauthorized: Caller is not an administrator.';\n    END IF;\n\n    IF p_withdrawal_id IS NULL THEN\n        RAISE EXCEPTION 'Withdrawal ID cannot be null.';\n    END IF;\n\n    -- Explicit NULL guard before string transformations\n    IF p_new_status IS NULL THEN\n        RAISE EXCEPTION 'Target status cannot be null.';\n    END IF;\n\n    v_clean_target_status := lower(trim(p_new_status));\n    IF v_clean_target_status NOT IN ('approved', 'paid', 'rejected') THEN\n        RAISE EXCEPTION 'Invalid target status: %. Target status must be approved, paid, or rejected.', p_new_status;\n    END IF;\n\n    v_clean_reference := trim(p_transaction_reference);\n    v_clean_rejection := trim(p_rejection_reason);\n    v_clean_notes := trim(p_notes);\n\n    -- Step 1: Preliminary read to determine target vendor\n    SELECT vendor_id INTO v_target_vendor_id\n    FROM public.seller_withdrawals\n    WHERE id = p_withdrawal_id;\n\n    IF NOT FOUND THEN\n        RAISE EXCEPTION 'Withdrawal record not found.';\n    END IF;\n\n    -- Step 2: Strict vendor-first row locking (Level 1 Lock)\n    PERFORM 1 FROM public.vendors WHERE id = v_target_vendor_id FOR UPDATE;\n    IF NOT FOUND THEN\n        RAISE EXCEPTION 'Vendor profile associated with withdrawal not found.';\n    END IF;\n\n    -- Step 3: Lock withdrawal row (Level 2 Lock)\n    SELECT * INTO v_withdrawal\n    FROM public.seller_withdrawals\n    WHERE id = p_withdrawal_id\n    FOR UPDATE;\n\n    -- Step 4: Post-wait revalidation\n    IF v_withdrawal.vendor_id IS DISTINCT FROM v_target_vendor_id THEN\n        RAISE EXCEPTION 'Concurrency conflict: Vendor association changed during processing.';\n    END IF;\n\n    -- Terminal state check\n    IF v_withdrawal.status IN ('paid', 'rejected') THEN\n        RAISE EXCEPTION 'Invalid state transition: Record is in terminal state % and cannot be modified.', v_withdrawal.status;\n    END IF;\n\n    -- State machine validation\n    IF v_withdrawal.status = 'pending' AND v_clean_target_status NOT IN ('approved', 'rejected') THEN\n        RAISE EXCEPTION 'Invalid state transition: Pending request can only transition to approved or rejected.';\n    END IF;\n\n    IF v_withdrawal.status = 'approved' AND v_clean_target_status NOT IN ('paid', 'rejected') THEN\n        RAISE EXCEPTION 'Invalid state transition: Approved request can only transition to paid or rejected.';\n    END IF;\n\n    IF v_clean_target_status = 'rejected' AND (v_clean_rejection IS NULL OR length(v_clean_rejection) = 0) THEN\n        RAISE EXCEPTION 'Rejection reason is mandatory when rejecting a withdrawal.';\n    END IF;\n\n    IF v_clean_target_status = 'paid' AND (v_clean_reference IS NULL OR length(v_clean_reference) = 0) THEN\n        RAISE EXCEPTION 'Transaction reference is mandatory when marking a withdrawal as paid.';\n    END IF;\n\n    -- Step 5: Update record with strict reference immutability on non-paid transitions\n    UPDATE public.seller_withdrawals\n    SET status = v_clean_target_status,\n        rejection_reason = CASE \n            WHEN v_clean_target_status = 'rejected' THEN v_clean_rejection \n            ELSE rejection_reason \n        END,\n        transaction_reference = CASE \n            WHEN v_clean_target_status = 'paid' THEN v_clean_reference \n            ELSE transaction_reference \n        END,\n        notes = COALESCE(v_clean_notes, notes),\n        processed_at = now(),\n        processed_by = v_admin_uid,\n        updated_at = now()\n    WHERE id = p_withdrawal_id\n    RETURNING * INTO v_updated_record;\n\n    RETURN v_updated_record;\nEND;\n$function$\n"
+    },
+    {
+      "proname": "analytics_dhaka_day",
+      "args": "p_instant timestamp with time zone",
+      "returns": "date",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.analytics_dhaka_day(p_instant timestamp with time zone)\n RETURNS date\n LANGUAGE sql\n IMMUTABLE PARALLEL SAFE STRICT\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\r\n  SELECT DATE '1970-01-01' + FLOOR((EXTRACT(EPOCH FROM p_instant) + 21600) / 86400)::int;\r\n$function$\n"
+    },
+    {
+      "proname": "analytics_report",
+      "args": "p_from date, p_to date",
+      "returns": "jsonb",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.analytics_report(p_from date, p_to date)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE\n  v_today date := public.analytics_dhaka_day(now());\n  v_visits_today int := 0;\n  v_unique_today int := 0;\n  v_visits_range int := 0;\n  v_unique_range int := 0;\n  v_new int := 0;\n  v_returning int := 0;\n  v_overlap int := 0;\n  v_downloads_today int := 0;\n  v_downloads_range int := 0;\n  v_download_visitors_today int := 0;\n  v_download_visitors_range int := 0;\nBEGIN\n  -- Defence in depth: the RLS policies above already hide everything, but a\n  -- non-admin must get an explicit refusal rather than an empty report.\n  IF NOT COALESCE(public.is_admin(), false) THEN\n    RAISE EXCEPTION 'Admin access required' USING ERRCODE = '42501';\n  END IF;\n\n  IF p_from IS NULL OR p_to IS NULL OR p_from > p_to OR (p_to - p_from) > 366 THEN\n    RAISE EXCEPTION 'Invalid analytics date range' USING ERRCODE = '22023';\n  END IF;\n\n  -- Today (Asia/Dhaka) overview cards 1 and 2.\n  SELECT count(*), count(DISTINCT visitor_id)\n    INTO v_visits_today, v_unique_today\n  FROM analytics_page_views\n  WHERE view_date = v_today;\n\n  -- Range totals.\n  SELECT count(*), count(DISTINCT visitor_id)\n    INTO v_visits_range, v_unique_range\n  FROM analytics_page_views\n  WHERE view_date BETWEEN p_from AND p_to;\n\n  -- Download-click totals (separate metric; never merged into visits above).\n  -- Clicks count every physical click row; unique download visitors are the\n  -- distinct identified visitor_ids behind those clicks.\n  SELECT count(*), count(DISTINCT visitor_id)\n    INTO v_downloads_today, v_download_visitors_today\n  FROM analytics_download_clicks\n  WHERE click_date = v_today;\n\n  SELECT count(*), count(DISTINCT visitor_id)\n    INTO v_downloads_range, v_download_visitors_range\n  FROM analytics_download_clicks\n  WHERE click_date BETWEEN p_from AND p_to;\n\n  -- New / returning cohorts, computed over one grouped pass so each visitor is\n  -- evaluated exactly once. days_in_range >= 2 is what recognises a visitor who\n  -- arrived inside the range and came back inside the same range.\n  -- LEFT JOIN keeps a visitor counted even if their registry row is missing\n  -- (COALESCE then treats them as first seen on their earliest range day, i.e. new).\n  SELECT\n    count(*) FILTER (WHERE j.first_seen_day BETWEEN p_from AND p_to),\n    count(*) FILTER (WHERE j.first_seen_day < p_from OR j.days_in_range >= 2),\n    count(*) FILTER (WHERE j.first_seen_day BETWEEN p_from AND p_to AND j.days_in_range >= 2)\n  INTO v_new, v_returning, v_overlap\n  FROM (\n    SELECT\n      pv.visitor_id,\n      count(DISTINCT pv.view_date) AS days_in_range,\n      COALESCE(\n        public.analytics_dhaka_day(MIN(v.first_seen_at)),\n        MIN(pv.view_date)\n      ) AS first_seen_day\n    FROM analytics_page_views pv\n    LEFT JOIN analytics_visitors v ON v.visitor_id = pv.visitor_id\n    WHERE pv.view_date BETWEEN p_from AND p_to\n    GROUP BY pv.visitor_id\n  ) j;\n\n  RETURN jsonb_build_object(\n    'range', jsonb_build_object('from', p_from, 'to', p_to, 'today', v_today, 'timezone', 'Asia/Dhaka'),\n\n    'totalVisitsToday', v_visits_today,\n    'uniqueVisitorsToday', v_unique_today,\n    'totalVisits', v_visits_range,\n    'uniqueVisitors', v_unique_range,\n    'newVisitors', v_new,\n    'returningVisitors', v_returning,\n    'newVisitorsReturning', v_overlap,\n\n    'totalDownloadClicksToday', v_downloads_today,\n    'totalDownloadClicks', v_downloads_range,\n    'totalUniqueDownloadVisitorsToday', v_download_visitors_today,\n    'totalUniqueDownloadVisitors', v_download_visitors_range,\n\n    -- Daily visitor + page-view statistics, zero-filled across the whole range.\n    'daily', COALESCE((\n      SELECT jsonb_agg(\n               jsonb_build_object(\n                 'date', (p_from + gs.n)::text,\n                 'visits', COALESCE(x.visits, 0),\n                 'uniqueVisitors', COALESCE(x.unique_visitors, 0),\n                 'downloadClicks', COALESCE(dc.downloads, 0)\n               )\n               ORDER BY gs.n\n             )\n      FROM generate_series(0, (p_to - p_from)::int) AS gs(n)\n      LEFT JOIN (\n        SELECT view_date, count(*) AS visits, count(DISTINCT visitor_id) AS unique_visitors\n        FROM analytics_page_views\n        WHERE view_date BETWEEN p_from AND p_to\n        GROUP BY view_date\n      ) x ON x.view_date = p_from + gs.n\n      LEFT JOIN (\n        SELECT click_date, count(*) AS downloads\n        FROM analytics_download_clicks\n        WHERE click_date BETWEEN p_from AND p_to\n        GROUP BY click_date\n      ) dc ON dc.click_date = p_from + gs.n\n    ), '[]'::jsonb),\n\n    -- Top viewed pages (product detail pages are reported separately).\n    'topPages', COALESCE((\n      SELECT jsonb_agg(\n               jsonb_build_object('path', y.path, 'visits', y.visits, 'visitors', y.visitors)\n               ORDER BY y.rn\n             )\n      FROM (\n        SELECT page_path AS path,\n               count(*) AS visits,\n               count(DISTINCT visitor_id) AS visitors,\n               row_number() OVER (ORDER BY count(*) DESC, page_path) AS rn\n        FROM analytics_page_views\n        WHERE view_date BETWEEN p_from AND p_to\n          AND product_slug IS NULL\n        GROUP BY page_path\n        ORDER BY rn\n        LIMIT 10\n      ) y\n    ), '[]'::jsonb),\n\n    -- Top products: page views and download clicks reported side by side.\n    -- Slugs are unioned from both tables so a product that was clicked from\n    -- a catalog card (download recorded, product page never viewed) still\n    -- appears. Ranking is exactly the original one (visits DESC, slug), so\n    -- existing dashboard order is unchanged; download-only products (0\n    -- visits) sort by slug among themselves.\n    'topProducts', COALESCE((\n      SELECT jsonb_agg(\n               jsonb_build_object('slug', y.slug, 'title', y.title, 'visits', y.visits, 'visitors', y.visitors, 'downloadClicks', y.downloads, 'downloadVisitors', y.download_visitors)\n               ORDER BY y.rn\n             )\n      FROM (\n        SELECT z.slug,\n               z.title,\n               z.visits,\n               z.visitors,\n               z.downloads,\n               z.download_visitors,\n               row_number() OVER (ORDER BY z.visits DESC, z.slug) AS rn\n        FROM (\n          SELECT s.slug,\n                 COALESCE(NULLIF(TRIM(p.title), ''), s.slug) AS title,\n                 COALESCE(v.visits, 0) AS visits,\n                 COALESCE(v.visitors, 0) AS visitors,\n                 COALESCE(d.downloads, 0) AS downloads,\n                 COALESCE(d.download_visitors, 0) AS download_visitors\n          FROM (\n            SELECT product_slug AS slug\n            FROM analytics_page_views\n            WHERE view_date BETWEEN p_from AND p_to\n              AND product_slug IS NOT NULL\n            UNION\n            SELECT product_slug AS slug\n            FROM analytics_download_clicks\n            WHERE click_date BETWEEN p_from AND p_to\n          ) s\n          LEFT JOIN products p ON p.slug = s.slug\n          LEFT JOIN (\n            SELECT product_slug AS slug,\n                   count(*) AS visits,\n                   count(DISTINCT visitor_id) AS visitors\n            FROM analytics_page_views\n            WHERE view_date BETWEEN p_from AND p_to\n              AND product_slug IS NOT NULL\n            GROUP BY product_slug\n          ) v ON v.slug = s.slug\n          LEFT JOIN (\n            SELECT product_slug AS slug,\n                   count(*) AS downloads,\n                   count(DISTINCT visitor_id) AS download_visitors\n            FROM analytics_download_clicks\n            WHERE click_date BETWEEN p_from AND p_to\n            GROUP BY product_slug\n          ) d ON d.slug = s.slug\n        ) z\n        ORDER BY z.visits DESC, z.slug\n        LIMIT 10\n      ) y\n    ), '[]'::jsonb),\n\n    -- Traffic sources (referral hostname only; '(direct)' when absent).\n    'sources', COALESCE((\n      SELECT jsonb_agg(\n               jsonb_build_object('referrer', y.referrer, 'visits', y.visits, 'visitors', y.visitors)\n               ORDER BY y.rn\n             )\n      FROM (\n        SELECT COALESCE(NULLIF(referrer_domain, ''), '(direct)') AS referrer,\n               count(*) AS visits,\n               count(DISTINCT visitor_id) AS visitors,\n               row_number() OVER (ORDER BY count(*) DESC, COALESCE(NULLIF(referrer_domain, ''), '(direct)')) AS rn\n        FROM analytics_page_views\n        WHERE view_date BETWEEN p_from AND p_to\n        GROUP BY COALESCE(NULLIF(referrer_domain, ''), '(direct)')\n        ORDER BY rn\n        LIMIT 10\n      ) y\n    ), '[]'::jsonb)\n  );\nEND;\n$function$\n"
+    },
+    {
+      "proname": "approve_membership_payment",
+      "args": "p_payment_id uuid, p_admin_notes text DEFAULT NULL::text",
+      "returns": "jsonb",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.approve_membership_payment(p_payment_id uuid, p_admin_notes text DEFAULT NULL::text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\nDECLARE\n  v_pay RECORD;\n  v_vendor RECORD;\nBEGIN\n  IF NOT public.is_admin() THEN\n    RAISE EXCEPTION 'Access denied: Admin privileges required';\n  END IF;\n\n  SELECT * INTO v_pay FROM public.membership_payments\n  WHERE id = p_payment_id FOR UPDATE;\n\n  IF v_pay.id IS NULL THEN\n    RAISE EXCEPTION 'Membership payment not found';\n  END IF;\n\n  -- Idempotent: already approved -> return current state\n  IF v_pay.status = 'approved' THEN\n    RETURN jsonb_build_object('success', true, 'status', 'approved', 'idempotent', true);\n  END IF;\n\n  IF v_pay.status <> 'paid_pending_review' THEN\n    RAISE EXCEPTION 'Payment is not awaiting approval (status: %)', v_pay.status;\n  END IF;\n\n  -- Ownership: payment must belong to the vendor being upgraded\n  SELECT * INTO v_vendor FROM public.vendors WHERE id = v_pay.vendor_id FOR UPDATE;\n  IF v_vendor.id IS NULL OR v_vendor.user_id <> v_pay.user_id THEN\n    RAISE EXCEPTION 'Vendor/payment ownership mismatch';\n  END IF;\n\n  -- Apply plan + preset permissions (exact PLAN_PRESETS values)\n  UPDATE public.vendors\n  SET membership_plan = v_pay.plan,\n      product_limit = CASE v_pay.plan\n        WHEN 'basic' THEN 5 WHEN 'premium' THEN 25 WHEN 'pro' THEN 100 ELSE product_limit END,\n      product_priority = CASE v_pay.plan\n        WHEN 'basic' THEN 0 WHEN 'premium' THEN 5 WHEN 'pro' THEN 10 ELSE product_priority END,\n      whatsapp_enabled = true,\n      profile_picture_enabled = true,\n      cover_photo_enabled = CASE WHEN v_pay.plan = 'basic' THEN false ELSE true END,\n      showcase_enabled = CASE WHEN v_pay.plan = 'pro' THEN true ELSE false END,\n      downloadable_enabled = CASE WHEN v_pay.plan = 'basic' THEN false ELSE true END,\n      updated_at = now()\n  WHERE id = v_pay.vendor_id;\n\n  UPDATE public.membership_payments\n  SET status = 'approved',\n      reviewed_by = auth.uid(),\n      reviewed_at = now(),\n      admin_notes = p_admin_notes\n  WHERE id = p_payment_id;\n\n  RETURN jsonb_build_object('success', true, 'status', 'approved', 'plan', v_pay.plan);\nEND;\n$function$\n"
+    },
+    {
+      "proname": "armor",
+      "args": "bytea",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.armor(bytea)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_armor$function$\n"
+    },
+    {
+      "proname": "armor",
+      "args": "bytea, text[], text[]",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.armor(bytea, text[], text[])\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_armor$function$\n"
+    },
+    {
+      "proname": "array_to_halfvec",
+      "args": "real[], integer, boolean",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.array_to_halfvec(real[], integer, boolean)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$array_to_halfvec$function$\n"
+    },
+    {
+      "proname": "array_to_halfvec",
+      "args": "numeric[], integer, boolean",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.array_to_halfvec(numeric[], integer, boolean)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$array_to_halfvec$function$\n"
+    },
+    {
+      "proname": "array_to_halfvec",
+      "args": "integer[], integer, boolean",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.array_to_halfvec(integer[], integer, boolean)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$array_to_halfvec$function$\n"
+    },
+    {
+      "proname": "array_to_halfvec",
+      "args": "double precision[], integer, boolean",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.array_to_halfvec(double precision[], integer, boolean)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$array_to_halfvec$function$\n"
+    },
+    {
+      "proname": "array_to_vector",
+      "args": "numeric[], integer, boolean",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.array_to_vector(numeric[], integer, boolean)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$array_to_vector$function$\n"
+    },
+    {
+      "proname": "array_to_vector",
+      "args": "integer[], integer, boolean",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.array_to_vector(integer[], integer, boolean)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$array_to_vector$function$\n"
+    },
+    {
+      "proname": "array_to_vector",
+      "args": "real[], integer, boolean",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.array_to_vector(real[], integer, boolean)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$array_to_vector$function$\n"
+    },
+    {
+      "proname": "array_to_vector",
+      "args": "double precision[], integer, boolean",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.array_to_vector(double precision[], integer, boolean)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$array_to_vector$function$\n"
+    },
+    {
+      "proname": "binary_quantize",
+      "args": "vector",
+      "returns": "bit",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.binary_quantize(vector)\n RETURNS bit\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$binary_quantize$function$\n"
+    },
+    {
+      "proname": "binary_quantize",
+      "args": "halfvec",
+      "returns": "bit",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.binary_quantize(halfvec)\n RETURNS bit\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_binary_quantize$function$\n"
+    },
+    {
+      "proname": "bytea_to_text",
+      "args": "data bytea",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.bytea_to_text(data bytea)\n RETURNS text\n LANGUAGE c\n IMMUTABLE STRICT\nAS '$libdir/http', $function$bytea_to_text$function$\n"
+    },
+    {
+      "proname": "cosine_distance",
+      "args": "halfvec, halfvec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.cosine_distance(halfvec, halfvec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_cosine_distance$function$\n"
+    },
+    {
+      "proname": "cosine_distance",
+      "args": "vector, vector",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.cosine_distance(vector, vector)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$cosine_distance$function$\n"
+    },
+    {
+      "proname": "cosine_distance",
+      "args": "sparsevec, sparsevec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.cosine_distance(sparsevec, sparsevec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_cosine_distance$function$\n"
+    },
+    {
+      "proname": "crypt",
+      "args": "text, text",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.crypt(text, text)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_crypt$function$\n"
+    },
+    {
+      "proname": "dearmor",
+      "args": "text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.dearmor(text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_dearmor$function$\n"
+    },
+    {
+      "proname": "decrypt",
+      "args": "bytea, bytea, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.decrypt(bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_decrypt$function$\n"
+    },
+    {
+      "proname": "decrypt_iv",
+      "args": "bytea, bytea, bytea, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.decrypt_iv(bytea, bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_decrypt_iv$function$\n"
+    },
+    {
+      "proname": "digest",
+      "args": "text, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.digest(text, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_digest$function$\n"
+    },
+    {
+      "proname": "digest",
+      "args": "bytea, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.digest(bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_digest$function$\n"
+    },
+    {
+      "proname": "encrypt",
+      "args": "bytea, bytea, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.encrypt(bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_encrypt$function$\n"
+    },
+    {
+      "proname": "encrypt_iv",
+      "args": "bytea, bytea, bytea, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.encrypt_iv(bytea, bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_encrypt_iv$function$\n"
+    },
+    {
+      "proname": "enforce_order_item_guard",
+      "args": "",
+      "returns": "trigger",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.enforce_order_item_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nBEGIN\n  IF NOT public.is_admin() THEN\n    NEW.order_id := OLD.order_id;\n    NEW.product_id := OLD.product_id;\n    NEW.unit_price_cents := OLD.unit_price_cents;\n    NEW.vendor_id := OLD.vendor_id;\n    NEW.vendor_payout_cents := OLD.vendor_payout_cents;\n  END IF;\n  RETURN NEW;\nEND;\n$function$\n"
+    },
+    {
+      "proname": "enforce_order_update_guard",
+      "args": "",
+      "returns": "trigger",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.enforce_order_update_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nBEGIN\n  IF NOT public.is_admin() THEN\n    IF OLD.customer_id = auth.uid() AND OLD.status = 'pending_payment' AND NEW.status = 'cancelled' THEN\n      NEW.status := 'cancelled';\n    ELSE\n      NEW.status := OLD.status;\n      NEW.total_amount_cents := OLD.total_amount_cents;\n      NEW.customer_id := OLD.customer_id;\n    END IF;\n  END IF;\n  NEW.updated_at := now();\n  RETURN NEW;\nEND;\n$function$\n"
+    },
+    {
+      "proname": "enforce_profile_update_guard",
+      "args": "",
+      "returns": "trigger",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.enforce_profile_update_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nBEGIN\n    -- 1. Global Identity Immutability\n    IF NEW.id IS DISTINCT FROM OLD.id THEN\n        RAISE EXCEPTION 'Profile ID cannot be changed';\n    END IF;\n\n    IF NEW.email IS DISTINCT FROM OLD.email THEN\n        RAISE EXCEPTION 'Profile email cannot be changed directly';\n    END IF;\n\n    -- 2. Sole Admin Account Protection\n    IF OLD.id = 'e2f6c2a3-a0e4-46bf-a13f-5b6d088f839d'::uuid THEN\n\n        -- Block other authenticated users\n        IF auth.uid() IS NOT NULL AND auth.uid() <> OLD.id THEN\n            RAISE EXCEPTION 'Unauthorized attempt to modify the Admin account';\n        END IF;\n\n        -- SQL Editor: allow role elevation, freeze personal fields\n        IF auth.uid() IS NULL THEN\n            IF NEW.full_name IS DISTINCT FROM OLD.full_name\n               OR NEW.avatar_url IS DISTINCT FROM OLD.avatar_url\n               OR NEW.phone IS DISTINCT FROM OLD.phone THEN\n                RAISE EXCEPTION 'Admin personal fields cannot be modified in a database session';\n            END IF;\n\n            NEW.role := 'admin';\n            NEW.updated_at := now();\n            RETURN NEW;\n        END IF;\n\n        -- Admin updating own profile\n        NEW.role := 'admin';\n        NEW.updated_at := now();\n        RETURN NEW;\n    END IF;\n\n    -- 3. Prevent additional Admin accounts\n    IF NEW.role = 'admin' THEN\n        RAISE EXCEPTION 'Additional admin accounts cannot be created';\n    END IF;\n\n    -- 4. Prevent users from changing their own role\n    IF auth.uid() = OLD.id AND NOT public.is_admin() THEN\n        IF NEW.role IS DISTINCT FROM OLD.role THEN\n            RAISE EXCEPTION 'You cannot change your own role';\n        END IF;\n    END IF;\n\n    NEW.updated_at := now();\n    RETURN NEW;\nEND;\n$function$\n"
+    },
+    {
+      "proname": "enforce_single_primary_download",
+      "args": "",
+      "returns": "trigger",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.enforce_single_primary_download()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nBEGIN\n    IF NEW.is_primary THEN\n        -- Set all other sources for this product to non-primary\n        UPDATE public.product_download_sources\n        SET is_primary = false, updated_at = now()\n        WHERE product_id = NEW.product_id AND id != NEW.id;\n    END IF;\n    NEW.updated_at := now();\n    RETURN NEW;\nEND;\n$function$\n"
+    },
+    {
+      "proname": "enforce_vendor_update_guard",
+      "args": "",
+      "returns": "trigger",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.enforce_vendor_update_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nBEGIN\n  IF NOT public.is_admin() THEN\n    NEW.status := OLD.status;\n    NEW.commission_rate := OLD.commission_rate;\n    NEW.user_id := OLD.user_id;\n  END IF;\n  NEW.updated_at := now();\n  RETURN NEW;\nEND;\n$function$\n"
+    },
+    {
+      "proname": "gen_random_bytes",
+      "args": "integer",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.gen_random_bytes(integer)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_random_bytes$function$\n"
+    },
+    {
+      "proname": "gen_random_uuid",
+      "args": "",
+      "returns": "uuid",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.gen_random_uuid()\n RETURNS uuid\n LANGUAGE c\n PARALLEL SAFE\nAS '$libdir/pgcrypto', $function$pg_random_uuid$function$\n"
+    },
+    {
+      "proname": "gen_salt",
+      "args": "text, integer",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.gen_salt(text, integer)\n RETURNS text\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_gen_salt_rounds$function$\n"
+    },
+    {
+      "proname": "gen_salt",
+      "args": "text",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.gen_salt(text)\n RETURNS text\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_gen_salt$function$\n"
+    },
+    {
+      "proname": "get_product_download_sources_admin",
+      "args": "p_product_id uuid",
+      "returns": "TABLE(id uuid, provider download_provider, display_name text, priority integer, is_primary boolean, status download_source_status, config jsonb, direct_download_url text, file_name text, file_size_bytes bigint, checksum_sha256 text)",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.get_product_download_sources_admin(p_product_id uuid)\n RETURNS TABLE(id uuid, provider download_provider, display_name text, priority integer, is_primary boolean, status download_source_status, config jsonb, direct_download_url text, file_name text, file_size_bytes bigint, checksum_sha256 text)\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nBEGIN\n    RETURN QUERY\n    SELECT \n        pds.id,\n        pds.provider,\n        pds.display_name,\n        pds.priority,\n        pds.is_primary,\n        pds.status,\n        pds.config,\n        pds.direct_download_url,\n        pds.file_name,\n        pds.file_size_bytes,\n        pds.checksum_sha256\n    FROM public.product_download_sources pds\n    WHERE pds.product_id = p_product_id\n      AND pds.status = 'active'\n    ORDER BY pds.priority ASC, pds.created_at ASC;\nEND;\n$function$\n"
+    },
+    {
+      "proname": "get_product_download_sources_public",
+      "args": "p_product_id uuid",
+      "returns": "TABLE(id uuid, provider download_provider, display_name text, priority integer, is_primary boolean, status download_source_status, direct_download_url text, file_name text, file_size_bytes bigint, checksum_sha256 text)",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.get_product_download_sources_public(p_product_id uuid)\n RETURNS TABLE(id uuid, provider download_provider, display_name text, priority integer, is_primary boolean, status download_source_status, direct_download_url text, file_name text, file_size_bytes bigint, checksum_sha256 text)\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nBEGIN\n    RETURN QUERY\n    SELECT \n        pds.id,\n        pds.provider,\n        pds.display_name,\n        pds.priority,\n        pds.is_primary,\n        pds.status,\n        pds.direct_download_url,\n        pds.file_name,\n        pds.file_size_bytes,\n        pds.checksum_sha256\n    FROM public.product_download_sources pds\n    WHERE pds.product_id = p_product_id\n      AND pds.status = 'active'\n    ORDER BY pds.priority ASC, pds.created_at ASC;\nEND;\n$function$\n"
+    },
+    {
+      "proname": "halfvec",
+      "args": "halfvec, integer, boolean",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec(halfvec, integer, boolean)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec$function$\n"
+    },
+    {
+      "proname": "halfvec_accum",
+      "args": "double precision[], halfvec",
+      "returns": "double precision[]",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_accum(double precision[], halfvec)\n RETURNS double precision[]\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_accum$function$\n"
+    },
+    {
+      "proname": "halfvec_add",
+      "args": "halfvec, halfvec",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_add(halfvec, halfvec)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_add$function$\n"
+    },
+    {
+      "proname": "halfvec_avg",
+      "args": "double precision[]",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_avg(double precision[])\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_avg$function$\n"
+    },
+    {
+      "proname": "halfvec_cmp",
+      "args": "halfvec, halfvec",
+      "returns": "integer",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_cmp(halfvec, halfvec)\n RETURNS integer\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_cmp$function$\n"
+    },
+    {
+      "proname": "halfvec_combine",
+      "args": "double precision[], double precision[]",
+      "returns": "double precision[]",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_combine(double precision[], double precision[])\n RETURNS double precision[]\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_combine$function$\n"
+    },
+    {
+      "proname": "halfvec_concat",
+      "args": "halfvec, halfvec",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_concat(halfvec, halfvec)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_concat$function$\n"
+    },
+    {
+      "proname": "halfvec_eq",
+      "args": "halfvec, halfvec",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_eq(halfvec, halfvec)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_eq$function$\n"
+    },
+    {
+      "proname": "halfvec_ge",
+      "args": "halfvec, halfvec",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_ge(halfvec, halfvec)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_ge$function$\n"
+    },
+    {
+      "proname": "halfvec_gt",
+      "args": "halfvec, halfvec",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_gt(halfvec, halfvec)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_gt$function$\n"
+    },
+    {
+      "proname": "halfvec_in",
+      "args": "cstring, oid, integer",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_in(cstring, oid, integer)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_in$function$\n"
+    },
+    {
+      "proname": "halfvec_l2_squared_distance",
+      "args": "halfvec, halfvec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_l2_squared_distance(halfvec, halfvec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_l2_squared_distance$function$\n"
+    },
+    {
+      "proname": "halfvec_le",
+      "args": "halfvec, halfvec",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_le(halfvec, halfvec)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_le$function$\n"
+    },
+    {
+      "proname": "halfvec_lt",
+      "args": "halfvec, halfvec",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_lt(halfvec, halfvec)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_lt$function$\n"
+    },
+    {
+      "proname": "halfvec_mul",
+      "args": "halfvec, halfvec",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_mul(halfvec, halfvec)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_mul$function$\n"
+    },
+    {
+      "proname": "halfvec_ne",
+      "args": "halfvec, halfvec",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_ne(halfvec, halfvec)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_ne$function$\n"
+    },
+    {
+      "proname": "halfvec_negative_inner_product",
+      "args": "halfvec, halfvec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_negative_inner_product(halfvec, halfvec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_negative_inner_product$function$\n"
+    },
+    {
+      "proname": "halfvec_out",
+      "args": "halfvec",
+      "returns": "cstring",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_out(halfvec)\n RETURNS cstring\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_out$function$\n"
+    },
+    {
+      "proname": "halfvec_recv",
+      "args": "internal, oid, integer",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_recv(internal, oid, integer)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_recv$function$\n"
+    },
+    {
+      "proname": "halfvec_send",
+      "args": "halfvec",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_send(halfvec)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_send$function$\n"
+    },
+    {
+      "proname": "halfvec_spherical_distance",
+      "args": "halfvec, halfvec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_spherical_distance(halfvec, halfvec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_spherical_distance$function$\n"
+    },
+    {
+      "proname": "halfvec_sub",
+      "args": "halfvec, halfvec",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_sub(halfvec, halfvec)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_sub$function$\n"
+    },
+    {
+      "proname": "halfvec_to_float4",
+      "args": "halfvec, integer, boolean",
+      "returns": "real[]",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_to_float4(halfvec, integer, boolean)\n RETURNS real[]\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_to_float4$function$\n"
+    },
+    {
+      "proname": "halfvec_to_sparsevec",
+      "args": "halfvec, integer, boolean",
+      "returns": "sparsevec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_to_sparsevec(halfvec, integer, boolean)\n RETURNS sparsevec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_to_sparsevec$function$\n"
+    },
+    {
+      "proname": "halfvec_to_vector",
+      "args": "halfvec, integer, boolean",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_to_vector(halfvec, integer, boolean)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_to_vector$function$\n"
+    },
+    {
+      "proname": "halfvec_typmod_in",
+      "args": "cstring[]",
+      "returns": "integer",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.halfvec_typmod_in(cstring[])\n RETURNS integer\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_typmod_in$function$\n"
+    },
+    {
+      "proname": "hamming_distance",
+      "args": "bit, bit",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.hamming_distance(bit, bit)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$hamming_distance$function$\n"
+    },
+    {
+      "proname": "handle_new_user",
+      "args": "",
+      "returns": "trigger",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.handle_new_user()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nBEGIN\n  INSERT INTO public.profiles (id, email, full_name, role)\n  VALUES (\n    NEW.id,\n    NEW.email,\n    COALESCE(NEW.profile->>'name', NEW.metadata->>'name', ''),\n    'customer' -- Role is hardcoded to customer; metadata cannot escalate privileges\n  )\n  ON CONFLICT (id) DO NOTHING;\n  RETURN NEW;\nEND;\n$function$\n"
+    },
+    {
+      "proname": "hmac",
+      "args": "text, text, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.hmac(text, text, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_hmac$function$\n"
+    },
+    {
+      "proname": "hmac",
+      "args": "bytea, bytea, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.hmac(bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_hmac$function$\n"
+    },
+    {
+      "proname": "hnsw_bit_support",
+      "args": "internal",
+      "returns": "internal",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.hnsw_bit_support(internal)\n RETURNS internal\n LANGUAGE c\nAS '$libdir/vector', $function$hnsw_bit_support$function$\n"
+    },
+    {
+      "proname": "hnsw_halfvec_support",
+      "args": "internal",
+      "returns": "internal",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.hnsw_halfvec_support(internal)\n RETURNS internal\n LANGUAGE c\nAS '$libdir/vector', $function$hnsw_halfvec_support$function$\n"
+    },
+    {
+      "proname": "hnsw_sparsevec_support",
+      "args": "internal",
+      "returns": "internal",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.hnsw_sparsevec_support(internal)\n RETURNS internal\n LANGUAGE c\nAS '$libdir/vector', $function$hnsw_sparsevec_support$function$\n"
+    },
+    {
+      "proname": "hnswhandler",
+      "args": "internal",
+      "returns": "index_am_handler",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.hnswhandler(internal)\n RETURNS index_am_handler\n LANGUAGE c\nAS '$libdir/vector', $function$hnswhandler$function$\n"
+    },
+    {
+      "proname": "http",
+      "args": "request http_request",
+      "returns": "http_response",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http(request http_request)\n RETURNS http_response\n LANGUAGE c\nAS '$libdir/http', $function$http_request$function$\n"
+    },
+    {
+      "proname": "http_delete",
+      "args": "uri character varying, content character varying, content_type character varying",
+      "returns": "http_response",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_delete(uri character varying, content character varying, content_type character varying)\n RETURNS http_response\n LANGUAGE sql\nAS $function$ SELECT public.http(('DELETE', $1, NULL, $3, $2)::public.http_request) $function$\n"
+    },
+    {
+      "proname": "http_delete",
+      "args": "uri character varying",
+      "returns": "http_response",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_delete(uri character varying)\n RETURNS http_response\n LANGUAGE sql\nAS $function$ SELECT public.http(('DELETE', $1, NULL, NULL, NULL)::public.http_request) $function$\n"
+    },
+    {
+      "proname": "http_get",
+      "args": "uri character varying, data jsonb",
+      "returns": "http_response",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_get(uri character varying, data jsonb)\n RETURNS http_response\n LANGUAGE sql\nAS $function$\n        SELECT public.http(('GET', $1 || '?' || public.urlencode($2), NULL, NULL, NULL)::public.http_request)\n    $function$\n"
+    },
+    {
+      "proname": "http_get",
+      "args": "uri character varying",
+      "returns": "http_response",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_get(uri character varying)\n RETURNS http_response\n LANGUAGE sql\nAS $function$ SELECT public.http(('GET', $1, NULL, NULL, NULL)::public.http_request) $function$\n"
+    },
+    {
+      "proname": "http_head",
+      "args": "uri character varying",
+      "returns": "http_response",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_head(uri character varying)\n RETURNS http_response\n LANGUAGE sql\nAS $function$ SELECT public.http(('HEAD', $1, NULL, NULL, NULL)::public.http_request) $function$\n"
+    },
+    {
+      "proname": "http_header",
+      "args": "field character varying, value character varying",
+      "returns": "http_header",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_header(field character varying, value character varying)\n RETURNS http_header\n LANGUAGE sql\nAS $function$ SELECT $1, $2 $function$\n"
+    },
+    {
+      "proname": "http_headers",
+      "args": "VARIADIC args text[]",
+      "returns": "http_header[]",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_headers(VARIADIC args text[])\n RETURNS http_header[]\n LANGUAGE plpgsql\n IMMUTABLE STRICT\nAS $function$\nDECLARE\n    headers http_header[];\n    i int;\nBEGIN\n    -- Ensure the number of arguments is even\n    IF array_length(args, 1) % 2 <> 0 THEN\n        RAISE EXCEPTION 'Arguments must be provided in key-value pairs';\n    END IF;\n\n    -- Iterate over the arguments two at a time\n    FOR i IN 1..array_length(args, 1) BY 2 LOOP\n        headers := array_append(headers, http_header(args[i], args[i+1]));\n    END LOOP;\n\n    RETURN headers;\nEND;\n$function$\n"
+    },
+    {
+      "proname": "http_list_curlopt",
+      "args": "",
+      "returns": "TABLE(curlopt text, value text)",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_list_curlopt()\n RETURNS TABLE(curlopt text, value text)\n LANGUAGE c\nAS '$libdir/http', $function$http_list_curlopt$function$\n"
+    },
+    {
+      "proname": "http_patch",
+      "args": "uri character varying, content character varying, content_type character varying",
+      "returns": "http_response",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_patch(uri character varying, content character varying, content_type character varying)\n RETURNS http_response\n LANGUAGE sql\nAS $function$ SELECT public.http(('PATCH', $1, NULL, $3, $2)::public.http_request) $function$\n"
+    },
+    {
+      "proname": "http_post",
+      "args": "uri character varying, content character varying, content_type character varying",
+      "returns": "http_response",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_post(uri character varying, content character varying, content_type character varying)\n RETURNS http_response\n LANGUAGE sql\nAS $function$ SELECT public.http(('POST', $1, NULL, $3, $2)::public.http_request) $function$\n"
+    },
+    {
+      "proname": "http_post",
+      "args": "uri character varying, data jsonb",
+      "returns": "http_response",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_post(uri character varying, data jsonb)\n RETURNS http_response\n LANGUAGE sql\nAS $function$\n        SELECT public.http(('POST', $1, NULL, 'application/x-www-form-urlencoded', public.urlencode($2))::public.http_request)\n    $function$\n"
+    },
+    {
+      "proname": "http_put",
+      "args": "uri character varying, content character varying, content_type character varying",
+      "returns": "http_response",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_put(uri character varying, content character varying, content_type character varying)\n RETURNS http_response\n LANGUAGE sql\nAS $function$ SELECT public.http(('PUT', $1, NULL, $3, $2)::public.http_request) $function$\n"
+    },
+    {
+      "proname": "http_reset_curlopt",
+      "args": "",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_reset_curlopt()\n RETURNS boolean\n LANGUAGE c\nAS '$libdir/http', $function$http_reset_curlopt$function$\n"
+    },
+    {
+      "proname": "http_set_curlopt",
+      "args": "curlopt character varying, value character varying",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.http_set_curlopt(curlopt character varying, value character varying)\n RETURNS boolean\n LANGUAGE c\nAS '$libdir/http', $function$http_set_curlopt$function$\n"
+    },
+    {
+      "proname": "inner_product",
+      "args": "vector, vector",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.inner_product(vector, vector)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$inner_product$function$\n"
+    },
+    {
+      "proname": "inner_product",
+      "args": "halfvec, halfvec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.inner_product(halfvec, halfvec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_inner_product$function$\n"
+    },
+    {
+      "proname": "inner_product",
+      "args": "sparsevec, sparsevec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.inner_product(sparsevec, sparsevec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_inner_product$function$\n"
+    },
+    {
+      "proname": "is_admin",
+      "args": "",
+      "returns": "boolean",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.is_admin()\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\n    SELECT EXISTS (\n        SELECT 1\n        FROM public.profiles\n        WHERE id = auth.uid()\n          AND id = 'e2f6c2a3-a0e4-46bf-a13f-5b6d088f839d'::uuid\n          AND role = 'admin'\n    );\n$function$\n"
+    },
+    {
+      "proname": "is_vendor",
+      "args": "",
+      "returns": "boolean",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.is_vendor()\n RETURNS boolean\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nBEGIN\n  RETURN EXISTS (\n    SELECT 1 FROM public.profiles\n    WHERE id = auth.uid() AND role IN ('vendor', 'admin')\n  );\nEND;\n$function$\n"
+    },
+    {
+      "proname": "ivfflat_bit_support",
+      "args": "internal",
+      "returns": "internal",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.ivfflat_bit_support(internal)\n RETURNS internal\n LANGUAGE c\nAS '$libdir/vector', $function$ivfflat_bit_support$function$\n"
+    },
+    {
+      "proname": "ivfflat_halfvec_support",
+      "args": "internal",
+      "returns": "internal",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.ivfflat_halfvec_support(internal)\n RETURNS internal\n LANGUAGE c\nAS '$libdir/vector', $function$ivfflat_halfvec_support$function$\n"
+    },
+    {
+      "proname": "ivfflathandler",
+      "args": "internal",
+      "returns": "index_am_handler",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.ivfflathandler(internal)\n RETURNS index_am_handler\n LANGUAGE c\nAS '$libdir/vector', $function$ivfflathandler$function$\n"
+    },
+    {
+      "proname": "jaccard_distance",
+      "args": "bit, bit",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.jaccard_distance(bit, bit)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$jaccard_distance$function$\n"
+    },
+    {
+      "proname": "l1_distance",
+      "args": "halfvec, halfvec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.l1_distance(halfvec, halfvec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_l1_distance$function$\n"
+    },
+    {
+      "proname": "l1_distance",
+      "args": "sparsevec, sparsevec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.l1_distance(sparsevec, sparsevec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_l1_distance$function$\n"
+    },
+    {
+      "proname": "l1_distance",
+      "args": "vector, vector",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.l1_distance(vector, vector)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$l1_distance$function$\n"
+    },
+    {
+      "proname": "l2_distance",
+      "args": "vector, vector",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.l2_distance(vector, vector)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$l2_distance$function$\n"
+    },
+    {
+      "proname": "l2_distance",
+      "args": "halfvec, halfvec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.l2_distance(halfvec, halfvec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_l2_distance$function$\n"
+    },
+    {
+      "proname": "l2_distance",
+      "args": "sparsevec, sparsevec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.l2_distance(sparsevec, sparsevec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_l2_distance$function$\n"
+    },
+    {
+      "proname": "l2_norm",
+      "args": "sparsevec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.l2_norm(sparsevec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_l2_norm$function$\n"
+    },
+    {
+      "proname": "l2_norm",
+      "args": "halfvec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.l2_norm(halfvec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_l2_norm$function$\n"
+    },
+    {
+      "proname": "l2_normalize",
+      "args": "halfvec",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.l2_normalize(halfvec)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_l2_normalize$function$\n"
+    },
+    {
+      "proname": "l2_normalize",
+      "args": "sparsevec",
+      "returns": "sparsevec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.l2_normalize(sparsevec)\n RETURNS sparsevec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_l2_normalize$function$\n"
+    },
+    {
+      "proname": "l2_normalize",
+      "args": "vector",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.l2_normalize(vector)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$l2_normalize$function$\n"
+    },
+    {
+      "proname": "log_storage_egress",
+      "args": "p_bucket_name text, p_object_path text, p_bytes_transferred bigint, p_product_id uuid DEFAULT NULL::uuid, p_download_source_id uuid DEFAULT NULL::uuid, p_downloaded_by uuid DEFAULT NULL::uuid, p_user_agent text DEFAULT NULL::text, p_referrer text DEFAULT NULL::text",
+      "returns": "void",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.log_storage_egress(p_bucket_name text, p_object_path text, p_bytes_transferred bigint, p_product_id uuid DEFAULT NULL::uuid, p_download_source_id uuid DEFAULT NULL::uuid, p_downloaded_by uuid DEFAULT NULL::uuid, p_user_agent text DEFAULT NULL::text, p_referrer text DEFAULT NULL::text)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE\n    v_current_usage BIGINT;\n    v_quota BIGINT;\n    v_threshold NUMERIC(5,2);\n    v_alert_triggered BOOLEAN;\nBEGIN\n    -- Insert egress log\n    INSERT INTO public.storage_egress_logs (\n        bucket_name,\n        object_path,\n        bytes_transferred,\n        product_id,\n        download_source_id,\n        downloaded_by,\n        user_agent,\n        referrer\n    ) VALUES (\n        p_bucket_name,\n        p_object_path,\n        p_bytes_transferred,\n        p_product_id,\n        p_download_source_id,\n        p_downloaded_by,\n        p_user_agent,\n        p_referrer\n    );\n    \n    -- Check if we have a quota alert configured for this bucket\n    SELECT quota_bytes, used_bytes, threshold_percent, alert_triggered\n    INTO v_quota, v_current_usage, v_threshold, v_alert_triggered\n    FROM public.storage_quota_alerts\n    WHERE bucket_name = p_bucket_name;\n    \n    IF FOUND THEN\n        -- Update usage\n        v_current_usage := v_current_usage + p_bytes_transferred;\n        \n        UPDATE public.storage_quota_alerts\n        SET used_bytes = v_current_usage,\n            updated_at = now()\n        WHERE bucket_name = p_bucket_name;\n        \n        -- Check if threshold exceeded\n        IF NOT v_alert_triggered AND v_quota > 0 AND v_current_usage >= (v_quota * v_threshold / 100.0) THEN\n            UPDATE public.storage_quota_alerts\n            SET alert_triggered = true,\n                alert_sent_at = now(),\n                updated_at = now()\n            WHERE bucket_name = p_bucket_name;\n            \n            -- Notification would be handled by external monitoring or pg_notify\n            PERFORM pg_notify('storage_quota_alert', jsonb_build_object(\n                'bucket', p_bucket_name,\n                'used_bytes', v_current_usage,\n                'quota_bytes', v_quota,\n                'threshold_percent', v_threshold,\n                'usage_percent', round((v_current_usage::numeric / v_quota::numeric) * 100, 2)\n            )::text);\n        END IF;\n    END IF;\nEND;\n$function$\n"
+    },
+    {
+      "proname": "pgp_armor_headers",
+      "args": "text, OUT key text, OUT value text",
+      "returns": "SETOF record",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_armor_headers(text, OUT key text, OUT value text)\n RETURNS SETOF record\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_armor_headers$function$\n"
+    },
+    {
+      "proname": "pgp_key_id",
+      "args": "bytea",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_key_id(bytea)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_key_id_w$function$\n"
+    },
+    {
+      "proname": "pgp_pub_decrypt",
+      "args": "bytea, bytea",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_pub_decrypt(bytea, bytea)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_decrypt_text$function$\n"
+    },
+    {
+      "proname": "pgp_pub_decrypt",
+      "args": "bytea, bytea, text, text",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_pub_decrypt(bytea, bytea, text, text)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_decrypt_text$function$\n"
+    },
+    {
+      "proname": "pgp_pub_decrypt",
+      "args": "bytea, bytea, text",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_pub_decrypt(bytea, bytea, text)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_decrypt_text$function$\n"
+    },
+    {
+      "proname": "pgp_pub_decrypt_bytea",
+      "args": "bytea, bytea",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_pub_decrypt_bytea(bytea, bytea)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_decrypt_bytea$function$\n"
+    },
+    {
+      "proname": "pgp_pub_decrypt_bytea",
+      "args": "bytea, bytea, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_pub_decrypt_bytea(bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_decrypt_bytea$function$\n"
+    },
+    {
+      "proname": "pgp_pub_decrypt_bytea",
+      "args": "bytea, bytea, text, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_pub_decrypt_bytea(bytea, bytea, text, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_decrypt_bytea$function$\n"
+    },
+    {
+      "proname": "pgp_pub_encrypt",
+      "args": "text, bytea, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_pub_encrypt(text, bytea, text)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_encrypt_text$function$\n"
+    },
+    {
+      "proname": "pgp_pub_encrypt",
+      "args": "text, bytea",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_pub_encrypt(text, bytea)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_encrypt_text$function$\n"
+    },
+    {
+      "proname": "pgp_pub_encrypt_bytea",
+      "args": "bytea, bytea",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_pub_encrypt_bytea(bytea, bytea)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_encrypt_bytea$function$\n"
+    },
+    {
+      "proname": "pgp_pub_encrypt_bytea",
+      "args": "bytea, bytea, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_pub_encrypt_bytea(bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_encrypt_bytea$function$\n"
+    },
+    {
+      "proname": "pgp_sym_decrypt",
+      "args": "bytea, text, text",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_sym_decrypt(bytea, text, text)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_decrypt_text$function$\n"
+    },
+    {
+      "proname": "pgp_sym_decrypt",
+      "args": "bytea, text",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_sym_decrypt(bytea, text)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_decrypt_text$function$\n"
+    },
+    {
+      "proname": "pgp_sym_decrypt_bytea",
+      "args": "bytea, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_sym_decrypt_bytea(bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_decrypt_bytea$function$\n"
+    },
+    {
+      "proname": "pgp_sym_decrypt_bytea",
+      "args": "bytea, text, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_sym_decrypt_bytea(bytea, text, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_decrypt_bytea$function$\n"
+    },
+    {
+      "proname": "pgp_sym_encrypt",
+      "args": "text, text, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_sym_encrypt(text, text, text)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_encrypt_text$function$\n"
+    },
+    {
+      "proname": "pgp_sym_encrypt",
+      "args": "text, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_sym_encrypt(text, text)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_encrypt_text$function$\n"
+    },
+    {
+      "proname": "pgp_sym_encrypt_bytea",
+      "args": "bytea, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_sym_encrypt_bytea(bytea, text)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_encrypt_bytea$function$\n"
+    },
+    {
+      "proname": "pgp_sym_encrypt_bytea",
+      "args": "bytea, text, text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.pgp_sym_encrypt_bytea(bytea, text, text)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_encrypt_bytea$function$\n"
+    },
+    {
+      "proname": "recalculate_order_total",
+      "args": "",
+      "returns": "trigger",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.recalculate_order_total()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nBEGIN\n  -- If UPDATE modified order_id, recalculate BOTH the old and new orders\n  IF TG_OP = 'UPDATE' AND OLD.order_id IS DISTINCT FROM NEW.order_id THEN\n    UPDATE public.orders\n    SET total_amount_cents = (\n      SELECT COALESCE(SUM(unit_price_cents), 0) FROM public.order_items WHERE order_id = OLD.order_id\n    ), updated_at = now()\n    WHERE id = OLD.order_id;\n\n    UPDATE public.orders\n    SET total_amount_cents = (\n      SELECT COALESCE(SUM(unit_price_cents), 0) FROM public.order_items WHERE order_id = NEW.order_id\n    ), updated_at = now()\n    WHERE id = NEW.order_id;\n\n  ELSIF TG_OP = 'DELETE' THEN\n    UPDATE public.orders\n    SET total_amount_cents = (\n      SELECT COALESCE(SUM(unit_price_cents), 0) FROM public.order_items WHERE order_id = OLD.order_id\n    ), updated_at = now()\n    WHERE id = OLD.order_id;\n\n  ELSE\n    -- INSERT or normal UPDATE (unit_price_cents modified without order_id change)\n    UPDATE public.orders\n    SET total_amount_cents = (\n      SELECT COALESCE(SUM(unit_price_cents), 0) FROM public.order_items WHERE order_id = NEW.order_id\n    ), updated_at = now()\n    WHERE id = NEW.order_id;\n  END IF;\n\n  RETURN COALESCE(NEW, OLD);\nEND;\n$function$\n"
+    },
+    {
+      "proname": "reject_membership_payment",
+      "args": "p_payment_id uuid, p_admin_notes text DEFAULT NULL::text",
+      "returns": "jsonb",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.reject_membership_payment(p_payment_id uuid, p_admin_notes text DEFAULT NULL::text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\nDECLARE\n  v_pay RECORD;\nBEGIN\n  IF NOT public.is_admin() THEN\n    RAISE EXCEPTION 'Access denied: Admin privileges required';\n  END IF;\n\n  SELECT * INTO v_pay FROM public.membership_payments\n  WHERE id = p_payment_id FOR UPDATE;\n\n  IF v_pay.id IS NULL THEN\n    RAISE EXCEPTION 'Membership payment not found';\n  END IF;\n\n  IF v_pay.status = 'rejected' THEN\n    RETURN jsonb_build_object('success', true, 'status', 'rejected', 'idempotent', true);\n  END IF;\n\n  IF v_pay.status <> 'paid_pending_review' THEN\n    RAISE EXCEPTION 'Payment is not awaiting approval (status: %)', v_pay.status;\n  END IF;\n\n  UPDATE public.membership_payments\n  SET status = 'rejected',\n      reviewed_by = auth.uid(),\n      reviewed_at = now(),\n      admin_notes = p_admin_notes\n  WHERE id = p_payment_id;\n\n  RETURN jsonb_build_object('success', true, 'status', 'rejected');\nEND;\n$function$\n"
+    },
+    {
+      "proname": "request_seller_withdrawal",
+      "args": "p_vendor_id uuid, p_amount_bdt numeric, p_payment_method text, p_account_number text, p_account_details jsonb DEFAULT '{}'::jsonb",
+      "returns": "seller_withdrawals",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.request_seller_withdrawal(p_vendor_id uuid, p_amount_bdt numeric, p_payment_method text, p_account_number text, p_account_details jsonb DEFAULT '{}'::jsonb)\n RETURNS seller_withdrawals\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'public', 'pg_temp'\nAS $function$\nDECLARE\n    v_caller_uid UUID;\n    v_vendor_owner_uid UUID;\n    v_vendor_status TEXT;\n    v_total_earned_cents NUMERIC;\n    v_encumbered_cents NUMERIC;\n    v_available_cents NUMERIC;\n    v_request_cents NUMERIC;\n    v_clean_account_number TEXT;\n    v_clean_payment_method TEXT;\n    v_new_record public.seller_withdrawals;\nBEGIN\n    v_caller_uid := auth.uid();\n    IF v_caller_uid IS NULL THEN\n        RAISE EXCEPTION 'Authentication required.';\n    END IF;\n\n    IF p_vendor_id IS NULL THEN\n        RAISE EXCEPTION 'Vendor ID cannot be null.';\n    END IF;\n\n    IF p_amount_bdt IS NULL OR p_amount_bdt = 'NaN'::numeric THEN\n        RAISE EXCEPTION 'Withdrawal amount must be a valid positive number between 0.01 and 10,000,000.00 BDT with at most 2 decimal places.';\n    END IF;\n\n    IF p_amount_bdt <= 0.00 OR p_amount_bdt > 10000000.00 OR scale(p_amount_bdt) > 2 THEN\n        RAISE EXCEPTION 'Withdrawal amount must be a valid positive number between 0.01 and 10,000,000.00 BDT with at most 2 decimal places.';\n    END IF;\n\n    -- Explicit NULL guard before string transformations\n    IF p_payment_method IS NULL THEN\n        RAISE EXCEPTION 'Payment method cannot be null.';\n    END IF;\n\n    v_clean_payment_method := lower(trim(p_payment_method));\n    IF v_clean_payment_method NOT IN ('bkash', 'nagad', 'bank') THEN\n        RAISE EXCEPTION 'Invalid payment method: %. Allowed methods are bkash, nagad, bank.', p_payment_method;\n    END IF;\n\n    -- Explicit NULL guard before string transformations\n    IF p_account_number IS NULL THEN\n        RAISE EXCEPTION 'Account number cannot be null.';\n    END IF;\n\n    v_clean_account_number := trim(p_account_number);\n    IF length(v_clean_account_number) = 0 THEN\n        RAISE EXCEPTION 'Account number is required.';\n    END IF;\n\n    IF p_account_details IS NOT NULL AND jsonb_typeof(p_account_details) != 'object' THEN\n        RAISE EXCEPTION 'Account details must be a valid JSON object.';\n    END IF;\n\n    -- Step 1: Acquire exclusive lock on vendor and verify ownership & status\n    SELECT user_id, status \n    INTO v_vendor_owner_uid, v_vendor_status\n    FROM public.vendors\n    WHERE id = p_vendor_id\n    FOR UPDATE;\n\n    IF NOT FOUND THEN\n        RAISE EXCEPTION 'Vendor profile not found.';\n    END IF;\n\n    IF v_vendor_owner_uid IS DISTINCT FROM v_caller_uid THEN\n        RAISE EXCEPTION 'Unauthorized: Caller does not own this vendor profile.';\n    END IF;\n\n    IF v_vendor_status IS DISTINCT FROM 'approved' THEN\n        RAISE EXCEPTION 'Vendor profile is not eligible for withdrawals (status: %). Only approved vendors may withdraw.', v_vendor_status;\n    END IF;\n\n    -- Step 2: Calculate dynamic BDT balance in numeric cents\n    SELECT COALESCE(SUM(oi.vendor_payout_cents), 0)\n    INTO v_total_earned_cents\n    FROM public.order_items oi\n    JOIN public.orders o ON o.id = oi.order_id\n    WHERE oi.vendor_id = p_vendor_id\n      AND o.status = 'completed'\n      AND o.currency = 'BDT';\n\n    -- Encumbered amount includes pending, approved, and paid withdrawals\n    SELECT COALESCE(SUM(ROUND(amount_bdt * 100)), 0)\n    INTO v_encumbered_cents\n    FROM public.seller_withdrawals\n    WHERE vendor_id = p_vendor_id\n      AND status IN ('pending', 'approved', 'paid');\n\n    v_available_cents := v_total_earned_cents - v_encumbered_cents;\n    v_request_cents := ROUND(p_amount_bdt * 100);\n\n    IF v_request_cents > v_available_cents THEN\n        RAISE EXCEPTION 'Insufficient balance: available balance is % BDT.', (v_available_cents / 100.0)::NUMERIC(12, 2);\n    END IF;\n\n    -- Step 3: Insert withdrawal request\n    INSERT INTO public.seller_withdrawals (\n        vendor_id,\n        amount_bdt,\n        payment_method,\n        account_number,\n        account_details,\n        status,\n        created_at,\n        updated_at\n    ) VALUES (\n        p_vendor_id,\n        p_amount_bdt::NUMERIC(12, 2),\n        v_clean_payment_method,\n        v_clean_account_number,\n        COALESCE(p_account_details, '{}'::jsonb),\n        'pending',\n        now(),\n        now()\n    )\n    RETURNING * INTO v_new_record;\n\n    RETURN v_new_record;\nEND;\n$function$\n"
+    },
+    {
+      "proname": "sparsevec",
+      "args": "sparsevec, integer, boolean",
+      "returns": "sparsevec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec(sparsevec, integer, boolean)\n RETURNS sparsevec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec$function$\n"
+    },
+    {
+      "proname": "sparsevec_cmp",
+      "args": "sparsevec, sparsevec",
+      "returns": "integer",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_cmp(sparsevec, sparsevec)\n RETURNS integer\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_cmp$function$\n"
+    },
+    {
+      "proname": "sparsevec_eq",
+      "args": "sparsevec, sparsevec",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_eq(sparsevec, sparsevec)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_eq$function$\n"
+    },
+    {
+      "proname": "sparsevec_ge",
+      "args": "sparsevec, sparsevec",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_ge(sparsevec, sparsevec)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_ge$function$\n"
+    },
+    {
+      "proname": "sparsevec_gt",
+      "args": "sparsevec, sparsevec",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_gt(sparsevec, sparsevec)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_gt$function$\n"
+    },
+    {
+      "proname": "sparsevec_in",
+      "args": "cstring, oid, integer",
+      "returns": "sparsevec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_in(cstring, oid, integer)\n RETURNS sparsevec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_in$function$\n"
+    },
+    {
+      "proname": "sparsevec_l2_squared_distance",
+      "args": "sparsevec, sparsevec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_l2_squared_distance(sparsevec, sparsevec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_l2_squared_distance$function$\n"
+    },
+    {
+      "proname": "sparsevec_le",
+      "args": "sparsevec, sparsevec",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_le(sparsevec, sparsevec)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_le$function$\n"
+    },
+    {
+      "proname": "sparsevec_lt",
+      "args": "sparsevec, sparsevec",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_lt(sparsevec, sparsevec)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_lt$function$\n"
+    },
+    {
+      "proname": "sparsevec_ne",
+      "args": "sparsevec, sparsevec",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_ne(sparsevec, sparsevec)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_ne$function$\n"
+    },
+    {
+      "proname": "sparsevec_negative_inner_product",
+      "args": "sparsevec, sparsevec",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_negative_inner_product(sparsevec, sparsevec)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_negative_inner_product$function$\n"
+    },
+    {
+      "proname": "sparsevec_out",
+      "args": "sparsevec",
+      "returns": "cstring",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_out(sparsevec)\n RETURNS cstring\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_out$function$\n"
+    },
+    {
+      "proname": "sparsevec_recv",
+      "args": "internal, oid, integer",
+      "returns": "sparsevec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_recv(internal, oid, integer)\n RETURNS sparsevec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_recv$function$\n"
+    },
+    {
+      "proname": "sparsevec_send",
+      "args": "sparsevec",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_send(sparsevec)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_send$function$\n"
+    },
+    {
+      "proname": "sparsevec_to_halfvec",
+      "args": "sparsevec, integer, boolean",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_to_halfvec(sparsevec, integer, boolean)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_to_halfvec$function$\n"
+    },
+    {
+      "proname": "sparsevec_to_vector",
+      "args": "sparsevec, integer, boolean",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_to_vector(sparsevec, integer, boolean)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_to_vector$function$\n"
+    },
+    {
+      "proname": "sparsevec_typmod_in",
+      "args": "cstring[]",
+      "returns": "integer",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.sparsevec_typmod_in(cstring[])\n RETURNS integer\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$sparsevec_typmod_in$function$\n"
+    },
+    {
+      "proname": "subvector",
+      "args": "vector, integer, integer",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.subvector(vector, integer, integer)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$subvector$function$\n"
+    },
+    {
+      "proname": "subvector",
+      "args": "halfvec, integer, integer",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.subvector(halfvec, integer, integer)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_subvector$function$\n"
+    },
+    {
+      "proname": "text_to_bytea",
+      "args": "data text",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.text_to_bytea(data text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE STRICT\nAS '$libdir/http', $function$text_to_bytea$function$\n"
+    },
+    {
+      "proname": "urlencode",
+      "args": "string bytea",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.urlencode(string bytea)\n RETURNS text\n LANGUAGE c\n IMMUTABLE STRICT\nAS '$libdir/http', $function$urlencode$function$\n"
+    },
+    {
+      "proname": "urlencode",
+      "args": "data jsonb",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.urlencode(data jsonb)\n RETURNS text\n LANGUAGE c\n IMMUTABLE STRICT\nAS '$libdir/http', $function$urlencode_jsonb$function$\n"
+    },
+    {
+      "proname": "urlencode",
+      "args": "string character varying",
+      "returns": "text",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.urlencode(string character varying)\n RETURNS text\n LANGUAGE c\n IMMUTABLE STRICT\nAS '$libdir/http', $function$urlencode$function$\n"
+    },
+    {
+      "proname": "validate_order_item_data",
+      "args": "",
+      "returns": "trigger",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.validate_order_item_data()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE\n  v_product public.products%ROWTYPE;\n  v_order_status TEXT;\n  v_comm NUMERIC(5,2);\nBEGIN\n  -- 1. Ensure parent order exists, is owned by auth.uid(), and is pending_payment\n  SELECT status INTO v_order_status\n  FROM public.orders\n  WHERE id = NEW.order_id AND (customer_id = auth.uid() OR public.is_admin());\n\n  IF v_order_status IS NULL OR v_order_status != 'pending_payment' THEN\n    RAISE EXCEPTION 'Order item insertion denied: order does not exist or is not in pending_payment state';\n  END IF;\n\n  -- 2. Fetch authoritative product details from database\n  SELECT * INTO v_product\n  FROM public.products\n  WHERE id = NEW.product_id AND status = 'published';\n\n  IF v_product.id IS NULL THEN\n    RAISE EXCEPTION 'Referenced product is not published or does not exist';\n  END IF;\n\n  -- 3. Overwrite client payload with authoritative server price and vendor\n  NEW.unit_price_cents := v_product.price_cents;\n  NEW.vendor_id := v_product.vendor_id;\n\n  SELECT COALESCE(commission_rate, 15.00) INTO v_comm\n  FROM public.vendors\n  WHERE id = v_product.vendor_id;\n\n  NEW.vendor_payout_cents := ROUND(v_product.price_cents * (1 - (v_comm / 100.0)));\n\n  RETURN NEW;\nEND;\n$function$\n"
+    },
+    {
+      "proname": "vector",
+      "args": "vector, integer, boolean",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector(vector, integer, boolean)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector$function$\n"
+    },
+    {
+      "proname": "vector_accum",
+      "args": "double precision[], vector",
+      "returns": "double precision[]",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_accum(double precision[], vector)\n RETURNS double precision[]\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_accum$function$\n"
+    },
+    {
+      "proname": "vector_add",
+      "args": "vector, vector",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_add(vector, vector)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_add$function$\n"
+    },
+    {
+      "proname": "vector_avg",
+      "args": "double precision[]",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_avg(double precision[])\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_avg$function$\n"
+    },
+    {
+      "proname": "vector_cmp",
+      "args": "vector, vector",
+      "returns": "integer",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_cmp(vector, vector)\n RETURNS integer\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_cmp$function$\n"
+    },
+    {
+      "proname": "vector_combine",
+      "args": "double precision[], double precision[]",
+      "returns": "double precision[]",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_combine(double precision[], double precision[])\n RETURNS double precision[]\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_combine$function$\n"
+    },
+    {
+      "proname": "vector_concat",
+      "args": "vector, vector",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_concat(vector, vector)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_concat$function$\n"
+    },
+    {
+      "proname": "vector_dims",
+      "args": "halfvec",
+      "returns": "integer",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_dims(halfvec)\n RETURNS integer\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$halfvec_vector_dims$function$\n"
+    },
+    {
+      "proname": "vector_dims",
+      "args": "vector",
+      "returns": "integer",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_dims(vector)\n RETURNS integer\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_dims$function$\n"
+    },
+    {
+      "proname": "vector_eq",
+      "args": "vector, vector",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_eq(vector, vector)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_eq$function$\n"
+    },
+    {
+      "proname": "vector_ge",
+      "args": "vector, vector",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_ge(vector, vector)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_ge$function$\n"
+    },
+    {
+      "proname": "vector_gt",
+      "args": "vector, vector",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_gt(vector, vector)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_gt$function$\n"
+    },
+    {
+      "proname": "vector_in",
+      "args": "cstring, oid, integer",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_in(cstring, oid, integer)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_in$function$\n"
+    },
+    {
+      "proname": "vector_l2_squared_distance",
+      "args": "vector, vector",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_l2_squared_distance(vector, vector)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_l2_squared_distance$function$\n"
+    },
+    {
+      "proname": "vector_le",
+      "args": "vector, vector",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_le(vector, vector)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_le$function$\n"
+    },
+    {
+      "proname": "vector_lt",
+      "args": "vector, vector",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_lt(vector, vector)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_lt$function$\n"
+    },
+    {
+      "proname": "vector_mul",
+      "args": "vector, vector",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_mul(vector, vector)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_mul$function$\n"
+    },
+    {
+      "proname": "vector_ne",
+      "args": "vector, vector",
+      "returns": "boolean",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_ne(vector, vector)\n RETURNS boolean\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_ne$function$\n"
+    },
+    {
+      "proname": "vector_negative_inner_product",
+      "args": "vector, vector",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_negative_inner_product(vector, vector)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_negative_inner_product$function$\n"
+    },
+    {
+      "proname": "vector_norm",
+      "args": "vector",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_norm(vector)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_norm$function$\n"
+    },
+    {
+      "proname": "vector_out",
+      "args": "vector",
+      "returns": "cstring",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_out(vector)\n RETURNS cstring\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_out$function$\n"
+    },
+    {
+      "proname": "vector_recv",
+      "args": "internal, oid, integer",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_recv(internal, oid, integer)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_recv$function$\n"
+    },
+    {
+      "proname": "vector_send",
+      "args": "vector",
+      "returns": "bytea",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_send(vector)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_send$function$\n"
+    },
+    {
+      "proname": "vector_spherical_distance",
+      "args": "vector, vector",
+      "returns": "double precision",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_spherical_distance(vector, vector)\n RETURNS double precision\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_spherical_distance$function$\n"
+    },
+    {
+      "proname": "vector_sub",
+      "args": "vector, vector",
+      "returns": "vector",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_sub(vector, vector)\n RETURNS vector\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_sub$function$\n"
+    },
+    {
+      "proname": "vector_to_float4",
+      "args": "vector, integer, boolean",
+      "returns": "real[]",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_to_float4(vector, integer, boolean)\n RETURNS real[]\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_to_float4$function$\n"
+    },
+    {
+      "proname": "vector_to_halfvec",
+      "args": "vector, integer, boolean",
+      "returns": "halfvec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_to_halfvec(vector, integer, boolean)\n RETURNS halfvec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_to_halfvec$function$\n"
+    },
+    {
+      "proname": "vector_to_sparsevec",
+      "args": "vector, integer, boolean",
+      "returns": "sparsevec",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_to_sparsevec(vector, integer, boolean)\n RETURNS sparsevec\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_to_sparsevec$function$\n"
+    },
+    {
+      "proname": "vector_typmod_in",
+      "args": "cstring[]",
+      "returns": "integer",
+      "prosecdef": false,
+      "def": "CREATE OR REPLACE FUNCTION public.vector_typmod_in(cstring[])\n RETURNS integer\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/vector', $function$vector_typmod_in$function$\n"
+    },
+    {
+      "proname": "verify_manual_payment",
+      "args": "p_submission_id uuid, p_decision text, p_admin_notes text DEFAULT NULL::text",
+      "returns": "jsonb",
+      "prosecdef": true,
+      "def": "CREATE OR REPLACE FUNCTION public.verify_manual_payment(p_submission_id uuid, p_decision text, p_admin_notes text DEFAULT NULL::text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\nDECLARE\n  v_sub RECORD;\n  v_item RECORD;\n  v_raw_key TEXT;\n  v_key_hash TEXT;\n  v_prefix TEXT;\n  v_licenses_count INT := 0;\nBEGIN\n  -- Strict Admin Check\n  IF NOT public.is_admin() THEN\n    RAISE EXCEPTION 'Access denied: Admin privileges required';\n  END IF;\n\n  IF p_decision NOT IN ('verified', 'rejected') THEN\n    RAISE EXCEPTION 'Invalid decision: must be verified or rejected';\n  END IF;\n\n  -- Exclusively lock submission row\n  SELECT * INTO v_sub\n  FROM public.manual_payment_submissions\n  WHERE id = p_submission_id\n  FOR UPDATE;\n\n  IF v_sub.id IS NULL THEN\n    RAISE EXCEPTION 'Payment submission not found';\n  END IF;\n\n  -- Idempotency check: if already processed, return existing state\n  IF v_sub.status = p_decision THEN\n    RETURN jsonb_build_object('success', true, 'status', v_sub.status, 'order_id', v_sub.order_id, 'idempotent', true);\n  END IF;\n\n  IF p_decision = 'rejected' THEN\n    UPDATE public.manual_payment_submissions\n    SET status = 'rejected',\n        reviewed_by = auth.uid(),\n        reviewed_at = now(),\n        admin_notes = p_admin_notes\n    WHERE id = p_submission_id;\n\n    UPDATE public.orders\n    SET status = 'cancelled',\n        updated_at = now()\n    WHERE id = v_sub.order_id;\n\n    RETURN jsonb_build_object('success', true, 'status', 'rejected', 'order_id', v_sub.order_id);\n  END IF;\n\n  -- DECISION = 'verified': Lock and update order\n  UPDATE public.manual_payment_submissions\n  SET status = 'verified',\n      reviewed_by = auth.uid(),\n      reviewed_at = now(),\n      admin_notes = p_admin_notes\n  WHERE id = p_submission_id;\n\n  UPDATE public.orders\n  SET status = 'completed',\n      updated_at = now()\n  WHERE id = v_sub.order_id;\n\n  -- Mint unique licenses for each order item (idempotent ON CONFLICT DO NOTHING)\n  FOR v_item IN (SELECT * FROM public.order_items WHERE order_id = v_sub.order_id) LOOP\n    v_raw_key := 'BEEE-' || upper(encode(gen_random_bytes(2), 'hex')) || '-' ||\n                            upper(encode(gen_random_bytes(2), 'hex')) || '-' ||\n                            upper(encode(gen_random_bytes(2), 'hex')) || '-' ||\n                            upper(encode(gen_random_bytes(2), 'hex'));\n    v_key_hash := encode(digest(v_raw_key, 'sha256'), 'hex');\n    v_prefix := substring(v_raw_key from 1 for 9);\n\n    INSERT INTO public.licenses (\n      order_id,\n      customer_id,\n      product_id,\n      license_key_hash,\n      key_prefix,\n      status,\n      max_activations,\n      current_activations,\n      grace_period_days\n    ) VALUES (\n      v_sub.order_id,\n      (SELECT customer_id FROM public.orders WHERE id = v_sub.order_id),\n      v_item.product_id,\n      v_key_hash,\n      v_prefix,\n      'active',\n      2,\n      0,\n      7\n    )\n    ON CONFLICT (order_id, product_id) DO NOTHING;\n\n    v_licenses_count := v_licenses_count + 1;\n  END LOOP;\n\n  RETURN jsonb_build_object(\n    'success', true, \n    'status', 'verified', \n    'order_id', v_sub.order_id, \n    'licenses_issued', v_licenses_count\n  );\nEND;\n$function$\n"
+    }
+  ],
+  "rowCount": 187,
+  "fields": [
+    {
+      "name": "proname",
+      "dataTypeID": 19
+    },
+    {
+      "name": "args",
+      "dataTypeID": 25
+    },
+    {
+      "name": "returns",
+      "dataTypeID": 25
+    },
+    {
+      "name": "prosecdef",
+      "dataTypeID": 16
+    },
+    {
+      "name": "def",
+      "dataTypeID": 25
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+﻿[
+  {
+    "name": "public-assets",
+    "public": true,
+    "createdAt": "2026-10-16T16:11:42.243Z"
+  },
+  {
+    "name": "software-packages",
+    "public": false,
+    "createdAt": "2026-10-16T16:11:53.423Z"
+  }
+]

@@ -1,0 +1,19 @@
+﻿{
+  "rows": [
+    {
+      "provider": "(none)",
+      "users": "11"
+    }
+  ],
+  "rowCount": 1,
+  "fields": [
+    {
+      "name": "provider",
+      "dataTypeID": 25
+    },
+    {
+      "name": "users",
+      "dataTypeID": 20
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+﻿{
+  "rows": [
+    {
+      "extname": "http",
+      "schema_name": "public",
+      "extversion": "1.7"
+    },
+    {
+      "extname": "pg_cron",
+      "schema_name": "pg_catalog",
+      "extversion": "1.6"
+    },
+    {
+      "extname": "pg_stat_statements",
+      "schema_name": "monitoring",
+      "extversion": "1.10"
+    },
+    {
+      "extname": "pgcrypto",
+      "schema_name": "public",
+      "extversion": "1.3"
+    },
+    {
+      "extname": "plpgsql",
+      "schema_name": "pg_catalog",
+      "extversion": "1.0"
+    },
+    {
+      "extname": "vector",
+      "schema_name": "public",
+      "extversion": "0.7.4"
+    }
+  ],
+  "rowCount": 6,
+  "fields": [
+    {
+      "name": "extname",
+      "dataTypeID": 19
+    },
+    {
+      "name": "schema_name",
+      "dataTypeID": 19
+    },
+    {
+      "name": "extversion",
+      "dataTypeID": 25
+    }
+  ]
+}

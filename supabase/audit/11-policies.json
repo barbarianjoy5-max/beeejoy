@@ -1,0 +1,372 @@
+﻿{
+  "policies": [
+    {
+      "tableName": "analytics_download_clicks",
+      "policyName": "Allow admin read on analytics_download_clicks",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "analytics_page_views",
+      "policyName": "Allow admin read on analytics_page_views",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "analytics_visitors",
+      "policyName": "Allow admin read on analytics_visitors",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "categories",
+      "policyName": "Admins manage categories",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "categories",
+      "policyName": "Public read categories",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "true",
+      "withCheck": null
+    },
+    {
+      "tableName": "free_download_controls",
+      "policyName": "Admins manage free download controls",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "free_download_controls",
+      "policyName": "Public read free download pause status",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "true",
+      "withCheck": null
+    },
+    {
+      "tableName": "license_activations",
+      "policyName": "Admins manage activations",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "license_activations",
+      "policyName": "Customers view own activations",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "((license_id IN ( SELECT licenses.id\n   FROM licenses\n  WHERE (licenses.customer_id = auth.uid()))) OR is_admin())",
+      "withCheck": null
+    },
+    {
+      "tableName": "licenses",
+      "policyName": "Admins manage licenses",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "licenses",
+      "policyName": "Customers view own active licenses",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "((customer_id = auth.uid()) OR is_admin())",
+      "withCheck": null
+    },
+    {
+      "tableName": "manual_payment_submissions",
+      "policyName": "Admins review payment submissions",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "manual_payment_submissions",
+      "policyName": "Customers submit payment proof",
+      "cmd": "INSERT",
+      "roles": "{public}",
+      "qual": null,
+      "withCheck": "((order_id IN ( SELECT orders.id\n   FROM orders\n  WHERE (orders.customer_id = auth.uid()))) AND (status = 'submitted'::text))"
+    },
+    {
+      "tableName": "manual_payment_submissions",
+      "policyName": "Customers view own payment submissions",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "((order_id IN ( SELECT orders.id\n   FROM orders\n  WHERE (orders.customer_id = auth.uid()))) OR is_admin())",
+      "withCheck": null
+    },
+    {
+      "tableName": "membership_payments",
+      "policyName": "membership_payments_admin_all",
+      "cmd": "ALL",
+      "roles": "{authenticated}",
+      "qual": "is_admin()",
+      "withCheck": "is_admin()"
+    },
+    {
+      "tableName": "membership_payments",
+      "policyName": "membership_payments_select_own",
+      "cmd": "SELECT",
+      "roles": "{authenticated}",
+      "qual": "((user_id = auth.uid()) OR is_admin())",
+      "withCheck": null
+    },
+    {
+      "tableName": "order_items",
+      "policyName": "Admins manage order items",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "order_items",
+      "policyName": "Customers delete own pending order items",
+      "cmd": "DELETE",
+      "roles": "{public}",
+      "qual": "(order_id IN ( SELECT orders.id\n   FROM orders\n  WHERE ((orders.customer_id = auth.uid()) AND (orders.status = 'pending_payment'::text))))",
+      "withCheck": null
+    },
+    {
+      "tableName": "order_items",
+      "policyName": "Customers insert own order items",
+      "cmd": "INSERT",
+      "roles": "{public}",
+      "qual": null,
+      "withCheck": "(order_id IN ( SELECT orders.id\n   FROM orders\n  WHERE ((orders.customer_id = auth.uid()) AND (orders.status = 'pending_payment'::text))))"
+    },
+    {
+      "tableName": "order_items",
+      "policyName": "Customers view own order items",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "((order_id IN ( SELECT orders.id\n   FROM orders\n  WHERE (orders.customer_id = auth.uid()))) OR (vendor_id IN ( SELECT vendors.id\n   FROM vendors\n  WHERE (vendors.user_id = auth.uid()))) OR is_admin())",
+      "withCheck": null
+    },
+    {
+      "tableName": "orders",
+      "policyName": "Admins manage all orders",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "orders",
+      "policyName": "Customers insert pending orders",
+      "cmd": "INSERT",
+      "roles": "{public}",
+      "qual": null,
+      "withCheck": "((customer_id = auth.uid()) AND (status = 'pending_payment'::text))"
+    },
+    {
+      "tableName": "orders",
+      "policyName": "Customers update own pending orders",
+      "cmd": "UPDATE",
+      "roles": "{public}",
+      "qual": "((customer_id = auth.uid()) AND (status = 'pending_payment'::text))",
+      "withCheck": null
+    },
+    {
+      "tableName": "orders",
+      "policyName": "Customers view own orders",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "((customer_id = auth.uid()) OR is_admin())",
+      "withCheck": null
+    },
+    {
+      "tableName": "product_download_sources",
+      "policyName": "Admins manage download sources",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "product_download_sources",
+      "policyName": "Public read active download sources",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "((status = 'active'::download_source_status) AND (product_id IN ( SELECT products.id\n   FROM products\n  WHERE (products.status = 'published'::text))))",
+      "withCheck": null
+    },
+    {
+      "tableName": "product_download_sources",
+      "policyName": "Vendors manage own download sources",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "(product_id IN ( SELECT products.id\n   FROM products\n  WHERE (products.vendor_id IN ( SELECT vendors.id\n           FROM vendors\n          WHERE ((vendors.user_id = auth.uid()) AND (vendors.status = 'active'::text))))))",
+      "withCheck": null
+    },
+    {
+      "tableName": "products",
+      "policyName": "Active vendors insert products",
+      "cmd": "INSERT",
+      "roles": "{public}",
+      "qual": null,
+      "withCheck": "((vendor_id IN ( SELECT vendors.id\n   FROM vendors\n  WHERE ((vendors.user_id = auth.uid()) AND (vendors.status = 'active'::text)))) OR is_admin())"
+    },
+    {
+      "tableName": "products",
+      "policyName": "Admins delete products",
+      "cmd": "DELETE",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "products",
+      "policyName": "Public read published products",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "((status = 'published'::text) OR (vendor_id IN ( SELECT vendors.id\n   FROM vendors\n  WHERE (vendors.user_id = auth.uid()))) OR is_admin())",
+      "withCheck": null
+    },
+    {
+      "tableName": "products",
+      "policyName": "Vendors update own products",
+      "cmd": "UPDATE",
+      "roles": "{public}",
+      "qual": "((vendor_id IN ( SELECT vendors.id\n   FROM vendors\n  WHERE (vendors.user_id = auth.uid()))) OR is_admin())",
+      "withCheck": null
+    },
+    {
+      "tableName": "profiles",
+      "policyName": "Admins full access on profiles",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "profiles",
+      "policyName": "Users can read own profile",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "(auth.uid() = id)",
+      "withCheck": null
+    },
+    {
+      "tableName": "profiles",
+      "policyName": "Users can update own non-role fields",
+      "cmd": "UPDATE",
+      "roles": "{public}",
+      "qual": "(auth.uid() = id)",
+      "withCheck": "(auth.uid() = id)"
+    },
+    {
+      "tableName": "seller_withdrawals",
+      "policyName": "seller_withdrawals_select_admin",
+      "cmd": "SELECT",
+      "roles": "{authenticated}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "seller_withdrawals",
+      "policyName": "seller_withdrawals_select_vendor",
+      "cmd": "SELECT",
+      "roles": "{authenticated}",
+      "qual": "(EXISTS ( SELECT 1\n   FROM vendors v\n  WHERE ((v.id = seller_withdrawals.vendor_id) AND (v.user_id = auth.uid()))))",
+      "withCheck": null
+    },
+    {
+      "tableName": "site_settings",
+      "policyName": "Allow admin full access on site_settings",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": "is_admin()"
+    },
+    {
+      "tableName": "site_settings",
+      "policyName": "Allow public read on homepage animation setting",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "(key = 'homepage_hero_animation'::text)",
+      "withCheck": null
+    },
+    {
+      "tableName": "software_releases",
+      "policyName": "Vendors and admins manage releases",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "((product_id IN ( SELECT products.id\n   FROM products\n  WHERE (products.vendor_id IN ( SELECT vendors.id\n           FROM vendors\n          WHERE (vendors.user_id = auth.uid()))))) OR is_admin())",
+      "withCheck": null
+    },
+    {
+      "tableName": "storage_egress_logs",
+      "policyName": "Admins read egress logs",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "storage_egress_logs",
+      "policyName": "Service role insert egress logs",
+      "cmd": "INSERT",
+      "roles": "{public}",
+      "qual": null,
+      "withCheck": "true"
+    },
+    {
+      "tableName": "storage_quota_alerts",
+      "policyName": "Admins manage quota alerts",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "vendors",
+      "policyName": "Admins manage all vendors",
+      "cmd": "ALL",
+      "roles": "{public}",
+      "qual": "is_admin()",
+      "withCheck": null
+    },
+    {
+      "tableName": "vendors",
+      "policyName": "Users apply to be vendor",
+      "cmd": "INSERT",
+      "roles": "{public}",
+      "qual": null,
+      "withCheck": "((user_id = auth.uid()) AND (status = 'pending'::text) AND (commission_rate = 15.00))"
+    },
+    {
+      "tableName": "vendors",
+      "policyName": "Vendors and admins read base vendor record",
+      "cmd": "SELECT",
+      "roles": "{public}",
+      "qual": "((user_id = auth.uid()) OR is_admin())",
+      "withCheck": null
+    },
+    {
+      "tableName": "vendors",
+      "policyName": "Vendors update own store",
+      "cmd": "UPDATE",
+      "roles": "{public}",
+      "qual": "((user_id = auth.uid()) OR is_admin())",
+      "withCheck": null
+    }
+  ]
+}

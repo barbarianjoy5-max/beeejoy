@@ -1,0 +1,12 @@
+﻿CREATE TRIGGER update_config_updated_at BEFORE UPDATE ON auth.config FOR EACH ROW EXECUTE FUNCTION system.update_updated_at();
+CREATE TRIGGER update_custom_oauth_configs_updated_at BEFORE UPDATE ON auth.custom_oauth_configs FOR EACH ROW EXECUTE FUNCTION system.update_updated_at();
+CREATE TRIGGER update_email_otps_updated_at BEFORE UPDATE ON auth.email_otps FOR EACH ROW EXECUTE FUNCTION system.update_updated_at();
+CREATE TRIGGER update_oauth_configs_updated_at BEFORE UPDATE ON auth.oauth_configs FOR EACH ROW EXECUTE FUNCTION system.update_updated_at();
+CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
+CREATE TRIGGER trg_order_item_guard BEFORE UPDATE ON public.order_items FOR EACH ROW EXECUTE FUNCTION enforce_order_item_guard();
+CREATE TRIGGER trg_recalculate_order_total AFTER INSERT OR DELETE OR UPDATE ON public.order_items FOR EACH ROW EXECUTE FUNCTION recalculate_order_total();
+CREATE TRIGGER trg_validate_order_item BEFORE INSERT ON public.order_items FOR EACH ROW EXECUTE FUNCTION validate_order_item_data();
+CREATE TRIGGER trg_order_update_guard BEFORE UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION enforce_order_update_guard();
+CREATE TRIGGER trg_enforce_single_primary_download BEFORE INSERT OR UPDATE ON public.product_download_sources FOR EACH ROW EXECUTE FUNCTION enforce_single_primary_download();
+CREATE TRIGGER trg_profile_update_guard BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION enforce_profile_update_guard();
+CREATE TRIGGER trg_vendor_update_guard BEFORE UPDATE ON public.vendors FOR EACH ROW EXECUTE FUNCTION enforce_vendor_update_guard();

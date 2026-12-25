@@ -1,0 +1,328 @@
+﻿{
+  "rows": [
+    {
+      "schema_name": "auth",
+      "table_name": "config",
+      "tgname": "update_config_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_config_updated_at BEFORE UPDATE ON auth.config FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "auth",
+      "table_name": "custom_oauth_configs",
+      "tgname": "update_custom_oauth_configs_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_custom_oauth_configs_updated_at BEFORE UPDATE ON auth.custom_oauth_configs FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "auth",
+      "table_name": "email_otps",
+      "tgname": "update_email_otps_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_email_otps_updated_at BEFORE UPDATE ON auth.email_otps FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "auth",
+      "table_name": "oauth_configs",
+      "tgname": "update_oauth_configs_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_oauth_configs_updated_at BEFORE UPDATE ON auth.oauth_configs FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "auth",
+      "table_name": "users",
+      "tgname": "on_auth_user_created",
+      "func": "handle_new_user",
+      "def": "CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user()"
+    },
+    {
+      "schema_name": "compute",
+      "table_name": "services",
+      "tgname": "update_compute_services_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_compute_services_updated_at BEFORE UPDATE ON compute.services FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "cron",
+      "table_name": "job",
+      "tgname": "cron_job_cache_invalidate",
+      "func": "job_cache_invalidate",
+      "def": "CREATE TRIGGER cron_job_cache_invalidate AFTER INSERT OR DELETE OR UPDATE OR TRUNCATE ON cron.job FOR EACH STATEMENT EXECUTE FUNCTION cron.job_cache_invalidate()"
+    },
+    {
+      "schema_name": "deployments",
+      "table_name": "files",
+      "tgname": "update_files_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_files_updated_at BEFORE UPDATE ON deployments.files FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "deployments",
+      "table_name": "runs",
+      "tgname": "update_runs_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_runs_updated_at BEFORE UPDATE ON deployments.runs FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "functions",
+      "table_name": "definitions",
+      "tgname": "update_definitions_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_definitions_updated_at BEFORE UPDATE ON functions.definitions FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "memory",
+      "table_name": "memories",
+      "tgname": "trg_memories_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_memories_updated_at BEFORE UPDATE ON memory.memories FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "customer_mappings",
+      "tgname": "trg_payments_customer_mappings_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_customer_mappings_updated_at BEFORE UPDATE ON payments.customer_mappings FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "customers",
+      "tgname": "trg_payments_customers_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_customers_updated_at BEFORE UPDATE ON payments.customers FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "provider_connections",
+      "tgname": "trg_payments_provider_connections_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_provider_connections_updated_at BEFORE UPDATE ON payments.provider_connections FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "razorpay_items",
+      "tgname": "trg_payments_razorpay_items_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_razorpay_items_updated_at BEFORE UPDATE ON payments.razorpay_items FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "razorpay_orders",
+      "tgname": "trg_payments_razorpay_orders_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_razorpay_orders_updated_at BEFORE UPDATE ON payments.razorpay_orders FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "razorpay_plans",
+      "tgname": "trg_payments_razorpay_plans_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_razorpay_plans_updated_at BEFORE UPDATE ON payments.razorpay_plans FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "razorpay_subscriptions",
+      "tgname": "trg_payments_razorpay_subscriptions_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_razorpay_subscriptions_updated_at BEFORE UPDATE ON payments.razorpay_subscriptions FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "stripe_checkout_sessions",
+      "tgname": "trg_payments_stripe_checkout_sessions_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_stripe_checkout_sessions_updated_at BEFORE UPDATE ON payments.stripe_checkout_sessions FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "stripe_customer_portal_sessions",
+      "tgname": "trg_payments_stripe_customer_portal_sessions_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_stripe_customer_portal_sessions_updated_at BEFORE UPDATE ON payments.stripe_customer_portal_sessions FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "stripe_prices",
+      "tgname": "trg_payments_stripe_prices_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_stripe_prices_updated_at BEFORE UPDATE ON payments.stripe_prices FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "stripe_products",
+      "tgname": "trg_payments_stripe_products_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_stripe_products_updated_at BEFORE UPDATE ON payments.stripe_products FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "stripe_subscription_items",
+      "tgname": "trg_payments_stripe_subscription_items_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_stripe_subscription_items_updated_at BEFORE UPDATE ON payments.stripe_subscription_items FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "stripe_subscriptions",
+      "tgname": "trg_payments_stripe_subscriptions_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_stripe_subscriptions_updated_at BEFORE UPDATE ON payments.stripe_subscriptions FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "transactions",
+      "tgname": "trg_payments_transactions_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_transactions_updated_at BEFORE UPDATE ON payments.transactions FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "payments",
+      "table_name": "webhook_events",
+      "tgname": "trg_payments_webhook_events_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_payments_webhook_events_updated_at BEFORE UPDATE ON payments.webhook_events FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "order_items",
+      "tgname": "trg_order_item_guard",
+      "func": "enforce_order_item_guard",
+      "def": "CREATE TRIGGER trg_order_item_guard BEFORE UPDATE ON public.order_items FOR EACH ROW EXECUTE FUNCTION enforce_order_item_guard()"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "order_items",
+      "tgname": "trg_recalculate_order_total",
+      "func": "recalculate_order_total",
+      "def": "CREATE TRIGGER trg_recalculate_order_total AFTER INSERT OR DELETE OR UPDATE ON public.order_items FOR EACH ROW EXECUTE FUNCTION recalculate_order_total()"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "order_items",
+      "tgname": "trg_validate_order_item",
+      "func": "validate_order_item_data",
+      "def": "CREATE TRIGGER trg_validate_order_item BEFORE INSERT ON public.order_items FOR EACH ROW EXECUTE FUNCTION validate_order_item_data()"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "orders",
+      "tgname": "trg_order_update_guard",
+      "func": "enforce_order_update_guard",
+      "def": "CREATE TRIGGER trg_order_update_guard BEFORE UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION enforce_order_update_guard()"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "product_download_sources",
+      "tgname": "trg_enforce_single_primary_download",
+      "func": "enforce_single_primary_download",
+      "def": "CREATE TRIGGER trg_enforce_single_primary_download BEFORE INSERT OR UPDATE ON public.product_download_sources FOR EACH ROW EXECUTE FUNCTION enforce_single_primary_download()"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "profiles",
+      "tgname": "trg_profile_update_guard",
+      "func": "enforce_profile_update_guard",
+      "def": "CREATE TRIGGER trg_profile_update_guard BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION enforce_profile_update_guard()"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "vendors",
+      "tgname": "trg_vendor_update_guard",
+      "func": "enforce_vendor_update_guard",
+      "def": "CREATE TRIGGER trg_vendor_update_guard BEFORE UPDATE ON public.vendors FOR EACH ROW EXECUTE FUNCTION enforce_vendor_update_guard()"
+    },
+    {
+      "schema_name": "realtime",
+      "table_name": "channels",
+      "tgname": "update_channels_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_channels_updated_at BEFORE UPDATE ON realtime.channels FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "realtime",
+      "table_name": "config",
+      "tgname": "update_realtime_config_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_realtime_config_updated_at BEFORE UPDATE ON realtime.config FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "realtime",
+      "table_name": "messages",
+      "tgname": "trg_message_notify",
+      "func": "notify_on_message_insert",
+      "def": "CREATE TRIGGER trg_message_notify AFTER INSERT ON realtime.messages FOR EACH ROW EXECUTE FUNCTION realtime.notify_on_message_insert()"
+    },
+    {
+      "schema_name": "schedules",
+      "table_name": "config",
+      "tgname": "update_schedules_config_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_schedules_config_updated_at BEFORE UPDATE ON schedules.config FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "schedules",
+      "table_name": "jobs",
+      "tgname": "trg_jobs_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER trg_jobs_updated_at BEFORE UPDATE ON schedules.jobs FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "storage",
+      "table_name": "config",
+      "tgname": "update_storage_config_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_storage_config_updated_at BEFORE UPDATE ON storage.config FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "system",
+      "table_name": "audit_logs",
+      "tgname": "update_audit_logs_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_audit_logs_updated_at BEFORE UPDATE ON system.audit_logs FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "system",
+      "table_name": "database_backups",
+      "tgname": "update_database_backups_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_database_backups_updated_at BEFORE UPDATE ON system.database_backups FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "system",
+      "table_name": "database_config",
+      "tgname": "update_database_config_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_database_config_updated_at BEFORE UPDATE ON system.database_config FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    },
+    {
+      "schema_name": "system",
+      "table_name": "secrets",
+      "tgname": "update_secrets_updated_at",
+      "func": "update_updated_at",
+      "def": "CREATE TRIGGER update_secrets_updated_at BEFORE UPDATE ON system.secrets FOR EACH ROW EXECUTE FUNCTION system.update_updated_at()"
+    }
+  ],
+  "rowCount": 43,
+  "fields": [
+    {
+      "name": "schema_name",
+      "dataTypeID": 19
+    },
+    {
+      "name": "table_name",
+      "dataTypeID": 19
+    },
+    {
+      "name": "tgname",
+      "dataTypeID": 19
+    },
+    {
+      "name": "func",
+      "dataTypeID": 19
+    },
+    {
+      "name": "def",
+      "dataTypeID": 25
+    }
+  ]
+}

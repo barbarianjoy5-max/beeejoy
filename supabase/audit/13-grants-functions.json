@@ -1,0 +1,1894 @@
+﻿{
+  "rows": [
+    {
+      "routine_name": "dearmor",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "dearmor",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_key_id",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_key_id",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_decrypt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_decrypt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_typmod_in",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_typmod_in",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "inner_product",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "inner_product",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_dims",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_dims",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_sub",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_sub",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_lt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_lt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_gt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_gt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_l2_squared_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_l2_squared_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_spherical_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_spherical_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_set_curlopt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_header",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_header",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_delete",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "urlencode",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "urlencode",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "urlencode",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "urlencode",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "bytea_to_text",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "bytea_to_text",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "text_to_bytea",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "text_to_bytea",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_get",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_headers",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_headers",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_post",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "decrypt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "decrypt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "digest",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "digest",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "digest",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "digest",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "encrypt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "encrypt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "encrypt_iv",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "encrypt_iv",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "gen_random_uuid",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "gen_random_uuid",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "gen_salt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "gen_salt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "gen_salt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "gen_salt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hmac",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hmac",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_decrypt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_decrypt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_decrypt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_decrypt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_decrypt_bytea",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_decrypt_bytea",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_encrypt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_encrypt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_encrypt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_encrypt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_encrypt_bytea",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_encrypt_bytea",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_decrypt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_decrypt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_decrypt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_decrypt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_decrypt_bytea",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_decrypt_bytea",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_decrypt_bytea",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_decrypt_bytea",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_encrypt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_encrypt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_encrypt_bytea",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_encrypt_bytea",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_encrypt_bytea",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_encrypt_bytea",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_recv",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_recv",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_send",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_send",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_typmod_in",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_typmod_in",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "binary_quantize",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "binary_quantize",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "cosine_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "cosine_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_accum",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_accum",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_add",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_add",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_cmp",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_cmp",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_concat",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_concat",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_eq",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_eq",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_gt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_gt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_l2_squared_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_l2_squared_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_le",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_le",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_mul",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_mul",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_ne",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_ne",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_negative_inner_product",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_negative_inner_product",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_spherical_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_spherical_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hnsw_bit_support",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hnsw_bit_support",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hnsw_halfvec_support",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hnsw_halfvec_support",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hnsw_sparsevec_support",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hnsw_sparsevec_support",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "inner_product",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "inner_product",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "ivfflat_bit_support",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "ivfflat_bit_support",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "ivfflat_halfvec_support",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "ivfflat_halfvec_support",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "ivfflathandler",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "ivfflathandler",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_norm",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_norm",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_normalize",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_normalize",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_dims",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_dims",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_out",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_out",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_recv",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_recv",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_send",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_send",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_halfvec",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_halfvec",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_halfvec",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_halfvec",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_halfvec",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_halfvec",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_to_float4",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_to_float4",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_to_sparsevec",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_to_sparsevec",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_to_vector",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_to_vector",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_to_halfvec",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_to_halfvec",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_to_sparsevec",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_to_sparsevec",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_combine",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_combine",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hamming_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hamming_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "inner_product",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "inner_product",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "jaccard_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "jaccard_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_norm",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_norm",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_normalize",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_normalize",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_eq",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_eq",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_ge",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_ge",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_gt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_gt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_le",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_le",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_lt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_lt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_ne",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_ne",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_negative_inner_product",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_negative_inner_product",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "avg",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "avg",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "approve_membership_payment",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "approve_membership_payment",
+      "grantee": "authenticated",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "analytics_dhaka_day",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "analytics_dhaka_day",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "enforce_order_item_guard",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "enforce_order_item_guard",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_out",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_out",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_in",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_in",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_typmod_in",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_typmod_in",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_in",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_in",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_out",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_out",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_recv",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_recv",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_send",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_send",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_vector",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_vector",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_vector",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_vector",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "analytics_report",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "analytics_report",
+      "grantee": "authenticated",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "enforce_order_update_guard",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "enforce_order_update_guard",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "enforce_profile_update_guard",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "enforce_profile_update_guard",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "enforce_vendor_update_guard",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "enforce_vendor_update_guard",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "handle_new_user",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "handle_new_user",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "is_vendor",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "is_vendor",
+      "grantee": "authenticated",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "recalculate_order_total",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "recalculate_order_total",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "is_admin",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "is_admin",
+      "grantee": "authenticated",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "is_admin",
+      "grantee": "anon",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "validate_order_item_data",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "validate_order_item_data",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_vector",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_vector",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_halfvec",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_halfvec",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_in",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_in",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_vector",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "array_to_vector",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_to_vector",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_to_vector",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_to_halfvec",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_to_halfvec",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_to_float4",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_to_float4",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "armor",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "armor",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "activate_license_machine",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "activate_license_machine",
+      "grantee": "anon",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "activate_license_machine",
+      "grantee": "authenticated",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "armor",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "armor",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "binary_quantize",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "binary_quantize",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "cosine_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "cosine_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "cosine_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "cosine_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "crypt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "crypt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "decrypt_iv",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "decrypt_iv",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "gen_random_bytes",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "gen_random_bytes",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_avg",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_avg",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_ge",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_ge",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_lt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_lt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_sub",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "halfvec_sub",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hmac",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hmac",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hnswhandler",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "hnswhandler",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_delete",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_get",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_head",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_list_curlopt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_patch",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_post",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_put",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "http_reset_curlopt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l1_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l1_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l1_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l1_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l1_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l1_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_normalize",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "l2_normalize",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_armor_headers",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_armor_headers",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_decrypt_bytea",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_decrypt_bytea",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_decrypt_bytea",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_decrypt_bytea",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_encrypt_bytea",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_pub_encrypt_bytea",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_encrypt",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "pgp_sym_encrypt",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "reject_membership_payment",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "reject_membership_payment",
+      "grantee": "authenticated",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_cmp",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_cmp",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_l2_squared_distance",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sparsevec_l2_squared_distance",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "subvector",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "subvector",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "subvector",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "subvector",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "urlencode",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "urlencode",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_accum",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_accum",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_add",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_add",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_avg",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_avg",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_cmp",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_cmp",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_combine",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_combine",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_concat",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_concat",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_eq",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_eq",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_ge",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_ge",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_le",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_le",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_mul",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_mul",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_ne",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_ne",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_negative_inner_product",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_negative_inner_product",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_norm",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "vector_norm",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "verify_manual_payment",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "verify_manual_payment",
+      "grantee": "authenticated",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "avg",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "avg",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sum",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sum",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sum",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "sum",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "request_seller_withdrawal",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "request_seller_withdrawal",
+      "grantee": "authenticated",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "get_product_download_sources_admin",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "get_product_download_sources_admin",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "get_product_download_sources_admin",
+      "grantee": "authenticated",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "admin_update_seller_withdrawal",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "admin_update_seller_withdrawal",
+      "grantee": "authenticated",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "enforce_single_primary_download",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "enforce_single_primary_download",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "get_product_download_sources_public",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "get_product_download_sources_public",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "get_product_download_sources_public",
+      "grantee": "anon",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "get_product_download_sources_public",
+      "grantee": "authenticated",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "log_storage_egress",
+      "grantee": "PUBLIC",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "log_storage_egress",
+      "grantee": "project_admin",
+      "privilege_type": "EXECUTE"
+    },
+    {
+      "routine_name": "log_storage_egress",
+      "grantee": "authenticated",
+      "privilege_type": "EXECUTE"
+    }
+  ],
+  "rowCount": 375,
+  "fields": [
+    {
+      "name": "routine_name",
+      "dataTypeID": 19
+    },
+    {
+      "name": "grantee",
+      "dataTypeID": 19
+    },
+    {
+      "name": "privilege_type",
+      "dataTypeID": 1043
+    }
+  ]
+}
