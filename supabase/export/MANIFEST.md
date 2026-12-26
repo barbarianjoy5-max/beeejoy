@@ -211,8 +211,8 @@ around it by querying `storage.objects` directly produced the verified inventory
 1. Create the Supabase schema from `../migrations/` (apply order in
    [`../migrations/README.md`](../migrations/README.md)); deferred steps stay in
    `../deferred/` on purpose.
-2. Import users through Supabase Auth first — the 8 FKs to `auth.users` cannot be
-   satisfied otherwise.
+2. Import users through Supabase Auth first — the ten FKs to `auth.users` (nine
+   tables) cannot be satisfied otherwise.
 3. Load rows from `.audit-scratch/full-export.json` following
    `database/import-order.json`, omitting the two generated columns listed in §1.
 4. Re-upload `.audit-scratch/storage-objects/` into the two Supabase buckets keeping

@@ -23,5 +23,5 @@
                         "order_items",
                         "storage_egress_logs"
                     ],
-    "note":  "Insert in this order to satisfy foreign keys without disabling constraints. auth.users rows are a prerequisite for the eight tables that reference them."
+    "note":  "Insert in this order to satisfy foreign keys without disabling constraints. auth.users rows are a prerequisite for the nine tables that carry the ten foreign keys pointing at them."
 }
