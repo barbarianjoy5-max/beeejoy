@@ -26,7 +26,7 @@ const client = createClient(
   }
 );
 
-const auth = client.auth as typeof client.auth & Record<string, any>;
+const auth: any = client.auth;
 
 auth.getCurrentUser = async () => {
   const { data, error } = await client.auth.getUser();
