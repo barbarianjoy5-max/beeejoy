@@ -100,7 +100,4 @@ const compatibleClient = Object.assign(client, {
   }),
 });
 
-export const insforge = compatibleClient as typeof client & {
-  database: typeof client;
-  getHttpClient: () => { getValidAccessToken: () => Promise<string | null> };
-};
+export const insforge: any = compatibleClient;
