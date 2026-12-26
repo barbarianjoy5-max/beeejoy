@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 function normalizeSourceMetadata(provider: string, body: any) {
   const rawConfig = body.config && typeof body.config === "object" ? { ...body.config } : {};
 
-  if (provider === "insforge_storage") {
+  if (provider === "supabase_storage") {
     if (!rawConfig.bucket || typeof rawConfig.bucket !== "string" || !rawConfig.bucket.trim()) {
       rawConfig.bucket = "software-packages";
     } else {
@@ -115,9 +115,9 @@ export async function POST(
       config: urlCheck.config,
     });
 
-    if (provider === "insforge_storage" && !config.path) {
+    if (provider === "supabase_storage" && !config.path) {
       return NextResponse.json(
-        { error: "InsForge Storage requires a file path (or upload a file first)." },
+        { error: "Supabase Storage requires a file path (or upload a file first)." },
         { status: 400 }
       );
     }
