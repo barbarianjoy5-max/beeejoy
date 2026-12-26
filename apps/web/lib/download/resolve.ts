@@ -7,7 +7,7 @@
 //
 // Egress accounting note: bytes are ESTIMATED from the recorded package size at
 // redirect time. The file body never passes through this app for external
-// providers, and a signed URL is handed to the browser for InsForge Storage, so
+// providers, and a signed URL is handed to the browser for Supabase Storage, so
 // true byte counts are not observable here.
 // ==============================================================================
 
@@ -17,7 +17,7 @@ import type { DownloadProvider } from "@/lib/types";
 import { validateExternalDownloadUrl, validateHttpsUrl } from "@/lib/external-download";
 import { isPrivateOrInternalHost, normalizeHostname } from "@/lib/download/url-validation";
 
-export const DEFAULT_INSFORGE_BUCKET = "software-packages";
+export const DEFAULT_SUPABASE_BUCKET = "software-packages";
 
 export const EGRESS_MEASUREMENT_ESTIMATED = "estimated" as const;
 
@@ -142,14 +142,14 @@ export async function resolveCandidateUrl(
   const config = candidate.config || {};
 
   switch (candidate.provider) {
-    case "insforge_storage": {
-      const bucket = readString(config.bucket) || DEFAULT_INSFORGE_BUCKET;
+    case "supabase_storage": {
+      const bucket = readString(config.bucket) || DEFAULT_SUPABASE_BUCKET;
       const path = readString(config.path);
       if (!path) return null;
       const { data, error } = await adminDb.storage.from(bucket).createSignedUrl(path, 60);
       if (error || !data?.signedUrl) {
         console.warn(
-          `InsForge Storage signed URL failed for ${bucket}/${path}:`,
+          `Supabase Storage signed URL failed for ${bucket}/${path}:`,
           error?.message || "no signedUrl"
         );
         return null;
@@ -287,9 +287,9 @@ export async function logEstimatedEgress(
   if (!Number.isFinite(bytes) || bytes <= 0) return;
 
   const { candidate, resolved, productId, req } = params;
-  const isInsForge = resolved.provider === "insforge_storage";
-  const bucket = isInsForge
-    ? readString(candidate?.config?.bucket) || DEFAULT_INSFORGE_BUCKET
+  const isSupabaseStorage = resolved.provider === "supabase_storage";
+  const bucket = isSupabaseStorage
+    ? readString(candidate?.config?.bucket) || DEFAULT_SUPABASE_BUCKET
     : `external:${resolved.provider}`;
 
   // Legacy sources have no stored path, so fall back to the destination host
