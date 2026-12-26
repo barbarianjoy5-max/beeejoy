@@ -314,8 +314,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         };
       }
 
+      const redirectTo =
+        typeof window !== "undefined"
+          ? `${window.location.origin}/auth/reset-password`
+          : undefined;
       const { data, error } = await insforge.auth.sendResetPasswordEmail({
         email: cleanEmail,
+        redirectTo,
       });
 
       if (error) {

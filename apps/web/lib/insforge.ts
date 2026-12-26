@@ -59,8 +59,17 @@ auth.resendVerificationEmail = async ({ email }: { email: string }) => {
   return { data, error };
 };
 
-auth.sendResetPasswordEmail = async ({ email }: { email: string }) => {
-  const { data, error } = await client.auth.resetPasswordForEmail(email);
+auth.sendResetPasswordEmail = async ({
+  email,
+  redirectTo,
+}: {
+  email: string;
+  redirectTo?: string;
+}) => {
+  const { data, error } = await client.auth.resetPasswordForEmail(
+    email,
+    redirectTo ? { redirectTo } : undefined
+  );
   return { data, error };
 };
 
