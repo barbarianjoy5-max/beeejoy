@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@insforge/sdk": "^1.5.2",
+    "@supabase/supabase-js": "^2.89.0",
     "clsx": "^2.1.1",
     "lucide-react": "^0.460.0",
     "next": "16.4.6",

@@ -1,97 +1,73 @@
-// ==============================================================================
-// BEEEJOY Server-Side InsForge SDK Helper
-// Used strictly in server-side routes (API routes, Server Components).
-// Uses INSFORGE_API_KEY for privileged operations (storage signed URLs).
-// ==============================================================================
-
+// Server-only Supabase clients. Privileged credentials never leave this module.
 import "server-only";
 
-import { createClient } from "@insforge/sdk";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-export function getAdminClient() {
-  const url = process.env.NEXT_PUBLIC_INSFORGE_URL;
-  const apiKey = process.env.INSFORGE_API_KEY;
+type CompatibleClient = SupabaseClient & { database: SupabaseClient };
 
-  if (!url) {
-    throw new Error("NEXT_PUBLIC_INSFORGE_URL is not configured.");
-  }
-
-  if (!apiKey) {
-    throw new Error("INSFORGE_API_KEY is not configured; privileged operation refused.");
-  }
-
-  return createClient({
-    baseUrl: url,
-    anonKey: apiKey,
-  });
+function getSupabaseUrl(): string {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!url) throw new Error("NEXT_PUBLIC_SUPABASE_URL is not configured.");
+  return url;
 }
 
-export function getUserClient(token: string) {
-  const url = process.env.NEXT_PUBLIC_INSFORGE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_INSFORGE_ANON_KEY;
-
-  if (!url) {
-    throw new Error("NEXT_PUBLIC_INSFORGE_URL is not configured.");
-  }
-
-  // Pass accessToken directly in config so the SDK sets isServerMode correctly
-  // and auth.getCurrentUser() can validate the token on the server.
-  return createClient({
-    baseUrl: url,
-    anonKey: anonKey,
-    accessToken: token,
-    isServerMode: true,
-  });
+function getPublicKey(): string {
+  const key =
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!key) throw new Error("A Supabase anon/publishable key is not configured.");
+  return key;
 }
 
-/**
- * Strict privileged client for server-side writes and identity lookups that
- * decide what gets recorded (e.g. website analytics).
- *
- * Unlike getAdminClient() there is deliberately NO fallback to the public
- * NEXT_PUBLIC_INSFORGE_ANON_KEY: if the server-only INSFORGE_API_KEY is absent
- * this throws, so the caller must fail closed rather than silently degrade to a
- * low-privilege client that cannot read roles and would mis-classify traffic.
- */
-export function getServerClient() {
-  const url = process.env.NEXT_PUBLIC_INSFORGE_URL;
-  const apiKey = process.env.INSFORGE_API_KEY;
-
-  if (!url) {
-    throw new Error("NEXT_PUBLIC_INSFORGE_URL is not configured.");
+export function getAdminClient(): CompatibleClient {
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!serviceRoleKey) {
+    throw new Error("SUPABASE_SERVICE_ROLE_KEY is not configured; privileged operation refused.");
   }
 
-  if (!apiKey) {
-    throw new Error("INSFORGE_API_KEY is not configured; privileged operation refused.");
+  const client = createClient(getSupabaseUrl(), serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  }) as CompatibleClient;
+  client.database = client;
+  return client;
+}
+
+export function getServerClient(): CompatibleClient {
+  return getAdminClient();
+}
+
+export function getUserClient(token: string): CompatibleClient {
+  if (!token || token === "undefined" || token === "null") {
+    throw new Error("A valid Supabase access token is required.");
   }
 
-  return createClient({
-    baseUrl: url,
-    anonKey: apiKey,
-  });
+  const client = createClient(getSupabaseUrl(), getPublicKey(), {
+    global: { headers: { Authorization: `Bearer ${token}` } },
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  }) as CompatibleClient;
+  client.database = client;
+
+  const auth = client.auth as typeof client.auth & { getCurrentUser?: () => Promise<any> };
+  auth.getCurrentUser = async () => {
+    const { data, error } = await client.auth.getUser(token);
+    return { data: { user: data.user }, error };
+  };
+
+  return client;
 }
 
 export const SINGLE_ADMIN_UUID = "e2f6c2a3-a0e4-46bf-a13f-5b6d088f839d";
 
 export async function getAuthenticatedUser(req: Request) {
   const authHeader = req.headers.get("authorization") || "";
-  let token = authHeader.replace(/^Bearer\s+/i, "").trim();
-
-  // Reject obviously invalid tokens (e.g. "undefined" / "null" stringified)
-  if (!token || token === "undefined" || token === "null") {
-    // Fallback: check cookie header (same-origin requests include credentials)
-    const cookieHeader = req.headers.get("cookie") || "";
-    const match = cookieHeader.match(/insforge_access_token=([^;]+)/);
-    if (match) {
-      token = decodeURIComponent(match[1]);
-    }
-  }
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  const token = match?.[1]?.trim();
 
   if (!token || token === "undefined" || token === "null") return null;
 
   try {
     const userClient = getUserClient(token);
-    const { data, error } = await userClient.auth.getCurrentUser();
+    const { data, error } = await userClient.auth.getCurrentUser!();
     if (error || !data?.user) return null;
     return { user: data.user, token };
   } catch {
@@ -101,23 +77,16 @@ export async function getAuthenticatedUser(req: Request) {
 
 export async function getAuthenticatedAdmin(req: Request) {
   const auth = await getAuthenticatedUser(req);
-  if (!auth) return null;
-
-  if (auth.user.id !== SINGLE_ADMIN_UUID) {
-    return null;
-  }
+  if (!auth || auth.user.id !== SINGLE_ADMIN_UUID) return null;
 
   const adminDb = getAdminClient();
-  const { data: profile, error } = await adminDb.database
+  const { data: profile, error } = await adminDb
     .from("profiles")
     .select("role")
     .eq("id", SINGLE_ADMIN_UUID)
     .maybeSingle();
 
-  if (error || profile?.role !== "admin") {
-    return null;
-  }
-
+  if (error || profile?.role !== "admin") return null;
   return { user: auth.user, token: auth.token, adminDb };
 }
 
@@ -126,17 +95,12 @@ export async function getAuthenticatedSeller(req: Request) {
   if (!auth) return null;
 
   const adminDb = getAdminClient();
-
-  // Query vendor record owned by this user
-  const { data: vendor, error } = await adminDb.database
+  const { data: vendor, error } = await adminDb
     .from("vendors")
     .select("*")
     .eq("user_id", auth.user.id)
     .maybeSingle();
 
-  if (error || !vendor || vendor.status !== "active") {
-    return null;
-  }
-
+  if (error || !vendor || vendor.status !== "active") return null;
   return { user: auth.user, vendor, token: auth.token, adminDb };
 }
