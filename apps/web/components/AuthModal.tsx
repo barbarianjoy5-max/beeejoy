@@ -797,7 +797,7 @@ export default function AuthModal() {
         )}
 
         <div className="mt-5 text-center text-[11px] text-zinc-500">
-          Secured with InsForge Authentication & Postgres RLS.
+          Secured with Supabase Authentication & Postgres RLS.
         </div>
       </div>
     </div>
