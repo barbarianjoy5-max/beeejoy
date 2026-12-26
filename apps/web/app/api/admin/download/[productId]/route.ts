@@ -30,7 +30,7 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
       );
     }
 
-    // 2. Cryptographically verify user session through InsForge Auth server
+    // 2. Cryptographically verify user session through Supabase Auth server
     const userClient = getUserClient(token);
     const { data: userData, error: userErr } = await userClient.auth.getCurrentUser();
 
