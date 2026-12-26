@@ -74,7 +74,7 @@ export default async function RootLayout({
             <div className="mx-auto max-w-7xl px-6">
               <p>© {new Date().getFullYear()} BEEEJOY (beeejoy.com). All rights reserved.</p>
               <p className="mt-1 text-zinc-500">
-                Premium CEP Extensions & Software Marketplace • Powered by InsForge
+                Premium CEP Extensions & Software Marketplace • Powered by Supabase
               </p>
             </div>
           </footer>
