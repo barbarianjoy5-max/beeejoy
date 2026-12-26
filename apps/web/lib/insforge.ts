@@ -1,6 +1,5 @@
 // Supabase browser client with a small compatibility surface for the existing app.
-// The compatibility methods keep current UI call sites stable while the backend
-// is migrated. No service-role credential is ever imported into this module.
+// Legacy export name retained temporarily so existing imports remain stable. No service-role credential is ever imported into this module.
 "use client";
 
 import { createClient } from "@supabase/supabase-js";
