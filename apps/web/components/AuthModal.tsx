@@ -6,6 +6,9 @@ import { X, Loader2, AlertCircle, CheckCircle2, Mail, ArrowLeft, KeyRound } from
 
 type ViewMode = "signin" | "signup" | "verify" | "forgot_request" | "forgot_confirm";
 
+const INVALID_CREDENTIALS_MESSAGE =
+  "Your account has been upgraded. Please verify your email and set a new password to continue.";
+
 export default function AuthModal() {
   const {
     isAuthModalOpen,
@@ -94,7 +97,9 @@ export default function AuthModal() {
           setSuccessMessage("Please enter the 6-digit verification code sent to your email.");
           startResendTimer(60);
         } else if (!res.success) {
-          setError(res.error || "Failed to sign in. Please check your credentials.");
+          const signInError = res.error || "Failed to sign in. Please check your credentials.";
+          const isInvalidCredentials = /invalid (?:login )?credentials/i.test(signInError);
+          setError(isInvalidCredentials ? INVALID_CREDENTIALS_MESSAGE : signInError);
         }
       } else if (view === "signup") {
         const res = await signUp(email, password, fullName);
@@ -419,7 +424,16 @@ export default function AuthModal() {
         {error && (
           <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
             <AlertCircle className="h-4 w-4 shrink-0 text-rose-400 mt-0.5" />
-            <span>{error}</span>
+            {error === INVALID_CREDENTIALS_MESSAGE ? (
+              <span>
+                <span>{error}</span>
+                <span className="mt-1 block text-[11px] text-rose-200/80">
+                  আপনার অ্যাকাউন্ট আপগ্রেড করা হয়েছে। অনুগ্রহ করে ইমেইল যাচাই করে নতুন পাসওয়ার্ড সেট করুন।
+                </span>
+              </span>
+            ) : (
+              <span>{error}</span>
+            )}
           </div>
         )}
 
