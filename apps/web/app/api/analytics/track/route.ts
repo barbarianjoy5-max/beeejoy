@@ -24,7 +24,7 @@ export const dynamic = "force-dynamic";
 //   view_date is a STORED generated column, so neither value can be back-dated or
 //   future-dated by a caller.
 // - The analytics tables expose no INSERT policy, so this route — using the
-//   strict server-only INSFORGE_API_KEY client — is the only writer. Without that
+//   strict server-only SUPABASE_SERVICE_ROLE_KEY client — is the only writer. Without that
 //   secret the route fails closed and records nothing.
 // ==============================================================================
 
@@ -57,7 +57,7 @@ function ownHosts(req: NextRequest): string[] {
   const hosts = new Set<string>();
   const host = req.headers.get("host");
   if (host) hosts.add(host.split(":")[0]);
-  const baseUrl = process.env.NEXT_PUBLIC_INSFORGE_URL;
+  const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (baseUrl) {
     try {
       hosts.add(new URL(baseUrl).hostname);
