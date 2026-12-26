@@ -337,7 +337,7 @@ export interface SellerFinancialSummary {
 }
 
 export type DownloadProvider = 
-  | "insforge_storage"
+  | "supabase_storage"
   | "vercel_blob"
   | "google_drive"
   | "mega"
@@ -350,7 +350,7 @@ export type DownloadSourceStatus = "active" | "inactive" | "error";
 
 // Runtime values for validation
 export const DOWNLOAD_PROVIDERS: DownloadProvider[] = [
-  "insforge_storage",
+  "supabase_storage",
   "vercel_blob",
   "google_drive",
   "mega",

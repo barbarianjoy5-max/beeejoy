@@ -34,12 +34,12 @@ export interface ProviderDefinition {
 }
 
 const CATALOG: Record<DownloadProvider, ProviderDefinition> = {
-  insforge_storage: {
-    provider: "insforge_storage",
-    label: "InsForge Storage",
+  supabase_storage: {
+    provider: "supabase_storage",
+    label: "Supabase Storage",
     summary: "Private bucket delivered through short-lived signed URLs.",
     configHelp:
-      "Bucket name and object path inside InsForge Storage. The admin panel can upload the file first, which fills these fields automatically.",
+      "Bucket name and object path inside Supabase Storage. The admin panel can upload the file first, which fills these fields automatically.",
     configTemplate: {
       bucket: "software-packages",
       path: "releases/filename.zip",

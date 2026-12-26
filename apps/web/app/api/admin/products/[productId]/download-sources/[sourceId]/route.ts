@@ -67,7 +67,7 @@ export async function PATCH(
 
     if (body.config !== undefined && typeof body.config === "object") {
       const nextConfig = { ...urlCheck.config };
-      if (effectiveProvider === "insforge_storage") {
+      if (effectiveProvider === "supabase_storage") {
         nextConfig.bucket = (typeof nextConfig.bucket === "string" && nextConfig.bucket.trim()) || "software-packages";
       }
       updateData.config = nextConfig;

@@ -5,7 +5,7 @@ import { getApprovedExternalHosts } from "@/lib/download/approved-hosts";
 import { getProviderLabel } from "@/lib/download/providers";
 import type { DownloadCandidate, ResolvedDownload } from "@/lib/download/resolve";
 import {
-  DEFAULT_INSFORGE_BUCKET,
+  DEFAULT_SUPABASE_BUCKET,
   loadDownloadCandidates,
   logEstimatedEgress,
   orderDownloadCandidates,
@@ -174,12 +174,12 @@ async function resolveProductDownload(
   if (!relErr && release?.storage_path) {
     const releaseCandidate: DownloadCandidate = {
       id: `release:${product.id}`,
-      provider: "insforge_storage",
-      displayName: "InsForge Storage release",
+      provider: "supabase_storage",
+      displayName: "Supabase Storage release",
       priority: 100,
       isPrimary: false,
       fileSizeBytes: release.file_size_bytes ?? null,
-      config: { bucket: DEFAULT_INSFORGE_BUCKET, path: release.storage_path },
+      config: { bucket: DEFAULT_SUPABASE_BUCKET, path: release.storage_path },
       directDownloadUrl: null,
     };
     const url = await resolveCandidateUrl(adminDb, releaseCandidate);
@@ -189,7 +189,7 @@ async function resolveProductDownload(
         candidate: releaseCandidate,
         resolved: {
           url,
-          provider: "insforge_storage",
+          provider: "supabase_storage",
           sourceId: null,
           displayName: releaseCandidate.displayName,
           estimatedBytes: release.file_size_bytes ?? null,

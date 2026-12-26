@@ -286,7 +286,7 @@ export default function AdminDashboardPage() {
   const [loadingDownloadSources, setLoadingDownloadSources] = useState(false);
   const [editingDownloadSourceId, setEditingDownloadSourceId] = useState<string | null>(null);
   const [downloadSourceForm, setDownloadSourceForm] = useState<Partial<CreateDownloadSourceInput>>({
-    provider: "insforge_storage",
+    provider: "supabase_storage",
     display_name: "",
     priority: 100,
     is_primary: false,
@@ -1617,7 +1617,7 @@ export default function AdminDashboardPage() {
     setEditingDownloadSourceId(null);
     const defaultCfg = { bucket: "software-packages", path: "", file_size_bytes: 0 };
     setDownloadSourceForm({
-      provider: "insforge_storage",
+      provider: "supabase_storage",
       display_name: "",
       priority: 100,
       is_primary: false,
@@ -1888,7 +1888,7 @@ export default function AdminDashboardPage() {
     setEditingDownloadSourceId(null);
     const defaultCfg = { bucket: "software-packages", path: "", file_size_bytes: 0 };
     setDownloadSourceForm({
-      provider: "insforge_storage",
+      provider: "supabase_storage",
       display_name: "",
       priority: 100,
       is_primary: false,
@@ -1946,7 +1946,7 @@ export default function AdminDashboardPage() {
     }
   };
 
-  // Upload file directly to InsForge Storage (software-packages) for insforge_storage source
+  // Upload file directly to Supabase Storage (software-packages) for supabase_storage source
   const handleUploadDownloadSourceFile = async () => {
     if (!downloadSourceUploadFile || !editingProductId) return;
     setUploadingSourceFile(true);
@@ -1956,7 +1956,7 @@ export default function AdminDashboardPage() {
       const storagePath = `sources/${editingProductId}/${Date.now()}-${safeName}`;
       const uploadRes = await insforge.storage.from("software-packages").upload(storagePath, downloadSourceUploadFile);
       if (uploadRes.error) {
-        throw new Error(uploadRes.error.message || "Failed to upload file to InsForge Storage");
+        throw new Error(uploadRes.error.message || "Failed to upload file to Supabase Storage");
       }
 
       const nextConfig = {
@@ -1967,8 +1967,8 @@ export default function AdminDashboardPage() {
       };
       setDownloadSourceForm((prev) => ({
         ...prev,
-        provider: "insforge_storage",
-        display_name: prev.display_name?.trim() ? prev.display_name : "Primary (InsForge Storage)",
+        provider: "supabase_storage",
+        display_name: prev.display_name?.trim() ? prev.display_name : "Primary (Supabase Storage)",
         config: nextConfig,
       }));
       setDownloadSourceConfigText(JSON.stringify(nextConfig, null, 2));
@@ -1978,7 +1978,7 @@ export default function AdminDashboardPage() {
         message: `Uploaded "${downloadSourceUploadFile.name}" (${formatBytes(downloadSourceUploadFile.size)}) to software-packages. Click Add/Update Download Source to save.`,
       });
     } catch (err: any) {
-      setDownloadSourceFeedback({ type: "error", message: err?.message || "InsForge Storage upload failed" });
+      setDownloadSourceFeedback({ type: "error", message: err?.message || "Supabase Storage upload failed" });
     } finally {
       setUploadingSourceFile(false);
     }
@@ -6575,8 +6575,8 @@ export default function AdminDashboardPage() {
                       </select>
                     </div>
                     <p className="text-[10px] text-zinc-500 pl-[6.5rem]">
-                      {getProviderDefinition(downloadSourceForm.provider || "insforge_storage").summary}
-                      {isAdHostedProvider(downloadSourceForm.provider || "insforge_storage") && (
+                      {getProviderDefinition(downloadSourceForm.provider || "supabase_storage").summary}
+                      {isAdHostedProvider(downloadSourceForm.provider || "supabase_storage") && (
                         <span className="text-amber-500/90">
                           {" "}Visitors may see third-party ad pages before the file.
                         </span>
@@ -6624,10 +6624,10 @@ export default function AdminDashboardPage() {
                     </div>
                   </div>
 
-                    {downloadSourceForm.provider === "insforge_storage" && (
+                    {downloadSourceForm.provider === "supabase_storage" && (
                       <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-3 space-y-2">
                         <label className="block font-bold uppercase text-zinc-400">
-                          Upload File to InsForge Storage <span className="text-zinc-500 font-normal">(software-packages)</span>
+                          Upload File to Supabase Storage <span className="text-zinc-500 font-normal">(software-packages)</span>
                         </label>
                         <div className="flex flex-col sm:flex-row gap-2">
                           <input
@@ -6656,11 +6656,11 @@ export default function AdminDashboardPage() {
                         rows={6}
                         value={downloadSourceConfigText}
                         onChange={handleDownloadSourceConfigChange}
-                        placeholder={getConfigPlaceholder(downloadSourceForm.provider || "insforge_storage")}
+                        placeholder={getConfigPlaceholder(downloadSourceForm.provider || "supabase_storage")}
                         className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2 font-mono text-[10px] text-zinc-100 placeholder-zinc-500 focus:border-amber-500 focus:outline-none"
                       />
                       <p className="mt-1 text-[10px] text-zinc-500">
-                        {getConfigHelpText(downloadSourceForm.provider || "insforge_storage")}
+                        {getConfigHelpText(downloadSourceForm.provider || "supabase_storage")}
                       </p>
                     </div>
 
@@ -7020,7 +7020,7 @@ export default function AdminDashboardPage() {
             <div>
               <h2 className="text-lg font-bold text-white">Downloads, Quota Alerts & Storage Egress</h2>
               <p className="text-xs text-zinc-500 mt-1">
-                Pause or resume free downloads globally, configure the 70% InsForge Storage quota alert, and inspect egress logs.
+                Pause or resume free downloads globally, configure the 70% Supabase Storage quota alert, and inspect egress logs.
               </p>
             </div>
             <button
@@ -7098,7 +7098,7 @@ export default function AdminDashboardPage() {
               <div>
                 <h3 className="text-base font-bold text-white">Configure Quota Alert (70% Default)</h3>
                 <p className="text-xs text-zinc-400 mt-0.5">
-                  Triggers an alert when InsForge Storage bucket egress reaches the threshold percentage.
+                  Triggers an alert when Supabase Storage bucket egress reaches the threshold percentage.
                 </p>
               </div>
               <form onSubmit={handleSaveQuotaAlert} className="space-y-3 text-xs">
