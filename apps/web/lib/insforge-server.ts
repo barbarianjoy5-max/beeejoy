@@ -3,7 +3,7 @@ import "server-only";
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-type CompatibleClient = SupabaseClient & { database: SupabaseClient };
+type CompatibleClient = SupabaseClient & { database: SupabaseClient; auth: any };
 
 function getSupabaseUrl(): string {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -47,7 +47,7 @@ export function getUserClient(token: string): CompatibleClient {
   }) as CompatibleClient;
   client.database = client;
 
-  const auth = client.auth as typeof client.auth & { getCurrentUser?: () => Promise<any> };
+  const auth: any = client.auth;
   auth.getCurrentUser = async () => {
     const { data, error } = await client.auth.getUser(token);
     return { data: { user: data.user }, error };
