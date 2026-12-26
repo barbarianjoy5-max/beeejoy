@@ -51,7 +51,7 @@ auth.signUp = async ({ email, password, name }: { email: string; password: strin
 };
 
 auth.verifyEmail = async ({ email, otp }: { email: string; otp: string }) => {
-  const { data, error } = await client.auth.verifyOtp({ email, token: otp, type: "signup" });
+  const { data, error } = await client.auth.verifyOtp({ email, token: otp, type: "email" });
   return { data: { user: data.user, accessToken: data.session?.access_token }, error };
 };
 
@@ -61,9 +61,7 @@ auth.resendVerificationEmail = async ({ email }: { email: string }) => {
 };
 
 auth.sendResetPasswordEmail = async ({ email }: { email: string }) => {
-  const { data, error } = await client.auth.resetPasswordForEmail(email, {
-    redirectTo: typeof window !== "undefined" ? `${window.location.origin}/reset-password` : undefined,
-  });
+  const { data, error } = await client.auth.resetPasswordForEmail(email);
   return { data, error };
 };
 
