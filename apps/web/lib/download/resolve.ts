@@ -269,7 +269,7 @@ export async function resolveFirstAvailable(
  * Records estimated egress for a resolved download.
  *
  * `bucket_name` keeps the historical `external:<provider>` convention for
- * non-InsForge providers so the existing admin summary can separate hosts
+ * non-Supabase Storage providers so the existing admin summary can separate hosts
  * without a schema change. A provider/measurement column is part of the pending
  * migration; until then every row here is an ESTIMATE.
  */
