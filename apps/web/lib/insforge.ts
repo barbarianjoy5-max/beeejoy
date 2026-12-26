@@ -27,6 +27,11 @@ const client = createClient(
 
 const auth: any = client.auth;
 
+// Keep the original Supabase SDK method before adding the legacy compatibility
+// wrapper below. Calling client.auth.signInWithOAuth from that wrapper would
+// otherwise call the wrapper itself recursively.
+const supabaseSignInWithOAuth = client.auth.signInWithOAuth.bind(client.auth);
+
 auth.getCurrentUser = async () => {
   const { data, error } = await client.auth.getUser();
   return { data: { user: data.user }, error };
@@ -83,10 +88,15 @@ auth.resetPassword = async ({ newPassword }: { newPassword: string }) => {
   return { error };
 };
 
-auth.signInWithOAuth = async (provider: "google", options: { redirectTo: string }) => {
-  const { error } = await client.auth.signInWithOAuth({
+auth.signInWithOAuth = async (
+  provider: "google",
+  options?: { redirectTo?: string }
+) => {
+  const { error } = await supabaseSignInWithOAuth({
     provider,
-    options: { redirectTo: options.redirectTo },
+    ...(options?.redirectTo
+      ? { options: { redirectTo: options.redirectTo } }
+      : {}),
   });
   return { error };
 };
