@@ -41,15 +41,19 @@ async function saveAdminAvatarOnly(req: NextRequest): Promise<NextResponse | nul
   const avatarUrl =
     typeof body.avatarUrl === "string" ? body.avatarUrl.trim() || null : null;
 
+  // Use the verified admin's own JWT for the profile write. The database guard
+  // intentionally rejects service_role changes to the sole-admin profile.
+  const profileClient = getUserClient(admin.token);
+
   // Capture previous avatar so a successful save can clean up the orphan.
-  const { data: prevProfile } = await admin.adminDb.database
+  const { data: prevProfile } = await profileClient
     .from("profiles")
     .select("avatar_url")
     .eq("id", admin.user.id)
     .maybeSingle();
   const previousAvatarUrl = prevProfile?.avatar_url || null;
 
-  const { error } = await admin.adminDb.database
+  const { error } = await profileClient
     .from("profiles")
     .update({
       avatar_url: avatarUrl,
@@ -72,7 +76,7 @@ async function saveAdminAvatarOnly(req: NextRequest): Promise<NextResponse | nul
       previousAvatarUrl,
       "avatars/",
       async () => {
-        const { data: refs } = await admin.adminDb.database
+        const { data: refs } = await profileClient
           .from("profiles")
           .select("id")
           .eq("avatar_url", previousAvatarUrl)
