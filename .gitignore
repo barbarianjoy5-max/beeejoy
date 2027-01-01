@@ -20,6 +20,9 @@
 .env.local
 *.env
 
+# Local InsForge export backup (customer PII, payment records, private software binaries) - never commit
+BEESOFT-InsForge-Full-Backup/
+
 # Dependencies & Build artifacts
 node_modules/
 .next/
