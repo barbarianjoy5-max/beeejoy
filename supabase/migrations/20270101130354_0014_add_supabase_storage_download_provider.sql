@@ -1,0 +1,25 @@
+-- 0014_add_supabase_storage_download_provider — RECOVERED, not regenerated.
+--
+-- Source of truth: live migration ledger on Supabase project gjdlhtbfbygbbdekufoy,
+-- supabase_migrations.schema_migrations, version = 20270101130354,
+-- name = 0014_add_supabase_storage_download_provider, `statements` (1 element,
+-- 65 characters). Reproduced as committed; only this provenance header was added.
+--
+-- Why the file was missing: applied directly to the target. The follow-up
+-- tracking migration 20270101135956 (already on master) wraps the same label in
+-- `ADD VALUE IF NOT EXISTS` so a clean rebuild stays aligned; on a fresh replay
+-- this file runs first and the later one becomes the no-op guard. Both rows are
+-- in the live history, so both files are kept.
+--
+-- Enum position: 0001 creates public.download_provider with 8 labels
+-- (insforge_storage, vercel_blob, google_drive, mega, pixeldrain, gofile,
+-- up4ever, custom_url); this adds the 9th. Live pg_enum confirms exactly these
+-- 9 labels in this order, and product_download_sources.provider uses the type.
+--
+-- Replay note: ALTER TYPE ... ADD VALUE cannot run inside the same transaction
+-- that *reads* the new label; nothing in the remaining sequence does, and the
+-- Supabase CLI commits each migration file separately, so ordering is safe.
+--
+-- DO NOT RE-RUN AGAINST PRODUCTION (ledger version already present).
+
+ALTER TYPE public.download_provider ADD VALUE 'supabase_storage';
