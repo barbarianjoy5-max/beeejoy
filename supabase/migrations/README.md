@@ -1,6 +1,13 @@
 # `supabase/migrations/` — InsForge → Supabase SQL package
 
-**Status: prepared locally. Nothing here has been executed against any database.**
+**Status: superseded by reality — this package HAS been applied to production.** The line
+below was written on 2026-12-25, before rollout; as of 2027-01-01 the live project
+`gjdlhtbfbygbbdekufoy` carries all 16 ledger rows (`20261225203034` … `20270101135956`),
+RLS is enabled on 20/20 public tables, and the migration files recovered for the six rows
+that were applied without ever being committed live in
+[`RECOVERED-MIGRATIONS.md`](RECOVERED-MIGRATIONS.md). Treat the blockers in
+[`UNRESOLVED-ITEMS.md`](UNRESOLVED-ITEMS.md) as a **verification checklist against the
+running database**, not as pre-apply gates.
 Generated 2026-12-25 from the verified live export in `../audit/`. Repaired the same day per
 [`../audit/PHASE-3.1-INDEPENDENT-REVIEW.md`](../audit/PHASE-3.1-INDEPENDENT-REVIEW.md) — see
 [`../audit/PHASE-3.2-REPAIR-REPORT.md`](../audit/PHASE-3.2-REPAIR-REPORT.md). Hardened the same day per
@@ -116,6 +123,26 @@ Each is a deliberate, documented deviation — none invents an object.
 | **N14** | `REVOKE INSERT, UPDATE, DELETE` added on `public_vendors` + `public_software_releases` for `anon`/`authenticated` | 9 (§9.1b) | Phase 3.4.1 (U-15). The export grants both roles DML on the two views, and a plain view writes its base tables **as the view owner** — with **0** `FORCE ROW LEVEL SECURITY` in the package, `0008`'s `vendors` policies (L125/L126/L128) would not have bound an anonymous write arriving through `public_vendors`. `SELECT` is kept; the app never writes through a view (0 call sites) |
 | **N15** | `MAINTAIN`, `REFERENCES`, `TRIGGER`, `TRUNCATE` removed from `anon`/`authenticated` — for future tables at the head of `0001` (**before** 3 creates anything) and for the 20 existing tables in 9 §9.9 | 1 + 9 | Phase 3.4.2 (U-16). Verified on the target: the public-schema default ACL gives these four to both roles on every table the migration role creates, and 9.1 can only add. PostgREST issues DML only, so none of the four is used by the app. `MAINTAIN` needs PostgreSQL 17 (target 17.12) |
 | **N16** | `service_role` privilege set added: 36 table privileges over 17 tables, `USAGE` on 2 sequences, `EXECUTE` on 1 function | 9 (§9.6–§9.8) | Phase 3.4.2 (U-17). Unimaginable from the export — `service_role` does not exist on InsForge — yet the app's server factories (`getAdminClient()`/`getServerClient()`/`adminDb`) authenticate as it, and `0005`'s redesigned `enforce_profile_update_guard()` already has a `v_jwt_role = 'service_role'` branch. `BYPASSRLS` is not an object privilege, so without this every privileged server path fails 42501. §9.8 is forced by §9.4's own `PUBLIC` revoke |
+
+---
+
+## Recovered sequence — files `0010`–`0014` (added 2027-01-01)
+
+| Ledger version | File | Effect | Recovery source |
+|---|---|---|---|
+| `20261225203157` | `20261225203157_0010_secure_public_views.sql` | `security_invoker = true` on both public views | live ledger `statements` |
+| `20261226035635` | `20261226035635_0011_storage_bucket_policies.sql` | 3 `storage.objects` policies confining authenticated writes to `public-assets/<uid>/…` | live ledger `statements` |
+| `20261226043500` | `20261226043500_0012_revoke_anon_privileged_rpcs.sql` | `REVOKE EXECUTE … FROM anon` on 5 privileged RPCs | live ledger `statements` |
+| `20261226043512` | `20261226043512_0013_revoke_public_privileged_rpcs.sql` | same 5 revoked `FROM PUBLIC, anon` | live ledger `statements` |
+| `20261226194753` | `20261226194753_grant_analytics_dhaka_day_execute.sql` | `EXECUTE` on `analytics_dhaka_day` restored to `authenticated` | live ledger `statements` |
+| `20270101130354` | `20270101130354_0014_add_supabase_storage_download_provider.sql` | 9th `download_provider` enum label | live ledger `statements` |
+
+These six rows were already in the production ledger with **no committed file**, so a clean
+rebuild silently lost the hardening (view invoker-security, storage bucket policies, the RPC
+revokes) — `0009` alone does not reproduce the live ACL. They are named with their ledger
+timestamps so `supabase db push` treats them as applied on the current database and replays
+them in order on an empty one. Full provenance, the negative search that proved they were
+never committed, and the replay-verification limits: [`RECOVERED-MIGRATIONS.md`](RECOVERED-MIGRATIONS.md).
 
 ---
 

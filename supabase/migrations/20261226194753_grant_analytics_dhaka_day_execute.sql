@@ -1,0 +1,25 @@
+-- grant_analytics_dhaka_day_execute — RECOVERED, not regenerated.
+--
+-- Source of truth: live migration ledger on Supabase project gjdlhtbfbygbbdekufoy,
+-- supabase_migrations.schema_migrations, version = 20261226194753,
+-- name = grant_analytics_dhaka_day_execute, `statements` (1 element, 83
+-- characters). Reproduced as committed; only this provenance header was added.
+--
+-- Why the file was missing: applied directly to the target under this ledger
+-- version. An identically-worded statement is tracked in the legacy InsForge-era
+-- folder as migrations/20261227010000_grant-analytics-dhaka-day-execute.sql, but
+-- that directory is NOT part of the Supabase replay set (see the standing rules
+-- in README.md), so the Supabase sequence had no file for this change. This file
+-- closes that gap for `supabase/migrations/` only; the legacy file is left in
+-- place untouched as history.
+--
+-- Why the grant exists: analytics_dhaka_day() backs the generated day-bucket
+-- columns on the analytics tables, and the admin analytics report reads them
+-- through a user-scoped (JWT) client, i.e. as `authenticated`. 0002 creates the
+-- function; 0009 SECTION 9.4 revokes its PUBLIC EXECUTE, so the explicit grant
+-- here is what keeps the signed-in report path working. Live catalog confirms
+-- `authenticated` holds EXECUTE and `anon` does not.
+--
+-- DO NOT RE-RUN AGAINST PRODUCTION (ledger version already present).
+
+GRANT EXECUTE ON FUNCTION public.analytics_dhaka_day(timestamptz) TO authenticated;
