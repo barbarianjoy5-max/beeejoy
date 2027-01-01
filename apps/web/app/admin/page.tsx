@@ -2426,7 +2426,8 @@ export default function AdminDashboardPage() {
           <AlertCircle className="mx-auto h-12 w-12 text-amber-400" />
           <h2 className="mt-4 text-xl font-bold text-white">Admin Access Restricted</h2>
           <p className="mt-2 text-sm text-zinc-400">
-            This dashboard is reserved strictly for the Single Admin (barbarianjoy5@gmail.com).
+            This dashboard is restricted to the site administrator account. Sign in with that
+            account to continue.
           </p>
           <Link
             href="/"
